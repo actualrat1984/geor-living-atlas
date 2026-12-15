@@ -1,8 +1,18 @@
 # Ge’or • Living Atlas
 
-Private offline edition · 8.0 · 597 AGD
+Private offline edition · 9.0 · 597 AGD
 
-Open **Geor-Atlas-8.0.html** in a desktop browser with JavaScript enabled. The downloaded HTML includes the book and the map. The first load can take several seconds. No server is required. This edition contains the private World text, including future events. Keep it private.
+Open **Geor-Atlas-9.0.html** in a desktop browser with JavaScript enabled. The downloaded HTML includes the book and the map. The first load can take several seconds. No server is required. This edition contains the private World text, including future events. Keep it private.
+
+## Globe view
+
+Choose **Globe** beside **Explore**, or open the offline file with `#map=globe`. Drag or use the arrow keys to rotate. Scroll, pinch or use + and − to zoom. Press 0 to fit Ge’or. Choose **Hide panel** for a wider view.
+
+Select a point, then **Open on map** for the detailed atlas. The eight scale buttons open the flat map at the globe’s center. **Flat map** returns to the previous framing. **Save view** keeps the globe orientation, zoom, observer and clock.
+
+The Silver Bride appears from Year 0. Maenar and Keg orbit Ge’or and Amelia orbits Maenar. Select a moon to read its article. Zoom out to identify distant planets in view. The clock, seasons and lunar periods are shared with the other sky tabs. Display sizes and distances are compressed. Phases, inclinations, star positions and shadows are illustrative.
+
+Rebuild from the repository root with `python3 app/pack.py Geor-Atlas-9.0.html`. Run `node tests/globe.cjs` with Playwright and Chromium for the offline interaction tests.
 
 ## Trade & transport in 8.0
 

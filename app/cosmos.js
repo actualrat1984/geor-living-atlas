@@ -78,8 +78,9 @@ function drawSystem(c,u,v,r){
   skyLabel(c,a,b,size,orbits[i][0],'inspectPlanet',i,i===chosenWorld)
  }
 }
+const moonAngles=()=>periods.map((p,i)=>[.49,2.6,3.8][i]+wrap(skyEpoch()-597*480,p)/p*tauSky);
 function moonCoords(u,v,r){
- const angles=periods.map((p,i)=>[.49,2.6,3.8][i]+wrap(skyEpoch()-597*480,p)/p*tauSky);
+ const angles=moonAngles();
  const point=(x,y,j,rad)=>[x+r*rad*Math.cos(angles[j]),y-r*rad*Math.sin(angles[j])];
  const m=point(u,v,0,.59);
  return [m,point(...m,1,.19),point(u,v,2,1)]
@@ -103,6 +104,7 @@ function drawMoons(c,u,v,r){
 function drawOrrery(){
  if(mode!=='stars')return;
  skyFrame();pins=[];
+ if(onGlobe()){drawOrbitalView(base);return}
  const c=base,u=W/2,v=H/2+18,r=Math.max(38,Math.min(W*.41,(H-83)*.435));
  c.save();const bg=c.createRadialGradient(u,v,0,u,v,Math.hypot(W,H)*.56);
  bg.addColorStop(0,'#193949');bg.addColorStop(.7,'#0a1829');bg.addColorStop(1,'#050e19');c.fillStyle=bg;c.fillRect(0,0,W,H);

@@ -23,7 +23,7 @@ a=json.loads(data);im=json.loads(images)
 for k,name in [('world','world'),('parts','places'),('earth','earth')]:
  assert a[k]==json.loads((root/'compiled'/(name+'.json')).read_text())
 assert a['book']==json.loads((root/'compiled/book.json').read_text())
-for name in ('desk','world','backup','reader','editor','survey','network','journeys','routes','chronicle','people','shelf','council','revise','checks','settlements','properties','promenade','exchange','eras','pastmap','historydesk','cosmos','sky'):
+for name in ('desk','world','backup','reader','editor','survey','network','journeys','routes','chronicle','people','shelf','council','revise','checks','settlements','properties','promenade','exchange','eras','pastmap','historydesk','cosmos','sky','globe'):
  assert (root/(name+'.js')).read_text() in text
 assert len(im)==83
 for k,uri in im.items():

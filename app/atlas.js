@@ -436,7 +436,7 @@ function glide(cx,cy,s,duration=490){
 }
 function zoomAt(s,a=W/2,b=H/2){
  if(page==='past'&&pastCompare!==null&&a!==W/2)a+=a<W/2?W/4:-W/4;
- if(mode==='stars')return;
+ if(mode==='stars'){if(onGlobe())zoomGlobe(s/z,a,b);return}
  halt();clearHover();
  const next=lim(s,fit,fit*limit);
  x=a-(a-x)*next/z;y=b-(b-y)*next/z;z=next;constrain();requestPaint()
@@ -484,6 +484,10 @@ function fly(t,animate=true){
 }
 function goLevel(n){
  if(!ready)return;
+ if(onGlobe()){
+  const point=lookAt.slice();actions.earthView();
+  return glide(...point,fit*presets[n])
+ }
  if(page==='past')return n===0?glide(PW/2,PH/2,fit):glide(...centre(),fit*presets[n]);
  if(n===0)return fly('w');
  if(view==='w'&&Math.abs(centre()[0]-4000)<1&&z/fit<1.02){
@@ -504,7 +508,7 @@ for(const t of ['c','g']){
  $('m'+t).onpointerleave=clearHover
 }
 $('plus').onclick=()=>zoomAt(z*1.55);$('minus').onclick=()=>zoomAt(z/1.55);
-$('reset').onclick=()=>fly('w');
+$('reset').onclick=()=>onGlobe()?fitGlobe():fly('w');
 if(!document.fullscreenEnabled)$('expandBtn').hidden=true;
 $('expandBtn').onclick=async()=>{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()};
 const pointers=new Map();
@@ -534,7 +538,10 @@ ink.onpointermove=e=>{
  if(mode==='stars'){
   const dx=p[0]-drag.p[0],dy=p[1]-drag.p[1];
   if(Math.hypot(dx,dy)>4)drag.moved=true;
-  if(drag.moved&&pointers.size===1&&skyPage==='daylight'){rotateGlobe(dx,dy);drag.p=p}
+  if(onGlobe()&&pointers.size>=2){
+   const [a,b,l]=pinch();zoomGlobe(l/drag.multi[2],a,b);drag.multi=[a,b,l];return
+  }
+  if(drag.moved&&pointers.size===1&&turnableSky()){rotateGlobe(dx,dy);drag.p=p}
   return
  }
  if(pointers.size>=2){
@@ -560,7 +567,7 @@ function release(e){
 }
 ink.onpointerup=ink.onpointercancel=ink.onlostpointercapture=release;
 ink.onpointerleave=()=>{if(!drag)clearHover()};
-ink.ondblclick=e=>{if(view!=='w'&&!selected)zoomAt(z*1.6,...point(e))};
+ink.ondblclick=e=>{if((onGlobe()||view!=='w')&&!selected)zoomAt(z*1.6,...point(e))};
 const storeKey='geor.atlas.records.v1';
 let records=Object.create(null),stored=true;
 const fields={capital:'Capital',government:'Government',link:'Reference URL',notes:'Notes'};
@@ -702,13 +709,13 @@ window.addEventListener('keydown',e=>{
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openFinder();return}
  if(e.target.matches('input,textarea,[contenteditable]')){if(e.key==='Escape')e.target.blur();return}
  if(e.ctrlKey||e.metaKey||e.altKey)return;
- if(mode==='stars'&&/^[0-8e+=-]$/.test(e.key))return;
+ if(mode==='stars'&&(onGlobe()?/^e$/:/^[0-8e+=-]$/).test(e.key))return;
  if(/^[1-8]$/.test(e.key)){e.preventDefault();goLevel(+e.key-1);return}
  const act={'e':()=>changeEmpire(!imperial),'/':openFinder,Escape:()=>!panel.hidden?closePanel():view!=='w'&&fly('w'),'+':()=>zoomAt(z*1.45),'=':()=>zoomAt(z*1.45),'-':()=>zoomAt(z/1.45),'0':()=>$('reset').click()}[e.key];
  if(act){e.preventDefault();act();return}
  if(['ArrowLeft','ArrowRight','ArrowDown','ArrowUp'].includes(e.key)){
   halt();clearHover();e.preventDefault();
-  if(mode==='stars'){if(skyPage==='daylight')rotateGlobe(e.key==='ArrowLeft'?35:e.key==='ArrowRight'?-35:0,e.key==='ArrowUp'?35:e.key==='ArrowDown'?-35:0);return}
+  if(mode==='stars'){if(turnableSky())rotateGlobe(e.key==='ArrowLeft'?35:e.key==='ArrowRight'?-35:0,e.key==='ArrowUp'?35:e.key==='ArrowDown'?-35:0);return}
   x+=e.key==='ArrowLeft'?64:e.key==='ArrowRight'?-64:0;y+=e.key==='ArrowUp'?64:e.key==='ArrowDown'?-64:0;
   constrain();requestPaint()
  }
@@ -725,6 +732,7 @@ async function init(){
  resize(true);ready=true;$('loading').hidden=true;
  if(k)select(k,true);else fly(t,false);
  if(args.get('empire')==='1')changeEmpire(true);
+ if(args.get('map')==='globe'&&!k)openView('globe');
  if(!stored)$('storage').textContent='Browser storage is unavailable. Export any edited entries before you close this tab.';
  paint()
 }

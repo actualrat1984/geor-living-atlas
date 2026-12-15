@@ -120,3 +120,8 @@ Offline Chromium 153.0.8010.12 passed Grimmel selection, room hit testing, searc
 Chromium motion enabled. Zoom to Eisenheart, follow walker, arrive at Mortvagn and enter interior passed.
 Register [ 23, 33, 20, [] ]
 Offline Chromium 153.0.8010.12 passed v8 map selection, cargo links, ledger, network filters, tolls, relay, closed service, saved routes, report download, reload, backup conflict policies, desktop and phone layout.
+
+9.0 globe candidate
+Passed geometry, world and timeline checks. Offline release verification checked all 83 image payloads and the embedded globe script. Regenerated the living register in memory from compiled records and verified identical bytes.
+Offline Chromium 149 passed tests/globe.cjs, browser.cjs and workshop.cjs. Temporary screenshot paths were redirected to scratch on Windows. Browser automation covered desktop and simulated phone layout, synthetic two-finger pinch, rotation, zoom, seam inversion, moon links, Year 0, playback, map return, saved views, record export and import, combined backup and editor checks.
+npm test reached tests/render.cjs and stopped because @napi-rs/canvas was unavailable offline. The Node canvas and jsdom suites were not completed for this candidate.

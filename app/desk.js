@@ -71,6 +71,7 @@ function ticket(at,title,action,arg='',color='#eed099',align='right',forced=fals
 }
 function drawDesk(){
  document.body.classList.toggle?.('astral',mode==='stars');
+ syncGlobeControls();
  if(mode==='stars'){
   drawOrrery();for(const id of ['markers','survey','locator','empireKey','ribbon'])$(id).hidden=true;
   return
@@ -110,7 +111,7 @@ function deskClick(a,b){
  if(page==='memory'){setEventPoint(xy);return true}
  if(page==='route'&&drawing){addWaypoint(xy);return true}
  if(tool){if(xy[1]>=0&&xy[1]<=PH)editPoint(xy);return true}
- const p=tap(a,b);if(mode==='stars'&&!p){if(skyPage==='daylight')pickGlobe(a,b);return true}if(!p){
+ const p=tap(a,b);if(mode==='stars'&&!p){if(turnableSky())pickGlobe(a,b);return true}if(!p){
   if(view!=='w'&&draftHit(a,b))return true;
   const site=studyHit(xy);if(site){pickSite(site);return true}
   return externalClick(xy)
@@ -119,7 +120,7 @@ function deskClick(a,b){
 }
 function deskHover(a,b){
  if(page==='past'){ink.style.cursor=tap(a,b)?'pointer':'crosshair';return true}
- if(mode==='stars'){ink.style.cursor=tap(a,b)?'pointer':skyPage==='daylight'?'grab':'default';return true}
+ if(mode==='stars'){ink.style.cursor=tap(a,b)?'pointer':turnableSky()?'grab':'default';return true}
  if(page==='probe'||page==='memory'||page==='route'&&drawing){clearHover();ink.style.cursor='crosshair';return true}
  if(!tap(a,b)&&!tool){
   const site=studyHit(coordinates(a,b));if(site){hoverSite(site,a,b);return true}
@@ -142,6 +143,7 @@ function deskExit(){
  page='';tool='';historyStack=[];lastPlace=0;requestPaint()}
 function openView(id,arg='',back=false){
  if(!views[id])return;
+ if(onGlobe())setGlobePanel(true);
  if(page==='past'&&id!=='past')leavePast();
  if(page==='promenade'&&id!=='promenade')stopWalk();
  areaOpen=0;compared=-1;
@@ -170,7 +172,7 @@ Object.assign(actions,{
  find:()=>openFinder()
 });
 views.home=()=>['Explore Ge’or',note(docs.length.toLocaleString('en-US')+' articles  ·  275 territories  ·  12 sky nations')+
- cap('World')+btn('areas','World register','','291 areas')+btn('strata','Surface & sky','',names[strata])+btn('lenses','Map modes','',modes[mode])+btn('hierarchy','Political hierarchy','',holdingGroups.size+' records')+btn('empire','Erisian Empire')+btn('pilot','Grimmel survey')+
+ cap('World')+btn('globe','Globe','', 'Ge’or and its moons')+btn('areas','World register','','291 areas')+btn('strata','Surface & sky','',names[strata])+btn('lenses','Map modes','',modes[mode])+btn('hierarchy','Political hierarchy','',holdingGroups.size+' records')+btn('empire','Erisian Empire')+btn('pilot','Grimmel survey')+
  cap('Explore')+btn('library','Encyclopedia')+btn('openExchange','Trade & transport','','597 AGD')+btn('journey','Plan a journey')+btn('route','Trace a route','','Border crossings')+btn('past','Historical atlas','','Compare maps')+btn('epochs','Timeline','',dateName(year))+btn('people','People & families','',people.length+' articles')+btn('cosmos','The night sky')+
  cap('Workshop')+btn('bookmarks','Saved views')+btn('backup','Backup & restore')+btn('editor','Map editor')+btn('inspectPoint','Ownership history')+btn('audit','Consistency report')+btn('guidebook','Controls & records')];
 views.strata=()=>['Surface & sky',note('Change elevation without moving the camera. Combined preserves the political projection on the original sheet.')+

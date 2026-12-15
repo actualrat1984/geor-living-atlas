@@ -1,7 +1,7 @@
 // Mean solar clock. The epoch, projection and longitude origin are modeling choices.
 const tauSky=2*Math.PI,tiltSky=19.8*Math.PI/180;
 let skyPage='cosmos',animateSky=false,skyTime=0,skyRate=1,skyDay=.5,observer=[4000,2000],lookAt=[4000,2000],periods=[36,8,112],chosenWorld=1;
-const skyPages=['cosmos','system','daylight'];
+const skyPages=['cosmos','system','daylight','globe'];
 const toLat=v=>Math.PI*(.5-v/PH),toLon=u=>tauSky*(u/PW-.5);
 const skyCoord=(lon,lat)=>[wrap(PW*(.5+lon/tauSky)),lim(PH*(.5-lat/Math.PI),0,PH)];
 const skyEpoch=()=>year*480+skyDay;
@@ -47,7 +47,7 @@ function updateClock(){
  if($('ringLabel'))$('ringLabel').textContent=ringPresent()?'Silver Bride · present':'Before Year 0 · ring hidden'
 }
 function skyClock(tab){
- return '<div class="profileTabs">'+skyPages.map((id,k)=>'<button data-act="'+id+'" '+(id===tab?'aria-current="page"':'')+'>'+['Moons','System','Daylight'][k]+'</button>').join('')+'</div>'+
+ return '<div class="profileTabs skyTabs">'+skyPages.map((id,k)=>'<button data-act="'+id+'" '+(id===tab?'aria-current="page"':'')+'>'+['Moons','System','Daylight','Globe'][k]+'</button>').join('')+'</div>'+
  '<div class="timeBox celestial"><div class="dateRow"><b id="skyDate"></b><strong id="skyHour"></strong></div>'+
  '<input id="skyDateSlider" type="range" min="0" max="479" step="1" aria-label="Day of the year">'+
  '<div class="timeEnds"><span>Day 1</span><span>480-day year</span><span>Day 480</span></div>'+
@@ -58,7 +58,12 @@ function skyClock(tab){
  bar(btn('earthView','Back to map'),btn('keepSky','Save view'))
 }
 function startSky(tab){
- if(mode!=='stars'){observer=[wrap(centre()[0]),lim(centre()[1],0,PH)];lookAt=observer.slice()}
+ if(mode!=='stars'){observer=[wrap(centre()[0]),lim(centre()[1],0,PH)];lookAt=observer.slice();
+  if(tab==='globe'){
+   globeZoom=1;
+   if(z/fit<1.01&&Math.abs(lookAt[0]-PW/2)<1)lookAt=[4750,1550]
+  }
+ }
  halt();setMode('stars');skyPage=tab;skyTime=performance.now();
  $('skyDateSlider').oninput=e=>{stopSky();setSkyDay(year*480+Number(e.target.value)+skyDay%1)};
  $('skyHours').oninput=e=>{stopSky();setSkyDay(year*480+Math.floor(skyDay)+Number(e.target.value)/1560)};
@@ -72,15 +77,15 @@ function skyFrame(){
  setSkyDay(skyEpoch()+dt*skyRate)
 }
 function skySnapshot(){
- return {tab:skyPage,day:skyDay,point:observer.slice(),look:lookAt.slice(),periods:periods.slice(),planet:chosenWorld}
+ return {tab:skyPage,...(onGlobe()?{globeZoom}:{}),day:skyDay,point:observer.slice(),look:lookAt.slice(),periods:periods.slice(),planet:chosenWorld}
 }
 function validSky(s){
  const coord=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&p[0]>=0&&p[0]<PW&&p[1]>=0&&p[1]<=PH;
- return s&&skyPages.includes(s.tab)&&Number.isFinite(s.day)&&s.day>=0&&s.day<480&&coord(s.point)&&coord(s.look)&&Array.isArray(s.periods)&&s.periods.length===3&&s.periods.every(p=>Number.isFinite(p)&&p>=1&&p<=5000)&&Number.isInteger(s.planet)&&s.planet>=0&&s.planet<10
+ return s&&(s.globeZoom===undefined||Number.isFinite(s.globeZoom)&&s.globeZoom>=.4&&s.globeZoom<=8)&&skyPages.includes(s.tab)&&Number.isFinite(s.day)&&s.day>=0&&s.day<480&&coord(s.point)&&coord(s.look)&&Array.isArray(s.periods)&&s.periods.length===3&&s.periods.every(p=>Number.isFinite(p)&&p>=1&&p<=5000)&&Number.isInteger(s.planet)&&s.planet>=0&&s.planet<10
 }
 function restoreSky(s){
  stopSky();
- if(validSky(s)){skyDay=s.day;observer=s.point.slice();lookAt=s.look.slice();periods=s.periods.slice();chosenWorld=s.planet;openView(s.tab)}
+ if(validSky(s)){globeZoom=s.globeZoom??1;skyDay=s.day;observer=s.point.slice();lookAt=s.look.slice();periods=s.periods.slice();chosenWorld=s.planet;openView(s.tab)}
  else{observer=[wrap(centre()[0]),lim(centre()[1],0,PH)];lookAt=observer.slice();openView('cosmos')}
 }
 Object.assign(actions,{
@@ -93,7 +98,7 @@ Object.assign(actions,{
  noon:()=>{stopSky();setSkyDay(year*480+Math.floor(skyDay)+wrap(.5-toLon(observer[0])/tauSky,1))},
  season:n=>{stopSky();setSkyDay(year*480+Number(n)+skyDay%1)},
  keepSky:()=>{
-  stopSky();const v=snapshot(({daylight:'Daylight',cosmos:'Moons',system:'Golias'})[skyPage]+' · '+dayLabel()+' · '+clockText(skyDay%1*26));
+  stopSky();const v=snapshot(({globe:'Globe',daylight:'Daylight',cosmos:'Moons',system:'Golias'})[skyPage]+' · '+dayLabel()+' · '+clockText(skyDay%1*26));
   if(!validBookmark(v))return;
   bookmarks.unshift(v);saveBookmarks();
   const b=panel.querySelector('[data-act="keepSky"] span');if(b)b.textContent=bookmarkStored?'Saved ✓':'Session only'
@@ -116,10 +121,16 @@ function globeAt(e,n,center=lookAt){
  const z0=Math.sqrt(1-r),b=toLat(center[1]);
  return skyCoord(toLon(center[0])+Math.atan2(e,z0*Math.cos(b)-n*Math.sin(b)),Math.asin(lim(n*Math.cos(b)+z0*Math.sin(b),-1,1)))
 }
-const diskShape=()=>[W/2,H/2+18,Math.max(36,Math.min(W*.44,(H-75)*.46))];
+const diskShape=()=>onGlobe()?orbitalDisk():[W/2,H/2+18,Math.max(36,Math.min(W*.44,(H-75)*.46))];
 function pickGlobe(a,b){
  const [u,v,r]=diskShape(),hit=globeAt((a-u)/r,(v-b)/r);
- if(hit){observer=hit;updateClock();requestPaint()}
+ if(hit){
+  observer=hit;
+  if(onGlobe()){
+   if(page!=='globe')openView('globe');else showGlobePoint()
+  }
+  updateClock();requestPaint()
+ }
 }
 function rotateGlobe(dx,dy){
  const r=diskShape()[2];

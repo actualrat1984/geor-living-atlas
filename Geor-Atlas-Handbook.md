@@ -27,6 +27,7 @@ Read README.md first. It covers the current private edition. The v3 material bel
 | app/shelf.js | Source-specific link review and local reading list |
 | app/council.js | Shared nation records, imperial status, topic intersections and reference directions |
 | app/sky.js | Solar time, globe projection, observer controls and bookmark validation |
+| app/globe.js | Interactive globe, map lettering, ring shadows, satellites and distant planets |
 | app/cosmos.js | Moon relationships and A256 orbital model |
 | tests/living.cjs | DOM and canvas integration tests on the packed HTML |
 
@@ -538,3 +539,13 @@ Files delivered and rollback reference
 ### Prompt for the next agent
 
 > Continue the Ge’or atlas from the supplied project. Read AGENTS.md, Geor-Atlas-Handbook.md and DECISIONS.md, then inspect the current source and tests. Preserve the continuous world camera, Grimmel’s canonical overlap, every separate holding and the stable nation keys. Check both artwork and ownership before changing a border. Keep the ruins of Baoth nonpolitical. Distinguish confirmed lore from provisional geography and inferred imperial membership. Work on a copy. Run the relevant checks, inspect the affected places at several zoom levels, and deliver the updated offline atlas with source, results and a record of any remaining uncertainty. The owner’s current request follows.
+
+## 9.0 globe candidate
+
+Use Globe beside Explore or add `#map=globe` to the offline file URL. Select a point to see its reference name and coordinates. Open on map takes the observer to the detailed map. Flat map returns to the old camera. Drag to turn, pinch or scroll to zoom, and press 0 to fit. Hide panel expands the scene. Zoom in for optional original lettering and out for planet names. A moon opens its book article. The clock supports signed playback, seasons and the Year 0 transition.
+
+The globe samples the combined political plate. Detailed tiles, edits, elevation layers and historical evidence remain on the flat map. The reference name uses the compiled regional grid before the coarser world grid. The world lettering retains the source positions and can be unconfirmed. The view stores optional globeZoom from 0.4 to 8 in the sky bookmark. Older sky views default to 1.
+
+Lighting uses the solar model from Daylight. The equatorial ring casts an approximate shadow. The scene uses compressed distances, illustrative orbital planes and phases, procedural moon surfaces and a synthetic star field. Distant worlds use the circular A256 orbits. These positions are for exploration and do not predict eclipses.
+
+Repack with `python3 app/pack.py Geor-Atlas-9.0.html` and run `node tests/globe.cjs` with Playwright and Chromium. Use ATLAS_BROWSER to select a browser executable.

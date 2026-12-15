@@ -78,3 +78,9 @@
 - **Scope.** The desk covers 33 endpoints, 23 selectable links and seven explicitly rejected direct pairs. Geographic positions illustrate connectivity. No direct sailings, timetables, harbor coordinates, toll prices or currency conversions were inferred from geographic proximity. Existing private paths can be checked against user-defined travel and border settings.
 - **Planning.** The scenario engine compares fastest and shortest chains under traveler and access constraints. Costs, classes, goods examples, transfer assumptions and private closures are editable. A relay models a sequence of services. It cannot reopen a forbidden edge. The goods directory preserves documented exceptions to general distance guidelines.
 - **Recovery.** Keep the old app and pre-upgrade backup. Use 8.0 full backups for saved inputs and the JSON report for a readable calculation. See validation.txt for coverage and limits.
+
+## Globe view · 9.0 candidate
+
+- Keep the flat map as the default and provide a direct Globe control and a #map=globe entry point. Use the original political plate and orthographic inverse for point selection. Open detailed tools at the observer or the center via the scale buttons.
+- Share Daylight’s clock, the orrery periods and the Year 0 ring transition. Draw the ring in the equatorial plane with estimated shadows. Compress the lunar system to fit the screen. Treat angular offsets, sizes, orbital inclinations, moon textures and stars as illustrations. Preserve every source map, register and article.
+- Store a bounded optional zoom in sky bookmarks. Existing sky views remain valid.

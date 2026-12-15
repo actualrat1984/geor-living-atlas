@@ -131,7 +131,7 @@ input[type=range]{width:100%;accent-color:var(--brass)}
 #panel .dest .wide:last-child{min-height:29px;font-size:12px;color:#8ae0d6}
 #panel .quoteCase{font:16px/1.5 var(--serif);border-left:2px solid var(--brass);padding-left:10px;margin:10px 0}
 #panel #caseRows small{max-width:48%}
-.astral #controls,.astral #worldTools,.astral #scale,.astral #zoom,.astral #tip{display:none!important}
+.astral:not(.orbital) #controls,.astral #worldTools,.astral #scale,.astral #zoom,.astral #tip{display:none!important}
 .celestial .dateRow{font-size:12px;color:#fae1ae}
 .celestial .dateRow strong{font-size:21px}
 .skyNav,.periodGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:10px 0}
@@ -220,3 +220,14 @@ input[type=range]{width:100%;accent-color:var(--brass)}
 #records9{max-height:330px;overflow:auto}
 @media(max-width:760px){#pastRail{left:6px;right:60px;bottom:6px;padding:5px 7px}.railHead9 span{font-size:10px}.railHead9 strong{font-size:14px}#pastRail button{font-size:11px;padding:3px 6px}.railRow9{gap:3px}.railRow9 input{min-width:20px}.railHead9{gap:3px}#pastRail #play9{min-width:45px}}
 
+
+#globeButton{color:#bce4e4;display:flex;align-items:center;gap:5px}
+#globeButton[aria-pressed=true]{background:#28545b;color:#fff0bc}
+.profileTabs.skyTabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.skyTabs button{padding:5px 1px}
+.orbital #stratum,.orbital #lens,.orbital #time,.orbital #saveView{display:none}
+body:not(.orbital) #globePanel,.orbital .globeHidden{display:none}
+.orbital #controls{display:flex}
+.orbital nav button{cursor:zoom-in}
+#globePoint{color:#ffe2a3;display:block;margin:12px 0 6px}
+@media(max-width:520px){#globeButton svg{display:none}.orbital #controls button{height:32px;width:32px}}

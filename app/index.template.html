@@ -46,6 +46,8 @@
   <section id="pastRail" aria-label="Historical timeline" hidden></section>
   <div id="dock" aria-label="Atlas tools">
 <button data-act="home" title="Atlas desk" aria-label="Atlas desk"><svg><use href="#layers"/></svg>Explore</button>
+<button data-act="toggleGlobe" id="globeButton" aria-pressed="false" title="Switch between globe and flat map"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20M4 6q8 4 16 0M4 18q8-4 16 0"/></svg><span id="globeText">Globe</span></button>
+<button id="globePanel" data-act="globePanel" aria-controls="panel" aria-expanded="true">Hide panel</button>
 <button data-act="strata" id="stratum">Combined</button>
 <button data-act="lenses" id="lens">Political</button>
 <button data-act="epochs" id="time">597 AGD</button><button data-act="bookmarks" id="saveView" title="Saved views" aria-label="Saved views"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
@@ -94,7 +96,8 @@
 <p>In Map modes, choose Cultural or another thematic view. Select A, then B. Gold marks A alone, teal marks B alone and lilac marks both. Expand the results to see which article cites which place.</p>
 <h3>Personal library</h3>
 <p>Save an article to your reading list. Select a question mark to inspect an unresolved reference. Use here selects a destination for that name in this source only. A diamond marks your choice. Full backups carry your saved articles and choices.</p>
-<h3>The night sky</h3>
+<h3>Globe and night sky</h3>
+<p>Choose Globe beside Explore. Drag or use the arrows to turn Ge’or. Scroll, pinch or press + and − to zoom. Press 0 to fit the globe. Select a point and choose Open on map for the detailed atlas, or Flat map to return to your previous view. Select a moon to read its article.</p>
 <p>Open Daylight to turn the globe by dragging. Click a location to set your observer, then choose Local noon or a season. The year follows the atlas timeline. Save view preserves the observer, date and model settings. The lunar periods are editable illustrations.</p>
 <h3>People and families</h3>
 <p>Choose Explore → People &amp; families. Search a name or alias, or open either Grimmel household. Select a family member to follow their dates, look up relationships or locate references. In Find a connection, use the stated roles filter to exclude ordinary article links.</p>
