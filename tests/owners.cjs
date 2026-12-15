@@ -50,7 +50,8 @@ const shots=process.env.ATLAS_SHOTS||'build';
   // Titles use the Wonderdraft lettering font; twelve regional titles were moved.
   assert(await state(`document.fonts.check('30px Aladin')`),'Aladin loaded');
   assert.equal(await state('atlas.relabels.length'),12);
-  for(const [name,u,v,s] of [['owner-north',4750,1010,7],['owner-mercur',4130,1690,9],['owner-meble',5040,1380,6]]){
+  assert(await state('atlas.worldTitles.length>150 && atlas.relabels.every(r=>r.lines.length>=1)'));
+  for(const [name,u,v,s] of [['owner-north',4700,1000,6.5],['owner-mercur',4130,1690,9],['owner-meble',5040,1380,6],['owner-south',4150,2450,4.2],['owner-east',6000,2300,4.2]]){
    await state(`(clearHover(),closePanel(),glide(${u},${v},fit*${s},1),true)`);await page.waitForTimeout(1500);await frame();await frame();
    await page.screenshot({path:path.join(shots,name+'.jpg'),quality:82})
   }

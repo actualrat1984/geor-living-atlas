@@ -125,7 +125,8 @@ def assign(k, owner, basis, note):
         rec['nation'] = nk
     label = reg[k]['Lettering inside']
     if label:
-        rec['name'] = reg[k]['Lettering inside'].split('|')[0].strip()
+        # The article title carries the canonical spelling (Lumina Kingdom, not 'Lumina kingdom').
+        rec['name'] = owner_name(reg[k]['Article path']) if reg[k]['Article path'] in docs else reg[k]['Lettering inside'].split('|')[0].strip()
         if reg[k]['Article path'] and reg[k]['Article path'] != owner:
             rec['holding'] = reg[k]['Article path']
     else:

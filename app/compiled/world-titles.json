@@ -1,0 +1,1821 @@
+[
+{
+"id": "wd-319",
+"name": "The Hive",
+"x": 555.99,
+"y": 1410.28,
+"size": 79.995,
+"lines": [
+"THE",
+"HIVE"
+]
+},
+{
+"id": "wd-202",
+"name": "Alborric",
+"x": 3120.37,
+"y": 3586.82,
+"size": 74.102,
+"lines": [
+"ALBORRIC"
+]
+},
+{
+"id": "wd-198",
+"name": "Luzia",
+"x": 5840.85,
+"y": 2174.15,
+"size": 69.868,
+"lines": [
+"LUZIA"
+]
+},
+{
+"id": "wd-318",
+"name": "The Hive",
+"x": 1248.78,
+"y": 1366.07,
+"size": 68.296,
+"lines": [
+"THE",
+"HIVE"
+]
+},
+{
+"id": "wd-178",
+"name": "Kramsadar",
+"x": 3020.97,
+"y": 3158.88,
+"size": 64.883,
+"lines": [
+"KRAMSADAR"
+]
+},
+{
+"id": "wd-176",
+"name": "Kut",
+"x": 4000.74,
+"y": 2935.41,
+"size": 64.126,
+"lines": [
+"KUT"
+]
+},
+{
+"id": "wd-302",
+"name": "Zahor",
+"x": 902.51,
+"y": 2732.04,
+"size": 53.506,
+"lines": [
+"ZAHOR"
+]
+},
+{
+"id": "wd-000",
+"name": "Northaxeland",
+"x": 4939.58,
+"y": 871.46,
+"size": 51.211,
+"lines": [
+"NORTHAXELAND"
+]
+},
+{
+"id": "wd-203",
+"name": "Moonfang Dominion",
+"x": 6514.39,
+"y": 504.37,
+"size": 47.603,
+"lines": [
+"MOONFANG",
+"DOMINION"
+]
+},
+{
+"id": "wd-183",
+"name": "Ograd",
+"x": 4471.94,
+"y": 2714.58,
+"size": 38.74,
+"lines": [
+"OGRAD"
+]
+},
+{
+"id": "wd-205",
+"name": "Central Kingdom",
+"x": 7224.86,
+"y": 2815.96,
+"size": 37.734,
+"lines": [
+"CENTRAL",
+"KINGDOM"
+]
+},
+{
+"id": "wd-181",
+"name": "Kyuu",
+"x": 4524.37,
+"y": 2821.7,
+"size": 37.494,
+"lines": [
+"KYUU"
+]
+},
+{
+"id": "wd-061",
+"name": "Aeon",
+"x": 5209.05,
+"y": 1698.45,
+"size": 37.432,
+"lines": [
+"AEON"
+]
+},
+{
+"id": "wd-288",
+"name": "Kelkot",
+"x": 5775.29,
+"y": 2486.83,
+"size": 34.414,
+"lines": [
+"KELKOT"
+]
+},
+{
+"id": "wd-154",
+"name": "Koebi Tribe",
+"x": 2675.67,
+"y": 1528.75,
+"size": 33.246,
+"lines": [
+"KOEBI",
+"TRIBE"
+]
+},
+{
+"id": "wd-308",
+"name": "Eternal Paradise",
+"x": 1580.62,
+"y": 725.89,
+"size": 33.179,
+"lines": [
+"ETERNAL",
+"PARADISE"
+]
+},
+{
+"id": "wd-284",
+"name": "Goblin island",
+"x": 3480.25,
+"y": 2681.97,
+"size": 32.929,
+"lines": [
+"GOBLIN",
+"ISLAND"
+]
+},
+{
+"id": "wd-207",
+"name": "Southern Kingdom",
+"x": 7477.51,
+"y": 2994.87,
+"size": 31.825,
+"lines": [
+"SOUTHERN",
+"KINGDOM"
+]
+},
+{
+"id": "wd-320",
+"name": "Machine Capital",
+"x": 447.67,
+"y": 1859.22,
+"size": 31.186,
+"lines": [
+"MACHINE",
+"CAPITAL"
+]
+},
+{
+"id": "wd-289",
+"name": "Purple Coast",
+"x": 6161.38,
+"y": 2500.45,
+"size": 30.542,
+"lines": [
+"PURPLE",
+"COAST"
+]
+},
+{
+"id": "wd-171",
+"name": "Germina",
+"x": 3928.39,
+"y": 2706.83,
+"size": 30.337,
+"lines": [
+"GERMINA"
+]
+},
+{
+"id": "wd-152",
+"name": "Asatru Empire",
+"x": 2825.31,
+"y": 1214.15,
+"size": 30.068,
+"lines": [
+"ASATRU",
+"EMPIRE"
+]
+},
+{
+"id": "wd-180",
+"name": "Cobal Kingdom",
+"x": 3614.7,
+"y": 3093.84,
+"size": 29.953,
+"lines": [
+"COBAL",
+"KINGDOM"
+]
+},
+{
+"id": "wd-253",
+"name": "Xobkua",
+"x": 2417.58,
+"y": 1739.78,
+"size": 29.13,
+"lines": [
+"XOBKUA"
+]
+},
+{
+"id": "wd-312",
+"name": "Brotherstar",
+"x": 1094.52,
+"y": 1872.6,
+"size": 28.842,
+"lines": [
+"BROTHERSTAR"
+]
+},
+{
+"id": "wd-199",
+"name": "Barro and Kob",
+"x": 5925.41,
+"y": 2703.93,
+"size": 27.929,
+"lines": [
+"BARRO AND KOB"
+]
+},
+{
+"id": "wd-209",
+"name": "Northern Kingdom",
+"x": 7212.85,
+"y": 2631.55,
+"size": 27.674,
+"lines": [
+"NORTHERN",
+"KINGDOM"
+]
+},
+{
+"id": "wd-049",
+"name": "Tetras",
+"x": 5130.93,
+"y": 1031.64,
+"size": 27.606,
+"lines": [
+"TETRAS"
+]
+},
+{
+"id": "wd-057",
+"name": "Goblins",
+"x": 5595.0,
+"y": 1603.9,
+"size": 26.719,
+"lines": [
+"GOBLINS"
+]
+},
+{
+"id": "wd-161",
+"name": "Gigas Tribe",
+"x": 3574.52,
+"y": 2189.36,
+"size": 26.522,
+"lines": [
+"GIGAS",
+"TRIBE"
+]
+},
+{
+"id": "wd-286",
+"name": "Cattos",
+"x": 4075.87,
+"y": 2253.64,
+"size": 26.27,
+"lines": [
+"CATTOS"
+]
+},
+{
+"id": "wd-108",
+"name": "Direfirth",
+"x": 3626.6,
+"y": 1075.4,
+"size": 26.216,
+"lines": [
+"DIREFIRTH"
+]
+},
+{
+"id": "wd-099",
+"name": "Gomor",
+"x": 4034.05,
+"y": 1735.23,
+"size": 26.046,
+"lines": [
+"GOMOR"
+]
+},
+{
+"id": "wd-175",
+"name": "Brase",
+"x": 3828.21,
+"y": 2882.12,
+"size": 25.891,
+"lines": [
+"BRASE"
+]
+},
+{
+"id": "wd-172",
+"name": "Maboro",
+"x": 4086.99,
+"y": 2832.15,
+"size": 25.633,
+"lines": [
+"MABORO"
+]
+},
+{
+"id": "wd-107",
+"name": "Palonia",
+"x": 3581.19,
+"y": 1230.98,
+"size": 24.849,
+"lines": [
+"PALONIA"
+]
+},
+{
+"id": "wd-153",
+"name": "Zakarutia",
+"x": 2668.7,
+"y": 1670.1,
+"size": 24.37,
+"lines": [
+"ZAKARUTIA"
+]
+},
+{
+"id": "wd-147",
+"name": "Oda",
+"x": 3313.06,
+"y": 1663.94,
+"size": 24.303,
+"lines": [
+"ODA"
+]
+},
+{
+"id": "wd-146",
+"name": "Marko",
+"x": 3222.5,
+"y": 1701.23,
+"size": 23.883,
+"lines": [
+"MARKO"
+]
+},
+{
+"id": "wd-156",
+"name": "Maomodor Kingdom",
+"x": 2412.93,
+"y": 1461.06,
+"size": 23.722,
+"lines": [
+"MAOMODOR",
+"KINGDOM"
+]
+},
+{
+"id": "wd-303",
+"name": "Steel Holdout",
+"x": 1015.02,
+"y": 1771.29,
+"size": 23.448,
+"lines": [
+"STEEL",
+"HOLDOUT"
+]
+},
+{
+"id": "wd-182",
+"name": "Kuioaba",
+"x": 4577.12,
+"y": 2510.4,
+"size": 22.91,
+"lines": [
+"KUIOABA"
+]
+},
+{
+"id": "wd-185",
+"name": "Koetebalo",
+"x": 4658.54,
+"y": 2759.34,
+"size": 22.041,
+"lines": [
+"KOETEBALO"
+]
+},
+{
+"id": "wd-272",
+"name": "Yakut",
+"x": 2892.12,
+"y": 1730.99,
+"size": 21.999,
+"lines": [
+"YAKUT"
+]
+},
+{
+"id": "wd-118",
+"name": "Xikxia",
+"x": 3368.22,
+"y": 1376.38,
+"size": 20.924,
+"lines": [
+"XIKXIA"
+]
+},
+{
+"id": "wd-106",
+"name": "Augagarten",
+"x": 3803.68,
+"y": 1239.63,
+"size": 20.409,
+"lines": [
+"AUGAGARTEN"
+]
+},
+{
+"id": "wd-034",
+"name": "Erilian Federation",
+"x": 5138.42,
+"y": 1199.79,
+"size": 20.224,
+"lines": [
+"ERILIAN",
+"FEDERATION"
+]
+},
+{
+"id": "wd-085",
+"name": "Erima",
+"x": 3764.84,
+"y": 1412.79,
+"size": 20.144,
+"lines": [
+"ERIMA"
+]
+},
+{
+"id": "wd-084",
+"name": "Aenid Kingdom",
+"x": 3975.39,
+"y": 1356.34,
+"size": 19.644,
+"lines": [
+"AENID",
+"KINGDOM"
+]
+},
+{
+"id": "wd-097",
+"name": "Mikrad",
+"x": 4120.18,
+"y": 1633.98,
+"size": 19.623,
+"lines": [
+"MIKRAD"
+]
+},
+{
+"id": "wd-036",
+"name": "Mann Order",
+"x": 5135.72,
+"y": 1108.96,
+"size": 19.43,
+"lines": [
+"MANN ORDER"
+]
+},
+{
+"id": "wd-236",
+"name": "Karabar",
+"x": 6239.56,
+"y": 1224.51,
+"size": 19.429,
+"lines": [
+"KARABAR"
+]
+},
+{
+"id": "wd-119",
+"name": "Augamouth",
+"x": 3347.58,
+"y": 1268.62,
+"size": 19.317,
+"lines": [
+"AUGAMOUTH"
+]
+},
+{
+"id": "wd-014",
+"name": "Tatak",
+"x": 5153.47,
+"y": 1625.8,
+"size": 19.27,
+"lines": [
+"TATAK"
+]
+},
+{
+"id": "wd-306",
+"name": "Uiohin",
+"x": 4590.08,
+"y": 2648.8,
+"size": 18.846,
+"lines": [
+"UIOHIN"
+]
+},
+{
+"id": "wd-196",
+"name": "Coalsteel Kingdom",
+"x": 2831.97,
+"y": 2758.94,
+"size": 18.775,
+"lines": [
+"COALSTEEL",
+"KINGDOM"
+]
+},
+{
+"id": "wd-095",
+"name": "Enkrad Order",
+"x": 5467.83,
+"y": 1635.86,
+"size": 18.74,
+"lines": [
+"ENKRAD",
+"ORDER"
+]
+},
+{
+"id": "wd-110",
+"name": "Astravayne",
+"x": 3549.82,
+"y": 1402.64,
+"size": 18.721,
+"lines": [
+"ASTRAVAYNE"
+]
+},
+{
+"id": "wd-263",
+"name": "Estran",
+"x": 2999.18,
+"y": 1527.82,
+"size": 18.578,
+"lines": [
+"ESTRAN"
+]
+},
+{
+"id": "wd-315",
+"name": "Mudrim",
+"x": 1152.0,
+"y": 1601.44,
+"size": 18.237,
+"lines": [
+"MUDRIM"
+]
+},
+{
+"id": "wd-309",
+"name": "Tawdry Landing",
+"x": 1163.17,
+"y": 1751.02,
+"size": 18.101,
+"lines": [
+"TAWDRY",
+"LANDING"
+]
+},
+{
+"id": "wd-313",
+"name": "Human Sword",
+"x": 1293.74,
+"y": 1817.63,
+"size": 18.053,
+"lines": [
+"HUMAN",
+"SWORD"
+]
+},
+{
+"id": "wd-117",
+"name": "Demon's Horn",
+"x": 3184.19,
+"y": 1213.52,
+"size": 18.05,
+"lines": [
+"DEMON'S",
+"HORN"
+]
+},
+{
+"id": "wd-177",
+"name": "Kobra",
+"x": 4169.66,
+"y": 3004.48,
+"size": 17.988,
+"lines": [
+"KOBRA"
+]
+},
+{
+"id": "wd-115",
+"name": "Knight's Thorn",
+"x": 3406.18,
+"y": 1082.35,
+"size": 17.869,
+"lines": [
+"KNIGHT'S",
+"THORN"
+]
+},
+{
+"id": "wd-310",
+"name": "Skymaster",
+"x": 1050.47,
+"y": 1519.68,
+"size": 17.803,
+"lines": [
+"SKYMASTER"
+]
+},
+{
+"id": "wd-151",
+"name": "Blazeyard",
+"x": 2586.14,
+"y": 1404.1,
+"size": 17.192,
+"lines": [
+"BLAZEYARD"
+]
+},
+{
+"id": "wd-189",
+"name": "Homunculi Kingdom",
+"x": 2755.75,
+"y": 2539.0,
+"size": 17.069,
+"lines": [
+"HOMUNCULI",
+"KINGDOM"
+]
+},
+{
+"id": "wd-314",
+"name": "Nightstar",
+"x": 1245.72,
+"y": 1684.38,
+"size": 16.909,
+"lines": [
+"NIGHTSTAR"
+]
+},
+{
+"id": "wd-163",
+"name": "Cammao Kingdom",
+"x": 3797.62,
+"y": 2297.58,
+"size": 16.589,
+"lines": [
+"CAMMAO",
+"KINGDOM"
+]
+},
+{
+"id": "wd-113",
+"name": "Yaro",
+"x": 3626.3,
+"y": 967.28,
+"size": 16.549,
+"lines": [
+"YARO"
+]
+},
+{
+"id": "wd-083",
+"name": "Aimeled",
+"x": 4130.71,
+"y": 1325.94,
+"size": 16.394,
+"lines": [
+"AIMELED"
+]
+},
+{
+"id": "wd-275",
+"name": "Lumina Kingdom",
+"x": 3716.95,
+"y": 2133.75,
+"size": 16.348,
+"lines": [
+"LUMINA",
+"KINGDOM"
+]
+},
+{
+"id": "wd-282",
+"name": "harpies",
+"x": 3400.81,
+"y": 2507.31,
+"size": 16.254,
+"lines": [
+"HARPIES"
+]
+},
+{
+"id": "wd-190",
+"name": "Elf Kingdom",
+"x": 2683.9,
+"y": 2810.99,
+"size": 16.218,
+"lines": [
+"ELF KINGDOM"
+]
+},
+{
+"id": "wd-042",
+"name": "Dwarvengor",
+"x": 5339.29,
+"y": 1184.23,
+"size": 15.938,
+"lines": [
+"DWARVENGOR"
+]
+},
+{
+"id": "wd-162",
+"name": "Maoma Tribe",
+"x": 3516.88,
+"y": 2092.12,
+"size": 15.789,
+"lines": [
+"MAOMA TRIBE"
+]
+},
+{
+"id": "wd-305",
+"name": "Molten Steel Tribe",
+"x": 355.78,
+"y": 2108.0,
+"size": 15.694,
+"lines": [
+"MOLTEN",
+"STEEL TRIBE"
+]
+},
+{
+"id": "wd-092",
+"name": "Kille",
+"x": 4099.28,
+"y": 1425.04,
+"size": 15.65,
+"lines": [
+"KILLE"
+]
+},
+{
+"id": "wd-311",
+"name": "East Incubator",
+"x": 1418.62,
+"y": 1676.64,
+"size": 15.444,
+"lines": [
+"EAST",
+"INCUBATOR"
+]
+},
+{
+"id": "wd-165",
+"name": "Lumina Republic",
+"x": 3745.22,
+"y": 2430.76,
+"size": 15.414,
+"lines": [
+"LUMINA",
+"REPUBLIC"
+]
+},
+{
+"id": "wd-299",
+"name": "South Sun Empire",
+"x": 6704.7,
+"y": 2528.98,
+"size": 14.586,
+"lines": [
+"SOUTH SUN",
+"EMPIRE"
+]
+},
+{
+"id": "wd-148",
+"name": "Malbodor",
+"x": 3439.23,
+"y": 1542.16,
+"size": 14.553,
+"lines": [
+"MALBODOR"
+]
+},
+{
+"id": "wd-158",
+"name": "Kutra Tribe",
+"x": 2371.85,
+"y": 1391.5,
+"size": 14.416,
+"lines": [
+"KUTRA",
+"TRIBE"
+]
+},
+{
+"id": "wd-230",
+"name": "Crab Union",
+"x": 6936.53,
+"y": 1502.82,
+"size": 14.319,
+"lines": [
+"CRAB",
+"UNION"
+]
+},
+{
+"id": "wd-281",
+"name": "Mamanolo Tribe",
+"x": 3261.76,
+"y": 2382.98,
+"size": 14.189,
+"lines": [
+"MAMANOLO",
+"TRIBE"
+]
+},
+{
+"id": "wd-109",
+"name": "Galerough",
+"x": 3727.89,
+"y": 1144.43,
+"size": 13.989,
+"lines": [
+"GALEROUGH"
+]
+},
+{
+"id": "wd-050",
+"name": "Gnoll & Kobold tribes",
+"x": 5284.2,
+"y": 905.85,
+"size": 13.949,
+"lines": [
+"GNOLL & KOBOLD",
+"TRIBES"
+]
+},
+{
+"id": "wd-100",
+"name": "Underfern",
+"x": 4011.88,
+"y": 1640.46,
+"size": 13.896,
+"lines": [
+"UNDERFERN"
+]
+},
+{
+"id": "wd-201",
+"name": "Human Republic of Northeastern Merratodoni",
+"x": 6128.23,
+"y": 2306.93,
+"size": 13.845,
+"lines": [
+"HUMAN REPUBLIC",
+"OF NORTHEASTERN",
+"MERRATODONI"
+]
+},
+{
+"id": "wd-096",
+"name": "Maemon",
+"x": 5650.72,
+"y": 2415.07,
+"size": 13.655,
+"lines": [
+"MAEMON"
+]
+},
+{
+"id": "wd-069",
+"name": "Mienna",
+"x": 5115.21,
+"y": 1816.45,
+"size": 12.125,
+"lines": [
+"MIENNA"
+]
+},
+{
+"id": "wd-051",
+"name": "Fendigar Dictatorship",
+"x": 5654.93,
+"y": 1303.46,
+"size": 12.047,
+"lines": [
+"FENDIGAR",
+"DICTATORSHIP"
+]
+},
+{
+"id": "wd-262",
+"name": "Mountain Tribe",
+"x": 3003.93,
+"y": 1424.6,
+"size": 12.038,
+"lines": [
+"MOUNTAIN",
+"TRIBE"
+]
+},
+{
+"id": "wd-060",
+"name": "Harpies",
+"x": 5408.77,
+"y": 1491.88,
+"size": 12.001,
+"lines": [
+"HARPIES"
+]
+},
+{
+"id": "wd-114",
+"name": "Zane",
+"x": 3709.23,
+"y": 1012.81,
+"size": 11.716,
+"lines": [
+"ZANE"
+]
+},
+{
+"id": "wd-170",
+"name": "New Eris",
+"x": 3774.74,
+"y": 2524.46,
+"size": 11.654,
+"lines": [
+"NEW ERIS"
+]
+},
+{
+"id": "wd-317",
+"name": "Radiant Hold",
+"x": 490.64,
+"y": 1937.58,
+"size": 11.537,
+"lines": [
+"RADIANT",
+"HOLD"
+]
+},
+{
+"id": "wd-186",
+"name": "Koeoti",
+"x": 4893.23,
+"y": 2604.91,
+"size": 11.493,
+"lines": [
+"KOEOTI"
+]
+},
+{
+"id": "wd-064",
+"name": "Taebea",
+"x": 5194.5,
+"y": 1818.5,
+"size": 11.419,
+"lines": [
+"TAEBEA"
+]
+},
+{
+"id": "wd-048",
+"name": "Silver Republic",
+"x": 5259.06,
+"y": 1240.21,
+"size": 11.397,
+"lines": [
+"SILVER",
+"REPUBLIC"
+]
+},
+{
+"id": "wd-173",
+"name": "Oigopol",
+"x": 4212.08,
+"y": 2912.67,
+"size": 11.315,
+"lines": [
+"OIGOPOL"
+]
+},
+{
+"id": "wd-307",
+"name": "River Settlement",
+"x": 1225.28,
+"y": 2165.22,
+"size": 11.066,
+"lines": [
+"RIVER",
+"SETTLEMENT"
+]
+},
+{
+"id": "wd-074",
+"name": "Tissas",
+"x": 5105.92,
+"y": 1681.8,
+"size": 10.92,
+"lines": [
+"TISSAS"
+]
+},
+{
+"id": "wd-157",
+"name": "Bloodcoast",
+"x": 2418.59,
+"y": 1259.5,
+"size": 10.685,
+"lines": [
+"BLOODCOAST"
+]
+},
+{
+"id": "wd-025",
+"name": "Sus Principality",
+"x": 5035.75,
+"y": 1386.29,
+"size": 10.6,
+"lines": [
+"SUS PRINCIPALITY"
+]
+},
+{
+"id": "wd-197",
+"name": "Diamonds Kingdom",
+"x": 2628.84,
+"y": 2485.95,
+"size": 10.56,
+"lines": [
+"DIAMONDS",
+"KINGDOM"
+]
+},
+{
+"id": "wd-062",
+"name": "Corin",
+"x": 5244.58,
+"y": 1760.93,
+"size": 10.491,
+"lines": [
+"CORIN"
+]
+},
+{
+"id": "wd-316",
+"name": "Casting City",
+"x": 392.2,
+"y": 1785.57,
+"size": 10.419,
+"lines": [
+"CASTING",
+"CITY"
+]
+},
+{
+"id": "wd-098",
+"name": "Dukedam",
+"x": 4271.52,
+"y": 1630.49,
+"size": 10.351,
+"lines": [
+"DUKEDAM"
+]
+},
+{
+"id": "wd-072",
+"name": "Maedon",
+"x": 5114.16,
+"y": 1767.82,
+"size": 10.343,
+"lines": [
+"MAEDON"
+]
+},
+{
+"id": "wd-264",
+"name": "Cubra Tribe",
+"x": 2930.5,
+"y": 1637.4,
+"size": 10.192,
+"lines": [
+"CUBRA",
+"TRIBE"
+]
+},
+{
+"id": "wd-043",
+"name": "Neopao",
+"x": 4303.86,
+"y": 1593.99,
+"size": 10.147,
+"lines": [
+"NEOPAO"
+]
+},
+{
+"id": "wd-167",
+"name": "Great Cattos",
+"x": 3954.91,
+"y": 2499.21,
+"size": 10.087,
+"lines": [
+"GREAT CATTOS"
+]
+},
+{
+"id": "wd-166",
+"name": "Lake Kingdom",
+"x": 3443.33,
+"y": 2277.27,
+"size": 9.961,
+"lines": [
+"LAKE",
+"KINGDOM"
+]
+},
+{
+"id": "wd-112",
+"name": "Suebo",
+"x": 3489.98,
+"y": 1023.81,
+"size": 9.942,
+"lines": [
+"SUEBO"
+]
+},
+{
+"id": "wd-026",
+"name": "Away",
+"x": 4924.89,
+"y": 1284.87,
+"size": 9.805,
+"lines": [
+"AWAY"
+]
+},
+{
+"id": "wd-168",
+"name": "Tree Tribe",
+"x": 3909.95,
+"y": 2385.45,
+"size": 9.492,
+"lines": [
+"TREE",
+"TRIBE"
+]
+},
+{
+"id": "wd-184",
+"name": "New Kolorad",
+"x": 4888.67,
+"y": 2566.26,
+"size": 9.454,
+"lines": [
+"NEW",
+"KOLORAD"
+]
+},
+{
+"id": "wd-124",
+"name": "Vennerian Goishi",
+"x": 3713.45,
+"y": 2057.73,
+"size": 9.219,
+"lines": [
+"VENNERIAN",
+"GOISHI"
+]
+},
+{
+"id": "wd-159",
+"name": "Emberalden",
+"x": 2491.13,
+"y": 1319.51,
+"size": 9.199,
+"lines": [
+"EMBERALDEN"
+]
+},
+{
+"id": "wd-012",
+"name": "Kolorad (Anos)",
+"x": 5064.8,
+"y": 1494.2,
+"size": 9.112,
+"lines": [
+"KOLORAD",
+"(ANOS)"
+]
+},
+{
+"id": "wd-123",
+"name": "Sousu Megrel",
+"x": 4596.19,
+"y": 2431.37,
+"size": 9.096,
+"lines": [
+"SOUSU",
+"MEGREL"
+]
+},
+{
+"id": "wd-214",
+"name": "Crab Union",
+"x": 6229.97,
+"y": 1735.0,
+"size": 9.004,
+"lines": [
+"CRAB",
+"UNION"
+]
+},
+{
+"id": "wd-068",
+"name": "Cletas Democracy",
+"x": 5147.75,
+"y": 1872.68,
+"size": 8.768,
+"lines": [
+"CLETAS",
+"DEMOCRACY"
+]
+},
+{
+"id": "wd-093",
+"name": "Malgardian Tribe",
+"x": 2434.42,
+"y": 1346.5,
+"size": 8.62,
+"lines": [
+"MALGARDIAN",
+"TRIBE"
+]
+},
+{
+"id": "wd-187",
+"name": "Chuchao",
+"x": 4809.64,
+"y": 2577.17,
+"size": 8.163,
+"lines": [
+"CHUCHAO"
+]
+},
+{
+"id": "wd-019",
+"name": "Koln",
+"x": 4271.08,
+"y": 1695.11,
+"size": 7.897,
+"lines": [
+"KOLN"
+]
+},
+{
+"id": "wd-192",
+"name": "Yaoma Tribe",
+"x": 2742.58,
+"y": 1870.23,
+"size": 7.803,
+"lines": [
+"YAOMA",
+"TRIBE"
+]
+},
+{
+"id": "wd-104",
+"name": "Erima",
+"x": 4649.56,
+"y": 1986.7,
+"size": 7.605,
+"lines": [
+"ERIMA"
+]
+},
+{
+"id": "wd-070",
+"name": "Temas",
+"x": 5163.51,
+"y": 1765.43,
+"size": 7.508,
+"lines": [
+"TEMAS"
+]
+},
+{
+"id": "wd-285",
+"name": "Vennerian Pride",
+"x": 3617.24,
+"y": 2614.68,
+"size": 7.486,
+"lines": [
+"VENNERIAN",
+"PRIDE"
+]
+},
+{
+"id": "wd-101",
+"name": "Gildenrise",
+"x": 3948.08,
+"y": 1700.85,
+"size": 7.478,
+"lines": [
+"GILDENRISE"
+]
+},
+{
+"id": "wd-160",
+"name": "Tita Tribe",
+"x": 2377.02,
+"y": 1330.12,
+"size": 7.376,
+"lines": [
+"TITA",
+"TRIBE"
+]
+},
+{
+"id": "wd-030",
+"name": "Sousu",
+"x": 5154.12,
+"y": 1529.51,
+"size": 7.212,
+"lines": [
+"SOUSU"
+]
+},
+{
+"id": "wd-016",
+"name": "Anos-Arebed",
+"x": 5177.77,
+"y": 1283.02,
+"size": 7.207,
+"lines": [
+"ANOS-AREBED"
+]
+},
+{
+"id": "wd-128",
+"name": "Anos Marti",
+"x": 4113.03,
+"y": 2766.13,
+"size": 7.149,
+"lines": [
+"ANOS",
+"MARTI"
+]
+},
+{
+"id": "wd-150",
+"name": "New Elvengar",
+"x": 3472.07,
+"y": 1734.55,
+"size": 6.966,
+"lines": [
+"NEW ELVENGAR"
+]
+},
+{
+"id": "wd-304",
+"name": "Temperance Holdout",
+"x": 833.63,
+"y": 1148.57,
+"size": 6.858,
+"lines": [
+"TEMPERANCE",
+"HOLDOUT"
+]
+},
+{
+"id": "wd-020",
+"name": "Media",
+"x": 4295.39,
+"y": 1892.29,
+"size": 6.856,
+"lines": [
+"MEDIA"
+]
+},
+{
+"id": "wd-075",
+"name": "Anos Maloca",
+"x": 5528.32,
+"y": 1451.55,
+"size": 6.769,
+"lines": [
+"ANOS",
+"MALOCA"
+]
+},
+{
+"id": "wd-125",
+"name": "Love of the Sea",
+"x": 3521.94,
+"y": 1684.92,
+"size": 6.736,
+"lines": [
+"LOVE OF",
+"THE SEA"
+]
+},
+{
+"id": "wd-132",
+"name": "Mukini Tribe",
+"x": 3334.87,
+"y": 1977.27,
+"size": 6.731,
+"lines": [
+"MUKINI",
+"TRIBE"
+]
+},
+{
+"id": "wd-013",
+"name": "Komme",
+"x": 5061.14,
+"y": 1772.87,
+"size": 6.634,
+"lines": [
+"KOMME"
+]
+},
+{
+"id": "wd-035",
+"name": "Spasian Teocracy",
+"x": 5026.55,
+"y": 1232.86,
+"size": 6.583,
+"lines": [
+"SPASIAN",
+"TEOCRACY"
+]
+},
+{
+"id": "wd-080",
+"name": "Sua",
+"x": 5152.47,
+"y": 1976.27,
+"size": 6.394,
+"lines": [
+"SUA"
+]
+},
+{
+"id": "wd-134",
+"name": "Xi'xia Tribe",
+"x": 3359.46,
+"y": 2009.77,
+"size": 6.383,
+"lines": [
+"XI'XIA",
+"TRIBE"
+]
+},
+{
+"id": "wd-188",
+"name": "Blackfang",
+"x": 4947.22,
+"y": 2628.71,
+"size": 6.38,
+"lines": [
+"BLACKFANG"
+]
+},
+{
+"id": "wd-021",
+"name": "Johannstadt",
+"x": 5083.66,
+"y": 1879.6,
+"size": 6.338,
+"lines": [
+"JOHANNSTADT"
+]
+},
+{
+"id": "wd-111",
+"name": "Prosperity Port",
+"x": 3779.64,
+"y": 1002.52,
+"size": 6.201,
+"lines": [
+"PROSPERITY PORT"
+]
+},
+{
+"id": "wd-135",
+"name": "Aocubri",
+"x": 4969.38,
+"y": 2221.33,
+"size": 6.045,
+"lines": [
+"AOCUBRI"
+]
+},
+{
+"id": "wd-065",
+"name": "Tessa",
+"x": 5211.49,
+"y": 1867.32,
+"size": 6.038,
+"lines": [
+"TESSA"
+]
+},
+{
+"id": "wd-133",
+"name": "Orgor Kingdom",
+"x": 3339.97,
+"y": 2068.99,
+"size": 5.677,
+"lines": [
+"ORGOR",
+"KINGDOM"
+]
+},
+{
+"id": "wd-071",
+"name": "Citrea",
+"x": 5189.99,
+"y": 1780.13,
+"size": 5.544,
+"lines": [
+"CITREA"
+]
+},
+{
+"id": "wd-073",
+"name": "Monik",
+"x": 5072.82,
+"y": 1801.27,
+"size": 5.223,
+"lines": [
+"MONIK"
+]
+},
+{
+"id": "wd-063",
+"name": "Klatia",
+"x": 5218.01,
+"y": 1794.82,
+"size": 5.116,
+"lines": [
+"KLATIA"
+]
+},
+{
+"id": "wd-094",
+"name": "New Venner",
+"x": 5414.96,
+"y": 1687.91,
+"size": 4.862,
+"lines": [
+"NEW VENNER"
+]
+},
+{
+"id": "wd-269",
+"name": "Glub Kingdom",
+"x": 2892.31,
+"y": 1943.27,
+"size": 4.689,
+"lines": [
+"GLUB",
+"KINGDOM"
+]
+},
+{
+"id": "wd-129",
+"name": "Anos Lumina Outpost",
+"x": 4081.92,
+"y": 2530.46,
+"size": 4.538,
+"lines": [
+"ANOS LUMINA",
+"OUTPOST"
+]
+},
+{
+"id": "wd-193",
+"name": "Tessalian Tibia",
+"x": 5465.25,
+"y": 1947.13,
+"size": 4.535,
+"lines": [
+"TESSALIAN",
+"TIBIA"
+]
+},
+{
+"id": "wd-280",
+"name": "Alkorri",
+"x": 3274.78,
+"y": 2466.61,
+"size": 4.499,
+"lines": [
+"ALKORRI"
+]
+},
+{
+"id": "wd-121",
+"name": "Sousu Manga",
+"x": 4901.68,
+"y": 2139.58,
+"size": 4.487,
+"lines": [
+"SOUSU",
+"MANGA"
+]
+},
+{
+"id": "wd-238",
+"name": "United Kingdom of the Seamen, Humans, Catmen and Demons",
+"x": 6870.02,
+"y": 2168.05,
+"size": 4.465,
+"lines": [
+"UNITED KINGDOM OF THE SEAMEN,",
+"HUMANS, CATMEN AND DEMONS"
+]
+},
+{
+"id": "wd-194",
+"name": "Corinite League",
+"x": 5265.01,
+"y": 2157.37,
+"size": 4.419,
+"lines": [
+"CORINITE",
+"LEAGUE"
+]
+},
+{
+"id": "wd-290",
+"name": "Arrow of Anos",
+"x": 6264.05,
+"y": 2367.2,
+"size": 4.292,
+"lines": [
+"ARROW",
+"OF ANOS"
+]
+},
+{
+"id": "wd-287",
+"name": "Anos Cattos",
+"x": 4193.72,
+"y": 2189.21,
+"size": 4.03,
+"lines": [
+"ANOS",
+"CATTOS"
+]
+},
+{
+"id": "wd-169",
+"name": "Vennerian Aelefer Channel",
+"x": 3985.56,
+"y": 2567.19,
+"size": 3.594,
+"lines": [
+"VENNERIAN",
+"AELEFER CHANNEL"
+]
+},
+{
+"id": "wd-126",
+"name": "Mia Checkpoint",
+"x": 3375.89,
+"y": 1950.9,
+"size": 3.548,
+"lines": [
+"MIA",
+"CHECKPOINT"
+]
+},
+{
+"id": "wd-127",
+"name": "Anos Xeti Outpost",
+"x": 4459.49,
+"y": 2456.49,
+"size": 3.117,
+"lines": [
+"ANOS XETI",
+"OUTPOST"
+]
+},
+{
+"id": "wd-130",
+"name": "Vennerian Channel (Marti)",
+"x": 4303.61,
+"y": 2808.12,
+"size": 2.864,
+"lines": [
+"VENNERIAN",
+"CHANNEL",
+"(MARTI)"
+]
+},
+{
+"id": "wd-078",
+"name": "Melior",
+"x": 4516.53,
+"y": 1902.02,
+"size": 2.608,
+"lines": [
+"MELIOR"
+]
+},
+{
+"id": "wd-058",
+"name": "Eribel",
+"x": 5643.51,
+"y": 1669.55,
+"size": 1.989,
+"lines": [
+"ERIBEL"
+]
+},
+{
+"id": "wd-122",
+"name": "Sousu Cherlote",
+"x": 5013.93,
+"y": 2063.48,
+"size": 1.813,
+"lines": [
+"SOUSU CHERLOTE"
+]
+},
+{
+"id": "wd-116",
+"name": "Asatru Empire",
+"x": 3395.93,
+"y": 1008.05,
+"size": 0.681,
+"lines": [
+"ASATRU",
+"EMPIRE"
+]
+}
+]

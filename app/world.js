@@ -141,30 +141,34 @@ function worldBase(){
  for(const [p,alpha]of lines){base.globalAlpha=alpha;base.stroke(p)}
  base.restore();
  if(!worldNames||view==='w'||mode!=='political'||z>250)return;
- const used=[],named=new Set();base.save();base.textAlign='center';base.textBaseline='middle';
- for(const n of areaKeys.toSorted((a,b)=>areas[b].radius-areas[a].radius)){
-  const o=areas[n];
-  if(page==='whereabouts'&&lifePoints.some(p=>p.at===o.pin))continue;
-  if(!card(n)?.name&&rawTexts(n).length!==1&&!ownerOf(n))continue;
-  // One title per name: the largest piece carries it, as on the regional map.
-  if(named.has(areaName(n)))continue;
-  const [a,b]=screen(o.pin);if(a<0||a>W||b<0||b>H)continue;
-  const size=lim(Math.sqrt(z*o.radius)*2.4,12,30);
-  if(size*1.26>o.radius*z)continue;
+ // Titles placed and sized at build time (src/title_layout.py), in map units
+ // like the painted Central Erisdar lettering, so they scale with the map.
+ const used=[],byId=new Map(areaKeys.map(n=>[areas[n].id,n]));base.save();
+ for(const t of worldTitles){
+  const n=byId.get(t.id);if(n===undefined)continue;
+  if(page==='whereabouts')continue;
+  const renamed=card(n)?.name,size=t.size*z;
+  if(size<5.5)continue;
+  const lines=renamed?[renamed.toLocaleUpperCase()]:t.lines;
   base.font=size+'px Aladin,Georgia,serif';
-  const label=areaName(n).toLocaleUpperCase(),length=base.measureText(label).width;
-  if(length>Math.max(60,2.65*o.radius*z)||length>W*.65||used.some(([l,t,r,d])=>l<a+length/2&&r>a-length/2&&t<b+size&&d>b-size))continue;
-  used.push([a-length/2-9,b-size*.63,a+length/2+9,b+size*.63]);
-  named.add(areaName(n));
-  titleText(base,label,a,b,size)
+  if('letterSpacing' in base)base.letterSpacing=(size*.08).toFixed(1)+'px';
+  let wide=Math.max(...lines.map(l=>base.measureText(l).width)),scale=1;
+  if(renamed){const room=Math.max(...t.lines.map(l=>base.measureText(l).width));if(wide>room)scale=room/wide}
+  const s2=size*scale,[a,b]=screen([t.x,t.y]),half=wide*scale/2,tall=s2*(.5+.51*(lines.length-1));
+  if(a+half<0||a-half>W||b+tall<0||b-tall>H||half>W*1.2)continue;
+  if(used.some(([l,tp,r,d])=>l<a+half&&r>a-half&&tp<b+tall&&d>b-tall))continue;
+  used.push([a-half,b-tall,a+half,b+tall]);
+  base.font=s2+'px Aladin,Georgia,serif';
+  titleText(base,lines,a,b,s2)
  }
  base.restore()
 }
 // Titles follow the Central Erisdar lettering: Aladin, black ink, letterspaced.
+const worldTitles=atlas.worldTitles||[];
 function titleText(ctx,label,a,b,size){
  ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
  if('letterSpacing' in ctx)ctx.letterSpacing=(size*.08).toFixed(1)+'px';
- const lines=label.split('\n'),step=size*1.02,top=b-(lines.length-1)*step/2;
+ const lines=Array.isArray(label)?label:label.split('\n'),step=size*1.02,top=b-(lines.length-1)*step/2;
  ctx.lineJoin='round';ctx.lineWidth=Math.max(1.5,size*.11);ctx.strokeStyle='rgba(244,234,204,.32)';
  lines.forEach((t,i)=>ctx.strokeText(t,a,top+i*step));
  ctx.fillStyle='#14110d';lines.forEach((t,i)=>ctx.fillText(t,a,top+i*step));
@@ -175,10 +179,10 @@ function drawRelabels(X,Y,A,B,alpha){
  const list=atlas.relabels||[];if(!list.length||alpha<=0)return;
  base.save();base.globalAlpha=alpha;
  for(const r of list){
-  const size=r.size*A;if(size<4)continue;
+  const size=r.size*A;if(size<5)continue;
   const a=X+(r.x+.5)*A,b=Y+(r.y+.5)*B;
   if(a<-size*8||a>W+size*8||b<-size*3||b>H+size*3)continue;
-  base.font=size+'px Aladin,Georgia,serif';titleText(base,r.text.toLocaleUpperCase(),a,b,size)
+  base.font=size+'px Aladin,Georgia,serif';titleText(base,r.lines||r.text.toLocaleUpperCase(),a,b,size)
  }
  base.restore()
 }

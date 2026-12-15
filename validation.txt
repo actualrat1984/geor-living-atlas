@@ -133,3 +133,4 @@ Offline Chromium (system chromium, playwright-core) passed tests/owners.cjs: WD-
 Titles fix
 src/world_owners.py: 272 of 272 non-empty areas named (250 colour, 6 ruling, 16 printed). src/relabel.py moved 12 titles; erased regions inspected at 1:1 for ghosts.
 Offline Chromium passed tests/owners.cjs: rulings, multi-label names, no 'Area WD' names, Aladin loaded, 12 moved titles, screenshots of the north, Mercur and Meble.
+Title layout: 174 world titles and 12 moved regional titles placed by src/title_layout.py. tests/owners.cjs passed with screenshots of the north, Meble, Lumina/Tuba and Luzia.

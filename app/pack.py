@@ -7,6 +7,7 @@ data['book']=json.loads(read('compiled/book.json'))
 data['world']=json.loads(read('compiled/world.json'))
 data['worldOwners']=json.loads(read('compiled/world-owners.json'))
 data['relabels']=json.loads(read('compiled/relabels.json'))
+data['worldTitles']=json.loads(read('compiled/world-titles.json'))
 font='@font-face{font-family:Aladin;src:url(data:font/ttf;base64,'+base64.b64encode((here/'fonts'/'Aladin-Regular.ttf').read_bytes()).decode('ascii')+') format("truetype");font-display:block}'
 images={}
 root=here/'compiled'
