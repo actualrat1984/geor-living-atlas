@@ -5,6 +5,7 @@ def read(name):return (here/name).read_text(encoding='utf-8')
 data={k:json.loads(read('compiled/'+v+'.json')) for k,v in [('parts','places'),('earth','earth')]}
 data['book']=json.loads(read('compiled/book.json'))
 data['world']=json.loads(read('compiled/world.json'))
+data['worldOwners']=json.loads(read('compiled/world-owners.json'))
 images={}
 root=here/'compiled'
 for p in [root/'planet.webp',root/'atlas.webp',root/'political.webp',*sorted((root/'tiles').glob('*.webp'))]:

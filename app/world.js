@@ -8,17 +8,36 @@ const hasArea=n=>Object.hasOwn(areas,n);
 const eligibleWorld=()=>strata!=='sky'&&strata!=='below'&&mode!=='stars';
 const evidence=n=>book.world[n];
 const card=n=>cards[areas[n].id];
-const areaDoc=n=>card(n)?.article!==undefined?(byUid[card(n).article]??-1):evidence(n).doc;
+// Owner rulings from src/world_owners.py: a nation and its colonies share one
+// colour on the world map. Lettering-based names stay marked unconfirmed.
+const worldOwners=atlas.worldOwners||{};
+const ownerOf=n=>worldOwners[areas[n].id];
+const pathDoc=new Map(docs.map((d,i)=>[d.path,i]));
+const ownerDoc=n=>{const o=ownerOf(n);if(!o)return -1;return pathDoc.get(o.holding)??pathDoc.get(o.article)??pathDoc.get(o.proposal)??-1};
+const areaDoc=n=>card(n)?.article!==undefined?(byUid[card(n).article]??-1):evidence(n).doc>=0?evidence(n).doc:ownerDoc(n);
 const rawTexts=n=>areas[n].labels.map(j=>globe.labels[j][0]).filter(t=>t.length>1);
+const kinIndex=new Map();
+for(const n of areaKeys){const a=ownerOf(n)?.article;if(a){if(!kinIndex.has(a))kinIndex.set(a,[]);kinIndex.get(a).push(n)}}
+const kin=n=>kinIndex.get(ownerOf(n)?.article)||[n];
+const ownerNation=n=>{const k=ownerOf(n)?.nation;return k&&Object.hasOwn(keys,k)?k:null};
+const nationAreas=nation=>areaKeys.filter(n=>ownerOf(n)?.nation===nation);
 function areaName(n){
  const words=rawTexts(n);
- return card(n)?.name||(words.length===1?words[0]:'Area '+areas[n].id.toUpperCase())
+ return card(n)?.name||(words.length===1?words[0]:ownerOf(n)?.name||'Area '+areas[n].id.toUpperCase())
+}
+function ownerLine(n){
+ const o=ownerOf(n);if(!o||card(n)?.name)return '';
+ if(o.owner)return normal(o.owner)===normal(areaName(n))?'':o.owner;
+ return 'Name from nearby lettering · unconfirmed'
 }
 function sourceStatus(n){
  const c=card(n);if(c?.confirmed)return 'Reviewed locally';
  if(c?.name||c?.article!=null)return 'Local draft';
+ const o=ownerOf(n);
+ if(o&&evidence(n).state==='Unlabelled')return o.owner?'Same map colour as '+o.owner:'Unconfirmed name';
  return evidence(n).state
 }
+const areaFill=n=>{const k=ownerNation(n);return k?parts[keys[k]].fill:areas[n].fill};
 const areaBtn=n=>btn('area',areaName(n),n,sourceStatus(n));
 function readCards(input){
  const accepted=Object.create(null);
@@ -90,8 +109,9 @@ function chartPath(s,X,Y,A,B){
  return p
 }
 function areaPaths(fn,only=0){
+ const list=Array.isArray(only)?only:only?[only]:areaKeys;
  copies(left=>{
-  for(const n of only?[only]:areaKeys){
+  for(const n of list){
    const p=chartPath(areas[n],left,y,z,z);
    if(p)fn(n,p)
   }
@@ -106,7 +126,7 @@ function worldBase(){
   if(alpha===0&&!lens)return;
   base.save();
   if(alpha>0){
-   base.globalAlpha=alpha;base.fillStyle=areas[n].fill;base.fill(p,'evenodd');
+   base.globalAlpha=alpha;base.fillStyle=areaFill(n);base.fill(p,'evenodd');
    if(imperial){base.fillStyle='#071f30a1';base.fill(p,'evenodd')}
   }
   if(lens){
@@ -119,11 +139,14 @@ function worldBase(){
  for(const [p,alpha]of lines){base.globalAlpha=alpha;base.stroke(p)}
  base.restore();
  if(!worldNames||view==='w'||mode!=='political'||z>250)return;
- const used=[];base.save();base.textAlign='center';base.textBaseline='middle';
+ const used=[],named=new Set();base.save();base.textAlign='center';base.textBaseline='middle';
  for(const n of areaKeys.toSorted((a,b)=>areas[b].radius-areas[a].radius)){
   const o=areas[n];
   if(page==='whereabouts'&&lifePoints.some(p=>p.at===o.pin))continue;
-  if(!card(n)?.name&&rawTexts(n).length!==1)continue;
+  if(!card(n)?.name&&rawTexts(n).length!==1&&!ownerOf(n))continue;
+  // One label per owner-derived name: the largest piece carries it.
+  const derived=!card(n)?.name&&rawTexts(n).length!==1;
+  if(derived&&named.has(areaName(n)))continue;
   const [a,b]=screen(o.pin);if(a<0||a>W||b<0||b>H)continue;
   const size=lim(Math.sqrt(z*o.radius)*2.15,11,25);
   if(size*1.26>o.radius*z)continue;
@@ -131,19 +154,36 @@ function worldBase(){
   const label=areaName(n).toLocaleUpperCase(),length=base.measureText(label).width;
   if(length>Math.max(60,2.65*o.radius*z)||length>W*.65||used.some(([l,t,r,d])=>l<a+length/2&&r>a-length/2&&t<b+size&&d>b-size))continue;
   used.push([a-length/2-9,b-size*.63,a+length/2+9,b+size*.63]);
+  named.add(areaName(n));
   base.lineWidth=2.8;base.strokeStyle='#f2e7b695';base.strokeText(label,a,b);
   base.fillStyle='#25221d';base.fillText(label,a,b)
  }
  base.restore()
 }
-function worldOutline(n,hot,boost){
+function worldOutline(n,hot,boost,family=true,only=null){
  if(!n||!eligibleWorld())return;
+ // A colony lights up with every piece of its owner, the homeland included.
+ const nation=family&&ownerNation(n);
+ if(nation&&view!=='w')drawFocus(over,keys[nation],hot,boost);
  over.save();
  areaPaths((k,p)=>{
   over.fillStyle=hot?'rgba(255,245,198,'+(.12+boost*.13)+')':'#fdd16c2b';over.fill(p,'evenodd');
   over.lineWidth=4;over.strokeStyle='#1c271fbb';over.stroke(p);
   over.lineWidth=(hot?1.7:2.4)+boost*.9;over.strokeStyle=hot?'#fff4c2':'#ffca62';over.stroke(p)
- },n);over.restore()
+ },only||(family?kin(n):n));over.restore()
+}
+// Regional selection or hover: outline the nation's overseas pieces too.
+function colonyOutline(k,hot,boost){
+ if(!k||!eligibleWorld())return;
+ const list=nationAreas(parts[k]?.nation);
+ if(list.length)worldOutline(list[0],hot,boost,false,list)
+}
+function overseasBlock(nation){
+ const list=nationAreas(nation);
+ if(!list.length)return '';
+ const seen=new Set(),rows=[];
+ for(const n of list.toSorted((a,b)=>areas[b].radius-areas[a].radius)){const t=areaName(n);if(!seen.has(t)){seen.add(t);rows.push(btn('area',t,n,'World map'))}}
+ return '<div class="block"><h3>Overseas holdings</h3><p>Pieces painted in this nation’s colour on the world map.</p>'+rows.join('')+'</div>'
 }
 function externalHover(a,b){
  if(!eligibleWorld()||draftVisible&&drafts.length&&draftAt(coordinates(a,b)))return false;
@@ -152,7 +192,7 @@ function externalHover(a,b){
  if(n!==areaHot){clearHover();areaHot=n;flash=performance.now();requestPaint(false)}
  ink.style.cursor='pointer';
  const tip=$('tooltip');
- tip.innerHTML=view==='w'?'Explore this region<small>Click to zoom</small>':esc(areaName(n))+'<small>'+esc(sourceStatus(n))+' · World map</small>';
+ tip.innerHTML=view==='w'?'Explore this region<small>Click to zoom</small>':esc(areaName(n))+(ownerLine(n)?'<small>'+esc(ownerLine(n))+'</small>':'<small>'+esc(sourceStatus(n))+' · World map</small>');
  tip.hidden=false;tip.style.left=lim(a+15,6,W-tip.offsetWidth-5)+'px';tip.style.top=lim(b-tip.offsetHeight-14,5,H-tip.offsetHeight-4)+'px';
  return true
 }
@@ -171,7 +211,7 @@ function externalClick(xy){
 }
 function worldMatches(q){
  const term=normal(q);
- return areaKeys.filter(n=>normal(areaName(n)+' '+areas[n].id+' '+rawTexts(n).join(' ')+' '+(docs[areaDoc(n)]?.name||'')).includes(term)).sort((a,b)=>areaName(a).localeCompare(areaName(b)))
+ return areaKeys.filter(n=>normal(areaName(n)+' '+areas[n].id+' '+rawTexts(n).join(' ')+' '+(ownerOf(n)?.owner||'')+' '+(docs[areaDoc(n)]?.name||'')).includes(term)).sort((a,b)=>areaName(a).localeCompare(areaName(b)))
 }
 function worldSearch(q){
  const list=worldMatches(q);
@@ -181,7 +221,7 @@ function worldSearch(q){
  choices.insertAdjacentHTML('beforeend',list.slice(0,35).map(areaBtn).join(''))
 }
 const showAreaList=()=>{
- const list=worldMatches(areaTerm).filter(n=>areaFilter==='all'||areaFilter==='matched'&&areaDoc(n)>=0||areaFilter==='pending'&&!card(n)?.confirmed||areaFilter==='blank'&&!rawTexts(n).length&&!card(n)?.name||areaFilter==='edited'&&card(n));
+ const list=worldMatches(areaTerm).filter(n=>areaFilter==='all'||areaFilter==='matched'&&areaDoc(n)>=0||areaFilter==='pending'&&!card(n)?.confirmed||areaFilter==='blank'&&!rawTexts(n).length&&!card(n)?.name&&!ownerOf(n)||areaFilter==='edited'&&card(n));
  $('areaList').innerHTML=note(list.length+' areas')+list.map(areaBtn).join('')
 };
 views.areas=()=>['World register',note('291 additional areas from Wonderdraft. At Worldwide, click a region to zoom. At closer levels click land to inspect its source and record.')+
@@ -193,10 +233,11 @@ views.areas=()=>['World register',note('291 additional areas from Wonderdraft. A
  $('areaTerm').oninput=e=>{areaTerm=e.target.value;showAreaList()};showAreaList()
 }];
 views.area=id=>{
- const n=+id,p=areas[n],d=areaDoc(n),c=card(n)||{},ev=evidence(n),texts=rawTexts(n);
+ const n=+id,p=areas[n],d=areaDoc(n),c=card(n)||{},ev=evidence(n),texts=rawTexts(n),o=ownerOf(n),nation=ownerNation(n);
  const adjacent=(p.neighbors||[]).map(areaBtn);
  return [areaName(n),note(p.id.toUpperCase()+' · '+sourceStatus(n))+
  bar(btn('area','Locate',n),btn('areas','Register'))+
+ (o?.owner?cap('Held by '+o.owner)+note(o.note+'.'+(kin(n).length>1?' '+kin(n).length+' world pieces share this owner.':''))+(nation?btn('place',parts[keys[nation]].name,keys[nation],'Homeland'):''):o?note(o.note+'. Confirm the owner before relying on it.'):'')+
  (d>=0?docBtn(d)+peopleAt(d)+timelineLinks(d)+summaryList('Other areas linked to this article',areaKeys.filter(j=>j!==n&&areaDoc(j)===d).map(areaBtn)):note('No unique linked nation.'))+
  (ev.state==='Spelling candidate'?note('The linked title differs from the source. Confirm its identity before treating it as canonical.'):'')+
  themeEvidence(d,areaTopics(n))+

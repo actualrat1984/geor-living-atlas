@@ -27,6 +27,7 @@ python3 tests/geometry.py
 python3 src/world_labels.py
 python3 src/world.py
 python3 src/library.py "${VAULT:-$HOME/Documents/Lore/Lore}"
+python3 src/world_owners.py
 node tests/render.cjs
 python3 app/pack.py Geor-Atlas-9.0.html
 python3 tests/release.py Geor-Atlas-9.0.html

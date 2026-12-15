@@ -4,6 +4,10 @@ Private offline edition · 9.0 · 597 AGD
 
 Open **Geor-Atlas-9.0.html** in a desktop browser with JavaScript enabled. The downloaded HTML includes the book and the map. The first load can take several seconds. No server is required. This edition contains the private World text, including future events. Keep it private.
 
+## World-map owners
+
+Colonies and outlying islands on the world map now carry their owner. Hover a Vennerian colony and every Venner piece lights up, homeland included. Open a nation's record to see its **Overseas holdings**. A name marked *unconfirmed* comes only from nearby lettering; check it before relying on it. Run `python3 src/world_owners.py` after changing the world register or the book, then repack. `node tests/owners.cjs` checks the behaviour in Chromium (set `ATLAS_BROWSER`).
+
 ## Globe view
 
 Choose **Globe** beside **Explore**, or open the offline file with `#map=globe`. Drag or use the arrow keys to rotate. Scroll, pinch or use + and − to zoom. Press 0 to fit Ge’or. Choose **Hide panel** for a wider view.

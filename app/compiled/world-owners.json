@@ -1,0 +1,1863 @@
+{
+ "wd-012": {
+  "owner": "Anos Plutocracy",
+  "article": "World/Nations/South Erisdar/Anos Plutocracy.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Anos Plutocracy",
+  "nation": "anos-plutocracy",
+  "name": "Kolorad (Anos)"
+ },
+ "wd-013": {
+  "owner": "Anos Plutocracy",
+  "article": "World/Nations/South Erisdar/Anos Plutocracy.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Anos Plutocracy",
+  "nation": "anos-plutocracy",
+  "name": "Komme"
+ },
+ "wd-014": {
+  "owner": "Anos Plutocracy",
+  "article": "World/Nations/South Erisdar/Anos Plutocracy.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Anos Plutocracy",
+  "nation": "anos-plutocracy",
+  "name": "Tatak",
+  "holding": "World/Nations/Dissenbarg/Tatak.md"
+ },
+ "wd-015": {
+  "owner": "Anos Plutocracy",
+  "article": "World/Nations/South Erisdar/Anos Plutocracy.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Anos Plutocracy",
+  "nation": "anos-plutocracy",
+  "name": "Tatak"
+ },
+ "wd-016": {
+  "owner": "Anos Plutocracy",
+  "article": "World/Nations/South Erisdar/Anos Plutocracy.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Anos Plutocracy",
+  "nation": "anos-plutocracy",
+  "name": "Anos-Arebed",
+  "holding": "World/Nations/East Erisdar/Anos-Arebed.md"
+ },
+ "wd-019": {
+  "owner": "Vennerian Trade Republic",
+  "article": "World/Nations/South Erisdar/Vennerian Trade Republic.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Vennerian Trade Republic",
+  "nation": "vennerian-trade-republic",
+  "name": "Koln",
+  "holding": "World/Nations/Luminous Sea Islands/Koln.md"
+ },
+ "wd-020": {
+  "owner": "Vennerian Trade Republic",
+  "article": "World/Nations/South Erisdar/Vennerian Trade Republic.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Vennerian Trade Republic",
+  "nation": "vennerian-trade-republic",
+  "name": "Media"
+ },
+ "wd-021": {
+  "owner": "Vennerian Trade Republic",
+  "article": "World/Nations/South Erisdar/Vennerian Trade Republic.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Vennerian Trade Republic",
+  "nation": "vennerian-trade-republic",
+  "name": "Johannstadt"
+ },
+ "wd-026": {
+  "owner": "Away",
+  "article": "World/Nations/East Erisdar/Away.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Away",
+  "name": "away"
+ },
+ "wd-030": {
+  "owner": "Sousu",
+  "article": "World/Nations/Meble/Sousu.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Sousu",
+  "name": "Sousu"
+ },
+ "wd-034": {
+  "owner": "Erilian Federation",
+  "article": "World/Nations/East Erisdar/Erilian Federation.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Erilian Federation",
+  "name": "Erilian Federation"
+ },
+ "wd-035": {
+  "owner": "Spasian Teocracy",
+  "article": "World/Nations/East Erisdar/Spasian Teocracy.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Spasian Teocracy",
+  "name": "Spasian theocracy"
+ },
+ "wd-042": {
+  "owner": "Dwarvengor",
+  "article": "World/Nations/East Erisdar/Dwarvengor.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Dwarvengor",
+  "name": "Dwarvengor"
+ },
+ "wd-043": {
+  "owner": "Vennerian Trade Republic",
+  "article": "World/Nations/South Erisdar/Vennerian Trade Republic.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Vennerian Trade Republic",
+  "nation": "vennerian-trade-republic",
+  "name": "Neopao",
+  "holding": "World/Nations/Luminous Sea Islands/Neopao.md"
+ },
+ "wd-047": {
+  "name": "Silver Republic",
+  "proposal": "World/Nations/East Erisdar/Silver Republic.md",
+  "basis": "lettering",
+  "note": "Nearest printed nation lettering · unconfirmed"
+ },
+ "wd-048": {
+  "name": "Silver Republic",
+  "proposal": "World/Nations/East Erisdar/Silver Republic.md",
+  "basis": "lettering",
+  "note": "Nearest printed nation lettering · unconfirmed"
+ },
+ "wd-049": {
+  "owner": "Tetras",
+  "article": "World/Nations/North Erisdar/Tetras.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Tetras",
+  "name": "Tetras"
+ },
+ "wd-051": {
+  "owner": "Fendigar Dictatorship",
+  "article": "World/Nations/East Erisdar/Fendigar Dictatorship.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Fendigar Dictatorship",
+  "name": "Fendigar Dictatorship"
+ },
+ "wd-052": {
+  "owner": "Fendigar Dictatorship",
+  "article": "World/Nations/East Erisdar/Fendigar Dictatorship.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Fendigar Dictatorship",
+  "name": "Fendigar Dictatorship"
+ },
+ "wd-053": {
+  "owner": "Fendigar Dictatorship",
+  "article": "World/Nations/East Erisdar/Fendigar Dictatorship.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Fendigar Dictatorship",
+  "name": "Fendigar Dictatorship"
+ },
+ "wd-054": {
+  "owner": "Dwarvengor",
+  "article": "World/Nations/East Erisdar/Dwarvengor.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Dwarvengor",
+  "name": "Dwarvengor"
+ },
+ "wd-055": {
+  "owner": "Fendigar Dictatorship",
+  "article": "World/Nations/East Erisdar/Fendigar Dictatorship.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Fendigar Dictatorship",
+  "name": "Fendigar Dictatorship"
+ },
+ "wd-056": {
+  "name": "Fractured State of Erislod",
+  "proposal": "World/Nations/East Erisdar/Fractured State of Erislod.md",
+  "basis": "lettering",
+  "note": "Nearest printed nation lettering · unconfirmed"
+ },
+ "wd-058": {
+  "owner": "Vennerian Trade Republic",
+  "article": "World/Nations/South Erisdar/Vennerian Trade Republic.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Vennerian Trade Republic",
+  "nation": "vennerian-trade-republic",
+  "name": "Eribel"
+ },
+ "wd-061": {
+  "owner": "Aeon",
+  "article": "World/Nations/Dissenbarg/Aeon.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Aeon",
+  "name": "Aeon"
+ },
+ "wd-066": {
+  "name": "Tessalian Tibia",
+  "proposal": "World/Nations/Dissenbarg/Tessalian Tibia.md",
+  "basis": "lettering",
+  "note": "Nearest printed nation lettering · unconfirmed"
+ },
+ "wd-067": {
+  "name": "Tessalian Tibia",
+  "proposal": "World/Nations/Dissenbarg/Tessalian Tibia.md",
+  "basis": "lettering",
+  "note": "Nearest printed nation lettering · unconfirmed"
+ },
+ "wd-068": {
+  "owner": "Cletas Democracy",
+  "article": "World/Nations/Dissenbarg/Cletas Democracy.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Cletas Democracy",
+  "name": "Cletas Democracy"
+ },
+ "wd-069": {
+  "owner": "Mienna",
+  "article": "World/Nations/Dissenbarg/Mienna.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Mienna",
+  "name": "mienna"
+ },
+ "wd-070": {
+  "owner": "Temas",
+  "article": "World/Nations/Dissenbarg/Temas.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Temas",
+  "name": "Temas"
+ },
+ "wd-071": {
+  "owner": "Citrea",
+  "article": "World/Nations/Dissenbarg/Citrea.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Citrea",
+  "name": "citrea"
+ },
+ "wd-072": {
+  "owner": "Maedon",
+  "article": "World/Nations/Dissenbarg/Maedon.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Maedon",
+  "name": "Maedon"
+ },
+ "wd-073": {
+  "owner": "Monik",
+  "article": "World/Nations/Dissenbarg/Monik.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Monik",
+  "name": "monik"
+ },
+ "wd-074": {
+  "owner": "Tissas",
+  "article": "World/Nations/Dissenbarg/Tissas.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Tissas",
+  "name": "Tissas"
+ },
+ "wd-075": {
+  "owner": "Anos Plutocracy",
+  "article": "World/Nations/South Erisdar/Anos Plutocracy.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Anos Plutocracy",
+  "nation": "anos-plutocracy",
+  "name": "Anos Maloca"
+ },
+ "wd-076": {
+  "owner": "Vennerian Trade Republic",
+  "article": "World/Nations/South Erisdar/Vennerian Trade Republic.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Vennerian Trade Republic",
+  "nation": "vennerian-trade-republic",
+  "name": "Melior"
+ },
+ "wd-077": {
+  "owner": "Vennerian Trade Republic",
+  "article": "World/Nations/South Erisdar/Vennerian Trade Republic.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Vennerian Trade Republic",
+  "nation": "vennerian-trade-republic",
+  "name": "Melior"
+ },
+ "wd-078": {
+  "owner": "Vennerian Trade Republic",
+  "article": "World/Nations/South Erisdar/Vennerian Trade Republic.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Vennerian Trade Republic",
+  "nation": "vennerian-trade-republic",
+  "name": "Melior"
+ },
+ "wd-079": {
+  "owner": "Vennerian Trade Republic",
+  "article": "World/Nations/South Erisdar/Vennerian Trade Republic.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Vennerian Trade Republic",
+  "nation": "vennerian-trade-republic",
+  "name": "Melior"
+ },
+ "wd-080": {
+  "owner": "Vennerian Trade Republic",
+  "article": "World/Nations/South Erisdar/Vennerian Trade Republic.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Vennerian Trade Republic",
+  "nation": "vennerian-trade-republic",
+  "name": "Sua"
+ },
+ "wd-081": {
+  "owner": "Vennerian Trade Republic",
+  "article": "World/Nations/South Erisdar/Vennerian Trade Republic.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Vennerian Trade Republic",
+  "nation": "vennerian-trade-republic",
+  "name": "Sua"
+ },
+ "wd-082": {
+  "owner": "Vennerian Trade Republic",
+  "article": "World/Nations/South Erisdar/Vennerian Trade Republic.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Vennerian Trade Republic",
+  "nation": "vennerian-trade-republic",
+  "name": "Sua"
+ },
+ "wd-083": {
+  "owner": "Aimeled",
+  "article": "World/Nations/West Erisdar/Aimeled.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Aimeled",
+  "name": "aimeled"
+ },
+ "wd-084": {
+  "owner": "Aenid Kingdom",
+  "article": "World/Nations/West Erisdar/Aenid Kingdom.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Aenid Kingdom",
+  "name": "Aenid Kingdom"
+ },
+ "wd-085": {
+  "owner": "Aenid Kingdom",
+  "article": "World/Nations/West Erisdar/Aenid Kingdom.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Aenid Kingdom",
+  "name": "Erima",
+  "holding": "World/Nations/Luminous Sea Islands/Erima.md"
+ },
+ "wd-086": {
+  "owner": "Aenid Kingdom",
+  "article": "World/Nations/West Erisdar/Aenid Kingdom.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Aenid Kingdom",
+  "name": "Erima",
+  "holding": "World/Nations/Luminous Sea Islands/Erima.md"
+ },
+ "wd-087": {
+  "owner": "Aenid Kingdom",
+  "article": "World/Nations/West Erisdar/Aenid Kingdom.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Aenid Kingdom",
+  "name": "Aenid Kingdom"
+ },
+ "wd-088": {
+  "owner": "Aenid Kingdom",
+  "article": "World/Nations/West Erisdar/Aenid Kingdom.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Aenid Kingdom",
+  "name": "Aenid Kingdom"
+ },
+ "wd-092": {
+  "owner": "Kille",
+  "article": "World/Nations/West Erisdar/Kille.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Kille",
+  "name": "kille"
+ },
+ "wd-093": {
+  "owner": "Malgardian Tribe",
+  "article": "World/Nations/Demon Continent/Malgardian Tribe.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Malgardian Tribe",
+  "name": "Malgardian tribe"
+ },
+ "wd-094": {
+  "owner": "Vennerian Trade Republic",
+  "article": "World/Nations/South Erisdar/Vennerian Trade Republic.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Vennerian Trade Republic",
+  "nation": "vennerian-trade-republic",
+  "name": "New Venner"
+ },
+ "wd-095": {
+  "owner": "Enkrad Order",
+  "article": "World/Nations/Dissenbarg/Enkrad Order.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Enkrad Order",
+  "name": "ENKRAD ORDER"
+ },
+ "wd-096": {
+  "owner": "Maemon",
+  "article": "World/Nations/Merratodoni/Maemon.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Maemon",
+  "name": "MAEMON"
+ },
+ "wd-097": {
+  "owner": "Mikrad",
+  "article": "World/Nations/Luminous Sea Islands/Mikrad.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Mikrad",
+  "name": "Mikrad"
+ },
+ "wd-098": {
+  "owner": "Dukedam",
+  "article": "World/Nations/Luminous Sea Islands/Dukedam.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Dukedam",
+  "name": "Dukedam"
+ },
+ "wd-099": {
+  "owner": "Gomor",
+  "article": "World/Nations/Luminous Sea Islands/Gomor.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Gomor",
+  "name": "Gomor"
+ },
+ "wd-100": {
+  "owner": "Underfern",
+  "article": "World/Nations/Luminous Sea Islands/Underfern.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Underfern",
+  "name": "Underfern"
+ },
+ "wd-101": {
+  "owner": "Gildenrise",
+  "article": "World/Nations/Luminous Sea Islands/Gildenrise.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Gildenrise",
+  "name": "Gildenrise"
+ },
+ "wd-102": {
+  "name": "Erima Archipelago",
+  "basis": "lettering",
+  "note": "ERIMA is printed here · owner unconfirmed"
+ },
+ "wd-103": {
+  "name": "Erima Archipelago",
+  "basis": "lettering",
+  "note": "ERIMA is printed here · owner unconfirmed"
+ },
+ "wd-104": {
+  "name": "Erima Archipelago",
+  "basis": "lettering",
+  "note": "ERIMA is printed here · owner unconfirmed"
+ },
+ "wd-105": {
+  "name": "Erima Archipelago",
+  "basis": "lettering",
+  "note": "ERIMA is printed here · owner unconfirmed"
+ },
+ "wd-106": {
+  "owner": "Augagarten",
+  "article": "World/Nations/West Erisdar/Augagarten.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Augagarten",
+  "name": "Augagarten"
+ },
+ "wd-107": {
+  "owner": "Palonia",
+  "article": "World/Nations/West Erisdar/Palonia.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Palonia",
+  "name": "palonia"
+ },
+ "wd-108": {
+  "owner": "Direfirth",
+  "article": "World/Nations/West Erisdar/Direfirth.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Direfirth",
+  "name": "Direfirth"
+ },
+ "wd-109": {
+  "owner": "Galerough",
+  "article": "World/Nations/West Erisdar/Galerough.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Galerough",
+  "name": "Galerough"
+ },
+ "wd-110": {
+  "owner": "Astravayne",
+  "article": "World/Nations/West Erisdar/Astravayne.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Astravayne",
+  "name": "Astravayne"
+ },
+ "wd-111": {
+  "name": "Prosperity Port",
+  "proposal": "World/Nations/West Erisdar/Prosperity Port.md",
+  "basis": "lettering",
+  "note": "Nearest printed nation lettering · unconfirmed"
+ },
+ "wd-112": {
+  "owner": "Suebo",
+  "article": "World/Nations/West Erisdar/Suebo.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Suebo",
+  "name": "Suebo"
+ },
+ "wd-113": {
+  "owner": "Yaro",
+  "article": "World/Nations/West Erisdar/Yaro.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Yaro",
+  "name": "Yaro"
+ },
+ "wd-114": {
+  "owner": "Zane",
+  "article": "World/Nations/West Erisdar/Zane.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Zane",
+  "name": "Zane"
+ },
+ "wd-116": {
+  "owner": "Asatru Empire",
+  "article": "World/Nations/Demon Continent/Asatru Empire.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Asatru Empire",
+  "name": "Asatru Empire"
+ },
+ "wd-117": {
+  "owner": "Demon's Horn",
+  "article": "World/Nations/West Erisdar/Demon's Horn.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Demon's Horn",
+  "name": "Demon's horn"
+ },
+ "wd-118": {
+  "owner": "Xikxia",
+  "article": "World/Nations/West Erisdar/Xikxia.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Xikxia",
+  "name": "xikxia"
+ },
+ "wd-119": {
+  "owner": "Augamouth",
+  "article": "World/Nations/West Erisdar/Augamouth.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Augamouth",
+  "name": "Augamouth"
+ },
+ "wd-120": {
+  "owner": "Sousu",
+  "article": "World/Nations/Meble/Sousu.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Sousu",
+  "name": "Sousu"
+ },
+ "wd-121": {
+  "owner": "Sousu",
+  "article": "World/Nations/Meble/Sousu.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Sousu",
+  "name": "Sousu Manga"
+ },
+ "wd-122": {
+  "owner": "Sousu",
+  "article": "World/Nations/Meble/Sousu.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Sousu",
+  "name": "Sousu Cherlote"
+ },
+ "wd-123": {
+  "owner": "Sousu",
+  "article": "World/Nations/Meble/Sousu.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Sousu",
+  "name": "Sousu Megrel",
+  "holding": "World/Nations/Xeti/Sousu Megrel.md"
+ },
+ "wd-124": {
+  "owner": "Vennerian Trade Republic",
+  "article": "World/Nations/South Erisdar/Vennerian Trade Republic.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Vennerian Trade Republic",
+  "nation": "vennerian-trade-republic",
+  "name": "Vennerian Goishi",
+  "holding": "World/Nations/Lumina/Vennerian Goishi.md"
+ },
+ "wd-125": {
+  "owner": "Vennerian Trade Republic",
+  "article": "World/Nations/South Erisdar/Vennerian Trade Republic.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Vennerian Trade Republic",
+  "nation": "vennerian-trade-republic",
+  "name": "Love of the Sea",
+  "holding": "World/Locations/Outposts/Kutten/Love of the Sea.md"
+ },
+ "wd-126": {
+  "owner": "Vennerian Trade Republic",
+  "article": "World/Nations/South Erisdar/Vennerian Trade Republic.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Vennerian Trade Republic",
+  "nation": "vennerian-trade-republic",
+  "name": "Mia Checkpoint",
+  "holding": "World/Locations/Outposts/Mia/Mia Checkpoint.md"
+ },
+ "wd-127": {
+  "owner": "Anos Plutocracy",
+  "article": "World/Nations/South Erisdar/Anos Plutocracy.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Anos Plutocracy",
+  "nation": "anos-plutocracy",
+  "name": "Anos Xeti Outpost",
+  "holding": "World/Nations/Xeti/Anos Xeti Outpost.md"
+ },
+ "wd-128": {
+  "owner": "Anos Plutocracy",
+  "article": "World/Nations/South Erisdar/Anos Plutocracy.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Anos Plutocracy",
+  "nation": "anos-plutocracy",
+  "name": "Anos Marti"
+ },
+ "wd-129": {
+  "owner": "Anos Plutocracy",
+  "article": "World/Nations/South Erisdar/Anos Plutocracy.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Anos Plutocracy",
+  "nation": "anos-plutocracy",
+  "name": "Anos Lumina Outpost",
+  "holding": "World/Nations/Lumina/Anos Lumina Outpost.md"
+ },
+ "wd-130": {
+  "owner": "Vennerian Trade Republic",
+  "article": "World/Nations/South Erisdar/Vennerian Trade Republic.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Vennerian Trade Republic",
+  "nation": "vennerian-trade-republic",
+  "name": "Vennerian Channel (Marti)"
+ },
+ "wd-131": {
+  "owner": "Vennerian Trade Republic",
+  "article": "World/Nations/South Erisdar/Vennerian Trade Republic.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Vennerian Trade Republic",
+  "nation": "vennerian-trade-republic",
+  "name": "Vennerian Goishi",
+  "holding": "World/Nations/Lumina/Vennerian Goishi.md"
+ },
+ "wd-132": {
+  "name": "Mukini Tribe",
+  "proposal": "World/Nations/Mia/Mukini Tribe.md",
+  "basis": "lettering",
+  "note": "Nearest printed nation lettering · unconfirmed"
+ },
+ "wd-133": {
+  "owner": "Orgor Kingdom",
+  "article": "World/Nations/Mia/Orgor Kingdom.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Orgor Kingdom",
+  "name": "Orgor kingdom"
+ },
+ "wd-134": {
+  "name": "Xi'xia Tribe",
+  "proposal": "World/Nations/Mia/Xi'xia Tribe.md",
+  "basis": "lettering",
+  "note": "Nearest printed nation lettering · unconfirmed"
+ },
+ "wd-135": {
+  "owner": "Aocubri",
+  "article": "World/Nations/Cubri Archipelago/Aocubri.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Aocubri",
+  "name": "Aocubri"
+ },
+ "wd-136": {
+  "owner": "Aocubri",
+  "article": "World/Nations/Cubri Archipelago/Aocubri.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Aocubri",
+  "name": "Aocubri"
+ },
+ "wd-137": {
+  "owner": "Aocubri",
+  "article": "World/Nations/Cubri Archipelago/Aocubri.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Aocubri",
+  "name": "Aocubri"
+ },
+ "wd-138": {
+  "owner": "Aocubri",
+  "article": "World/Nations/Cubri Archipelago/Aocubri.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Aocubri",
+  "name": "Aocubri"
+ },
+ "wd-139": {
+  "owner": "Aocubri",
+  "article": "World/Nations/Cubri Archipelago/Aocubri.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Aocubri",
+  "name": "Aocubri"
+ },
+ "wd-140": {
+  "owner": "Aocubri",
+  "article": "World/Nations/Cubri Archipelago/Aocubri.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Aocubri",
+  "name": "Aocubri"
+ },
+ "wd-141": {
+  "owner": "Aocubri",
+  "article": "World/Nations/Cubri Archipelago/Aocubri.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Aocubri",
+  "name": "Aocubri"
+ },
+ "wd-142": {
+  "owner": "Aocubri",
+  "article": "World/Nations/Cubri Archipelago/Aocubri.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Aocubri",
+  "name": "Aocubri"
+ },
+ "wd-143": {
+  "owner": "Aocubri",
+  "article": "World/Nations/Cubri Archipelago/Aocubri.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Aocubri",
+  "name": "Aocubri"
+ },
+ "wd-144": {
+  "owner": "Aocubri",
+  "article": "World/Nations/Cubri Archipelago/Aocubri.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Aocubri",
+  "name": "Aocubri"
+ },
+ "wd-145": {
+  "owner": "Aocubri",
+  "article": "World/Nations/Cubri Archipelago/Aocubri.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Aocubri",
+  "name": "Aocubri"
+ },
+ "wd-146": {
+  "owner": "Marko",
+  "article": "World/Nations/Kutten/Marko.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Marko",
+  "name": "Marko"
+ },
+ "wd-147": {
+  "owner": "Oda",
+  "article": "World/Nations/Kutten/Oda.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Oda",
+  "name": "Oda"
+ },
+ "wd-148": {
+  "owner": "Malbodor",
+  "article": "World/Nations/Kutten/Malbodor.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Malbodor",
+  "name": "Malbodor"
+ },
+ "wd-149": {
+  "owner": "Malbodor",
+  "article": "World/Nations/Kutten/Malbodor.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Malbodor",
+  "name": "Malbodor"
+ },
+ "wd-152": {
+  "owner": "Asatru Empire",
+  "article": "World/Nations/Demon Continent/Asatru Empire.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Asatru Empire",
+  "name": "ASATRU EMPIRE"
+ },
+ "wd-153": {
+  "owner": "Zakarutia",
+  "article": "World/Nations/Demon Continent/Zakarutia.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Zakarutia",
+  "name": "Zakarutia"
+ },
+ "wd-154": {
+  "owner": "Koebi Tribe",
+  "article": "World/Nations/Demon Continent/Koebi Tribe.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Koebi Tribe",
+  "name": "Koebi Tribe"
+ },
+ "wd-155": {
+  "owner": "Koebi Tribe",
+  "article": "World/Nations/Demon Continent/Koebi Tribe.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Koebi Tribe",
+  "name": "Koebi Tribe"
+ },
+ "wd-156": {
+  "owner": "Maomodor Kingdom",
+  "article": "World/Nations/Demon Continent/Maomodor Kingdom.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Maomodor Kingdom",
+  "name": "Maomodor kingdom"
+ },
+ "wd-157": {
+  "owner": "Bloodcoast",
+  "article": "World/Nations/Demon Continent/Bloodcoast.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Bloodcoast",
+  "name": "BloodCoast"
+ },
+ "wd-158": {
+  "owner": "Kutra Tribe",
+  "article": "World/Nations/Demon Continent/Kutra Tribe.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Kutra Tribe",
+  "name": "Kutra tribe"
+ },
+ "wd-159": {
+  "owner": "Emberalden",
+  "article": "World/Nations/Demon Continent/Emberalden.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Emberalden",
+  "name": "Emberalden"
+ },
+ "wd-160": {
+  "name": "Tita Tribe",
+  "proposal": "World/Nations/Demon Continent/Tita Tribe.md",
+  "basis": "lettering",
+  "note": "Nearest printed nation lettering · unconfirmed"
+ },
+ "wd-161": {
+  "owner": "Gigas Tribe",
+  "article": "World/Nations/Lumina/Gigas Tribe.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Gigas Tribe",
+  "name": "Gigas"
+ },
+ "wd-162": {
+  "owner": "Maoma Tribe",
+  "article": "World/Nations/Lumina/Maoma Tribe.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Maoma Tribe",
+  "name": "Maoma Tribe"
+ },
+ "wd-163": {
+  "owner": "Cammao Kingdom",
+  "article": "World/Nations/Lumina/Cammao Kingdom.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Cammao Kingdom",
+  "name": "Cammao"
+ },
+ "wd-164": {
+  "owner": "Cammao Kingdom",
+  "article": "World/Nations/Lumina/Cammao Kingdom.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Cammao Kingdom",
+  "name": "Cammao Kingdom"
+ },
+ "wd-165": {
+  "owner": "Lumina Republic",
+  "article": "World/Nations/Lumina/Lumina Republic.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Lumina Republic",
+  "name": "Lumina republic"
+ },
+ "wd-166": {
+  "owner": "Lake Kingdom",
+  "article": "World/Nations/Lumina/Lake Kingdom.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Lake Kingdom",
+  "name": "Lake kingdom"
+ },
+ "wd-167": {
+  "owner": "Great Cattos",
+  "article": "World/Nations/Lumina/Great Cattos.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Great Cattos",
+  "name": "Great Cattos"
+ },
+ "wd-168": {
+  "owner": "Tree Tribe",
+  "article": "World/Nations/Lumina/Tree Tribe.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Tree Tribe",
+  "name": "Tree tribe"
+ },
+ "wd-169": {
+  "owner": "Vennerian Trade Republic",
+  "article": "World/Nations/South Erisdar/Vennerian Trade Republic.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Vennerian Trade Republic",
+  "nation": "vennerian-trade-republic",
+  "name": "Vennerian Aelefer Channel",
+  "holding": "World/Nations/Lumina/Vennerian Aelefer Channel.md"
+ },
+ "wd-170": {
+  "owner": "Vennerian Trade Republic",
+  "article": "World/Nations/South Erisdar/Vennerian Trade Republic.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Vennerian Trade Republic",
+  "nation": "vennerian-trade-republic",
+  "name": "New Eris",
+  "holding": "World/Nations/Lumina/New Eris.md"
+ },
+ "wd-171": {
+  "owner": "Germina",
+  "article": "World/Nations/Marti/Germina.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Germina",
+  "name": "Germina"
+ },
+ "wd-172": {
+  "owner": "Maboro",
+  "article": "World/Nations/Marti/Maboro.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Maboro",
+  "name": "Maboro"
+ },
+ "wd-173": {
+  "owner": "Oigopol",
+  "article": "World/Nations/Marti/Oigopol.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Oigopol",
+  "name": "Oigopol"
+ },
+ "wd-174": {
+  "owner": "Vennerian Trade Republic",
+  "article": "World/Nations/South Erisdar/Vennerian Trade Republic.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Vennerian Trade Republic",
+  "nation": "vennerian-trade-republic",
+  "name": "Vennerian Channel (Marti)"
+ },
+ "wd-175": {
+  "owner": "Brase",
+  "article": "World/Nations/Marti/Brase.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Brase",
+  "name": "Brase"
+ },
+ "wd-178": {
+  "owner": "Kramsadar",
+  "article": "World/Nations/Marti/Kramsadar.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Kramsadar",
+  "name": "Kramsadar"
+ },
+ "wd-179": {
+  "owner": "Kramsadar",
+  "article": "World/Nations/Marti/Kramsadar.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Kramsadar",
+  "name": "Kramsadar"
+ },
+ "wd-180": {
+  "owner": "Cobal Kingdom",
+  "article": "World/Nations/Marti/Cobal Kingdom.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Cobal Kingdom",
+  "name": "Cobal kingdom"
+ },
+ "wd-181": {
+  "owner": "Kyuu",
+  "article": "World/Nations/Xeti/Kyuu.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Kyuu",
+  "name": "Kyuu"
+ },
+ "wd-182": {
+  "owner": "Kuioaba",
+  "article": "World/Nations/Xeti/Kuioaba.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Kuioaba",
+  "name": "Kuioaba"
+ },
+ "wd-183": {
+  "owner": "Ograd",
+  "article": "World/Nations/Xeti/Ograd.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Ograd",
+  "name": "Ograd"
+ },
+ "wd-184": {
+  "owner": "Anos Plutocracy",
+  "article": "World/Nations/South Erisdar/Anos Plutocracy.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Anos Plutocracy",
+  "nation": "anos-plutocracy",
+  "name": "New Kolorad"
+ },
+ "wd-185": {
+  "owner": "Koetebalo",
+  "article": "World/Nations/Xeti/Koetebalo.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Koetebalo",
+  "name": "Koetebalo"
+ },
+ "wd-186": {
+  "owner": "Koeoti",
+  "article": "World/Nations/Xeti/Kumir/Koeoti.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Koeoti",
+  "name": "Koeoti tribe"
+ },
+ "wd-187": {
+  "owner": "Chuchao",
+  "article": "World/Nations/Xeti/Kumir/Chuchao.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Chuchao",
+  "name": "Chuchao"
+ },
+ "wd-188": {
+  "name": "Blackfang",
+  "proposal": "World/Nations/Xeti/Kumir/Blackfang.md",
+  "basis": "lettering",
+  "note": "Nearest printed nation lettering · unconfirmed"
+ },
+ "wd-189": {
+  "owner": "Homunculi Kingdom",
+  "article": "World/Nations/Kobre/Homunculi Kingdom.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Homunculi Kingdom",
+  "name": "Homunculi kingdom"
+ },
+ "wd-190": {
+  "owner": "Elf Kingdom",
+  "article": "World/Nations/Kobre/Elf Kingdom.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Elf Kingdom",
+  "name": "Elf kingdom"
+ },
+ "wd-191": {
+  "name": "Yaoma Tribe",
+  "proposal": "World/Nations/Demon Continent/Yaoma Tribe.md",
+  "basis": "lettering",
+  "note": "Nearest printed nation lettering · unconfirmed"
+ },
+ "wd-192": {
+  "name": "Yaoma Tribe",
+  "proposal": "World/Nations/Demon Continent/Yaoma Tribe.md",
+  "basis": "lettering",
+  "note": "Nearest printed nation lettering · unconfirmed"
+ },
+ "wd-193": {
+  "name": "Tessalian Tibia",
+  "proposal": "World/Nations/Dissenbarg/Tessalian Tibia.md",
+  "basis": "lettering",
+  "note": "Nearest printed nation lettering · unconfirmed"
+ },
+ "wd-196": {
+  "owner": "Coalsteel Kingdom",
+  "article": "World/Nations/Kobre/Coalsteel Kingdom.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Coalsteel Kingdom",
+  "name": "Coalsteel Kingdom"
+ },
+ "wd-197": {
+  "owner": "Diamonds Kingdom",
+  "article": "World/Nations/Kobre/Diamonds Kingdom.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Diamonds Kingdom",
+  "name": "DIamond kingdom"
+ },
+ "wd-198": {
+  "owner": "Luzia",
+  "article": "World/Nations/Merratodoni/Luzia.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Luzia",
+  "name": "Luzia"
+ },
+ "wd-199": {
+  "owner": "Barro and Kob",
+  "article": "World/Nations/Merratodoni/Barro and Kob.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Barro and Kob",
+  "name": "Barro and kob"
+ },
+ "wd-200": {
+  "owner": "Barro and Kob",
+  "article": "World/Nations/Merratodoni/Barro and Kob.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Barro and Kob",
+  "name": "Barro and Kob"
+ },
+ "wd-201": {
+  "owner": "Human Republic of Northeastern Merratodoni",
+  "article": "World/Nations/Merratodoni/Human Republic of Northeastern Merratodoni.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Human Republic of Northeastern Merratodoni",
+  "name": "Human Republic of northeastern merratodoni"
+ },
+ "wd-202": {
+  "owner": "Alborric",
+  "article": "World/Nations/Polar Continent/Alborric.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Alborric",
+  "name": "Alborric"
+ },
+ "wd-203": {
+  "owner": "Moonfang Dominion",
+  "article": "World/Nations/Moonfang Dominion/Moonfang Dominion.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Moonfang Dominion",
+  "name": "Moonfang Dominion"
+ },
+ "wd-204": {
+  "owner": "Moonfang Dominion",
+  "article": "World/Nations/Moonfang Dominion/Moonfang Dominion.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Moonfang Dominion",
+  "name": "Moonfang Dominion"
+ },
+ "wd-205": {
+  "owner": "Central Kingdom",
+  "article": "World/Nations/Tabontabar/Central Kingdom.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Central Kingdom",
+  "name": "Central kingdom"
+ },
+ "wd-206": {
+  "owner": "Central Kingdom",
+  "article": "World/Nations/Tabontabar/Central Kingdom.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Central Kingdom",
+  "name": "Central Kingdom"
+ },
+ "wd-207": {
+  "owner": "Southern Kingdom",
+  "article": "World/Nations/Tabontabar/Southern Kingdom.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Southern Kingdom",
+  "name": "Southern Kingdom"
+ },
+ "wd-208": {
+  "owner": "Southern Kingdom",
+  "article": "World/Nations/Tabontabar/Southern Kingdom.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Southern Kingdom",
+  "name": "Southern Kingdom"
+ },
+ "wd-209": {
+  "owner": "Northern Kingdom",
+  "article": "World/Nations/Tabontabar/Northern Kingdom.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Northern Kingdom",
+  "name": "Northern Kingdom"
+ },
+ "wd-210": {
+  "owner": "Northern Kingdom",
+  "article": "World/Nations/Tabontabar/Northern Kingdom.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Northern Kingdom",
+  "name": "Northern Kingdom"
+ },
+ "wd-211": {
+  "owner": "Northern Kingdom",
+  "article": "World/Nations/Tabontabar/Northern Kingdom.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Northern Kingdom",
+  "name": "Northern Kingdom"
+ },
+ "wd-212": {
+  "owner": "Crab Union",
+  "article": "World/Nations/Crab Union/Crab Union.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Crab Union",
+  "name": "Crab Union"
+ },
+ "wd-213": {
+  "owner": "Crab Union",
+  "article": "World/Nations/Crab Union/Crab Union.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Crab Union",
+  "name": "Crab Union"
+ },
+ "wd-214": {
+  "owner": "Crab Union",
+  "article": "World/Nations/Crab Union/Crab Union.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Crab Union",
+  "name": "Crab Union"
+ },
+ "wd-215": {
+  "owner": "Crab Union",
+  "article": "World/Nations/Crab Union/Crab Union.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Crab Union",
+  "name": "Crab Union"
+ },
+ "wd-216": {
+  "owner": "Crab Union",
+  "article": "World/Nations/Crab Union/Crab Union.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Crab Union",
+  "name": "Crab Union"
+ },
+ "wd-217": {
+  "owner": "Crab Union",
+  "article": "World/Nations/Crab Union/Crab Union.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Crab Union",
+  "name": "Crab Union"
+ },
+ "wd-218": {
+  "owner": "Crab Union",
+  "article": "World/Nations/Crab Union/Crab Union.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Crab Union",
+  "name": "Crab Union"
+ },
+ "wd-219": {
+  "owner": "Crab Union",
+  "article": "World/Nations/Crab Union/Crab Union.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Crab Union",
+  "name": "Crab Union"
+ },
+ "wd-220": {
+  "owner": "Crab Union",
+  "article": "World/Nations/Crab Union/Crab Union.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Crab Union",
+  "name": "Crab Union"
+ },
+ "wd-221": {
+  "owner": "Crab Union",
+  "article": "World/Nations/Crab Union/Crab Union.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Crab Union",
+  "name": "Crab Union"
+ },
+ "wd-222": {
+  "owner": "Crab Union",
+  "article": "World/Nations/Crab Union/Crab Union.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Crab Union",
+  "name": "Crab Union"
+ },
+ "wd-223": {
+  "owner": "Crab Union",
+  "article": "World/Nations/Crab Union/Crab Union.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Crab Union",
+  "name": "Crab Union"
+ },
+ "wd-224": {
+  "owner": "Crab Union",
+  "article": "World/Nations/Crab Union/Crab Union.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Crab Union",
+  "name": "Crab Union"
+ },
+ "wd-225": {
+  "owner": "Crab Union",
+  "article": "World/Nations/Crab Union/Crab Union.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Crab Union",
+  "name": "Crab union"
+ },
+ "wd-226": {
+  "owner": "Crab Union",
+  "article": "World/Nations/Crab Union/Crab Union.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Crab Union",
+  "name": "Crab Union"
+ },
+ "wd-227": {
+  "owner": "Crab Union",
+  "article": "World/Nations/Crab Union/Crab Union.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Crab Union",
+  "name": "Crab Union"
+ },
+ "wd-228": {
+  "owner": "Crab Union",
+  "article": "World/Nations/Crab Union/Crab Union.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Crab Union",
+  "name": "Crab Union"
+ },
+ "wd-229": {
+  "owner": "Crab Union",
+  "article": "World/Nations/Crab Union/Crab Union.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Crab Union",
+  "name": "Crab Union"
+ },
+ "wd-230": {
+  "owner": "Crab Union",
+  "article": "World/Nations/Crab Union/Crab Union.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Crab Union",
+  "name": "Crab Union"
+ },
+ "wd-231": {
+  "owner": "Crab Union",
+  "article": "World/Nations/Crab Union/Crab Union.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Crab Union",
+  "name": "Crab Union"
+ },
+ "wd-232": {
+  "owner": "Karabar",
+  "article": "World/Nations/Karabar/Karabar.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Karabar",
+  "name": "Karabar"
+ },
+ "wd-233": {
+  "owner": "Karabar",
+  "article": "World/Nations/Karabar/Karabar.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Karabar",
+  "name": "Karabar"
+ },
+ "wd-234": {
+  "owner": "Crab Union",
+  "article": "World/Nations/Crab Union/Crab Union.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Crab Union",
+  "name": "Crab Union"
+ },
+ "wd-235": {
+  "owner": "Crab Union",
+  "article": "World/Nations/Crab Union/Crab Union.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Crab Union",
+  "name": "Crab Union"
+ },
+ "wd-236": {
+  "owner": "Karabar",
+  "article": "World/Nations/Karabar/Karabar.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Karabar",
+  "name": "Karabar"
+ },
+ "wd-237": {
+  "owner": "Karabar",
+  "article": "World/Nations/Karabar/Karabar.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Karabar",
+  "name": "Karabar"
+ },
+ "wd-238": {
+  "owner": "United Kingdom of the Seamen, Humans, Catmen and Demons",
+  "article": "World/Nations/United Kingdom of the Seamen/United Kingdom of the Seamen, Humans, Catmen and Demons.md",
+  "basis": "colour",
+  "note": "Same world-map colour as United Kingdom of the Seamen, Humans, Catmen and Demons",
+  "name": "United kingdom of the seamen humans, catmen and demons"
+ },
+ "wd-239": {
+  "owner": "United Kingdom of the Seamen, Humans, Catmen and Demons",
+  "article": "World/Nations/United Kingdom of the Seamen/United Kingdom of the Seamen, Humans, Catmen and Demons.md",
+  "basis": "colour",
+  "note": "Same world-map colour as United Kingdom of the Seamen, Humans, Catmen and Demons",
+  "name": "United Kingdom of the Seamen, Humans, Catmen and Demons"
+ },
+ "wd-240": {
+  "owner": "United Kingdom of the Seamen, Humans, Catmen and Demons",
+  "article": "World/Nations/United Kingdom of the Seamen/United Kingdom of the Seamen, Humans, Catmen and Demons.md",
+  "basis": "colour",
+  "note": "Same world-map colour as United Kingdom of the Seamen, Humans, Catmen and Demons",
+  "name": "United Kingdom of the Seamen, Humans, Catmen and Demons"
+ },
+ "wd-241": {
+  "owner": "United Kingdom of the Seamen, Humans, Catmen and Demons",
+  "article": "World/Nations/United Kingdom of the Seamen/United Kingdom of the Seamen, Humans, Catmen and Demons.md",
+  "basis": "colour",
+  "note": "Same world-map colour as United Kingdom of the Seamen, Humans, Catmen and Demons",
+  "name": "United Kingdom of the Seamen, Humans, Catmen and Demons"
+ },
+ "wd-242": {
+  "owner": "United Kingdom of the Seamen, Humans, Catmen and Demons",
+  "article": "World/Nations/United Kingdom of the Seamen/United Kingdom of the Seamen, Humans, Catmen and Demons.md",
+  "basis": "colour",
+  "note": "Same world-map colour as United Kingdom of the Seamen, Humans, Catmen and Demons",
+  "name": "United Kingdom of the Seamen, Humans, Catmen and Demons"
+ },
+ "wd-243": {
+  "owner": "United Kingdom of the Seamen, Humans, Catmen and Demons",
+  "article": "World/Nations/United Kingdom of the Seamen/United Kingdom of the Seamen, Humans, Catmen and Demons.md",
+  "basis": "colour",
+  "note": "Same world-map colour as United Kingdom of the Seamen, Humans, Catmen and Demons",
+  "name": "United Kingdom of the Seamen, Humans, Catmen and Demons"
+ },
+ "wd-244": {
+  "owner": "United Kingdom of the Seamen, Humans, Catmen and Demons",
+  "article": "World/Nations/United Kingdom of the Seamen/United Kingdom of the Seamen, Humans, Catmen and Demons.md",
+  "basis": "colour",
+  "note": "Same world-map colour as United Kingdom of the Seamen, Humans, Catmen and Demons",
+  "name": "United Kingdom of the Seamen, Humans, Catmen and Demons"
+ },
+ "wd-245": {
+  "owner": "United Kingdom of the Seamen, Humans, Catmen and Demons",
+  "article": "World/Nations/United Kingdom of the Seamen/United Kingdom of the Seamen, Humans, Catmen and Demons.md",
+  "basis": "colour",
+  "note": "Same world-map colour as United Kingdom of the Seamen, Humans, Catmen and Demons",
+  "name": "United Kingdom of the Seamen, Humans, Catmen and Demons"
+ },
+ "wd-246": {
+  "owner": "United Kingdom of the Seamen, Humans, Catmen and Demons",
+  "article": "World/Nations/United Kingdom of the Seamen/United Kingdom of the Seamen, Humans, Catmen and Demons.md",
+  "basis": "colour",
+  "note": "Same world-map colour as United Kingdom of the Seamen, Humans, Catmen and Demons",
+  "name": "United Kingdom of the Seamen, Humans, Catmen and Demons"
+ },
+ "wd-247": {
+  "owner": "United Kingdom of the Seamen, Humans, Catmen and Demons",
+  "article": "World/Nations/United Kingdom of the Seamen/United Kingdom of the Seamen, Humans, Catmen and Demons.md",
+  "basis": "colour",
+  "note": "Same world-map colour as United Kingdom of the Seamen, Humans, Catmen and Demons",
+  "name": "United Kingdom of the Seamen, Humans, Catmen and Demons"
+ },
+ "wd-248": {
+  "owner": "United Kingdom of the Seamen, Humans, Catmen and Demons",
+  "article": "World/Nations/United Kingdom of the Seamen/United Kingdom of the Seamen, Humans, Catmen and Demons.md",
+  "basis": "colour",
+  "note": "Same world-map colour as United Kingdom of the Seamen, Humans, Catmen and Demons",
+  "name": "United Kingdom of the Seamen, Humans, Catmen and Demons"
+ },
+ "wd-249": {
+  "owner": "United Kingdom of the Seamen, Humans, Catmen and Demons",
+  "article": "World/Nations/United Kingdom of the Seamen/United Kingdom of the Seamen, Humans, Catmen and Demons.md",
+  "basis": "colour",
+  "note": "Same world-map colour as United Kingdom of the Seamen, Humans, Catmen and Demons",
+  "name": "United Kingdom of the Seamen, Humans, Catmen and Demons"
+ },
+ "wd-250": {
+  "owner": "United Kingdom of the Seamen, Humans, Catmen and Demons",
+  "article": "World/Nations/United Kingdom of the Seamen/United Kingdom of the Seamen, Humans, Catmen and Demons.md",
+  "basis": "colour",
+  "note": "Same world-map colour as United Kingdom of the Seamen, Humans, Catmen and Demons",
+  "name": "United Kingdom of the Seamen, Humans, Catmen and Demons"
+ },
+ "wd-251": {
+  "owner": "United Kingdom of the Seamen, Humans, Catmen and Demons",
+  "article": "World/Nations/United Kingdom of the Seamen/United Kingdom of the Seamen, Humans, Catmen and Demons.md",
+  "basis": "colour",
+  "note": "Same world-map colour as United Kingdom of the Seamen, Humans, Catmen and Demons",
+  "name": "United Kingdom of the Seamen, Humans, Catmen and Demons"
+ },
+ "wd-252": {
+  "owner": "United Kingdom of the Seamen, Humans, Catmen and Demons",
+  "article": "World/Nations/United Kingdom of the Seamen/United Kingdom of the Seamen, Humans, Catmen and Demons.md",
+  "basis": "colour",
+  "note": "Same world-map colour as United Kingdom of the Seamen, Humans, Catmen and Demons",
+  "name": "United Kingdom of the Seamen, Humans, Catmen and Demons"
+ },
+ "wd-253": {
+  "owner": "Xobkua",
+  "article": "World/Nations/Demon Continent/Xobkua/Xobkua.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Xobkua",
+  "name": "Xobkua"
+ },
+ "wd-254": {
+  "owner": "Xobkua",
+  "article": "World/Nations/Demon Continent/Xobkua/Xobkua.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Xobkua",
+  "name": "Xobkua"
+ },
+ "wd-255": {
+  "owner": "Xobkua",
+  "article": "World/Nations/Demon Continent/Xobkua/Xobkua.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Xobkua",
+  "name": "Xobkua"
+ },
+ "wd-256": {
+  "owner": "Xobkua",
+  "article": "World/Nations/Demon Continent/Xobkua/Xobkua.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Xobkua",
+  "name": "Xobkua"
+ },
+ "wd-257": {
+  "owner": "Xobkua",
+  "article": "World/Nations/Demon Continent/Xobkua/Xobkua.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Xobkua",
+  "name": "Xobkua"
+ },
+ "wd-258": {
+  "owner": "Asatru Empire",
+  "article": "World/Nations/Demon Continent/Asatru Empire.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Asatru Empire",
+  "name": "Asatru Empire"
+ },
+ "wd-259": {
+  "owner": "Asatru Empire",
+  "article": "World/Nations/Demon Continent/Asatru Empire.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Asatru Empire",
+  "name": "Asatru Empire"
+ },
+ "wd-260": {
+  "owner": "Asatru Empire",
+  "article": "World/Nations/Demon Continent/Asatru Empire.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Asatru Empire",
+  "name": "Asatru Empire"
+ },
+ "wd-261": {
+  "owner": "Mountain Tribe",
+  "article": "World/Nations/Demon Continent/Yak Island/Mountain Tribe.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Mountain Tribe",
+  "name": "Mountain Tribe"
+ },
+ "wd-262": {
+  "owner": "Mountain Tribe",
+  "article": "World/Nations/Demon Continent/Yak Island/Mountain Tribe.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Mountain Tribe",
+  "name": "Mountain tribe"
+ },
+ "wd-263": {
+  "owner": "Estran",
+  "article": "World/Nations/Demon Continent/Yak Island/Estran.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Estran",
+  "name": "Estran"
+ },
+ "wd-264": {
+  "owner": "Cubra Tribe",
+  "article": "World/Nations/Demon Continent/Yak Island/Cubra Tribe.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Cubra Tribe",
+  "name": "Cubra tribe"
+ },
+ "wd-265": {
+  "owner": "Cubra Tribe",
+  "article": "World/Nations/Demon Continent/Yak Island/Cubra Tribe.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Cubra Tribe",
+  "name": "Cubra Tribe"
+ },
+ "wd-266": {
+  "owner": "Cubra Tribe",
+  "article": "World/Nations/Demon Continent/Yak Island/Cubra Tribe.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Cubra Tribe",
+  "name": "Cubra Tribe"
+ },
+ "wd-267": {
+  "owner": "Zakarutia",
+  "article": "World/Nations/Demon Continent/Zakarutia.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Zakarutia",
+  "name": "Zakarutia"
+ },
+ "wd-268": {
+  "name": "Yaoma Tribe",
+  "proposal": "World/Nations/Demon Continent/Yaoma Tribe.md",
+  "basis": "lettering",
+  "note": "Nearest printed nation lettering · unconfirmed"
+ },
+ "wd-269": {
+  "name": "Glub Kingdom",
+  "proposal": "World/Nations/Demon Continent/Yak Island/Glub Kingdom.md",
+  "basis": "lettering",
+  "note": "Nearest printed nation lettering · unconfirmed"
+ },
+ "wd-270": {
+  "name": "Glub Kingdom",
+  "proposal": "World/Nations/Demon Continent/Yak Island/Glub Kingdom.md",
+  "basis": "lettering",
+  "note": "Nearest printed nation lettering · unconfirmed"
+ },
+ "wd-271": {
+  "name": "Glub Kingdom",
+  "proposal": "World/Nations/Demon Continent/Yak Island/Glub Kingdom.md",
+  "basis": "lettering",
+  "note": "Nearest printed nation lettering · unconfirmed"
+ },
+ "wd-272": {
+  "owner": "Yakut",
+  "article": "World/Nations/Demon Continent/Yak Island/Yakut.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Yakut",
+  "name": "Yakut"
+ },
+ "wd-273": {
+  "owner": "Yakut",
+  "article": "World/Nations/Demon Continent/Yak Island/Yakut.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Yakut",
+  "name": "Yakut"
+ },
+ "wd-274": {
+  "owner": "Yakut",
+  "article": "World/Nations/Demon Continent/Yak Island/Yakut.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Yakut",
+  "name": "Yakut"
+ },
+ "wd-275": {
+  "owner": "Lumina Kingdom",
+  "article": "World/Nations/Lumina/Lumina Kingdom.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Lumina Kingdom",
+  "name": "Lumina kingdom"
+ },
+ "wd-276": {
+  "owner": "Lumina Kingdom",
+  "article": "World/Nations/Lumina/Lumina Kingdom.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Lumina Kingdom",
+  "name": "Lumina Kingdom"
+ },
+ "wd-277": {
+  "owner": "Yakut",
+  "article": "World/Nations/Demon Continent/Yak Island/Yakut.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Yakut",
+  "name": "Yakut"
+ },
+ "wd-278": {
+  "owner": "Estran",
+  "article": "World/Nations/Demon Continent/Yak Island/Estran.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Estran",
+  "name": "Estran"
+ },
+ "wd-279": {
+  "owner": "Asatru Empire",
+  "article": "World/Nations/Demon Continent/Asatru Empire.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Asatru Empire",
+  "name": "Asatru Empire"
+ },
+ "wd-280": {
+  "owner": "Alkorri",
+  "article": "World/Nations/Tuba/Alkorri.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Alkorri",
+  "name": "Alkorri"
+ },
+ "wd-281": {
+  "owner": "Mamanolo Tribe",
+  "article": "World/Nations/Tuba/Mamanolo Tribe.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Mamanolo Tribe",
+  "name": "Mamanolo tribe"
+ },
+ "wd-285": {
+  "owner": "Vennerian Trade Republic",
+  "article": "World/Nations/South Erisdar/Vennerian Trade Republic.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Vennerian Trade Republic",
+  "nation": "vennerian-trade-republic",
+  "name": "Vennerian pride",
+  "holding": "World/Nations/Tuba/Vennerian Pride.md"
+ },
+ "wd-287": {
+  "owner": "Anos Plutocracy",
+  "article": "World/Nations/South Erisdar/Anos Plutocracy.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Anos Plutocracy",
+  "nation": "anos-plutocracy",
+  "name": "Anos Cattos",
+  "holding": "World/Nations/Lumina/Anos Cattos.md"
+ },
+ "wd-288": {
+  "owner": "Kelkot",
+  "article": "World/Nations/Merratodoni/Kelkot.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Kelkot",
+  "name": "Kelkot"
+ },
+ "wd-289": {
+  "owner": "Purple Coast",
+  "article": "World/Nations/Merratodoni/Purple Coast.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Purple Coast",
+  "name": "Purple coast"
+ },
+ "wd-290": {
+  "owner": "Anos Plutocracy",
+  "article": "World/Nations/South Erisdar/Anos Plutocracy.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Anos Plutocracy",
+  "nation": "anos-plutocracy",
+  "name": "Arrow of anos",
+  "holding": "World/Nations/Merratodoni/Arrow of Anos.md"
+ },
+ "wd-291": {
+  "owner": "South Sun Empire",
+  "article": "World/Nations/South Sun Empire/South Sun Empire.md",
+  "basis": "colour",
+  "note": "Same world-map colour as South Sun Empire",
+  "name": "South Sun Empire"
+ },
+ "wd-292": {
+  "owner": "South Sun Empire",
+  "article": "World/Nations/South Sun Empire/South Sun Empire.md",
+  "basis": "colour",
+  "note": "Same world-map colour as South Sun Empire",
+  "name": "South Sun Empire"
+ },
+ "wd-293": {
+  "owner": "South Sun Empire",
+  "article": "World/Nations/South Sun Empire/South Sun Empire.md",
+  "basis": "colour",
+  "note": "Same world-map colour as South Sun Empire",
+  "name": "South Sun Empire"
+ },
+ "wd-294": {
+  "owner": "South Sun Empire",
+  "article": "World/Nations/South Sun Empire/South Sun Empire.md",
+  "basis": "colour",
+  "note": "Same world-map colour as South Sun Empire",
+  "name": "South Sun Empire"
+ },
+ "wd-295": {
+  "owner": "South Sun Empire",
+  "article": "World/Nations/South Sun Empire/South Sun Empire.md",
+  "basis": "colour",
+  "note": "Same world-map colour as South Sun Empire",
+  "name": "South Sun Empire"
+ },
+ "wd-296": {
+  "owner": "South Sun Empire",
+  "article": "World/Nations/South Sun Empire/South Sun Empire.md",
+  "basis": "colour",
+  "note": "Same world-map colour as South Sun Empire",
+  "name": "South Sun Empire"
+ },
+ "wd-297": {
+  "owner": "South Sun Empire",
+  "article": "World/Nations/South Sun Empire/South Sun Empire.md",
+  "basis": "colour",
+  "note": "Same world-map colour as South Sun Empire",
+  "name": "South Sun Empire"
+ },
+ "wd-298": {
+  "owner": "South Sun Empire",
+  "article": "World/Nations/South Sun Empire/South Sun Empire.md",
+  "basis": "colour",
+  "note": "Same world-map colour as South Sun Empire",
+  "name": "South Sun Empire"
+ },
+ "wd-299": {
+  "owner": "South Sun Empire",
+  "article": "World/Nations/South Sun Empire/South Sun Empire.md",
+  "basis": "colour",
+  "note": "Same world-map colour as South Sun Empire",
+  "name": "South sun Empire"
+ },
+ "wd-300": {
+  "owner": "South Sun Empire",
+  "article": "World/Nations/South Sun Empire/South Sun Empire.md",
+  "basis": "colour",
+  "note": "Same world-map colour as South Sun Empire",
+  "name": "South Sun Empire"
+ },
+ "wd-301": {
+  "owner": "South Sun Empire",
+  "article": "World/Nations/South Sun Empire/South Sun Empire.md",
+  "basis": "colour",
+  "note": "Same world-map colour as South Sun Empire",
+  "name": "South Sun Empire"
+ },
+ "wd-302": {
+  "owner": "Zahor",
+  "article": "World/Nations/Zahor/Zahor.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Zahor",
+  "name": "Zahor"
+ },
+ "wd-303": {
+  "owner": "Steel Holdout",
+  "article": "World/Nations/Lung/Steel Holdout.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Steel Holdout",
+  "name": "Steel Holdout"
+ },
+ "wd-304": {
+  "owner": "Temperance Holdout",
+  "article": "World/Nations/Sister/Temperance Holdout.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Temperance Holdout",
+  "name": "Temperance holdout"
+ },
+ "wd-305": {
+  "owner": "Molten Steel Tribe",
+  "article": "World/Nations/Sister/Molten Steel Tribe.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Molten Steel Tribe",
+  "name": "Molten steel tribe"
+ },
+ "wd-306": {
+  "owner": "Uiohin",
+  "article": "World/Nations/Xeti/Uiohin.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Uiohin",
+  "name": "Uiohin"
+ },
+ "wd-307": {
+  "owner": "River Settlement",
+  "article": "World/Nations/Lung/River Settlement.md",
+  "basis": "colour",
+  "note": "Same world-map colour as River Settlement",
+  "name": "River settlement"
+ },
+ "wd-310": {
+  "owner": "Skymaster",
+  "article": "World/Nations/Lung/Skymaster.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Skymaster",
+  "name": "Skymaster"
+ },
+ "wd-311": {
+  "owner": "East Incubator",
+  "article": "World/Nations/Lung/East Incubator.md",
+  "basis": "colour",
+  "note": "Same world-map colour as East Incubator",
+  "name": "East Incubator"
+ },
+ "wd-312": {
+  "owner": "Brotherstar",
+  "article": "World/Nations/Lung/Brotherstar.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Brotherstar",
+  "name": "Brotherstar"
+ },
+ "wd-313": {
+  "owner": "Human Sword",
+  "article": "World/Nations/Lung/Human Sword.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Human Sword",
+  "name": "Human Sword"
+ },
+ "wd-314": {
+  "owner": "Nightstar",
+  "article": "World/Nations/Lung/Nightstar.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Nightstar",
+  "name": "Nightstar"
+ },
+ "wd-315": {
+  "owner": "Mudrim",
+  "article": "World/Nations/Lung/Mudrim.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Mudrim",
+  "name": "Mudrim"
+ },
+ "wd-316": {
+  "owner": "Casting City",
+  "article": "World/Nations/Sister/Casting City.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Casting City",
+  "name": "Casting City"
+ },
+ "wd-317": {
+  "owner": "Radiant Hold",
+  "article": "World/Nations/Sister/Radiant Hold.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Radiant Hold",
+  "name": "Radiant hold"
+ },
+ "wd-320": {
+  "owner": "Machine Capital",
+  "article": "World/Nations/Sister/Machine Capital.md",
+  "basis": "colour",
+  "note": "Same world-map colour as Machine Capital",
+  "name": "Machine Capital"
+ }
+}

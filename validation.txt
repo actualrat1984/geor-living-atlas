@@ -125,3 +125,7 @@ Offline Chromium 153.0.8010.12 passed v8 map selection, cargo links, ledger, net
 Passed geometry, world and timeline checks. Offline release verification checked all 83 image payloads and the embedded globe script. Regenerated the living register in memory from compiled records and verified identical bytes.
 Offline Chromium 149 passed tests/globe.cjs, browser.cjs and workshop.cjs. Temporary screenshot paths were redirected to scratch on Windows. Browser automation covered desktop and simulated phone layout, synthetic two-finger pinch, rotation, zoom, seam inversion, moon links, Year 0, playback, map return, saved views, record export and import, combined backup and editor checks.
 npm test reached tests/render.cjs and stopped because @napi-rs/canvas was unavailable offline. The Node canvas and jsdom suites were not completed for this candidate.
+
+World-owner fix
+src/world_owners.py: 262 areas assigned (241 by verified colour group, 21 unconfirmed lettering names), 6 unnamed. npm test passed in full.
+Offline Chromium (system chromium, playwright-core) passed tests/owners.cjs: WD-169, WD-012, WD-085, WD-086 and WD-104 tooltips, 22-piece Venner family, homeland fill, article links, Venner overseas holdings list and owner search.

@@ -391,8 +391,8 @@ function paint(){
  if(mode==='stars')return;
  if(areaOpen&&view!=='w')worldOutline(areaOpen,false,boost);
  if(areaHot)worldOutline(areaHot,true,boost);
- if(selected&&view!=='w')drawFocus(over,selected,false,boost);
- if(hover&&(hover!==selected||view==='w'))drawFocus(over,hover,true,boost);
+ if(selected&&view!=='w')drawFocus(over,selected,false,boost),colonyOutline(selected,false,boost);
+ if(hover&&(hover!==selected||view==='w'))drawFocus(over,hover,true,boost),view!=='w'&&colonyOutline(hover,true,boost);
  if(!reduced&&age<560&&(hover||selected||areaHot))requestPaint(false)
 }
 function layoutPins(){
@@ -612,6 +612,7 @@ function select(k,auto=false,where=null){
  svg+button('focus','Locate on map')+placeCard(k)+
  (pieces.length?'<div class="block"><h3>Separate areas</h3><div class="row">'+pieces.map((r,i)=>'<button data-piece="'+i+'">'+(i===0?'Largest':'Area '+(i+1))+'</button>').join('')+'</div></div>':'')+
  (members.length>1?'<div class="block"><h3>Linked holdings</h3>'+members.filter(i=>i!==k).map(i=>button('part'+i,parts[i].name)).join('')+'</div>':'')+
+ overseasBlock(p.nation)+
  '<div class="block"><h3>Map record</h3><dl>'+row('Source lettering',[...new Set(source)].join(' · '))+row('Record ID',p.nation,'mono')+(p.id!==p.nation?row('Holding ID',p.id,'mono'):'')+row('Vault note',p.vault||'No exact title match')+'</dl>'+
  (p.extension?'<p class="notice">Provisional border beyond the original drawing. The continuation follows the world coastline and neighbouring territories.</p>':'')+
  (p.review?'<p class="notice">'+esc(p.review)+'</p>':'')+
