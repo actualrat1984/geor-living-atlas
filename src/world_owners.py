@@ -48,7 +48,7 @@ VERIFIED = {
     '#5aa04a': 'World/Nations/Meble/Sousu.md',  # Sousu Manga and Sousu Cherlote island holdings
 }
 LOCAL_RANGE = 800  # world units; single-title groups beyond this are left for review
-SKIP = {'wd-000'}  # multi-label base polygon under the regional maps
+SKIP = {'wd-000'}  # Northaxeland's polygon also lies under the regional maps; named below
 
 # Holdings: parse "Colonies & Holdings" tables and "Owns:" lines from the book.
 holdings = defaultdict(dict)  # owner path -> {holding title: holding path or None}
@@ -203,11 +203,56 @@ for fill, keys in groups.items():
         if p:
             result[k] = {'name': docs[p]['name'], 'proposal': p, 'basis': 'lettering', 'note': 'Nearest printed nation lettering · unconfirmed'}
 
-# The Erima archipelago south of Venner has its own colour. ERIMA is printed
-# there, but the Erima article puts Erima island under Aenid, whose colour is
-# different. Name it from the lettering and leave the owner open.
-for k in groups['#5abc6b']:
-    result.setdefault(k, {'name': 'Erima Archipelago', 'basis': 'lettering', 'note': 'ERIMA is printed here · owner unconfirmed'})
+# Owner rulings (Mikhail, 2026-12-15) that override colour and lettering.
+ERIMA = 'World/Nations/Luminous Sea Islands/Erima.md'
+HARPIES = 'World/Species/Harpies/Harpies.md'
+RULINGS = {
+    # "Erima island is from Aenid": the ERIMA islands south of Venner.
+    **{k: (AENID, ERIMA, 'Erima', 'Erima island belongs to the Aenid Kingdom (owner ruling)') for k in groups['#5abc6b']},
+    # The teal area east of Mongrel Forest is the Harpies area, not Erislod.
+    'wd-056': (None, HARPIES, 'Harpies', 'Harpies area (owner ruling)'),
+}
+# Areas with several printed names: the nation title among them, checked on
+# the world painting (NORTHAXELAND over the -boria provinces, Mann Order
+# around Erilian Occupied, Sus Principality around Sossan, Asatru).
+PRINTED = {
+    'wd-000': 'World/Nations/North Erisdar/Northaxeland.md',
+    'wd-036': 'World/Nations/North Erisdar/Mann Order.md',
+    'wd-025': 'World/Nations/Meble/Sus Principality.md',
+}
+for k, path in PRINTED.items():
+    RULINGS[k] = (path, None, owner_name(path), 'Nation title printed inside this area on the world map')
+asatru = next((reg[k]['Article path'] for k in reg if reg[k]['Lettering inside'] == 'ASATRU EMPIRE'), None)
+if asatru:
+    RULINGS['wd-115'] = (asatru, "World/Locations/Knight's Thorn.md", "Knight's Thorn", 'ASATRU and Knight’s thorn are printed here; same colour as the Asatru Empire')
+# Checked one by one on the world painting (audit 2026-12-15).
+TESSA = 'World/Nations/Dissenbarg/Tessa.md'
+CORINITE = 'World/Organizations/Corinite League/Corinite League.md'
+MATTERBLEAK = 'World/Nations/West Erisdar/Matterbleak.md'
+for k in ('wd-066', 'wd-067', 'wd-193'):
+    RULINGS[k] = (TESSA, 'World/Nations/Dissenbarg/Tessalian Tibia.md', 'Tessalian Tibia', 'Tibia is printed here; the Corinite League article says Tessa holds Tibia')
+for k in ('wd-194', 'wd-195'):
+    RULINGS[k] = (CORINITE, None, 'Corinite League', 'Unlettered islands in the Corinite League colour')
+for k in ('wd-044', 'wd-045', 'wd-046'):
+    RULINGS[k] = (MATTERBLEAK, None, 'Matterbleak', 'Islets off Korin and Merito in Matterbleak’s colour')
+RULINGS['wd-283'] = (None, HARPIES, 'Harpies', 'Same colour as the Harpies areas of Tuba and Dissenbarg')
+EVIDENCE = {'wd-066', 'wd-067', 'wd-193', 'wd-194', 'wd-195', 'wd-044', 'wd-045', 'wd-046', 'wd-283'}
+for k, (owner, holding, name, note) in RULINGS.items():
+    rec = {'name': name, 'basis': 'printed' if k in PRINTED else 'colour' if k in EVIDENCE else 'ruling', 'note': note}
+    if holding:
+        rec['holding'] = holding
+    if owner:
+        rec.update(owner=owner_name(owner), article=owner)
+        if nation_by_path.get(owner):
+            rec['nation'] = nation_by_path[owner]
+    result[k] = rec
+
+# Lettering names checked one by one against the world painting.
+AUDITED = {'wd-047', 'wd-048', 'wd-111', 'wd-132', 'wd-134', 'wd-160', 'wd-188', 'wd-191', 'wd-192',
+           'wd-268', 'wd-269', 'wd-270', 'wd-271'}
+for k in AUDITED:
+    if result.get(k, {}).get('basis') == 'lettering':
+        result[k].update(basis='printed', note='Name printed beside this area on the world map')
 
 (out / 'world-owners.json').write_text(json.dumps(dict(sorted(result.items())), ensure_ascii=False, indent=1), encoding='utf-8')
 by = defaultdict(int)

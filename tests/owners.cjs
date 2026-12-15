@@ -26,7 +26,7 @@ const shots=process.env.ATLAS_SHOTS||'build';
    return {n,tip:await page.locator('#tooltip').innerText(),hot:await state('areaHot')}
   }
   // Mikhail's examples: WD-169 is Vennerian, WD-012 is Anos, WD-085/086 are Erima under Aenid.
-  const cases=[['wd-169','Vennerian Aelefer Channel','Vennerian Trade Republic'],['wd-012','Kolorad (Anos)','Anos Plutocracy'],['wd-085','Erima','Aenid Kingdom'],['wd-086','Erima','Aenid Kingdom'],['wd-104','Erima Archipelago','unconfirmed']];
+  const cases=[['wd-169','Vennerian Aelefer Channel','Vennerian Trade Republic'],['wd-012','Kolorad (Anos)','Anos Plutocracy'],['wd-085','Erima','Aenid Kingdom'],['wd-086','Erima','Aenid Kingdom'],['wd-104','Erima','Aenid Kingdom'],['wd-056','Harpies',''],['wd-036','Mann Order',''],['wd-025','Sus Principality','']];
   for(const [id,name,owner] of cases){
    const r=await hoverArea(id);
    assert.equal(r.hot,r.n,id+' hovered');
@@ -44,6 +44,16 @@ const shots=process.env.ATLAS_SHOTS||'build';
   assert(/overseas holdings/i.test(panel)&&panel.includes('Vennerian Aelefer Channel')&&panel.includes('New Venner'),'overseas list');
   await state('(clearHover(),glide(4300,1900,fit*4),true)');await page.waitForTimeout(900);await frame();
   await page.screenshot({path:path.join(shots,'owner-venner-record.jpg'),quality:82});
+  // Every world area has a name; Northaxeland is named from its printed title.
+  assert.equal(await state(`areaKeys.filter(n=>/^Area WD/.test(areaName(n))).length`),0);
+  assert.equal(await state(`areaName(areaKeys.find(k=>areas[k].id==='wd-000'))`),'Northaxeland');
+  // Titles use the Wonderdraft lettering font; twelve regional titles were moved.
+  assert(await state(`document.fonts.check('30px Aladin')`),'Aladin loaded');
+  assert.equal(await state('atlas.relabels.length'),12);
+  for(const [name,u,v,s] of [['owner-north',4750,1010,7],['owner-mercur',4130,1690,9],['owner-meble',5040,1380,6]]){
+   await state(`(clearHover(),closePanel(),glide(${u},${v},fit*${s},1),true)`);await page.waitForTimeout(1500);await frame();await frame();
+   await page.screenshot({path:path.join(shots,name+'.jpg'),quality:82})
+  }
   // Search finds colonies by owner name.
   assert(await state(`worldMatches('Anos Plutocracy').length>=10`));
   assert.deepEqual(errors,[]);

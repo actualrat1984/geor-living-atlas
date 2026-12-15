@@ -6,13 +6,15 @@ data={k:json.loads(read('compiled/'+v+'.json')) for k,v in [('parts','places'),(
 data['book']=json.loads(read('compiled/book.json'))
 data['world']=json.loads(read('compiled/world.json'))
 data['worldOwners']=json.loads(read('compiled/world-owners.json'))
+data['relabels']=json.loads(read('compiled/relabels.json'))
+font='@font-face{font-family:Aladin;src:url(data:font/ttf;base64,'+base64.b64encode((here/'fonts'/'Aladin-Regular.ttf').read_bytes()).decode('ascii')+') format("truetype");font-display:block}'
 images={}
 root=here/'compiled'
 for p in [root/'planet.webp',root/'atlas.webp',root/'political.webp',*sorted((root/'tiles').glob('*.webp'))]:
  images[p.stem]='data:image/webp;base64,'+base64.b64encode(p.read_bytes()).decode('ascii')
 assert len(images)==83
 def js(obj):return json.dumps(obj,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
-html=read('index.template.html').replace('/*STYLE*/',read('atlas.css')+read('desk.css')).replace('/*CODE*/',read('atlas.js')+'\n'+''.join(read(n+'.js')+'\n' for n in ['desk','world','backup','reader','editor','survey','network','journeys','routes','chronicle','people','shelf','council','revise','checks','settlements','properties','promenade','exchange','eras','pastmap','historydesk','cosmos','sky','globe'])+'boot();').replace('/*DATA*/null',js(data)).replace('/*PLATES*/null',js(images))
+html=read('index.template.html').replace('/*STYLE*/',font+read('atlas.css')+read('desk.css')).replace('/*CODE*/',read('atlas.js')+'\n'+''.join(read(n+'.js')+'\n' for n in ['desk','world','backup','reader','editor','survey','network','journeys','routes','chronicle','people','shelf','council','revise','checks','settlements','properties','promenade','exchange','eras','pastmap','historydesk','cosmos','sky','globe'])+'boot();').replace('/*DATA*/null',js(data)).replace('/*PLATES*/null',js(images))
 html=html.replace('Review 16 places', 'Review '+str(sum(bool(p and (p.get('review') or not p.get('vault'))) for p in data['parts']))+' places')
 target=Path(sys.argv[1]) if len(sys.argv)>1 else here.parent/'Geor-Atlas-9.0.html'
 target.write_text(html,encoding='utf-8')

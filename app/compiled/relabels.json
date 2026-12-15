@@ -1,0 +1,86 @@
+[
+{
+"key": "venkradian-republic",
+"text": "VENKRADIAN\nREPUBLIC",
+"x": 6764,
+"y": 1868,
+"size": 90
+},
+{
+"key": "loren",
+"text": "LOREN",
+"x": 5508,
+"y": 1316,
+"size": 90
+},
+{
+"key": "matterbleak",
+"text": "MATTERBLEAK",
+"x": 4084,
+"y": 1444,
+"size": 90
+},
+{
+"key": "pilferhorn",
+"text": "PILFERHORN",
+"x": 2236,
+"y": 2292,
+"size": 90
+},
+{
+"key": "erisian-theocracy",
+"text": "ERISIAN\nTHEOCRACY",
+"x": 2588,
+"y": 3500,
+"size": 120
+},
+{
+"key": "mercur",
+"text": "MERCUR",
+"x": 2340,
+"y": 6084,
+"size": 90
+},
+{
+"key": "fezzanite-republic",
+"text": "FEZZANITE REPUBLIC",
+"x": 2948,
+"y": 5204,
+"size": 50
+},
+{
+"key": "kent",
+"text": "KENT",
+"x": 9660,
+"y": 1708,
+"size": 150
+},
+{
+"key": "sperdia",
+"text": "SPERDIA",
+"x": 11476,
+"y": 3556,
+"size": 60
+},
+{
+"key": "cossiland",
+"text": "COSSILAND",
+"x": 12452,
+"y": 1900,
+"size": 120
+},
+{
+"key": "astrofod",
+"text": "ASTROFOD",
+"x": 3116,
+"y": 2724,
+"size": 60
+},
+{
+"key": "kosled",
+"text": "KOSLED",
+"x": 11204,
+"y": 2940,
+"size": 120
+}
+]

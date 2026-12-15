@@ -23,18 +23,20 @@ const ownerNation=n=>{const k=ownerOf(n)?.nation;return k&&Object.hasOwn(keys,k)
 const nationAreas=nation=>areaKeys.filter(n=>ownerOf(n)?.nation===nation);
 function areaName(n){
  const words=rawTexts(n);
- return card(n)?.name||(words.length===1?words[0]:ownerOf(n)?.name||'Area '+areas[n].id.toUpperCase())
+ return card(n)?.name||ownerOf(n)?.name||(words.length===1?words[0]:'Area '+areas[n].id.toUpperCase())
 }
 function ownerLine(n){
  const o=ownerOf(n);if(!o||card(n)?.name)return '';
  if(o.owner)return normal(o.owner)===normal(areaName(n))?'':o.owner;
- return 'Name from nearby lettering · unconfirmed'
+ return o.basis==='ruling'?'':'Name from nearby lettering · unconfirmed'
 }
 function sourceStatus(n){
  const c=card(n);if(c?.confirmed)return 'Reviewed locally';
  if(c?.name||c?.article!=null)return 'Local draft';
  const o=ownerOf(n);
- if(o&&evidence(n).state==='Unlabelled')return o.owner?'Same map colour as '+o.owner:'Unconfirmed name';
+ if(o?.basis==='ruling')return 'Owner ruling';
+ if(o?.basis==='printed')return 'Printed on the world map';
+ if(o&&evidence(n).state!=='Exact nation title')return o.owner?'Same map colour as '+o.owner:'Unconfirmed name';
  return evidence(n).state
 }
 const areaFill=n=>{const k=ownerNation(n);return k?parts[keys[k]].fill:areas[n].fill};
@@ -144,22 +146,43 @@ function worldBase(){
   const o=areas[n];
   if(page==='whereabouts'&&lifePoints.some(p=>p.at===o.pin))continue;
   if(!card(n)?.name&&rawTexts(n).length!==1&&!ownerOf(n))continue;
-  // One label per owner-derived name: the largest piece carries it.
-  const derived=!card(n)?.name&&rawTexts(n).length!==1;
-  if(derived&&named.has(areaName(n)))continue;
+  // One title per name: the largest piece carries it, as on the regional map.
+  if(named.has(areaName(n)))continue;
   const [a,b]=screen(o.pin);if(a<0||a>W||b<0||b>H)continue;
-  const size=lim(Math.sqrt(z*o.radius)*2.15,11,25);
+  const size=lim(Math.sqrt(z*o.radius)*2.4,12,30);
   if(size*1.26>o.radius*z)continue;
-  base.font='600 '+size+'px Georgia,serif';
+  base.font=size+'px Aladin,Georgia,serif';
   const label=areaName(n).toLocaleUpperCase(),length=base.measureText(label).width;
   if(length>Math.max(60,2.65*o.radius*z)||length>W*.65||used.some(([l,t,r,d])=>l<a+length/2&&r>a-length/2&&t<b+size&&d>b-size))continue;
   used.push([a-length/2-9,b-size*.63,a+length/2+9,b+size*.63]);
   named.add(areaName(n));
-  base.lineWidth=2.8;base.strokeStyle='#f2e7b695';base.strokeText(label,a,b);
-  base.fillStyle='#25221d';base.fillText(label,a,b)
+  titleText(base,label,a,b,size)
  }
  base.restore()
 }
+// Titles follow the Central Erisdar lettering: Aladin, black ink, letterspaced.
+function titleText(ctx,label,a,b,size){
+ ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
+ if('letterSpacing' in ctx)ctx.letterSpacing=(size*.08).toFixed(1)+'px';
+ const lines=label.split('\n'),step=size*1.02,top=b-(lines.length-1)*step/2;
+ ctx.lineJoin='round';ctx.lineWidth=Math.max(1.5,size*.11);ctx.strokeStyle='rgba(244,234,204,.32)';
+ lines.forEach((t,i)=>ctx.strokeText(t,a,top+i*step));
+ ctx.fillStyle='#14110d';lines.forEach((t,i)=>ctx.fillText(t,a,top+i*step));
+ ctx.restore()
+}
+// Regional titles moved off the edge of provisional extensions (src/relabel.py).
+function drawRelabels(X,Y,A,B,alpha){
+ const list=atlas.relabels||[];if(!list.length||alpha<=0)return;
+ base.save();base.globalAlpha=alpha;
+ for(const r of list){
+  const size=r.size*A;if(size<4)continue;
+  const a=X+(r.x+.5)*A,b=Y+(r.y+.5)*B;
+  if(a<-size*8||a>W+size*8||b<-size*3||b>H+size*3)continue;
+  base.font=size+'px Aladin,Georgia,serif';titleText(base,r.text.toLocaleUpperCase(),a,b,size)
+ }
+ base.restore()
+}
+if(document.fonts)document.fonts.load('40px Aladin').then(()=>{dirty=true;requestPaint()}).catch(()=>{});
 function worldOutline(n,hot,boost,family=true,only=null){
  if(!n||!eligibleWorld())return;
  // A colony lights up with every piece of its owner, the homeland included.

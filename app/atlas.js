@@ -280,6 +280,7 @@ function terrain(left,X,Y,A,B){
   if(art&&shade<1){
    plot(imgs.atlas,X,Y,A*earth.w,B*earth.h,detail);
    if(z>2.45)tiles(X,Y,A,B);
+   drawRelabels(X,Y,A,B,detail*(1-shade));
    if(shade)plot(imgs.political,X,Y,A*earth.w,B*earth.h,shade)
   }
  }

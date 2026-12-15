@@ -129,3 +129,7 @@ npm test reached tests/render.cjs and stopped because @napi-rs/canvas was unavai
 World-owner fix
 src/world_owners.py: 262 areas assigned (241 by verified colour group, 21 unconfirmed lettering names), 6 unnamed. npm test passed in full.
 Offline Chromium (system chromium, playwright-core) passed tests/owners.cjs: WD-169, WD-012, WD-085, WD-086 and WD-104 tooltips, 22-piece Venner family, homeland fill, article links, Venner overseas holdings list and owner search.
+
+Titles fix
+src/world_owners.py: 272 of 272 non-empty areas named (250 colour, 6 ruling, 16 printed). src/relabel.py moved 12 titles; erased regions inspected at 1:1 for ghosts.
+Offline Chromium passed tests/owners.cjs: rulings, multi-label names, no 'Area WD' names, Aladin loaded, 12 moved titles, screenshots of the north, Mercur and Meble.

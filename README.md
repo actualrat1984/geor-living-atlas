@@ -6,7 +6,7 @@ Open **Geor-Atlas-9.0.html** in a desktop browser with JavaScript enabled. The d
 
 ## World-map owners
 
-Colonies and outlying islands on the world map now carry their owner. Hover a Vennerian colony and every Venner piece lights up, homeland included. Open a nation's record to see its **Overseas holdings**. A name marked *unconfirmed* comes only from nearby lettering; check it before relying on it. Run `python3 src/world_owners.py` after changing the world register or the book, then repack. `node tests/owners.cjs` checks the behaviour in Chromium (set `ATLAS_BROWSER`).
+Colonies and outlying islands on the world map now carry their owner. Hover a Vennerian colony and every Venner piece lights up, homeland included. Open a nation's record to see its **Overseas holdings**. A name marked *unconfirmed* comes only from nearby lettering; check it before relying on it. Titles across the atlas use Aladin, the lettering of the Central Erisdar map. Run `python3 src/world_owners.py` after changing the world register or the book, then repack. `node tests/owners.cjs` checks the behaviour in Chromium (set `ATLAS_BROWSER`).
 
 ## Globe view
 

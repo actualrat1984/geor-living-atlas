@@ -1,4 +1,11 @@
 {
+ "wd-000": {
+  "name": "Northaxeland",
+  "basis": "printed",
+  "note": "Nation title printed inside this area on the world map",
+  "owner": "Northaxeland",
+  "article": "World/Nations/North Erisdar/Northaxeland.md"
+ },
  "wd-012": {
   "owner": "Anos Plutocracy",
   "article": "World/Nations/South Erisdar/Anos Plutocracy.md",
@@ -66,6 +73,13 @@
   "nation": "vennerian-trade-republic",
   "name": "Johannstadt"
  },
+ "wd-025": {
+  "name": "Sus Principality",
+  "basis": "printed",
+  "note": "Nation title printed inside this area on the world map",
+  "owner": "Sus Principality",
+  "article": "World/Nations/Meble/Sus Principality.md"
+ },
  "wd-026": {
   "owner": "Away",
   "article": "World/Nations/East Erisdar/Away.md",
@@ -94,6 +108,13 @@
   "note": "Same world-map colour as Spasian Teocracy",
   "name": "Spasian theocracy"
  },
+ "wd-036": {
+  "name": "Mann Order",
+  "basis": "printed",
+  "note": "Nation title printed inside this area on the world map",
+  "owner": "Mann Order",
+  "article": "World/Nations/North Erisdar/Mann Order.md"
+ },
  "wd-042": {
   "owner": "Dwarvengor",
   "article": "World/Nations/East Erisdar/Dwarvengor.md",
@@ -110,17 +131,41 @@
   "name": "Neopao",
   "holding": "World/Nations/Luminous Sea Islands/Neopao.md"
  },
+ "wd-044": {
+  "name": "Matterbleak",
+  "basis": "colour",
+  "note": "Islets off Korin and Merito in Matterbleak’s colour",
+  "owner": "Matterbleak",
+  "article": "World/Nations/West Erisdar/Matterbleak.md",
+  "nation": "matterbleak"
+ },
+ "wd-045": {
+  "name": "Matterbleak",
+  "basis": "colour",
+  "note": "Islets off Korin and Merito in Matterbleak’s colour",
+  "owner": "Matterbleak",
+  "article": "World/Nations/West Erisdar/Matterbleak.md",
+  "nation": "matterbleak"
+ },
+ "wd-046": {
+  "name": "Matterbleak",
+  "basis": "colour",
+  "note": "Islets off Korin and Merito in Matterbleak’s colour",
+  "owner": "Matterbleak",
+  "article": "World/Nations/West Erisdar/Matterbleak.md",
+  "nation": "matterbleak"
+ },
  "wd-047": {
   "name": "Silver Republic",
   "proposal": "World/Nations/East Erisdar/Silver Republic.md",
-  "basis": "lettering",
-  "note": "Nearest printed nation lettering · unconfirmed"
+  "basis": "printed",
+  "note": "Name printed beside this area on the world map"
  },
  "wd-048": {
   "name": "Silver Republic",
   "proposal": "World/Nations/East Erisdar/Silver Republic.md",
-  "basis": "lettering",
-  "note": "Nearest printed nation lettering · unconfirmed"
+  "basis": "printed",
+  "note": "Name printed beside this area on the world map"
  },
  "wd-049": {
   "owner": "Tetras",
@@ -165,10 +210,10 @@
   "name": "Fendigar Dictatorship"
  },
  "wd-056": {
-  "name": "Fractured State of Erislod",
-  "proposal": "World/Nations/East Erisdar/Fractured State of Erislod.md",
-  "basis": "lettering",
-  "note": "Nearest printed nation lettering · unconfirmed"
+  "name": "Harpies",
+  "basis": "ruling",
+  "note": "Harpies area (owner ruling)",
+  "holding": "World/Species/Harpies/Harpies.md"
  },
  "wd-058": {
   "owner": "Vennerian Trade Republic",
@@ -187,15 +232,19 @@
  },
  "wd-066": {
   "name": "Tessalian Tibia",
-  "proposal": "World/Nations/Dissenbarg/Tessalian Tibia.md",
-  "basis": "lettering",
-  "note": "Nearest printed nation lettering · unconfirmed"
+  "basis": "colour",
+  "note": "Tibia is printed here; the Corinite League article says Tessa holds Tibia",
+  "holding": "World/Nations/Dissenbarg/Tessalian Tibia.md",
+  "owner": "Tessa",
+  "article": "World/Nations/Dissenbarg/Tessa.md"
  },
  "wd-067": {
   "name": "Tessalian Tibia",
-  "proposal": "World/Nations/Dissenbarg/Tessalian Tibia.md",
-  "basis": "lettering",
-  "note": "Nearest printed nation lettering · unconfirmed"
+  "basis": "colour",
+  "note": "Tibia is printed here; the Corinite League article says Tessa holds Tibia",
+  "holding": "World/Nations/Dissenbarg/Tessalian Tibia.md",
+  "owner": "Tessa",
+  "article": "World/Nations/Dissenbarg/Tessa.md"
  },
  "wd-068": {
   "owner": "Cletas Democracy",
@@ -426,24 +475,36 @@
   "name": "Gildenrise"
  },
  "wd-102": {
-  "name": "Erima Archipelago",
-  "basis": "lettering",
-  "note": "ERIMA is printed here · owner unconfirmed"
+  "name": "Erima",
+  "basis": "ruling",
+  "note": "Erima island belongs to the Aenid Kingdom (owner ruling)",
+  "holding": "World/Nations/Luminous Sea Islands/Erima.md",
+  "owner": "Aenid Kingdom",
+  "article": "World/Nations/West Erisdar/Aenid Kingdom.md"
  },
  "wd-103": {
-  "name": "Erima Archipelago",
-  "basis": "lettering",
-  "note": "ERIMA is printed here · owner unconfirmed"
+  "name": "Erima",
+  "basis": "ruling",
+  "note": "Erima island belongs to the Aenid Kingdom (owner ruling)",
+  "holding": "World/Nations/Luminous Sea Islands/Erima.md",
+  "owner": "Aenid Kingdom",
+  "article": "World/Nations/West Erisdar/Aenid Kingdom.md"
  },
  "wd-104": {
-  "name": "Erima Archipelago",
-  "basis": "lettering",
-  "note": "ERIMA is printed here · owner unconfirmed"
+  "name": "Erima",
+  "basis": "ruling",
+  "note": "Erima island belongs to the Aenid Kingdom (owner ruling)",
+  "holding": "World/Nations/Luminous Sea Islands/Erima.md",
+  "owner": "Aenid Kingdom",
+  "article": "World/Nations/West Erisdar/Aenid Kingdom.md"
  },
  "wd-105": {
-  "name": "Erima Archipelago",
-  "basis": "lettering",
-  "note": "ERIMA is printed here · owner unconfirmed"
+  "name": "Erima",
+  "basis": "ruling",
+  "note": "Erima island belongs to the Aenid Kingdom (owner ruling)",
+  "holding": "World/Nations/Luminous Sea Islands/Erima.md",
+  "owner": "Aenid Kingdom",
+  "article": "World/Nations/West Erisdar/Aenid Kingdom.md"
  },
  "wd-106": {
   "owner": "Augagarten",
@@ -483,8 +544,8 @@
  "wd-111": {
   "name": "Prosperity Port",
   "proposal": "World/Nations/West Erisdar/Prosperity Port.md",
-  "basis": "lettering",
-  "note": "Nearest printed nation lettering · unconfirmed"
+  "basis": "printed",
+  "note": "Name printed beside this area on the world map"
  },
  "wd-112": {
   "owner": "Suebo",
@@ -506,6 +567,14 @@
   "basis": "colour",
   "note": "Same world-map colour as Zane",
   "name": "Zane"
+ },
+ "wd-115": {
+  "name": "Knight's Thorn",
+  "basis": "ruling",
+  "note": "ASATRU and Knight’s thorn are printed here; same colour as the Asatru Empire",
+  "holding": "World/Locations/Knight's Thorn.md",
+  "owner": "Asatru Empire",
+  "article": "World/Nations/Demon Continent/Asatru Empire.md"
  },
  "wd-116": {
   "owner": "Asatru Empire",
@@ -637,8 +706,8 @@
  "wd-132": {
   "name": "Mukini Tribe",
   "proposal": "World/Nations/Mia/Mukini Tribe.md",
-  "basis": "lettering",
-  "note": "Nearest printed nation lettering · unconfirmed"
+  "basis": "printed",
+  "note": "Name printed beside this area on the world map"
  },
  "wd-133": {
   "owner": "Orgor Kingdom",
@@ -650,8 +719,8 @@
  "wd-134": {
   "name": "Xi'xia Tribe",
   "proposal": "World/Nations/Mia/Xi'xia Tribe.md",
-  "basis": "lettering",
-  "note": "Nearest printed nation lettering · unconfirmed"
+  "basis": "printed",
+  "note": "Name printed beside this area on the world map"
  },
  "wd-135": {
   "owner": "Aocubri",
@@ -817,8 +886,8 @@
  "wd-160": {
   "name": "Tita Tribe",
   "proposal": "World/Nations/Demon Continent/Tita Tribe.md",
-  "basis": "lettering",
-  "note": "Nearest printed nation lettering · unconfirmed"
+  "basis": "printed",
+  "note": "Name printed beside this area on the world map"
  },
  "wd-161": {
   "owner": "Gigas Tribe",
@@ -1004,8 +1073,8 @@
  "wd-188": {
   "name": "Blackfang",
   "proposal": "World/Nations/Xeti/Kumir/Blackfang.md",
-  "basis": "lettering",
-  "note": "Nearest printed nation lettering · unconfirmed"
+  "basis": "printed",
+  "note": "Name printed beside this area on the world map"
  },
  "wd-189": {
   "owner": "Homunculi Kingdom",
@@ -1024,20 +1093,36 @@
  "wd-191": {
   "name": "Yaoma Tribe",
   "proposal": "World/Nations/Demon Continent/Yaoma Tribe.md",
-  "basis": "lettering",
-  "note": "Nearest printed nation lettering · unconfirmed"
+  "basis": "printed",
+  "note": "Name printed beside this area on the world map"
  },
  "wd-192": {
   "name": "Yaoma Tribe",
   "proposal": "World/Nations/Demon Continent/Yaoma Tribe.md",
-  "basis": "lettering",
-  "note": "Nearest printed nation lettering · unconfirmed"
+  "basis": "printed",
+  "note": "Name printed beside this area on the world map"
  },
  "wd-193": {
   "name": "Tessalian Tibia",
-  "proposal": "World/Nations/Dissenbarg/Tessalian Tibia.md",
-  "basis": "lettering",
-  "note": "Nearest printed nation lettering · unconfirmed"
+  "basis": "colour",
+  "note": "Tibia is printed here; the Corinite League article says Tessa holds Tibia",
+  "holding": "World/Nations/Dissenbarg/Tessalian Tibia.md",
+  "owner": "Tessa",
+  "article": "World/Nations/Dissenbarg/Tessa.md"
+ },
+ "wd-194": {
+  "name": "Corinite League",
+  "basis": "colour",
+  "note": "Unlettered islands in the Corinite League colour",
+  "owner": "Corinite League",
+  "article": "World/Organizations/Corinite League/Corinite League.md"
+ },
+ "wd-195": {
+  "name": "Corinite League",
+  "basis": "colour",
+  "note": "Unlettered islands in the Corinite League colour",
+  "owner": "Corinite League",
+  "article": "World/Organizations/Corinite League/Corinite League.md"
  },
  "wd-196": {
   "owner": "Coalsteel Kingdom",
@@ -1546,26 +1631,26 @@
  "wd-268": {
   "name": "Yaoma Tribe",
   "proposal": "World/Nations/Demon Continent/Yaoma Tribe.md",
-  "basis": "lettering",
-  "note": "Nearest printed nation lettering · unconfirmed"
+  "basis": "printed",
+  "note": "Name printed beside this area on the world map"
  },
  "wd-269": {
   "name": "Glub Kingdom",
   "proposal": "World/Nations/Demon Continent/Yak Island/Glub Kingdom.md",
-  "basis": "lettering",
-  "note": "Nearest printed nation lettering · unconfirmed"
+  "basis": "printed",
+  "note": "Name printed beside this area on the world map"
  },
  "wd-270": {
   "name": "Glub Kingdom",
   "proposal": "World/Nations/Demon Continent/Yak Island/Glub Kingdom.md",
-  "basis": "lettering",
-  "note": "Nearest printed nation lettering · unconfirmed"
+  "basis": "printed",
+  "note": "Name printed beside this area on the world map"
  },
  "wd-271": {
   "name": "Glub Kingdom",
   "proposal": "World/Nations/Demon Continent/Yak Island/Glub Kingdom.md",
-  "basis": "lettering",
-  "note": "Nearest printed nation lettering · unconfirmed"
+  "basis": "printed",
+  "note": "Name printed beside this area on the world map"
  },
  "wd-272": {
   "owner": "Yakut",
@@ -1636,6 +1721,12 @@
   "basis": "colour",
   "note": "Same world-map colour as Mamanolo Tribe",
   "name": "Mamanolo tribe"
+ },
+ "wd-283": {
+  "name": "Harpies",
+  "basis": "colour",
+  "note": "Same colour as the Harpies areas of Tuba and Dissenbarg",
+  "holding": "World/Species/Harpies/Harpies.md"
  },
  "wd-285": {
   "owner": "Vennerian Trade Republic",

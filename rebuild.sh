@@ -22,6 +22,8 @@ python3 src/joined.py
 g++ -std=c++17 -O3 -fopenmp src/paint.cpp -o build/paint
 OMP_NUM_THREADS="${OMP_NUM_THREADS:-6}" build/paint
 node src/publish.cjs
+python3 src/wd_labels.py "$MAPS/Central erisdar map/Beta 4.wonderdraft_map" app/data/central-labels.json
+python3 src/relabel.py
 python3 tests/topology.py
 python3 tests/geometry.py
 python3 src/world_labels.py
