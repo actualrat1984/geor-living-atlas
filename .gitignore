@@ -1,0 +1,16 @@
+# Built single-file releases (published as GitHub release assets instead)
+Geor-Atlas-*.html
+*.zip
+
+# Compiled native helpers (rebuilt by rebuild.sh)
+*.so
+build/relax
+build/paint
+
+# Python / Node caches
+__pycache__/
+*.pyc
+*.pkl
+*.npy
+*.bin
+node_modules/

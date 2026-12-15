@@ -1,0 +1,18 @@
+from pathlib import Path
+import base64,json,sys
+here=Path(__file__).resolve().parent
+def read(name):return (here/name).read_text(encoding='utf-8')
+data={k:json.loads(read('compiled/'+v+'.json')) for k,v in [('parts','places'),('earth','earth')]}
+data['book']=json.loads(read('compiled/book.json'))
+data['world']=json.loads(read('compiled/world.json'))
+images={}
+root=here/'compiled'
+for p in [root/'planet.webp',root/'atlas.webp',root/'political.webp',*sorted((root/'tiles').glob('*.webp'))]:
+ images[p.stem]='data:image/webp;base64,'+base64.b64encode(p.read_bytes()).decode('ascii')
+assert len(images)==83
+def js(obj):return json.dumps(obj,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
+html=read('index.template.html').replace('/*STYLE*/',read('atlas.css')+read('desk.css')).replace('/*CODE*/',read('atlas.js')+'\n'+''.join(read(n+'.js')+'\n' for n in ['desk','world','backup','reader','editor','survey','network','journeys','routes','chronicle','people','shelf','council','revise','checks','settlements','properties','promenade','exchange','eras','pastmap','historydesk','cosmos','sky'])+'boot();').replace('/*DATA*/null',js(data)).replace('/*PLATES*/null',js(images))
+html=html.replace('Review 16 places', 'Review '+str(sum(bool(p and (p.get('review') or not p.get('vault'))) for p in data['parts']))+' places')
+target=Path(sys.argv[1]) if len(sys.argv)>1 else here.parent/'Geor-Atlas-9.0.html'
+target.write_text(html,encoding='utf-8')
+print(target, target.stat().st_size)

@@ -1,0 +1,9577 @@
+[
+  null,
+  {
+    "name": "Limese League",
+    "id": "limese-league",
+    "nation": "limese-league",
+    "vault": "World/Nations/South Erisdar/Limese League.md",
+    "source": {
+      "c": [
+        {
+          "i": 4,
+          "label": "LIMESE\nLEAGUE",
+          "xy": [
+            6687,
+            3356
+          ]
+        }
+      ],
+      "g": [
+        {
+          "i": 5,
+          "label": "LIMESE LEAGUE",
+          "xy": [
+            2612,
+            1178
+          ]
+        },
+        {
+          "i": 6,
+          "label": "LIMESE \nLEAGUE",
+          "xy": [
+            2413,
+            2385
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        0
+      ],
+      "g": [
+        8,
+        9
+      ]
+    },
+    "colors": {
+      "c": "#ffaf17",
+      "g": "#ffaf17"
+    },
+    "home": "g",
+    "color": "#ffaf17",
+    "maps": [
+      "c",
+      "g"
+    ],
+    "fill": "#c1a53f"
+  },
+  {
+    "name": "Rudialand",
+    "id": "rudialand",
+    "nation": "rudialand",
+    "vault": "World/Nations/South Erisdar/Rudialand.md",
+    "source": {
+      "c": [
+        {
+          "i": 10,
+          "label": "RUDIALAND",
+          "xy": [
+            6388,
+            3758
+          ]
+        }
+      ],
+      "g": [
+        {
+          "i": 12,
+          "label": "RUDIALAND",
+          "xy": [
+            2294,
+            1493
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        1
+      ],
+      "g": [
+        24
+      ]
+    },
+    "colors": {
+      "c": "#9ee6ff",
+      "g": "#9ee6ff"
+    },
+    "home": "g",
+    "color": "#9ee6ff",
+    "maps": [
+      "c",
+      "g"
+    ],
+    "fill": "#90c19b"
+  },
+  {
+    "name": "Manoco",
+    "id": "manoco",
+    "nation": "manoco",
+    "vault": "World/Nations/South Erisdar/Manoco.md",
+    "source": {
+      "c": [
+        {
+          "i": 11,
+          "label": "MANOCO",
+          "xy": [
+            6288,
+            3956
+          ]
+        }
+      ],
+      "g": [
+        {
+          "i": 13,
+          "label": "MANOCO",
+          "xy": [
+            2286,
+            1725
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        2
+      ],
+      "g": [
+        23
+      ]
+    },
+    "colors": {
+      "c": "#ff9ee6",
+      "g": "#ff9ee7"
+    },
+    "home": "g",
+    "color": "#ff9ee6",
+    "maps": [
+      "c",
+      "g"
+    ],
+    "fill": "#b5a089"
+  },
+  {
+    "name": "Duchy of Meadle",
+    "id": "duchy-of-meadle",
+    "nation": "duchy-of-meadle",
+    "vault": "World/Nations/South Erisdar/Duchy of Meadle.md",
+    "source": {
+      "c": [
+        {
+          "i": 5,
+          "label": "DUCHY OF\nMEADLE",
+          "xy": [
+            6096,
+            3797
+          ]
+        }
+      ],
+      "g": [
+        {
+          "i": 11,
+          "label": "DUCHY OF \nMEADLE",
+          "xy": [
+            2063,
+            1503
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        3
+      ],
+      "g": [
+        22
+      ]
+    },
+    "colors": {
+      "c": "#469523",
+      "g": "#479523"
+    },
+    "home": "g",
+    "color": "#469523",
+    "maps": [
+      "c",
+      "g"
+    ],
+    "fill": "#669d36"
+  },
+  {
+    "name": "Wrothri",
+    "id": "wrothri",
+    "nation": "wrothri",
+    "vault": "World/Nations/South Erisdar/Wrothri.md",
+    "source": {
+      "c": [
+        {
+          "i": 6,
+          "label": "WROTHRI",
+          "xy": [
+            6200,
+            3475
+          ]
+        }
+      ],
+      "g": [
+        {
+          "i": 9,
+          "label": "WROTHRI",
+          "xy": [
+            2106,
+            1220
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        4
+      ],
+      "g": [
+        25
+      ]
+    },
+    "colors": {
+      "c": "#e4ff9b",
+      "g": "#e5ff9b"
+    },
+    "home": "g",
+    "color": "#e4ff9b",
+    "maps": [
+      "c",
+      "g"
+    ],
+    "fill": "#aec86e"
+  },
+  {
+    "name": "Alexa Church State",
+    "id": "alexa-church-state",
+    "nation": "alexa-church-state",
+    "vault": "World/Nations/South Erisdar/Alexa Church State.md",
+    "source": {
+      "c": [
+        {
+          "i": 7,
+          "label": "ALEXA\nCHURCH STATE",
+          "xy": [
+            5887,
+            3406
+          ]
+        }
+      ],
+      "g": [
+        {
+          "i": 10,
+          "label": "Alexa\nChurch State",
+          "xy": [
+            1786,
+            1102
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        5
+      ],
+      "g": [
+        26
+      ]
+    },
+    "colors": {
+      "c": "#9bffee",
+      "g": "#9bffef"
+    },
+    "home": "g",
+    "color": "#9bffee",
+    "maps": [
+      "c",
+      "g"
+    ],
+    "fill": "#95c89b"
+  },
+  {
+    "name": "Grimmel Republic",
+    "id": "grimmel-republic",
+    "nation": "grimmel-republic",
+    "vault": "World/Nations/South Erisdar/Grimmel Republic.md",
+    "capital": "Grimmel",
+    "government": "Republic",
+    "source": {
+      "c": [
+        {
+          "i": 3,
+          "label": "GRIMMEL",
+          "xy": [
+            5708,
+            3803
+          ]
+        }
+      ],
+      "g": [
+        {
+          "i": 2,
+          "label": "GRIMMEL\nREP.",
+          "xy": [
+            1829,
+            1761
+          ]
+        },
+        {
+          "i": 22,
+          "label": "GRIMMEL\nREP.",
+          "xy": [
+            1820,
+            3176
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        6
+      ],
+      "g": [
+        0,
+        40
+      ]
+    },
+    "colors": {
+      "c": "#9dff00",
+      "g": "#9dff00"
+    },
+    "home": "g",
+    "color": "#9dff00",
+    "maps": [
+      "c",
+      "g"
+    ],
+    "fill": "#92d02e"
+  },
+  {
+    "name": "Ceruleagl",
+    "id": "ceruleagl",
+    "nation": "ceruleagl",
+    "vault": "World/Nations/Central Erisdar/Ceruleagl.md",
+    "source": {
+      "c": [
+        {
+          "i": 9,
+          "label": "CERULEAGL",
+          "xy": [
+            5301,
+            3477
+          ]
+        }
+      ],
+      "g": [
+        {
+          "i": 8,
+          "label": "CERULEAGL",
+          "xy": [
+            1190,
+            1232
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        7
+      ],
+      "g": [
+        27
+      ]
+    },
+    "colors": {
+      "c": "#ffde47",
+      "g": "#ffde48"
+    },
+    "home": "g",
+    "color": "#ffde47",
+    "maps": [
+      "c",
+      "g"
+    ],
+    "fill": "#c7ba59"
+  },
+  {
+    "name": "Aelefer (Venner)",
+    "id": "aelefer-venner",
+    "nation": "vennerian-trade-republic",
+    "vault": "World/Nations/South Erisdar/Aelefer.md",
+    "source": {
+      "c": [
+        {
+          "i": 1,
+          "label": "Aelefer\n(venner)",
+          "xy": [
+            5224,
+            3716
+          ]
+        }
+      ],
+      "g": [
+        {
+          "i": 16,
+          "label": "AELEFER\n(VENNER)",
+          "xy": [
+            1185,
+            1484
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        8
+      ],
+      "g": [
+        1
+      ]
+    },
+    "colors": {
+      "c": "#5eebef",
+      "g": "#5eebef"
+    },
+    "home": "g",
+    "color": "#5eebef",
+    "maps": [
+      "c",
+      "g"
+    ],
+    "kind": "Holding",
+    "parent": "Vennerian Trade Republic",
+    "fill": "#7fbda0"
+  },
+  {
+    "name": "Obsidian Dwarnov",
+    "id": "obsidian-dwarnov",
+    "nation": "obsidian-dwarnov",
+    "vault": "World/Nations/South Erisdar/Obsidian Dwarnov.md",
+    "source": {
+      "c": [
+        {
+          "i": 8,
+          "label": "OBSIDIAN\nDWARNOV",
+          "xy": [
+            5416,
+            3933
+          ]
+        }
+      ],
+      "g": [
+        {
+          "i": 20,
+          "label": "OBSIDIAN\nDWARNOV",
+          "xy": [
+            1278,
+            1826
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        9
+      ],
+      "g": [
+        29
+      ]
+    },
+    "colors": {
+      "c": "#ff8c47",
+      "g": "#ff8c48"
+    },
+    "home": "g",
+    "color": "#ff8c47",
+    "maps": [
+      "c",
+      "g"
+    ],
+    "fill": "#bf9752"
+  },
+  {
+    "name": "Ad Dwarnov",
+    "id": "ad-dwarnov",
+    "nation": "ad-dwarnov",
+    "vault": "World/Nations/Central Erisdar/Ad Dwarnov.md",
+    "source": {
+      "c": [
+        {
+          "i": 13,
+          "label": "AD DWARNOV",
+          "xy": [
+            3236,
+            3395
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        10
+      ]
+    },
+    "colors": {
+      "c": "#45a5a7"
+    },
+    "home": "c",
+    "color": "#45a5a7",
+    "maps": [
+      "c"
+    ],
+    "fill": "#70ab7c"
+  },
+  {
+    "name": "Ximpa",
+    "id": "ximpa",
+    "nation": "ximpa",
+    "vault": "World/Nations/Central Erisdar/Ximpa.md",
+    "source": {
+      "c": [
+        {
+          "i": 12,
+          "label": "XIMPA",
+          "xy": [
+            3846,
+            3651
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        11
+      ]
+    },
+    "colors": {
+      "c": "#cb51e0"
+    },
+    "home": "c",
+    "color": "#cb51e0",
+    "maps": [
+      "c"
+    ],
+    "fill": "#a18ba2"
+  },
+  {
+    "name": "Marisco Church State",
+    "id": "marisco-church-state",
+    "nation": "marisco-church-state",
+    "vault": "World/Nations/Central Erisdar/Marisco Church State.md",
+    "source": {
+      "c": [
+        {
+          "i": 14,
+          "label": "Marisco\nchurch\nstate",
+          "xy": [
+            2585,
+            3841
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        12
+      ]
+    },
+    "colors": {
+      "c": "#e0d751"
+    },
+    "home": "c",
+    "color": "#e0d751",
+    "maps": [
+      "c"
+    ],
+    "fill": "#adb04a"
+  },
+  {
+    "name": "Vennerian Trade Republic",
+    "id": "vennerian-trade-republic",
+    "nation": "vennerian-trade-republic",
+    "vault": "World/Nations/South Erisdar/Vennerian Trade Republic.md",
+    "source": {
+      "c": [
+        {
+          "i": 0,
+          "label": "VENNER",
+          "xy": [
+            3206,
+            3782
+          ]
+        }
+      ],
+      "g": [
+        {
+          "i": 17,
+          "label": "VENNER",
+          "xy": [
+            797,
+            2507
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "g": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        33
+      ]
+    },
+    "colors": {
+      "c": "#5eebef",
+      "g": "#5eebef"
+    },
+    "home": "c",
+    "color": "#5eebef",
+    "maps": [
+      "c",
+      "g"
+    ],
+    "info": "The three Venner Sea islands, the western shore and the southern island holdings share Venner’s record.",
+    "fill": "#79c491"
+  },
+  {
+    "name": "Cherryglade",
+    "id": "cherryglade",
+    "nation": "cherryglade",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Free Cities/Cherryglade.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 15,
+          "label": "CHERRYGLADE",
+          "xy": [
+            7028,
+            2649
+          ]
+        }
+      ],
+      "g": [
+        {
+          "i": 42,
+          "label": "CHERRYGLADE",
+          "xy": [
+            3008,
+            284
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        17,
+        18
+      ]
+    },
+    "colors": {
+      "c": "#5ebcef"
+    },
+    "home": "c",
+    "color": "#5ebcef",
+    "maps": [
+      "c",
+      "g"
+    ],
+    "review": "The offshore island follows the colour in Central Erisdar.",
+    "fill": "#71a98d"
+  },
+  {
+    "name": "Roffran Church",
+    "id": "roffran-church",
+    "nation": "roffran-church",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Church States/Roffran Church.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 44,
+          "label": "ROFFRAN\nCHURCH",
+          "xy": [
+            7712,
+            2194
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        19
+      ]
+    },
+    "colors": {
+      "c": "#c25eef"
+    },
+    "home": "c",
+    "color": "#c25eef",
+    "maps": [
+      "c"
+    ],
+    "fill": "#947982"
+  },
+  {
+    "name": "Pinnaport",
+    "id": "pinnaport",
+    "nation": "pinnaport",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Pinnaport.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 43,
+          "label": "PINNAPORT",
+          "xy": [
+            7480,
+            2375
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        20
+      ]
+    },
+    "colors": {
+      "c": "#fc873a"
+    },
+    "home": "c",
+    "color": "#fc873a",
+    "maps": [
+      "c"
+    ],
+    "fill": "#b28e38"
+  },
+  {
+    "name": "Auvbach",
+    "id": "auvbach",
+    "nation": "auvbach",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Auvbach.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 16,
+          "label": "AUVBACH",
+          "xy": [
+            6590,
+            2971
+          ]
+        }
+      ],
+      "g": [
+        {
+          "i": 53,
+          "label": "AUVBACH",
+          "xy": [
+            2468,
+            685
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        21
+      ]
+    },
+    "colors": {
+      "c": "#d85600"
+    },
+    "home": "c",
+    "color": "#d85600",
+    "maps": [
+      "c",
+      "g"
+    ],
+    "review": "The west bank beneath the Auvbach lettering has been included in Auvbach.",
+    "fill": "#a37924"
+  },
+  {
+    "name": "Rustred",
+    "id": "rustred",
+    "nation": "rustred",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Rustred.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 19,
+          "label": "RUSTRED",
+          "xy": [
+            6234,
+            3049
+          ]
+        }
+      ],
+      "g": [
+        {
+          "i": 66,
+          "label": "RUSTRED",
+          "xy": [
+            2231,
+            834
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        22
+      ]
+    },
+    "colors": {
+      "c": "#66ef5e"
+    },
+    "home": "c",
+    "color": "#66ef5e",
+    "maps": [
+      "c",
+      "g"
+    ],
+    "fill": "#7eae54"
+  },
+  {
+    "name": "Aeger",
+    "id": "aeger",
+    "nation": "aeger",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Aeger.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 18,
+          "label": "AEGER",
+          "xy": [
+            5950,
+            3203
+          ]
+        }
+      ],
+      "g": [
+        {
+          "i": 52,
+          "label": "AEGER",
+          "xy": [
+            1920,
+            937
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        23
+      ]
+    },
+    "colors": {
+      "c": "#efb05e"
+    },
+    "home": "c",
+    "color": "#efb05e",
+    "maps": [
+      "c",
+      "g"
+    ],
+    "fill": "#b6a458"
+  },
+  {
+    "name": "Dryle",
+    "id": "dryle",
+    "nation": "dryle",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Dryle.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 21,
+          "label": "DRYLE",
+          "xy": [
+            5652,
+            3307
+          ]
+        }
+      ],
+      "g": [
+        {
+          "i": 69,
+          "label": "DRYLE",
+          "xy": [
+            1571,
+            1082
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        24
+      ]
+    },
+    "colors": {
+      "c": "#5ee8ef"
+    },
+    "home": "c",
+    "color": "#5ee8ef",
+    "maps": [
+      "c",
+      "g"
+    ],
+    "fill": "#79bd9e"
+  },
+  {
+    "name": "Alfrichstadt",
+    "id": "alfrichstadt",
+    "nation": "alfrichstadt",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Alfrichstadt.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 20,
+          "label": "ALFRICHSTADT",
+          "xy": [
+            5344,
+            3313
+          ]
+        }
+      ],
+      "g": [
+        {
+          "i": 51,
+          "label": "ALFRICHSTADT",
+          "xy": [
+            1200,
+            1053
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        25
+      ]
+    },
+    "colors": {
+      "c": "#efac5e"
+    },
+    "home": "c",
+    "color": "#efac5e",
+    "maps": [
+      "c",
+      "g"
+    ],
+    "fill": "#bda462"
+  },
+  {
+    "name": "Draco Order",
+    "id": "draco-order",
+    "nation": "draco-order",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Order States/Draco Order.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 22,
+          "label": "DRACO\nORDER",
+          "xy": [
+            5468,
+            3129
+          ]
+        }
+      ],
+      "g": [
+        {
+          "i": 68,
+          "label": "DRACO\nORDER",
+          "xy": [
+            1383,
+            958
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        26
+      ]
+    },
+    "colors": {
+      "c": "#ef5e5e"
+    },
+    "home": "c",
+    "color": "#ef5e5e",
+    "maps": [
+      "c",
+      "g"
+    ],
+    "fill": "#b78656"
+  },
+  {
+    "name": "Marshloi",
+    "id": "marshloi",
+    "nation": "marshloi",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Marshloi.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 23,
+          "label": "MARSHLOI",
+          "xy": [
+            5720,
+            3061
+          ]
+        }
+      ],
+      "g": [
+        {
+          "i": 65,
+          "label": "MARSHLOI",
+          "xy": [
+            1625,
+            858
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        27
+      ]
+    },
+    "colors": {
+      "c": "#5e86ef"
+    },
+    "home": "c",
+    "color": "#5e86ef",
+    "maps": [
+      "c",
+      "g"
+    ],
+    "fill": "#789a95"
+  },
+  {
+    "name": "Miwat",
+    "id": "miwat",
+    "nation": "miwat",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Miwat.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 42,
+          "label": "MIWAT",
+          "xy": [
+            6572,
+            2727
+          ]
+        }
+      ],
+      "g": [
+        {
+          "i": 63,
+          "label": "MIWAT",
+          "xy": [
+            2323,
+            448
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        28
+      ]
+    },
+    "colors": {
+      "c": "#d565fe"
+    },
+    "home": "c",
+    "color": "#d565fe",
+    "maps": [
+      "c",
+      "g"
+    ],
+    "review": "An unlettered pocket east of the river is assigned to Miwat from the Central sheet.",
+    "fill": "#a18291"
+  },
+  {
+    "name": "Duvlon",
+    "id": "duvlon",
+    "nation": "duvlon",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Duvlon.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 41,
+          "label": "DUVLON",
+          "xy": [
+            6598,
+            2475
+          ]
+        }
+      ],
+      "g": [
+        {
+          "i": 43,
+          "label": "DUVLON",
+          "xy": [
+            2542,
+            58
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        29
+      ]
+    },
+    "colors": {
+      "c": "#65fec8"
+    },
+    "home": "c",
+    "color": "#65fec8",
+    "maps": [
+      "c",
+      "g"
+    ],
+    "fill": "#70c57a"
+  },
+  {
+    "name": "Mane",
+    "id": "mane",
+    "nation": "mane",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Mane.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 24,
+          "label": "MANE",
+          "xy": [
+            6196,
+            2798
+          ]
+        }
+      ],
+      "g": [
+        {
+          "i": 54,
+          "label": "MANE",
+          "xy": [
+            2120,
+            581
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        30
+      ]
+    },
+    "colors": {
+      "c": "#ddfe65"
+    },
+    "home": "c",
+    "color": "#ddfe65",
+    "maps": [
+      "c",
+      "g"
+    ],
+    "fill": "#a9ca54"
+  },
+  {
+    "name": "Nortpos",
+    "id": "nortpos",
+    "nation": "nortpos",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Nortpos.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 17,
+          "label": "NORTPOS",
+          "xy": [
+            6040,
+            2599
+          ]
+        }
+      ],
+      "g": [
+        {
+          "i": 60,
+          "label": "NORTPOS",
+          "xy": [
+            1794,
+            475
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        31
+      ]
+    },
+    "colors": {
+      "c": "#13757a"
+    },
+    "home": "c",
+    "color": "#13757a",
+    "maps": [
+      "c",
+      "g"
+    ],
+    "fill": "#53905f"
+  },
+  {
+    "name": "Swineber",
+    "id": "swineber",
+    "nation": "swineber",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Swineber.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 25,
+          "label": "SWINEBER",
+          "xy": [
+            5912,
+            2856
+          ]
+        }
+      ],
+      "g": [
+        {
+          "i": 64,
+          "label": "SWINEBER",
+          "xy": [
+            1815,
+            682
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        32
+      ]
+    },
+    "colors": {
+      "c": "#000000"
+    },
+    "home": "c",
+    "color": "#000000",
+    "maps": [
+      "c",
+      "g"
+    ],
+    "fill": "#4a5c29"
+  },
+  {
+    "name": "Ever Order",
+    "id": "ever-order",
+    "nation": "ever-order",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Order States/Ever Order.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 26,
+          "label": "EVER\nORDER",
+          "xy": [
+            5639,
+            2849
+          ]
+        }
+      ],
+      "g": [
+        {
+          "i": 67,
+          "label": "EVER\nORDER",
+          "xy": [
+            1535,
+            636
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        33
+      ]
+    },
+    "colors": {
+      "c": "#dd9d69"
+    },
+    "home": "c",
+    "color": "#dd9d69",
+    "maps": [
+      "c",
+      "g"
+    ],
+    "fill": "#a99e56"
+  },
+  {
+    "name": "Opamer",
+    "id": "opamer",
+    "nation": "opamer",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Opamer.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 38,
+          "label": "OPAMER",
+          "xy": [
+            5603,
+            2637
+          ]
+        }
+      ],
+      "g": [
+        {
+          "i": 62,
+          "label": "OPAMER",
+          "xy": [
+            1466,
+            479
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        34
+      ]
+    },
+    "colors": {
+      "c": "#6b5bf7"
+    },
+    "home": "c",
+    "color": "#6b5bf7",
+    "maps": [
+      "c",
+      "g"
+    ],
+    "fill": "#788396"
+  },
+  {
+    "name": "Munchon",
+    "id": "munchon",
+    "nation": "munchon",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Munchon County.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 27,
+          "label": "MUNCHON",
+          "xy": [
+            5339,
+            2811
+          ]
+        }
+      ],
+      "g": [
+        {
+          "i": 55,
+          "label": "MUNCHON",
+          "xy": [
+            1234,
+            705
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        35
+      ]
+    },
+    "colors": {
+      "c": "#028896"
+    },
+    "home": "c",
+    "color": "#028896",
+    "maps": [
+      "c",
+      "g"
+    ],
+    "fill": "#4c996c"
+  },
+  {
+    "name": "Rivel",
+    "id": "rivel",
+    "nation": "rivel",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Rivel.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 28,
+          "label": "RIVEL",
+          "xy": [
+            5057,
+            2731
+          ]
+        }
+      ],
+      "g": [
+        {
+          "i": 56,
+          "label": "RIVEL",
+          "xy": [
+            942,
+            507
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        36
+      ]
+    },
+    "colors": {
+      "c": "#965502"
+    },
+    "home": "c",
+    "color": "#965502",
+    "maps": [
+      "c",
+      "g"
+    ],
+    "fill": "#938831"
+  },
+  {
+    "name": "Balern",
+    "id": "balern",
+    "nation": "balern",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Balern.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 29,
+          "label": "BALERN",
+          "xy": [
+            4745,
+            2657
+          ]
+        }
+      ],
+      "g": [
+        {
+          "i": 45,
+          "label": "BALERN",
+          "xy": [
+            591,
+            464
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        37
+      ]
+    },
+    "colors": {
+      "c": "#028896"
+    },
+    "home": "c",
+    "color": "#028896",
+    "maps": [
+      "c",
+      "g"
+    ],
+    "fill": "#539d72"
+  },
+  {
+    "name": "Pross",
+    "id": "pross",
+    "nation": "pross",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Pross.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 32,
+          "label": "PROSS",
+          "xy": [
+            4401,
+            3059
+          ]
+        }
+      ],
+      "g": [
+        {
+          "i": 47,
+          "label": "PROSS",
+          "xy": [
+            255,
+            783
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        38
+      ]
+    },
+    "colors": {
+      "c": "#fba57f"
+    },
+    "home": "c",
+    "color": "#fba57f",
+    "maps": [
+      "c",
+      "g"
+    ],
+    "fill": "#bea766"
+  },
+  {
+    "name": "Mulr",
+    "id": "mulr",
+    "nation": "mulr",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Mulr.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 34,
+          "label": "MULR",
+          "xy": [
+            4159,
+            3155
+          ]
+        }
+      ],
+      "g": [
+        {
+          "i": 50,
+          "label": "Mulr",
+          "xy": [
+            60,
+            827
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        39
+      ]
+    },
+    "colors": {
+      "c": "#7ffbb0"
+    },
+    "home": "c",
+    "color": "#7ffbb0",
+    "maps": [
+      "c",
+      "g"
+    ],
+    "fill": "#85cf7a"
+  },
+  {
+    "name": "Laber",
+    "id": "laber",
+    "nation": "laber",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Laber.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 31,
+          "label": "LABER",
+          "xy": [
+            4379,
+            2713
+          ]
+        }
+      ],
+      "g": [
+        {
+          "i": 46,
+          "label": "LABER",
+          "xy": [
+            196,
+            407
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        40
+      ]
+    },
+    "colors": {
+      "c": "#e6fb7f"
+    },
+    "home": "c",
+    "color": "#e6fb7f",
+    "maps": [
+      "c",
+      "g"
+    ],
+    "fill": "#b5d067"
+  },
+  {
+    "name": "Kimel",
+    "id": "kimel",
+    "nation": "kimel",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Kimel.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 33,
+          "label": "KIMEL",
+          "xy": [
+            4031,
+            2965
+          ]
+        }
+      ],
+      "g": [
+        {
+          "i": 48,
+          "label": "KIMEL",
+          "xy": [
+            34,
+            572
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        41
+      ]
+    },
+    "colors": {
+      "c": "#7fb6fb"
+    },
+    "home": "c",
+    "color": "#7fb6fb",
+    "maps": [
+      "c",
+      "g"
+    ],
+    "review": "The narrow strip west of Mulr is assigned to Kimel from the Central sheet.",
+    "fill": "#88b19d"
+  },
+  {
+    "name": "Suslan",
+    "id": "suslan",
+    "nation": "suslan",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Suslan.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 30,
+          "label": "SUSLAN",
+          "xy": [
+            4703,
+            2359
+          ]
+        }
+      ],
+      "g": [
+        {
+          "i": 44,
+          "label": "SUSLAN",
+          "xy": [
+            616,
+            71
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        42
+      ]
+    },
+    "colors": {
+      "c": "#c97ffb"
+    },
+    "home": "c",
+    "color": "#c97ffb",
+    "maps": [
+      "c",
+      "g"
+    ],
+    "fill": "#a49998"
+  },
+  {
+    "name": "Granssat",
+    "id": "granssat",
+    "nation": "granssat",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Granssat.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 37,
+          "label": "GRANSSAT",
+          "xy": [
+            5987,
+            2455
+          ]
+        }
+      ],
+      "g": [
+        {
+          "i": 61,
+          "label": "GRANSSAT",
+          "xy": [
+            1686,
+            261
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        43
+      ]
+    },
+    "colors": {
+      "c": "#260296"
+    },
+    "home": "c",
+    "color": "#260296",
+    "maps": [
+      "c",
+      "g"
+    ],
+    "fill": "#565968"
+  },
+  {
+    "name": "Matelofn",
+    "id": "matelofn",
+    "nation": "matelofn",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Matelofn.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 36,
+          "label": "MATELOFN",
+          "xy": [
+            5695,
+            2315
+          ]
+        }
+      ],
+      "g": [
+        {
+          "i": 57,
+          "label": "MATELOFN",
+          "xy": [
+            1522,
+            107
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        44
+      ]
+    },
+    "colors": {
+      "c": "#02960f"
+    },
+    "home": "c",
+    "color": "#02960f",
+    "maps": [
+      "c",
+      "g"
+    ],
+    "fill": "#469b2b"
+  },
+  {
+    "name": "Marshgress",
+    "id": "marshgress",
+    "nation": "marshgress",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Marshgress.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 35,
+          "label": "MARSHGRESS",
+          "xy": [
+            5273,
+            2355
+          ]
+        }
+      ],
+      "g": [
+        {
+          "i": 70,
+          "label": "MARSHGRESS",
+          "xy": [
+            1237,
+            156
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        45
+      ]
+    },
+    "colors": {
+      "c": "#025896"
+    },
+    "home": "c",
+    "color": "#025896",
+    "maps": [
+      "c",
+      "g"
+    ],
+    "fill": "#4c856c"
+  },
+  {
+    "name": "Aspenwat",
+    "id": "aspenwat",
+    "nation": "aspenwat",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Aspenwat.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 39,
+          "label": "ASPENWAT",
+          "xy": [
+            6285,
+            2299
+          ]
+        }
+      ],
+      "g": [
+        {
+          "i": 58,
+          "label": "ASPENWAT",
+          "xy": [
+            2008,
+            89
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        46
+      ]
+    },
+    "colors": {
+      "c": "#5e9602"
+    },
+    "home": "c",
+    "color": "#5e9602",
+    "maps": [
+      "c",
+      "g"
+    ],
+    "fill": "#6d9723"
+  },
+  {
+    "name": "Nitread",
+    "id": "nitread",
+    "nation": "nitread",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Nitread.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 40,
+          "label": "NITREAD",
+          "xy": [
+            6424,
+            2409
+          ]
+        }
+      ],
+      "g": [
+        {
+          "i": 59,
+          "label": "NITREAD",
+          "xy": [
+            2282,
+            189
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        47
+      ]
+    },
+    "colors": {
+      "c": "#8e0296"
+    },
+    "home": "c",
+    "color": "#8e0296",
+    "maps": [
+      "c",
+      "g"
+    ],
+    "fill": "#835866"
+  },
+  {
+    "name": "Lennistenberg",
+    "id": "lennistenberg",
+    "nation": "lennistenberg",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Lennistenberg.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 45,
+          "label": "LENNISTENBERG",
+          "xy": [
+            7107,
+            1635
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        48
+      ]
+    },
+    "colors": {
+      "c": "#8e0296"
+    },
+    "home": "c",
+    "color": "#8e0296",
+    "maps": [
+      "c"
+    ],
+    "fill": "#8c616c"
+  },
+  {
+    "name": "Kennberg",
+    "id": "kennberg",
+    "nation": "kennberg",
+    "vault": "World/Nations/Central Erisdar/Archduchy of the Kennberg.md",
+    "source": {
+      "c": [
+        {
+          "i": 47,
+          "label": "KENNBERG",
+          "xy": [
+            5879,
+            1575
+          ]
+        },
+        {
+          "i": 65,
+          "label": "KENNBERG",
+          "xy": [
+            6301,
+            724
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        49,
+        68
+      ]
+    },
+    "colors": {
+      "c": "#022a96"
+    },
+    "home": "c",
+    "color": "#022a96",
+    "maps": [
+      "c"
+    ],
+    "fill": "#537670"
+  },
+  {
+    "name": "Keth",
+    "id": "keth",
+    "nation": "keth",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Keth.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 49,
+          "label": "KETH",
+          "xy": [
+            5200,
+            1497
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        50
+      ]
+    },
+    "colors": {
+      "c": "#02967b"
+    },
+    "home": "c",
+    "color": "#02967b",
+    "maps": [
+      "c"
+    ],
+    "fill": "#53a766"
+  },
+  {
+    "name": "Miriad",
+    "id": "miriad",
+    "nation": "miriad",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Miriad.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 50,
+          "label": "MIRIAD",
+          "xy": [
+            5477,
+            900
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        51
+      ]
+    },
+    "colors": {
+      "c": "#509602"
+    },
+    "home": "c",
+    "color": "#509602",
+    "maps": [
+      "c"
+    ],
+    "fill": "#75a530"
+  },
+  {
+    "name": "Dwarvstadt",
+    "id": "dwarvstadt",
+    "nation": "dwarvstadt",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Dwarvstadt.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 46,
+          "label": "DWARVSTADT",
+          "xy": [
+            6323,
+            1176
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        52
+      ]
+    },
+    "colors": {
+      "c": "#e3943f"
+    },
+    "home": "c",
+    "color": "#e3943f",
+    "maps": [
+      "c"
+    ],
+    "fill": "#b5a349"
+  },
+  {
+    "name": "Lebel",
+    "id": "lebel",
+    "nation": "lebel",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Lebel.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 56,
+          "label": "LEBEL",
+          "xy": [
+            4053,
+            2551
+          ]
+        }
+      ],
+      "g": [
+        {
+          "i": 49,
+          "label": "LEBEL",
+          "xy": [
+            66,
+            200
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        53
+      ]
+    },
+    "colors": {
+      "c": "#f39823"
+    },
+    "home": "c",
+    "color": "#f39823",
+    "maps": [
+      "c",
+      "g"
+    ],
+    "fill": "#bca341"
+  },
+  {
+    "name": "Kalel",
+    "id": "kalel",
+    "nation": "kalel",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Kalel.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 57,
+          "label": "KALEL",
+          "xy": [
+            3565,
+            2404
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        54
+      ]
+    },
+    "colors": {
+      "c": "#47f323"
+    },
+    "home": "c",
+    "color": "#47f323",
+    "maps": [
+      "c"
+    ],
+    "fill": "#72cf40"
+  },
+  {
+    "name": "Jonnesfort",
+    "id": "jonnesfort",
+    "nation": "jonnesfort",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Jonnesfort.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 54,
+          "label": "JONNESFORT",
+          "xy": [
+            2672,
+            2674
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        55
+      ]
+    },
+    "colors": {
+      "c": "#2374f3"
+    },
+    "home": "c",
+    "color": "#2374f3",
+    "maps": [
+      "c"
+    ],
+    "fill": "#619798"
+  },
+  {
+    "name": "Genever",
+    "id": "genever",
+    "nation": "genever",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Genever.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 52,
+          "label": "GENEVER",
+          "xy": [
+            2693,
+            1533
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        56
+      ]
+    },
+    "colors": {
+      "c": "#f38523"
+    },
+    "home": "c",
+    "color": "#f38523",
+    "maps": [
+      "c"
+    ],
+    "fill": "#bb9d3e"
+  },
+  {
+    "name": "Einstadt",
+    "id": "einstadt",
+    "nation": "einstadt",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Einstadt.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 53,
+          "label": "EINSTADT",
+          "xy": [
+            1999,
+            1719
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        57
+      ]
+    },
+    "colors": {
+      "c": "#c123f3"
+    },
+    "home": "c",
+    "color": "#c123f3",
+    "maps": [
+      "c"
+    ],
+    "fill": "#a06d92"
+  },
+  {
+    "name": "Olfensban",
+    "id": "olfensban",
+    "nation": "olfensban",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Olfensban.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 51,
+          "label": "OLFENSBAN",
+          "xy": [
+            4152,
+            1584
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        58
+      ]
+    },
+    "colors": {
+      "c": "#23f3d6"
+    },
+    "home": "c",
+    "color": "#23f3d6",
+    "maps": [
+      "c"
+    ],
+    "fill": "#59c786"
+  },
+  {
+    "name": "Mirenburg",
+    "id": "mirenburg",
+    "nation": "mirenburg",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Duchies/Mirenburg.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 48,
+          "label": "MIRENBURG",
+          "xy": [
+            3386,
+            650
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        59
+      ]
+    },
+    "colors": {
+      "c": "#f34f23"
+    },
+    "home": "c",
+    "color": "#f34f23",
+    "maps": [
+      "c"
+    ],
+    "fill": "#b8823c"
+  },
+  {
+    "name": "Et Dwarnov",
+    "id": "et-dwarnov",
+    "nation": "et-dwarnov",
+    "source": {
+      "c": [
+        {
+          "i": 55,
+          "label": "ET DWARNOV",
+          "xy": [
+            2807,
+            3164
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        60
+      ]
+    },
+    "colors": {
+      "c": "#ffe156"
+    },
+    "home": "c",
+    "color": "#ffe156",
+    "maps": [
+      "c"
+    ],
+    "fill": "#c2c656"
+  },
+  {
+    "name": "Roflenstadt",
+    "id": "roflenstadt",
+    "nation": "roflenstadt",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Roflenstadt.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 63,
+          "label": "ROFLENSTADT",
+          "xy": [
+            1562,
+            2304
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        61
+      ]
+    },
+    "colors": {
+      "c": "#56dbff"
+    },
+    "home": "c",
+    "color": "#56dbff",
+    "maps": [
+      "c"
+    ],
+    "fill": "#77c29c"
+  },
+  {
+    "name": "Prassen-Albridge",
+    "id": "prassen-albridge",
+    "nation": "prassen-albridge",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Duchies/Prassen-Albridge.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 58,
+          "label": "PRASSEN-ALBRIDGE",
+          "xy": [
+            1310,
+            3479
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        62
+      ]
+    },
+    "colors": {
+      "c": "#8356ff"
+    },
+    "home": "c",
+    "color": "#8356ff",
+    "maps": [
+      "c"
+    ],
+    "fill": "#888196"
+  },
+  {
+    "name": "Brandenberg",
+    "id": "brandenberg",
+    "nation": "brandenberg",
+    "source": {
+      "c": [
+        {
+          "i": 60,
+          "label": "BRANDENBERG",
+          "xy": [
+            486,
+            3411
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        63
+      ]
+    },
+    "colors": {
+      "c": "#56ffb4"
+    },
+    "home": "c",
+    "color": "#56ffb4",
+    "maps": [
+      "c"
+    ],
+    "fill": "#6dc26d"
+  },
+  {
+    "name": "Memei",
+    "id": "memei",
+    "nation": "memei",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Free Cities/Memei.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 59,
+          "label": "MEMEI",
+          "xy": [
+            2290,
+            3657
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        64
+      ]
+    },
+    "colors": {
+      "c": "#ffd556"
+    },
+    "home": "c",
+    "color": "#ffd556",
+    "maps": [
+      "c"
+    ],
+    "fill": "#bebb4f"
+  },
+  {
+    "name": "Neopater",
+    "id": "neopater",
+    "nation": "neopater",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Neopater.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 62,
+          "label": "NEOPATER",
+          "xy": [
+            738,
+            2737
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        65
+      ]
+    },
+    "colors": {
+      "c": "#a6edf0"
+    },
+    "home": "c",
+    "color": "#a6edf0",
+    "maps": [
+      "c"
+    ],
+    "fill": "#95c38e"
+  },
+  {
+    "name": "Prassen-Albridge (Albridge)",
+    "id": "prassen-albridge-albridge",
+    "nation": "prassen-albridge",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Prassen-Albridge (Albridge).md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 61,
+          "label": "PRASSEN\nALBRIDGE\n(ALBRIDGE)",
+          "xy": [
+            317,
+            2632
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        66
+      ]
+    },
+    "colors": {
+      "c": "#8356ff"
+    },
+    "home": "c",
+    "color": "#8356ff",
+    "maps": [
+      "c"
+    ],
+    "kind": "Holding",
+    "fill": "#9189a4"
+  },
+  {
+    "name": "Kennberg (Davis)",
+    "id": "kennberg-davis",
+    "nation": "kennberg",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Kennberg (Davis).md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 64,
+          "label": "KENNBERG\n(DAVIS)",
+          "xy": [
+            5126,
+            888
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        67
+      ]
+    },
+    "colors": {
+      "c": "#022a96"
+    },
+    "home": "c",
+    "color": "#022a96",
+    "maps": [
+      "c"
+    ],
+    "kind": "Holding",
+    "fill": "#557871"
+  },
+  {
+    "name": "Elvennrin",
+    "id": "elvennrin",
+    "nation": "elvennrin",
+    "vault": "World/Nations/Central Erisdar/Elvennrin.md",
+    "source": {
+      "c": [
+        {
+          "i": 73,
+          "label": "ELVENNRIN",
+          "xy": [
+            1348,
+            1575
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        69
+      ]
+    },
+    "colors": {
+      "c": "#ff0065"
+    },
+    "home": "c",
+    "color": "#ff0065",
+    "maps": [
+      "c"
+    ],
+    "fill": "#bb5f55"
+  },
+  {
+    "name": "Fezzanite Republic",
+    "id": "fezzanite-republic",
+    "nation": "fezzanite-republic",
+    "vault": "World/Nations/South Erisdar/Fezzanite Republic.md",
+    "source": {
+      "c": [
+        {
+          "i": 75,
+          "label": "FEZZANITE REPUBLIC",
+          "xy": [
+            98,
+            3025
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        70
+      ]
+    },
+    "colors": {
+      "c": "#00ffff"
+    },
+    "home": "c",
+    "color": "#00ffff",
+    "maps": [
+      "c"
+    ],
+    "fill": "#5fd6a4"
+  },
+  {
+    "name": "Mercur",
+    "id": "mercur",
+    "nation": "mercur",
+    "vault": "World/Nations/West Erisdar/Mercur.md",
+    "source": {
+      "c": [
+        {
+          "i": 74,
+          "label": "MERCUR",
+          "xy": [
+            173,
+            3840
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        71
+      ]
+    },
+    "colors": {
+      "c": "#ff9500"
+    },
+    "home": "c",
+    "color": "#ff9500",
+    "maps": [
+      "c"
+    ],
+    "fill": "#caa724"
+  },
+  {
+    "name": "New Baoth",
+    "id": "new-baoth",
+    "nation": "new-baoth",
+    "vault": "World/Nations/Central Erisdar/New Baoth.md",
+    "source": {
+      "c": [
+        {
+          "i": 70,
+          "label": "NEW BAOTH",
+          "xy": [
+            713,
+            875
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        72
+      ]
+    },
+    "colors": {
+      "c": "#9dff00"
+    },
+    "home": "c",
+    "color": "#9dff00",
+    "maps": [
+      "c"
+    ],
+    "fill": "#8fc827"
+  },
+  {
+    "name": "Pontificate of Eris",
+    "id": "pontificate-of-eris",
+    "nation": "pontificate-of-eris",
+    "vault": "World/Nations/Central Erisdar/Pontificate of Eris.md",
+    "source": {
+      "c": [
+        {
+          "i": 71,
+          "label": "PONTIFICATE\nOF ERIS",
+          "xy": [
+            558,
+            1180
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        73
+      ]
+    },
+    "colors": {
+      "c": "#fff853"
+    },
+    "home": "c",
+    "color": "#fff853",
+    "maps": [
+      "c"
+    ],
+    "fill": "#b5c145"
+  },
+  {
+    "name": "Erisian Theocracy",
+    "id": "erisian-theocracy",
+    "nation": "erisian-theocracy",
+    "vault": "World/Nations/Central Erisdar/Erisian Theocracy.md",
+    "capital": "Adjudicium",
+    "government": "Theocracy",
+    "source": {
+      "c": [
+        {
+          "i": 72,
+          "label": "ERISIAN\nTHEOCRACY",
+          "xy": [
+            358,
+            1620
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        74
+      ]
+    },
+    "colors": {
+      "c": "#0056b3"
+    },
+    "home": "c",
+    "color": "#0056b3",
+    "maps": [
+      "c"
+    ],
+    "fill": "#518476"
+  },
+  {
+    "name": "Pilferhorn",
+    "id": "pilferhorn",
+    "nation": "pilferhorn",
+    "vault": "World/Nations/Central Erisdar/Pilferhorn.md",
+    "source": {
+      "c": [
+        {
+          "i": 69,
+          "label": "PILFERHORN",
+          "xy": [
+            543,
+            120
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        75
+      ]
+    },
+    "colors": {
+      "c": "#41f4b1"
+    },
+    "home": "c",
+    "color": "#41f4b1",
+    "maps": [
+      "c"
+    ],
+    "fill": "#65bc6a"
+  },
+  {
+    "name": "Matterbleak",
+    "id": "matterbleak",
+    "nation": "matterbleak",
+    "vault": "World/Nations/West Erisdar/Matterbleak.md",
+    "source": {
+      "c": [
+        {
+          "i": 68,
+          "label": "MATTERBLEAK",
+          "xy": [
+            1452,
+            80
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        76
+      ]
+    },
+    "colors": {
+      "c": "#41f4b1"
+    },
+    "home": "c",
+    "color": "#41f4b1",
+    "maps": [
+      "c"
+    ],
+    "fill": "#68bd6a"
+  },
+  {
+    "name": "Loren",
+    "id": "loren",
+    "nation": "loren",
+    "vault": "World/Nations/Central Erisdar/Loren.md",
+    "capital": "Pilgrim's Gate",
+    "government": "Ecclesiastical March",
+    "source": {
+      "c": [
+        {
+          "i": 67,
+          "label": "LOREN",
+          "xy": [
+            2432,
+            60
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        77
+      ]
+    },
+    "colors": {
+      "c": "#41f4b1"
+    },
+    "home": "c",
+    "color": "#41f4b1",
+    "maps": [
+      "c"
+    ],
+    "fill": "#6ab972"
+  },
+  {
+    "name": "Kent",
+    "id": "kent",
+    "nation": "kent",
+    "vault": "World/Nations/North Erisdar/Kent.md",
+    "source": {
+      "c": [
+        {
+          "i": 77,
+          "label": "KENT",
+          "xy": [
+            5812,
+            117
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        78
+      ]
+    },
+    "colors": {
+      "c": "#4b3d3d"
+    },
+    "home": "c",
+    "color": "#4b3d3d",
+    "maps": [
+      "c"
+    ],
+    "fill": "#6e6c42"
+  },
+  {
+    "name": "Elvenkrad",
+    "id": "elvenkrad",
+    "nation": "elvenkrad",
+    "vault": "World/Nations/North Erisdar/Elvenkrad.md",
+    "source": {
+      "c": [
+        {
+          "i": 78,
+          "label": "ELVENKRAD",
+          "xy": [
+            6867,
+            647
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        79
+      ]
+    },
+    "colors": {
+      "c": "#05a100"
+    },
+    "home": "c",
+    "color": "#05a100",
+    "maps": [
+      "c"
+    ],
+    "fill": "#529d2a"
+  },
+  {
+    "name": "Cossiland",
+    "id": "cossiland",
+    "nation": "cossiland",
+    "vault": "World/Nations/North Erisdar/Cossiland.md",
+    "source": {
+      "c": [
+        {
+          "i": 80,
+          "label": "COSSILAND",
+          "xy": [
+            7637,
+            166
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        80
+      ]
+    },
+    "colors": {
+      "c": "#fffa74"
+    },
+    "home": "c",
+    "color": "#fffa74",
+    "maps": [
+      "c"
+    ],
+    "fill": "#b8b854"
+  },
+  {
+    "name": "Sperdia",
+    "id": "sperdia",
+    "nation": "sperdia",
+    "vault": "World/Nations/Central Erisdar/Sperdia.md",
+    "capital": "Luscan Vale",
+    "government": "Principality",
+    "source": {
+      "c": [
+        {
+          "i": 79,
+          "label": "SPERDIA",
+          "xy": [
+            7917,
+            1317
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        81,
+        82
+      ]
+    },
+    "colors": {
+      "c": "#ff00c5"
+    },
+    "home": "c",
+    "color": "#ff00c5",
+    "maps": [
+      "c"
+    ],
+    "fill": "#be5c7b"
+  },
+  {
+    "name": "Xygen",
+    "id": "xygen",
+    "nation": "xygen",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Xygen.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 109,
+          "label": "XYGEN",
+          "xy": [
+            1846,
+            2628
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        83
+      ]
+    },
+    "colors": {
+      "c": "#0057b3"
+    },
+    "home": "c",
+    "color": "#0057b3",
+    "maps": [
+      "c"
+    ],
+    "fill": "#518a7b"
+  },
+  {
+    "name": "Durinya",
+    "id": "durinya",
+    "nation": "durinya",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Durinya.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 110,
+          "label": "DURINYA",
+          "xy": [
+            2079,
+            2736
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        84
+      ]
+    },
+    "colors": {
+      "c": "#71fff8"
+    },
+    "home": "c",
+    "color": "#71fff8",
+    "maps": [
+      "c"
+    ],
+    "fill": "#83c27d"
+  },
+  {
+    "name": "Lymor",
+    "id": "lymor",
+    "nation": "lymor",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Lymor.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 133,
+          "label": "LYMOR",
+          "xy": [
+            2167,
+            2822
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        85
+      ]
+    },
+    "colors": {
+      "c": "#0057b3"
+    },
+    "home": "c",
+    "color": "#0057b3",
+    "maps": [
+      "c"
+    ],
+    "fill": "#4d8579"
+  },
+  {
+    "name": "Icoteron",
+    "id": "icoteron",
+    "nation": "icoteron",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Icoteron.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 127,
+          "label": "ICOTERON",
+          "xy": [
+            2291,
+            2751
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        86
+      ]
+    },
+    "colors": {
+      "c": "#a900b3"
+    },
+    "home": "c",
+    "color": "#a900b3",
+    "maps": [
+      "c"
+    ],
+    "fill": "#9e647f"
+  },
+  {
+    "name": "Acugir",
+    "id": "acugir",
+    "nation": "acugir",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Acugir.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 125,
+          "label": "ACUGIR",
+          "xy": [
+            2277,
+            2599
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        87
+      ]
+    },
+    "colors": {
+      "c": "#00b342"
+    },
+    "home": "c",
+    "color": "#00b342",
+    "maps": [
+      "c"
+    ],
+    "fill": "#54b44d"
+  },
+  {
+    "name": "Briwten",
+    "id": "briwten",
+    "nation": "briwten",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Briwten.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 126,
+          "label": "BRIWTEN",
+          "xy": [
+            2429,
+            2727
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        88
+      ]
+    },
+    "colors": {
+      "c": "#e1bf4a"
+    },
+    "home": "c",
+    "color": "#e1bf4a",
+    "maps": [
+      "c"
+    ],
+    "fill": "#b6b950"
+  },
+  {
+    "name": "Suigad",
+    "id": "suigad",
+    "nation": "suigad",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Suigad.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 124,
+          "label": "SUIGAD",
+          "xy": [
+            2329,
+            2491
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        89
+      ]
+    },
+    "colors": {
+      "c": "#e1714a"
+    },
+    "home": "c",
+    "color": "#e1714a",
+    "maps": [
+      "c"
+    ],
+    "fill": "#b3954f"
+  },
+  {
+    "name": "Neatis",
+    "id": "neatis",
+    "nation": "neatis",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Neatis.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 123,
+          "label": "NEATIS",
+          "xy": [
+            2105,
+            2443
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        90
+      ]
+    },
+    "colors": {
+      "c": "#ffd9cc"
+    },
+    "home": "c",
+    "color": "#ffd9cc",
+    "maps": [
+      "c"
+    ],
+    "fill": "#c0c187"
+  },
+  {
+    "name": "Craidel",
+    "id": "craidel",
+    "nation": "craidel",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Craidel.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 122,
+          "label": "CRAIDEL",
+          "xy": [
+            2331,
+            2317
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        91
+      ]
+    },
+    "colors": {
+      "c": "#ccffee"
+    },
+    "home": "c",
+    "color": "#ccffee",
+    "maps": [
+      "c"
+    ],
+    "fill": "#a8d094"
+  },
+  {
+    "name": "Dosta",
+    "id": "dosta",
+    "nation": "dosta",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Dosta.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 121,
+          "label": "DOSTA",
+          "xy": [
+            1935,
+            2325
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        92
+      ]
+    },
+    "colors": {
+      "c": "#66ffcd"
+    },
+    "home": "c",
+    "color": "#66ffcd",
+    "maps": [
+      "c"
+    ],
+    "fill": "#7ace84"
+  },
+  {
+    "name": "Mathn",
+    "id": "mathn",
+    "nation": "mathn",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Mathn.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 144,
+          "label": "MATHN",
+          "xy": [
+            2830,
+            2206
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        93
+      ]
+    },
+    "colors": {
+      "c": "#c1ff66"
+    },
+    "home": "c",
+    "color": "#c1ff66",
+    "maps": [
+      "c"
+    ],
+    "fill": "#96bf57"
+  },
+  {
+    "name": "Isylver",
+    "id": "isylver",
+    "nation": "isylver",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Isylver.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 143,
+          "label": "ISYLVER",
+          "xy": [
+            2878,
+            2203
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        94
+      ]
+    },
+    "colors": {
+      "c": "#66ff81"
+    },
+    "home": "c",
+    "color": "#66ff81",
+    "maps": [
+      "c"
+    ],
+    "fill": "#68c267"
+  },
+  {
+    "name": "Eyinor",
+    "id": "eyinor",
+    "nation": "eyinor",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Eyinor.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 142,
+          "label": "EYINOR",
+          "xy": [
+            2926,
+            2187
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        95
+      ]
+    },
+    "colors": {
+      "c": "#ffd566"
+    },
+    "home": "c",
+    "color": "#ffd566",
+    "maps": [
+      "c"
+    ],
+    "fill": "#b8ad58"
+  },
+  {
+    "name": "Ryarion",
+    "id": "ryarion",
+    "nation": "ryarion",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Ryarion.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 141,
+          "label": "RYARION",
+          "xy": [
+            2817,
+            2032
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        96
+      ]
+    },
+    "colors": {
+      "c": "#0057b3"
+    },
+    "home": "c",
+    "color": "#0057b3",
+    "maps": [
+      "c"
+    ],
+    "fill": "#346b85"
+  },
+  {
+    "name": "Sylran",
+    "id": "sylran",
+    "nation": "sylran",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Sylran.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 140,
+          "label": "SYLRAN",
+          "xy": [
+            2954,
+            2111
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        97
+      ]
+    },
+    "colors": {
+      "c": "#00b39a"
+    },
+    "home": "c",
+    "color": "#00b39a",
+    "maps": [
+      "c"
+    ],
+    "fill": "#379c74"
+  },
+  {
+    "name": "Haebeas",
+    "id": "haebeas",
+    "nation": "haebeas",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Haebeas.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 139,
+          "label": "HAEBEAS",
+          "xy": [
+            2718,
+            2154
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        98
+      ]
+    },
+    "colors": {
+      "c": "#ffffff"
+    },
+    "home": "c",
+    "color": "#ffffff",
+    "maps": [
+      "c"
+    ],
+    "fill": "#b5c0a2"
+  },
+  {
+    "name": "Orion",
+    "id": "orion",
+    "nation": "orion",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Orion.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 103,
+          "label": "ORION",
+          "xy": [
+            2772,
+            1908
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        99
+      ]
+    },
+    "colors": {
+      "c": "#434343"
+    },
+    "home": "c",
+    "color": "#434343",
+    "maps": [
+      "c"
+    ],
+    "fill": "#6d804b"
+  },
+  {
+    "name": "Elekven",
+    "id": "elekven",
+    "nation": "elekven",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Elekven.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 145,
+          "label": "ELEKVEN",
+          "xy": [
+            3173,
+            2553
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        100
+      ]
+    },
+    "colors": {
+      "c": "#23e4f3"
+    },
+    "home": "c",
+    "color": "#23e4f3",
+    "maps": [
+      "c"
+    ],
+    "fill": "#62ca9a"
+  },
+  {
+    "name": "Kornon",
+    "id": "kornon",
+    "nation": "kornon",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Kornon.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 164,
+          "label": "KORNON",
+          "xy": [
+            3331,
+            1903
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        101
+      ]
+    },
+    "colors": {
+      "c": "#233ff3"
+    },
+    "home": "c",
+    "color": "#233ff3",
+    "maps": [
+      "c"
+    ],
+    "fill": "#56768f"
+  },
+  {
+    "name": "Doetinch",
+    "id": "doetinch",
+    "nation": "doetinch",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Doetinch.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 161,
+          "label": "DOETINCH",
+          "xy": [
+            3454,
+            2087
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        102
+      ]
+    },
+    "colors": {
+      "c": "#e8f323"
+    },
+    "home": "c",
+    "color": "#e8f323",
+    "maps": [
+      "c"
+    ],
+    "fill": "#adc537"
+  },
+  {
+    "name": "Wexvan",
+    "id": "wexvan",
+    "nation": "wexvan",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Wexvan.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 160,
+          "label": "WEXVAN",
+          "xy": [
+            3584,
+            1923
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        103
+      ]
+    },
+    "colors": {
+      "c": "#7e1087"
+    },
+    "home": "c",
+    "color": "#7e1087",
+    "maps": [
+      "c"
+    ],
+    "fill": "#7d6163"
+  },
+  {
+    "name": "Hajlas",
+    "id": "hajlas",
+    "nation": "hajlas",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Hajlas.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 162,
+          "label": "HAJLAS",
+          "xy": [
+            3642,
+            2106
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        104
+      ]
+    },
+    "colors": {
+      "c": "#528710"
+    },
+    "home": "c",
+    "color": "#528710",
+    "maps": [
+      "c"
+    ],
+    "fill": "#6d9830"
+  },
+  {
+    "name": "Naamven",
+    "id": "naamven",
+    "nation": "naamven",
+    "source": {
+      "c": [
+        {
+          "i": 159,
+          "label": "NAAMVEN",
+          "xy": [
+            3868,
+            2191
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        105
+      ]
+    },
+    "colors": {
+      "c": "#7afdde"
+    },
+    "home": "c",
+    "color": "#7afdde",
+    "maps": [
+      "c"
+    ],
+    "fill": "#84d08d"
+  },
+  {
+    "name": "Tibin",
+    "id": "tibin",
+    "nation": "tibin",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Tibin.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 165,
+          "label": "TIBIN",
+          "xy": [
+            4046,
+            2020
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        106
+      ]
+    },
+    "colors": {
+      "c": "#fdb77a"
+    },
+    "home": "c",
+    "color": "#fdb77a",
+    "maps": [
+      "c"
+    ],
+    "fill": "#bcb262"
+  },
+  {
+    "name": "Opoleka",
+    "id": "opoleka",
+    "nation": "opoleka",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Opoleka.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 163,
+          "label": "OPOLEKA",
+          "xy": [
+            3784,
+            1780
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        107
+      ]
+    },
+    "colors": {
+      "c": "#fd7aca"
+    },
+    "home": "c",
+    "color": "#fd7aca",
+    "maps": [
+      "c"
+    ],
+    "fill": "#b69180"
+  },
+  {
+    "name": "Uthuiffedor",
+    "id": "uthuiffedor",
+    "nation": "uthuiffedor",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Uthuiffedor.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 118,
+          "label": "UTHUIFFEDOR",
+          "xy": [
+            3190,
+            1669
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        108
+      ]
+    },
+    "colors": {
+      "c": "#fdd97a"
+    },
+    "home": "c",
+    "color": "#fdd97a",
+    "maps": [
+      "c"
+    ],
+    "fill": "#bfc165"
+  },
+  {
+    "name": "Ultina",
+    "id": "ultina",
+    "nation": "ultina",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Ultina.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 166,
+          "label": "ULTINA",
+          "xy": [
+            3038,
+            1267
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        109
+      ]
+    },
+    "colors": {
+      "c": "#ce7afd"
+    },
+    "home": "c",
+    "color": "#ce7afd",
+    "maps": [
+      "c"
+    ],
+    "fill": "#ad9ba0"
+  },
+  {
+    "name": "Peocera",
+    "id": "peocera",
+    "nation": "peocera",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Peocera.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 120,
+          "label": "PEOCERA",
+          "xy": [
+            2429,
+            1739
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        110
+      ]
+    },
+    "colors": {
+      "c": "#7ae1fd"
+    },
+    "home": "c",
+    "color": "#7ae1fd",
+    "maps": [
+      "c"
+    ],
+    "fill": "#83c29a"
+  },
+  {
+    "name": "Imaelia",
+    "id": "imaelia",
+    "nation": "imaelia",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Imaelia.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 119,
+          "label": "IMAELIA",
+          "xy": [
+            2701,
+            1743
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        111
+      ]
+    },
+    "colors": {
+      "c": "#7afda1"
+    },
+    "home": "c",
+    "color": "#7afda1",
+    "maps": [
+      "c"
+    ],
+    "fill": "#87d276"
+  },
+  {
+    "name": "Qenem",
+    "id": "qenem",
+    "nation": "qenem",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Qenem.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 117,
+          "label": "QENEM",
+          "xy": [
+            2192,
+            2090
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        112
+      ]
+    },
+    "colors": {
+      "c": "#fd7a7a"
+    },
+    "home": "c",
+    "color": "#fd7a7a",
+    "maps": [
+      "c"
+    ],
+    "fill": "#be9763"
+  },
+  {
+    "name": "Yab",
+    "id": "yab",
+    "nation": "yab",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Yab.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 132,
+          "label": "YAB",
+          "xy": [
+            2238,
+            2863
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        113
+      ]
+    },
+    "colors": {
+      "c": "#fd7ad6"
+    },
+    "home": "c",
+    "color": "#fd7ad6",
+    "maps": [
+      "c"
+    ],
+    "fill": "#bc958a"
+  },
+  {
+    "name": "Nitersh",
+    "id": "nitersh",
+    "nation": "nitersh",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Nitersh.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 128,
+          "label": "NITERSH",
+          "xy": [
+            2343,
+            2911
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        114
+      ]
+    },
+    "colors": {
+      "c": "#b2fd7a"
+    },
+    "home": "c",
+    "color": "#b2fd7a",
+    "maps": [
+      "c"
+    ],
+    "fill": "#9bce60"
+  },
+  {
+    "name": "Jiohar",
+    "id": "jiohar",
+    "nation": "jiohar",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Jiohar.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 135,
+          "label": "JIOHAR",
+          "xy": [
+            2557,
+            2854
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        115
+      ]
+    },
+    "colors": {
+      "c": "#817afd"
+    },
+    "home": "c",
+    "color": "#817afd",
+    "maps": [
+      "c"
+    ],
+    "fill": "#8a999d"
+  },
+  {
+    "name": "Stulth",
+    "id": "stulth",
+    "nation": "stulth",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Stulth.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 129,
+          "label": "STULTH",
+          "xy": [
+            2447,
+            3031
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        116
+      ]
+    },
+    "colors": {
+      "c": "#7afdaa"
+    },
+    "home": "c",
+    "color": "#7afdaa",
+    "maps": [
+      "c"
+    ],
+    "fill": "#87d079"
+  },
+  {
+    "name": "Volimore",
+    "id": "volimore",
+    "nation": "volimore",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Volimore.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 137,
+          "label": "VOLIMORE",
+          "xy": [
+            2725,
+            2940
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        117
+      ]
+    },
+    "colors": {
+      "c": "#fd7a7a"
+    },
+    "home": "c",
+    "color": "#fd7a7a",
+    "maps": [
+      "c"
+    ],
+    "fill": "#c49b69"
+  },
+  {
+    "name": "Sachso",
+    "id": "sachso",
+    "nation": "sachso",
+    "source": {
+      "c": [
+        {
+          "i": 83,
+          "label": "SACHSO",
+          "xy": [
+            1788,
+            3024
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        118
+      ]
+    },
+    "colors": {
+      "c": "#fde87a"
+    },
+    "home": "c",
+    "color": "#fde87a",
+    "maps": [
+      "c"
+    ],
+    "fill": "#b8c05c"
+  },
+  {
+    "name": "Trearriv",
+    "id": "trearriv",
+    "nation": "trearriv",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Trearriv.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 134,
+          "label": "TREARRIV",
+          "xy": [
+            2153,
+            2958
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        119
+      ]
+    },
+    "colors": {
+      "c": "#7a88fd"
+    },
+    "home": "c",
+    "color": "#7a88fd",
+    "maps": [
+      "c"
+    ],
+    "fill": "#7c9493"
+  },
+  {
+    "name": "Morenya",
+    "id": "morenya",
+    "nation": "morenya",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Morenya.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 108,
+          "label": "MORENYA",
+          "xy": [
+            2089,
+            3093
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        120
+      ]
+    },
+    "colors": {
+      "c": "#009f24"
+    },
+    "home": "c",
+    "color": "#009f24",
+    "maps": [
+      "c"
+    ],
+    "fill": "#4aa135"
+  },
+  {
+    "name": "Enotis",
+    "id": "enotis",
+    "nation": "enotis",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Enotis.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 131,
+          "label": "ENOTIS",
+          "xy": [
+            2292,
+            3135
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        121
+      ]
+    },
+    "colors": {
+      "c": "#00429f"
+    },
+    "home": "c",
+    "color": "#00429f",
+    "maps": [
+      "c"
+    ],
+    "fill": "#4e7a72"
+  },
+  {
+    "name": "Sleoris",
+    "id": "sleoris",
+    "nation": "sleoris",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Sleoris.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 130,
+          "label": "SLEORIS",
+          "xy": [
+            2422,
+            3403
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        122
+      ]
+    },
+    "colors": {
+      "c": "#9f0000"
+    },
+    "home": "c",
+    "color": "#9f0000",
+    "maps": [
+      "c"
+    ],
+    "fill": "#96612b"
+  },
+  {
+    "name": "Phaebam",
+    "id": "phaebam",
+    "nation": "phaebam",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Phaebam.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 107,
+          "label": "PHAEBAM",
+          "xy": [
+            1911,
+            3244
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        123
+      ]
+    },
+    "colors": {
+      "c": "#80df98"
+    },
+    "home": "c",
+    "color": "#80df98",
+    "maps": [
+      "c"
+    ],
+    "fill": "#88bf6d"
+  },
+  {
+    "name": "Voxi",
+    "id": "voxi",
+    "nation": "voxi",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Voxi.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 106,
+          "label": "VOXI",
+          "xy": [
+            1570,
+            3236
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        124
+      ]
+    },
+    "colors": {
+      "c": "#80dfdd"
+    },
+    "home": "c",
+    "color": "#80dfdd",
+    "maps": [
+      "c"
+    ],
+    "fill": "#87c189"
+  },
+  {
+    "name": "Aerli",
+    "id": "aerli",
+    "nation": "aerli",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Aerli.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 136,
+          "label": "AERLI",
+          "xy": [
+            2960,
+            2722
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        125
+      ]
+    },
+    "colors": {
+      "c": "#df80d9"
+    },
+    "home": "c",
+    "color": "#df80d9",
+    "maps": [
+      "c"
+    ],
+    "fill": "#b69e91"
+  },
+  {
+    "name": "Surve",
+    "id": "surve",
+    "nation": "surve",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Surve.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 146,
+          "label": "SURVE",
+          "xy": [
+            3070,
+            2884
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        126
+      ]
+    },
+    "colors": {
+      "c": "#93df80"
+    },
+    "home": "c",
+    "color": "#93df80",
+    "maps": [
+      "c"
+    ],
+    "fill": "#95c96b"
+  },
+  {
+    "name": "Trakci",
+    "id": "trakci",
+    "nation": "trakci",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Trakci.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 149,
+          "label": "TRAKCI",
+          "xy": [
+            3244,
+            2942
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        127
+      ]
+    },
+    "colors": {
+      "c": "#b480df"
+    },
+    "home": "c",
+    "color": "#b480df",
+    "maps": [
+      "c"
+    ],
+    "fill": "#a09890"
+  },
+  {
+    "name": "Engelsag",
+    "id": "engelsag",
+    "nation": "engelsag",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Engelsag.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 147,
+          "label": "ENGELSAG",
+          "xy": [
+            3226,
+            2759
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        128
+      ]
+    },
+    "colors": {
+      "c": "#997917"
+    },
+    "home": "c",
+    "color": "#997917",
+    "maps": [
+      "c"
+    ],
+    "fill": "#959939"
+  },
+  {
+    "name": "Moisan",
+    "id": "moisan",
+    "nation": "moisan",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Moisan.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 151,
+          "label": "MOISAN",
+          "xy": [
+            3271,
+            2864
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        129
+      ]
+    },
+    "colors": {
+      "c": "#179981"
+    },
+    "home": "c",
+    "color": "#179981",
+    "maps": [
+      "c"
+    ],
+    "fill": "#5ba569"
+  },
+  {
+    "name": "Talknas",
+    "id": "talknas",
+    "nation": "talknas",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Talknas.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 148,
+          "label": "TALKNAS",
+          "xy": [
+            3454,
+            2735
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        130
+      ]
+    },
+    "colors": {
+      "c": "#993317"
+    },
+    "home": "c",
+    "color": "#993317",
+    "maps": [
+      "c"
+    ],
+    "fill": "#957c3b"
+  },
+  {
+    "name": "Jogena",
+    "id": "jogena",
+    "nation": "jogena",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Jogena.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 150,
+          "label": "JOGENA",
+          "xy": [
+            3426,
+            2975
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        131
+      ]
+    },
+    "colors": {
+      "c": "#f645e3"
+    },
+    "home": "c",
+    "color": "#f645e3",
+    "maps": [
+      "c"
+    ],
+    "fill": "#bf8594"
+  },
+  {
+    "name": "Hellideas",
+    "id": "hellideas",
+    "nation": "hellideas",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Hellideas.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 152,
+          "label": "HELLIDEAS",
+          "xy": [
+            3414,
+            3177
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        132
+      ]
+    },
+    "colors": {
+      "c": "#9945f6"
+    },
+    "home": "c",
+    "color": "#9945f6",
+    "maps": [
+      "c"
+    ],
+    "fill": "#96849b"
+  },
+  {
+    "name": "Pakvezy",
+    "id": "pakvezy",
+    "nation": "pakvezy",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Pakvezy.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 153,
+          "label": "PAKVEZY",
+          "xy": [
+            3750,
+            3283
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        133
+      ]
+    },
+    "colors": {
+      "c": "#45f6b0"
+    },
+    "home": "c",
+    "color": "#45f6b0",
+    "maps": [
+      "c"
+    ],
+    "fill": "#70cf7c"
+  },
+  {
+    "name": "Albjerg",
+    "id": "albjerg",
+    "nation": "albjerg",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Albjerg.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 154,
+          "label": "Albjerg",
+          "xy": [
+            3648,
+            2985
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        134
+      ]
+    },
+    "colors": {
+      "c": "#4559f6"
+    },
+    "home": "c",
+    "color": "#4559f6",
+    "maps": [
+      "c"
+    ],
+    "fill": "#738e9c"
+  },
+  {
+    "name": "Hasren",
+    "id": "hasren",
+    "nation": "hasren",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Hasren.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 158,
+          "label": "HASREN",
+          "xy": [
+            3764,
+            2910
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        135
+      ]
+    },
+    "colors": {
+      "c": "#f6b945"
+    },
+    "home": "c",
+    "color": "#f6b945",
+    "maps": [
+      "c"
+    ],
+    "fill": "#c1b850"
+  },
+  {
+    "name": "Thurush",
+    "id": "thurush",
+    "nation": "thurush",
+    "source": {
+      "c": [
+        {
+          "i": 157,
+          "label": "THURUSH",
+          "xy": [
+            3885,
+            2969
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        136
+      ]
+    },
+    "colors": {
+      "c": "#e4f645"
+    },
+    "home": "c",
+    "color": "#e4f645",
+    "maps": [
+      "c"
+    ],
+    "fill": "#b8d250"
+  },
+  {
+    "name": "Turnsen",
+    "id": "turnsen",
+    "nation": "turnsen",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Turnsen.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 155,
+          "label": "TURNSEN",
+          "xy": [
+            3874,
+            2746
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        137
+      ]
+    },
+    "colors": {
+      "c": "#45eef6"
+    },
+    "home": "c",
+    "color": "#45eef6",
+    "maps": [
+      "c"
+    ],
+    "fill": "#6fcb9a"
+  },
+  {
+    "name": "Issel",
+    "id": "issel",
+    "nation": "issel",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Issel.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 156,
+          "label": "ISSEL",
+          "xy": [
+            3669,
+            2726
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        138
+      ]
+    },
+    "colors": {
+      "c": "#f6a945"
+    },
+    "home": "c",
+    "color": "#f6a945",
+    "maps": [
+      "c"
+    ],
+    "fill": "#bdad4d"
+  },
+  {
+    "name": "Murmore",
+    "id": "murmore",
+    "nation": "murmore",
+    "source": {
+      "c": [
+        {
+          "i": 105,
+          "label": "MURMORE",
+          "xy": [
+            1510,
+            3032
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        139
+      ]
+    },
+    "colors": {
+      "c": "#dcb500"
+    },
+    "home": "c",
+    "color": "#dcb500",
+    "maps": [
+      "c"
+    ],
+    "fill": "#a9a825"
+  },
+  {
+    "name": "Efe",
+    "id": "efe",
+    "nation": "efe",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Efe.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 104,
+          "label": "EFE",
+          "xy": [
+            1519,
+            2791
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        140
+      ]
+    },
+    "colors": {
+      "c": "#92dc00"
+    },
+    "home": "c",
+    "color": "#92dc00",
+    "maps": [
+      "c"
+    ],
+    "fill": "#8dbe29"
+  },
+  {
+    "name": "Pawel",
+    "id": "pawel",
+    "nation": "pawel",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Pawel.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 81,
+          "label": "PAWEL",
+          "xy": [
+            1099,
+            3003
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        141
+      ]
+    },
+    "colors": {
+      "c": "#2a393a"
+    },
+    "home": "c",
+    "color": "#2a393a",
+    "maps": [
+      "c"
+    ],
+    "fill": "#5b723d"
+  },
+  {
+    "name": "Ira",
+    "id": "ira",
+    "nation": "ira",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Ira.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 102,
+          "label": "IRA",
+          "xy": [
+            1070,
+            3210
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        142
+      ]
+    },
+    "colors": {
+      "c": "#be75a7"
+    },
+    "home": "c",
+    "color": "#be75a7",
+    "maps": [
+      "c"
+    ],
+    "fill": "#9d8b6d"
+  },
+  {
+    "name": "Ventihelm",
+    "id": "ventihelm",
+    "nation": "ventihelm",
+    "source": {
+      "c": [
+        {
+          "i": 84,
+          "label": "VENTIHELM",
+          "xy": [
+            407,
+            3142
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        143
+      ]
+    },
+    "colors": {
+      "c": "#dfff00"
+    },
+    "home": "c",
+    "color": "#dfff00",
+    "maps": [
+      "c"
+    ],
+    "fill": "#b7d132"
+  },
+  {
+    "name": "Volawall",
+    "id": "volawall",
+    "nation": "volawall",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Volawall.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 85,
+          "label": "Volawall",
+          "xy": [
+            622,
+            3024
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        144
+      ]
+    },
+    "colors": {
+      "c": "#00e7ff"
+    },
+    "home": "c",
+    "color": "#00e7ff",
+    "maps": [
+      "c"
+    ],
+    "fill": "#4ec396"
+  },
+  {
+    "name": "Ethis",
+    "id": "ethis",
+    "nation": "ethis",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Ethis.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 95,
+          "label": "ETHIS",
+          "xy": [
+            629,
+            3226
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        145
+      ]
+    },
+    "colors": {
+      "c": "#3800ff"
+    },
+    "home": "c",
+    "color": "#3800ff",
+    "maps": [
+      "c"
+    ],
+    "fill": "#5e548e"
+  },
+  {
+    "name": "Galtide",
+    "id": "galtide",
+    "nation": "galtide",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Galtide.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 96,
+          "label": "GALTIDE",
+          "xy": [
+            641,
+            3175
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        146
+      ]
+    },
+    "colors": {
+      "c": "#d85f07"
+    },
+    "home": "c",
+    "color": "#d85f07",
+    "maps": [
+      "c"
+    ],
+    "fill": "#a87d25"
+  },
+  {
+    "name": "Spheros",
+    "id": "spheros",
+    "nation": "spheros",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Spheros.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 92,
+          "label": "SPHEROS",
+          "xy": [
+            781,
+            3258
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        147
+      ]
+    },
+    "colors": {
+      "c": "#ff8686"
+    },
+    "home": "c",
+    "color": "#ff8686",
+    "maps": [
+      "c"
+    ],
+    "fill": "#b58e5b"
+  },
+  {
+    "name": "Soniham",
+    "id": "soniham",
+    "nation": "soniham",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Soniham.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 93,
+          "label": "SONIHAM",
+          "xy": [
+            950,
+            2841
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        148
+      ]
+    },
+    "colors": {
+      "c": "#ff0000"
+    },
+    "home": "c",
+    "color": "#ff0000",
+    "maps": [
+      "c"
+    ],
+    "fill": "#be5d28"
+  },
+  {
+    "name": "Ori Dwarnov",
+    "id": "ori-dwarnov",
+    "nation": "ori-dwarnov",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Ori Dwarnov.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 111,
+          "label": "ORI\nDWARNOV",
+          "xy": [
+            1177,
+            2833
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        149
+      ]
+    },
+    "colors": {
+      "c": "#0034ff"
+    },
+    "home": "c",
+    "color": "#0034ff",
+    "maps": [
+      "c"
+    ],
+    "fill": "#4a719b"
+  },
+  {
+    "name": "Lirini",
+    "id": "lirini",
+    "nation": "lirini",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Lirini.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 112,
+          "label": "LIRINI",
+          "xy": [
+            1276,
+            2775
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        150
+      ]
+    },
+    "colors": {
+      "c": "#00e1ff"
+    },
+    "home": "c",
+    "color": "#00e1ff",
+    "maps": [
+      "c"
+    ],
+    "fill": "#4fc39a"
+  },
+  {
+    "name": "Huric",
+    "id": "huric",
+    "nation": "huric",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Huric.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 97,
+          "label": "HURIC",
+          "xy": [
+            1080,
+            2638
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        151
+      ]
+    },
+    "colors": {
+      "c": "#000000"
+    },
+    "home": "c",
+    "color": "#000000",
+    "maps": [
+      "c"
+    ],
+    "fill": "#51612c"
+  },
+  {
+    "name": "Mulus",
+    "id": "mulus",
+    "nation": "mulus",
+    "source": {
+      "c": [
+        {
+          "i": 113,
+          "label": "MULUS",
+          "xy": [
+            1350,
+            2644
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        152
+      ]
+    },
+    "colors": {
+      "c": "#f9e66a"
+    },
+    "home": "c",
+    "color": "#f9e66a",
+    "maps": [
+      "c"
+    ],
+    "fill": "#bec85d"
+  },
+  {
+    "name": "Onmelta",
+    "id": "onmelta",
+    "nation": "onmelta",
+    "source": {
+      "c": [
+        {
+          "i": 94,
+          "label": "ONMELTA",
+          "xy": [
+            1247,
+            2511
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        153
+      ]
+    },
+    "colors": {
+      "c": "#6af991"
+    },
+    "home": "c",
+    "color": "#6af991",
+    "maps": [
+      "c"
+    ],
+    "fill": "#7fce6d"
+  },
+  {
+    "name": "Auris",
+    "id": "auris",
+    "nation": "auris",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Auris.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 87,
+          "label": "AURIS",
+          "xy": [
+            1196,
+            2072
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        154
+      ]
+    },
+    "colors": {
+      "c": "#cc6af9"
+    },
+    "home": "c",
+    "color": "#cc6af9",
+    "maps": [
+      "c"
+    ],
+    "fill": "#a98e98"
+  },
+  {
+    "name": "Zures",
+    "id": "zures",
+    "nation": "zures",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Zures.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 88,
+          "label": "ZURES",
+          "xy": [
+            1064,
+            2335
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        155
+      ]
+    },
+    "colors": {
+      "c": "#000000"
+    },
+    "home": "c",
+    "color": "#000000",
+    "maps": [
+      "c"
+    ],
+    "fill": "#4f5f29"
+  },
+  {
+    "name": "Venbell",
+    "id": "venbell",
+    "nation": "venbell",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Venbell.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 90,
+          "label": "Venbell",
+          "xy": [
+            1281,
+            2345
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        156
+      ]
+    },
+    "colors": {
+      "c": "#ff0000"
+    },
+    "home": "c",
+    "color": "#ff0000",
+    "maps": [
+      "c"
+    ],
+    "fill": "#c0632e"
+  },
+  {
+    "name": "Azura",
+    "id": "azura",
+    "nation": "azura",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Azura.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 91,
+          "label": "Azura",
+          "xy": [
+            1193,
+            2136
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        157
+      ]
+    },
+    "colors": {
+      "c": "#a900ff"
+    },
+    "home": "c",
+    "color": "#a900ff",
+    "maps": [
+      "c"
+    ],
+    "fill": "#a151b1"
+  },
+  {
+    "name": "Phipreph",
+    "id": "phipreph",
+    "nation": "phipreph",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Phipreph.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 86,
+          "label": "PHIPREPH",
+          "xy": [
+            1073,
+            2011
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        158
+      ]
+    },
+    "colors": {
+      "c": "#ffa100"
+    },
+    "home": "c",
+    "color": "#ffa100",
+    "maps": [
+      "c"
+    ],
+    "fill": "#bea52b"
+  },
+  {
+    "name": "Armoor",
+    "id": "armoor",
+    "nation": "armoor",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Armoor.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 89,
+          "label": "Armoor",
+          "xy": [
+            1352,
+            2002
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        159
+      ]
+    },
+    "colors": {
+      "c": "#0052ff"
+    },
+    "home": "c",
+    "color": "#0052ff",
+    "maps": [
+      "c"
+    ],
+    "fill": "#51869b"
+  },
+  {
+    "name": "Impemire",
+    "id": "impemire",
+    "nation": "impemire",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Impemire.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 114,
+          "label": "IMPEMIRE",
+          "xy": [
+            1355,
+            1839
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        160
+      ]
+    },
+    "colors": {
+      "c": "#ffe3c3"
+    },
+    "home": "c",
+    "color": "#ffe3c3",
+    "maps": [
+      "c"
+    ],
+    "fill": "#c0c582"
+  },
+  {
+    "name": "Volam",
+    "id": "volam",
+    "nation": "volam",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Volam.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 115,
+          "label": "VOLAM",
+          "xy": [
+            1537,
+            1995
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        161
+      ]
+    },
+    "colors": {
+      "c": "#c3ffe7"
+    },
+    "home": "c",
+    "color": "#c3ffe7",
+    "maps": [
+      "c"
+    ],
+    "fill": "#a6d393"
+  },
+  {
+    "name": "Cinmuph",
+    "id": "cinmuph",
+    "nation": "cinmuph",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Cinmuph.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 116,
+          "label": "CINMUPH",
+          "xy": [
+            1673,
+            1937
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        162
+      ]
+    },
+    "colors": {
+      "c": "#05c378"
+    },
+    "home": "c",
+    "color": "#05c378",
+    "maps": [
+      "c"
+    ],
+    "fill": "#54b863"
+  },
+  {
+    "name": "Dawnden",
+    "id": "dawnden",
+    "nation": "dawnden",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Dawnden.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 138,
+          "label": "DAWNDEN",
+          "xy": [
+            1591,
+            1758
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        163
+      ]
+    },
+    "colors": {
+      "c": "#07090d"
+    },
+    "home": "c",
+    "color": "#07090d",
+    "maps": [
+      "c"
+    ],
+    "fill": "#546634"
+  },
+  {
+    "name": "Aspiph",
+    "id": "aspiph",
+    "nation": "aspiph",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Aspiph.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 99,
+          "label": "ASPIPH",
+          "xy": [
+            824,
+            2174
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        164
+      ]
+    },
+    "colors": {
+      "c": "#80fff9"
+    },
+    "home": "c",
+    "color": "#80fff9",
+    "maps": [
+      "c"
+    ],
+    "fill": "#82ca92"
+  },
+  {
+    "name": "Biani",
+    "id": "biani",
+    "nation": "biani",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Biani.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 101,
+          "label": "BIANI",
+          "xy": [
+            892,
+            2350
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        165
+      ]
+    },
+    "colors": {
+      "c": "#0a8750"
+    },
+    "home": "c",
+    "color": "#0a8750",
+    "maps": [
+      "c"
+    ],
+    "fill": "#469148"
+  },
+  {
+    "name": "Trohol",
+    "id": "trohol",
+    "nation": "trohol",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Trohol.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 98,
+          "label": "TROHOL",
+          "xy": [
+            875,
+            2556
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        166
+      ]
+    },
+    "colors": {
+      "c": "#870d0a"
+    },
+    "home": "c",
+    "color": "#870d0a",
+    "maps": [
+      "c"
+    ],
+    "fill": "#845f28"
+  },
+  {
+    "name": "Aaros",
+    "id": "aaros",
+    "nation": "aaros",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Aaros.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 100,
+          "label": "AAROS",
+          "xy": [
+            979,
+            2474
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        167
+      ]
+    },
+    "colors": {
+      "c": "#ffb5b5"
+    },
+    "home": "c",
+    "color": "#ffb5b5",
+    "maps": [
+      "c"
+    ],
+    "fill": "#b9aa74"
+  },
+  {
+    "name": "Luitwin",
+    "id": "luitwin",
+    "nation": "luitwin",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Luitwin.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 82,
+          "label": "LUITWIN",
+          "xy": [
+            584,
+            2374
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        168
+      ]
+    },
+    "colors": {
+      "c": "#e8b5ff"
+    },
+    "home": "c",
+    "color": "#e8b5ff",
+    "maps": [
+      "c"
+    ],
+    "fill": "#b3ab98"
+  },
+  {
+    "name": "Kamera",
+    "id": "kamera",
+    "nation": "kamera",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Kamera.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 168,
+          "label": "KAMERA",
+          "xy": [
+            3602,
+            1511
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        169
+      ]
+    },
+    "colors": {
+      "c": "#ffffff"
+    },
+    "home": "c",
+    "color": "#ffffff",
+    "maps": [
+      "c"
+    ],
+    "fill": "#bbce9b"
+  },
+  {
+    "name": "Senova",
+    "id": "senova",
+    "nation": "senova",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Senova.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 176,
+          "label": "SENOVA",
+          "xy": [
+            3298,
+            1286
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        170
+      ]
+    },
+    "colors": {
+      "c": "#98ff58"
+    },
+    "home": "c",
+    "color": "#98ff58",
+    "maps": [
+      "c"
+    ],
+    "fill": "#97d75a"
+  },
+  {
+    "name": "Olm",
+    "id": "olm",
+    "nation": "olm",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Olm.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 174,
+          "label": "OLM",
+          "xy": [
+            3540,
+            1346
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        171
+      ]
+    },
+    "colors": {
+      "c": "#faff58"
+    },
+    "home": "c",
+    "color": "#faff58",
+    "maps": [
+      "c"
+    ],
+    "fill": "#c1d75a"
+  },
+  {
+    "name": "Privadov",
+    "id": "privadov",
+    "nation": "privadov",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Privadov.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 177,
+          "label": "PRIVADOV",
+          "xy": [
+            3518,
+            1144
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        172
+      ]
+    },
+    "colors": {
+      "c": "#58a9ff"
+    },
+    "home": "c",
+    "color": "#58a9ff",
+    "maps": [
+      "c"
+    ],
+    "fill": "#7aafa0"
+  },
+  {
+    "name": "Piffe",
+    "id": "piffe",
+    "nation": "piffe",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Piffe.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 170,
+          "label": "PIFFE",
+          "xy": [
+            3838,
+            1355
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        173
+      ]
+    },
+    "colors": {
+      "c": "#ff9e58"
+    },
+    "home": "c",
+    "color": "#ff9e58",
+    "maps": [
+      "c"
+    ],
+    "fill": "#b5a04f"
+  },
+  {
+    "name": "Adrenic",
+    "id": "adrenic",
+    "nation": "adrenic",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Adrenic.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 175,
+          "label": "ADRENIC",
+          "xy": [
+            3796,
+            1242
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        174
+      ]
+    },
+    "colors": {
+      "c": "#af58ff"
+    },
+    "home": "c",
+    "color": "#af58ff",
+    "maps": [
+      "c"
+    ],
+    "fill": "#9a869b"
+  },
+  {
+    "name": "Parrice",
+    "id": "parrice",
+    "nation": "parrice",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Parrice.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 172,
+          "label": "PARRICE",
+          "xy": [
+            3748,
+            1096
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        175
+      ]
+    },
+    "colors": {
+      "c": "#ff5858"
+    },
+    "home": "c",
+    "color": "#ff5858",
+    "maps": [
+      "c"
+    ],
+    "fill": "#c38c57"
+  },
+  {
+    "name": "Abalek",
+    "id": "abalek",
+    "nation": "abalek",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Abalek.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 179,
+          "label": "ABALEK",
+          "xy": [
+            3928,
+            1136
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        176
+      ]
+    },
+    "colors": {
+      "c": "#838eff"
+    },
+    "home": "c",
+    "color": "#838eff",
+    "maps": [
+      "c"
+    ],
+    "fill": "#859b99"
+  },
+  {
+    "name": "Hirichiv",
+    "id": "hirichiv",
+    "nation": "hirichiv",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Hirichiv.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 178,
+          "label": "HIRICHIV",
+          "xy": [
+            3636,
+            1020
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        177
+      ]
+    },
+    "colors": {
+      "c": "#83ffeb"
+    },
+    "home": "c",
+    "color": "#83ffeb",
+    "maps": [
+      "c"
+    ],
+    "fill": "#8ed498"
+  },
+  {
+    "name": "Zalov",
+    "id": "zalov",
+    "nation": "zalov",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Zalov.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 173,
+          "label": "ZALOV",
+          "xy": [
+            3768,
+            942
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        178
+      ]
+    },
+    "colors": {
+      "c": "#f0ff83"
+    },
+    "home": "c",
+    "color": "#f0ff83",
+    "maps": [
+      "c"
+    ],
+    "fill": "#bed66c"
+  },
+  {
+    "name": "Varan",
+    "id": "varan",
+    "nation": "varan",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Varan.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 171,
+          "label": "VARAN",
+          "xy": [
+            3992,
+            968
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        179
+      ]
+    },
+    "colors": {
+      "c": "#ff9583"
+    },
+    "home": "c",
+    "color": "#ff9583",
+    "maps": [
+      "c"
+    ],
+    "fill": "#bea366"
+  },
+  {
+    "name": "Editad",
+    "id": "editad",
+    "nation": "editad",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Editad.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 181,
+          "label": "EDITAD",
+          "xy": [
+            4042,
+            740
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        180
+      ]
+    },
+    "colors": {
+      "c": "#19110f"
+    },
+    "home": "c",
+    "color": "#19110f",
+    "maps": [
+      "c"
+    ],
+    "fill": "#5b6933"
+  },
+  {
+    "name": "Haiv",
+    "id": "haiv",
+    "nation": "haiv",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Haiv.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 183,
+          "label": "HAIV",
+          "xy": [
+            3854,
+            450
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        181
+      ]
+    },
+    "colors": {
+      "c": "#6c57c4"
+    },
+    "home": "c",
+    "color": "#6c57c4",
+    "maps": [
+      "c"
+    ],
+    "fill": "#7f8283"
+  },
+  {
+    "name": "Sanie",
+    "id": "sanie",
+    "nation": "sanie",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Sanie.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 182,
+          "label": "SANIE",
+          "xy": [
+            4072,
+            416
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        182
+      ]
+    },
+    "colors": {
+      "c": "#00a6bc"
+    },
+    "home": "c",
+    "color": "#00a6bc",
+    "maps": [
+      "c"
+    ],
+    "fill": "#50a67e"
+  },
+  {
+    "name": "Olimp",
+    "id": "olimp",
+    "nation": "olimp",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Olimp.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 184,
+          "label": "OLIMP",
+          "xy": [
+            4250,
+            574
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        183
+      ]
+    },
+    "colors": {
+      "c": "#5763c4"
+    },
+    "home": "c",
+    "color": "#5763c4",
+    "maps": [
+      "c"
+    ],
+    "fill": "#758b80"
+  },
+  {
+    "name": "Dubadar",
+    "id": "dubadar",
+    "nation": "dubadar",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Dubadar.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 185,
+          "label": "DUBADAR",
+          "xy": [
+            4252,
+            352
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        184
+      ]
+    },
+    "colors": {
+      "c": "#63d316"
+    },
+    "home": "c",
+    "color": "#63d316",
+    "maps": [
+      "c"
+    ],
+    "fill": "#7bb738"
+  },
+  {
+    "name": "Kennberg (Erenberg)",
+    "id": "kennberg-erenberg",
+    "nation": "kennberg",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Kennberg (Erenberg).md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 167,
+          "label": "KENNBERG\n(ERENBERG)",
+          "xy": [
+            4511,
+            1939
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        185
+      ]
+    },
+    "colors": {
+      "c": "#022a96"
+    },
+    "home": "c",
+    "color": "#022a96",
+    "maps": [
+      "c"
+    ],
+    "kind": "Holding",
+    "fill": "#50756e"
+  },
+  {
+    "name": "Zamowo",
+    "id": "zamowo",
+    "nation": "zamowo",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Zamowo.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 180,
+          "label": "ZAMOWO",
+          "xy": [
+            4356,
+            836
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        186
+      ]
+    },
+    "colors": {
+      "c": "#f5b0ff"
+    },
+    "home": "c",
+    "color": "#f5b0ff",
+    "maps": [
+      "c"
+    ],
+    "fill": "#b4a897"
+  },
+  {
+    "name": "Cristulat",
+    "id": "cristulat",
+    "nation": "cristulat",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Cristulat.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 186,
+          "label": "CRISTULAT",
+          "xy": [
+            4528,
+            684
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        187
+      ]
+    },
+    "colors": {
+      "c": "#b0fffb"
+    },
+    "home": "c",
+    "color": "#b0fffb",
+    "maps": [
+      "c"
+    ],
+    "fill": "#9fd29a"
+  },
+  {
+    "name": "Cinnade",
+    "id": "cinnade",
+    "nation": "cinnade",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Cinnade.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 169,
+          "label": "Cinnade",
+          "xy": [
+            4446,
+            1213
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        188
+      ]
+    },
+    "colors": {
+      "c": "#b0c2ff"
+    },
+    "home": "c",
+    "color": "#b0c2ff",
+    "maps": [
+      "c"
+    ],
+    "fill": "#9cb79c"
+  },
+  {
+    "name": "Spheris",
+    "id": "spheris",
+    "nation": "spheris",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Spheris.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 220,
+          "label": "SPHERIS",
+          "xy": [
+            4738,
+            1530
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        189
+      ]
+    },
+    "colors": {
+      "c": "#feb0ff"
+    },
+    "home": "c",
+    "color": "#feb0ff",
+    "maps": [
+      "c"
+    ],
+    "fill": "#c0b29e"
+  },
+  {
+    "name": "Bugena",
+    "id": "bugena",
+    "nation": "bugena",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Bugena.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 187,
+          "label": "BUGENA",
+          "xy": [
+            4688,
+            972
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        190
+      ]
+    },
+    "colors": {
+      "c": "#24c572"
+    },
+    "home": "c",
+    "color": "#24c572",
+    "maps": [
+      "c"
+    ],
+    "fill": "#64bd62"
+  },
+  {
+    "name": "Takkina",
+    "id": "takkina",
+    "nation": "takkina",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Takkina.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 222,
+          "label": "TAKKINA",
+          "xy": [
+            5050,
+            1226
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        191
+      ]
+    },
+    "colors": {
+      "c": "#6d24c5"
+    },
+    "home": "c",
+    "color": "#6d24c5",
+    "maps": [
+      "c"
+    ],
+    "fill": "#837687"
+  },
+  {
+    "name": "Duvdiza",
+    "id": "duvdiza",
+    "nation": "duvdiza",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Duvdiza.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 188,
+          "label": "DUVDIZA",
+          "xy": [
+            4860,
+            774
+          ]
+        },
+        {
+          "i": 189,
+          "label": "DUVDIZA",
+          "xy": [
+            5274,
+            1146
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        192,
+        193
+      ]
+    },
+    "colors": {
+      "c": "#f9f24d"
+    },
+    "home": "c",
+    "color": "#f9f24d",
+    "maps": [
+      "c"
+    ],
+    "fill": "#c0ce52"
+  },
+  {
+    "name": "Cerconat",
+    "id": "cerconat",
+    "nation": "cerconat",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Cerconat.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 190,
+          "label": "CERCONAT",
+          "xy": [
+            5274,
+            672
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        194
+      ]
+    },
+    "colors": {
+      "c": "#4df9b0"
+    },
+    "home": "c",
+    "color": "#4df9b0",
+    "maps": [
+      "c"
+    ],
+    "fill": "#74ce7a"
+  },
+  {
+    "name": "Cupga",
+    "id": "cupga",
+    "nation": "cupga",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Cupga.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 191,
+          "label": "CUPGA",
+          "xy": [
+            5350,
+            520
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        195
+      ]
+    },
+    "colors": {
+      "c": "#4da8f9"
+    },
+    "home": "c",
+    "color": "#4da8f9",
+    "maps": [
+      "c"
+    ],
+    "fill": "#72a398"
+  },
+  {
+    "name": "Vranjob",
+    "id": "vranjob",
+    "nation": "vranjob",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Vranjob.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 195,
+          "label": "VRANJOB",
+          "xy": [
+            5550,
+            658
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        196
+      ]
+    },
+    "colors": {
+      "c": "#f94d4d"
+    },
+    "home": "c",
+    "color": "#f94d4d",
+    "maps": [
+      "c"
+    ],
+    "fill": "#be834f"
+  },
+  {
+    "name": "Vseko",
+    "id": "vseko",
+    "nation": "vseko",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Vseko.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 196,
+          "label": "VSEKO",
+          "xy": [
+            5718,
+            886
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        197
+      ]
+    },
+    "colors": {
+      "c": "#ffcfc5"
+    },
+    "home": "c",
+    "color": "#ffcfc5",
+    "maps": [
+      "c"
+    ],
+    "fill": "#c2be85"
+  },
+  {
+    "name": "Dobnya",
+    "id": "dobnya",
+    "nation": "dobnya",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Dobnya.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 192,
+          "label": "DOBNYA",
+          "xy": [
+            5552,
+            392
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        198
+      ]
+    },
+    "colors": {
+      "c": "#ffffff"
+    },
+    "home": "c",
+    "color": "#ffffff",
+    "maps": [
+      "c"
+    ],
+    "fill": "#c0c99b"
+  },
+  {
+    "name": "Frungenya",
+    "id": "frungenya",
+    "nation": "frungenya",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Frungenya.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 194,
+          "label": "FRUNGENYA",
+          "xy": [
+            5870,
+            586
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        199
+      ]
+    },
+    "colors": {
+      "c": "#383838"
+    },
+    "home": "c",
+    "color": "#383838",
+    "maps": [
+      "c"
+    ],
+    "fill": "#6a7944"
+  },
+  {
+    "name": "Piobnya",
+    "id": "piobnya",
+    "nation": "piobnya",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Piobnya.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 193,
+          "label": "PIOBNYA",
+          "xy": [
+            5842,
+            406
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        200
+      ]
+    },
+    "colors": {
+      "c": "#f6c400"
+    },
+    "home": "c",
+    "color": "#f6c400",
+    "maps": [
+      "c"
+    ],
+    "fill": "#b9ab2b"
+  },
+  {
+    "name": "Danya",
+    "id": "danya",
+    "nation": "danya",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Danya.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 197,
+          "label": "DANYA",
+          "xy": [
+            6128,
+            562
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        201
+      ]
+    },
+    "colors": {
+      "c": "#6f5fff"
+    },
+    "home": "c",
+    "color": "#6f5fff",
+    "maps": [
+      "c"
+    ],
+    "fill": "#7f8298"
+  },
+  {
+    "name": "Korthely",
+    "id": "korthely",
+    "nation": "korthely",
+    "source": {
+      "c": [
+        {
+          "i": 198,
+          "label": "KORTHELY",
+          "xy": [
+            6116,
+            392
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        202
+      ]
+    },
+    "colors": {
+      "c": "#5fffe1"
+    },
+    "home": "c",
+    "color": "#5fffe1",
+    "maps": [
+      "c"
+    ],
+    "fill": "#73bf88"
+  },
+  {
+    "name": "Bichai",
+    "id": "bichai",
+    "nation": "bichai",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Bichai.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 199,
+          "label": "BICHAI",
+          "xy": [
+            6310,
+            532
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        203
+      ]
+    },
+    "colors": {
+      "c": "#ff935f"
+    },
+    "home": "c",
+    "color": "#ff935f",
+    "maps": [
+      "c"
+    ],
+    "fill": "#bb9254"
+  },
+  {
+    "name": "Tropoz",
+    "id": "tropoz",
+    "nation": "tropoz",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Tropoz.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 221,
+          "label": "TROPOZ",
+          "xy": [
+            5226,
+            2135
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        204
+      ]
+    },
+    "colors": {
+      "c": "#5fa9ff"
+    },
+    "home": "c",
+    "color": "#5fa9ff",
+    "maps": [
+      "c"
+    ],
+    "fill": "#78ae9d"
+  },
+  {
+    "name": "Suslan (Geli)",
+    "id": "suslan-geli",
+    "nation": "suslan",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Suslan.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 219,
+          "label": "SUSLAN\n(GELI)",
+          "xy": [
+            5065,
+            1991
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        205
+      ]
+    },
+    "colors": {
+      "c": "#c97ffb"
+    },
+    "home": "c",
+    "color": "#c97ffb",
+    "maps": [
+      "c"
+    ],
+    "kind": "Holding",
+    "fill": "#a89a9b"
+  },
+  {
+    "name": "Laniniv",
+    "id": "laniniv",
+    "nation": "laniniv",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Laniniv.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 218,
+          "label": "LANINIV",
+          "xy": [
+            4946,
+            1815
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        206
+      ]
+    },
+    "colors": {
+      "c": "#ff5f5f"
+    },
+    "home": "c",
+    "color": "#ff5f5f",
+    "maps": [
+      "c"
+    ],
+    "fill": "#be8d57"
+  },
+  {
+    "name": "Ativa",
+    "id": "ativa",
+    "nation": "ativa",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Ativa.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 217,
+          "label": "ATIVA",
+          "xy": [
+            5262,
+            1863
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        207
+      ]
+    },
+    "colors": {
+      "c": "#e0ff4b"
+    },
+    "home": "c",
+    "color": "#e0ff4b",
+    "maps": [
+      "c"
+    ],
+    "fill": "#b3d450"
+  },
+  {
+    "name": "Premeresti",
+    "id": "premeresti",
+    "nation": "premeresti",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Premeresti.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 216,
+          "label": "PREMERESTI",
+          "xy": [
+            5627,
+            2023
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        208
+      ]
+    },
+    "colors": {
+      "c": "#e04bff"
+    },
+    "home": "c",
+    "color": "#e04bff",
+    "maps": [
+      "c"
+    ],
+    "fill": "#b2869e"
+  },
+  {
+    "name": "Chiccea",
+    "id": "chiccea",
+    "nation": "chiccea",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Chiccea.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 215,
+          "label": "CHICCEA",
+          "xy": [
+            5912,
+            2004
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        209
+      ]
+    },
+    "colors": {
+      "c": "#4bf7ff"
+    },
+    "home": "c",
+    "color": "#4bf7ff",
+    "maps": [
+      "c"
+    ],
+    "fill": "#6fcc9c"
+  },
+  {
+    "name": "Luddit",
+    "id": "luddit",
+    "nation": "luddit",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Luddit.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 206,
+          "label": "LUDDIT",
+          "xy": [
+            6128,
+            2162
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        210
+      ]
+    },
+    "colors": {
+      "c": "#ff0000"
+    },
+    "home": "c",
+    "color": "#ff0000",
+    "maps": [
+      "c"
+    ],
+    "fill": "#b85b27"
+  },
+  {
+    "name": "Isabira",
+    "id": "isabira",
+    "nation": "isabira",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Isabira.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 205,
+          "label": "ISABIRA",
+          "xy": [
+            6250,
+            2082
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        211
+      ]
+    },
+    "colors": {
+      "c": "#00bdff"
+    },
+    "home": "c",
+    "color": "#00bdff",
+    "maps": [
+      "c"
+    ],
+    "fill": "#4cb299"
+  },
+  {
+    "name": "Biarzeg",
+    "id": "biarzeg",
+    "nation": "biarzeg",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Biarzeg.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 207,
+          "label": "BIARZEG",
+          "xy": [
+            6520,
+            2134
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        212
+      ]
+    },
+    "colors": {
+      "c": "#5cff00"
+    },
+    "home": "c",
+    "color": "#5cff00",
+    "maps": [
+      "c"
+    ],
+    "fill": "#6dc724"
+  },
+  {
+    "name": "Turdivniva",
+    "id": "turdivniva",
+    "nation": "turdivniva",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Turdivniva.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 208,
+          "label": "TURDIVNIVA",
+          "xy": [
+            6864,
+            2260
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        213
+      ]
+    },
+    "colors": {
+      "c": "#ff90fb"
+    },
+    "home": "c",
+    "color": "#ff90fb",
+    "maps": [
+      "c"
+    ],
+    "fill": "#b2938e"
+  },
+  {
+    "name": "Taliv",
+    "id": "taliv",
+    "nation": "taliv",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Taliv.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 223,
+          "label": "TALIV",
+          "xy": [
+            6767,
+            2164
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        214
+      ]
+    },
+    "colors": {
+      "c": "#0079d1"
+    },
+    "home": "c",
+    "color": "#0079d1",
+    "maps": [
+      "c"
+    ],
+    "fill": "#448981"
+  },
+  {
+    "name": "Legvice",
+    "id": "legvice",
+    "nation": "legvice",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Legvice.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 204,
+          "label": "LEGVICE",
+          "xy": [
+            6682,
+            1880
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        215
+      ]
+    },
+    "colors": {
+      "c": "#d100c4"
+    },
+    "home": "c",
+    "color": "#d100c4",
+    "maps": [
+      "c"
+    ],
+    "fill": "#a35a7d"
+  },
+  {
+    "name": "Lansieur",
+    "id": "lansieur",
+    "nation": "lansieur",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Lansieur.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 202,
+          "label": "LANSIEUR",
+          "xy": [
+            7090,
+            1300
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        216
+      ]
+    },
+    "colors": {
+      "c": "#0700d1"
+    },
+    "home": "c",
+    "color": "#0700d1",
+    "maps": [
+      "c"
+    ],
+    "fill": "#566188"
+  },
+  {
+    "name": "Marrad",
+    "id": "marrad",
+    "nation": "marrad",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Marrad.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 200,
+          "label": "MARRAD",
+          "xy": [
+            6806,
+            1210
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        217
+      ]
+    },
+    "colors": {
+      "c": "#f4ff6e"
+    },
+    "home": "c",
+    "color": "#f4ff6e",
+    "maps": [
+      "c"
+    ],
+    "fill": "#b6cb58"
+  },
+  {
+    "name": "Litonik",
+    "id": "litonik",
+    "nation": "litonik",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Litonik.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 201,
+          "label": "LITONIK",
+          "xy": [
+            6850,
+            1402
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        218
+      ]
+    },
+    "colors": {
+      "c": "#a70505"
+    },
+    "home": "c",
+    "color": "#a70505",
+    "maps": [
+      "c"
+    ],
+    "fill": "#9a642e"
+  },
+  {
+    "name": "Ierobil",
+    "id": "ierobil",
+    "nation": "ierobil",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Ierobil.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 211,
+          "label": "IEROBIL",
+          "xy": [
+            6850,
+            1790
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        219
+      ]
+    },
+    "colors": {
+      "c": "#007f61"
+    },
+    "home": "c",
+    "color": "#007f61",
+    "maps": [
+      "c"
+    ],
+    "fill": "#4e9756"
+  },
+  {
+    "name": "Ieni",
+    "id": "ieni",
+    "nation": "ieni",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Ieni.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 203,
+          "label": "IENI",
+          "xy": [
+            6848,
+            1988
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        220
+      ]
+    },
+    "colors": {
+      "c": "#397f00"
+    },
+    "home": "c",
+    "color": "#397f00",
+    "maps": [
+      "c"
+    ],
+    "fill": "#5f8e26"
+  },
+  {
+    "name": "Rozlan",
+    "id": "rozlan",
+    "nation": "rozlan",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Rozlan.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 209,
+          "label": "ROZLAN",
+          "xy": [
+            7200,
+            2272
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        221
+      ]
+    },
+    "colors": {
+      "c": "#7f1500"
+    },
+    "home": "c",
+    "color": "#7f1500",
+    "maps": [
+      "c"
+    ],
+    "fill": "#7a5c20"
+  },
+  {
+    "name": "Ototin",
+    "id": "ototin",
+    "nation": "ototin",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Ototin.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 212,
+          "label": "OTOTIN",
+          "xy": [
+            7248,
+            1966
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        222
+      ]
+    },
+    "colors": {
+      "c": "#00347f"
+    },
+    "home": "c",
+    "color": "#00347f",
+    "maps": [
+      "c"
+    ],
+    "fill": "#456c59"
+  },
+  {
+    "name": "Vrasov",
+    "id": "vrasov",
+    "nation": "vrasov",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Vrasov.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 210,
+          "label": "VRASOV",
+          "xy": [
+            7002,
+            1946
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        223
+      ]
+    },
+    "colors": {
+      "c": "#46c3dc"
+    },
+    "home": "c",
+    "color": "#46c3dc",
+    "maps": [
+      "c"
+    ],
+    "fill": "#63ab83"
+  },
+  {
+    "name": "Edekol",
+    "id": "edekol",
+    "nation": "edekol",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Edekol.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 213,
+          "label": "EDEKOL",
+          "xy": [
+            7446,
+            2066
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        224
+      ]
+    },
+    "colors": {
+      "c": "#4676dc"
+    },
+    "home": "c",
+    "color": "#4676dc",
+    "maps": [
+      "c"
+    ],
+    "fill": "#6a8e86"
+  },
+  {
+    "name": "Mysgos",
+    "id": "mysgos",
+    "nation": "mysgos",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Mysgos.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 214,
+          "label": "MYSGOS",
+          "xy": [
+            7382,
+            1750
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        225
+      ]
+    },
+    "colors": {
+      "c": "#5cdc46"
+    },
+    "home": "c",
+    "color": "#5cdc46",
+    "maps": [
+      "c"
+    ],
+    "fill": "#75b548"
+  },
+  {
+    "name": "Deboria",
+    "id": "deboria",
+    "nation": "deboria",
+    "vault": "World/Nations/Central Erisdar/Deboria.md",
+    "source": {
+      "c": [
+        {
+          "i": 226,
+          "label": "DEBORIA",
+          "xy": [
+            268,
+            2238
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        226
+      ]
+    },
+    "colors": {
+      "c": "#000000"
+    },
+    "home": "c",
+    "color": "#000000",
+    "maps": [
+      "c"
+    ],
+    "fill": "#59653a"
+  },
+  {
+    "name": "Yabel",
+    "id": "yabel",
+    "nation": "yabel",
+    "vault": "World/Nations/Central Erisdar/Yabel.md",
+    "source": {
+      "c": [
+        {
+          "i": 251,
+          "label": "YABEL",
+          "xy": [
+            61,
+            2404
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        227
+      ]
+    },
+    "colors": {
+      "c": "#ff9292"
+    },
+    "home": "c",
+    "color": "#ff9292",
+    "maps": [
+      "c"
+    ],
+    "fill": "#be9d6a"
+  },
+  {
+    "name": "Lemer",
+    "id": "lemer",
+    "nation": "lemer",
+    "vault": "World/Nations/Central Erisdar/Lemer.md",
+    "source": {
+      "c": [
+        {
+          "i": 227,
+          "label": "LEMER",
+          "xy": [
+            106,
+            1972
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        228
+      ]
+    },
+    "colors": {
+      "c": "#e2ff92"
+    },
+    "home": "c",
+    "color": "#e2ff92",
+    "maps": [
+      "c"
+    ],
+    "fill": "#c1d780"
+  },
+  {
+    "name": "Cragsad",
+    "id": "cragsad",
+    "nation": "cragsad",
+    "vault": "World/Nations/Central Erisdar/Cragsad.md",
+    "source": {
+      "c": [
+        {
+          "i": 225,
+          "label": "CRAGSAD",
+          "xy": [
+            124,
+            3508
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        229
+      ]
+    },
+    "colors": {
+      "c": "#0c0d0a"
+    },
+    "home": "c",
+    "color": "#0c0d0a",
+    "maps": [
+      "c"
+    ],
+    "fill": "#626d2b"
+  },
+  {
+    "name": "Astrofod",
+    "id": "astrofod",
+    "nation": "astrofod",
+    "vault": "World/Nations/Central Erisdar/Astrofod.md",
+    "source": {
+      "c": [
+        {
+          "i": 230,
+          "label": "ASTROFOD",
+          "xy": [
+            107,
+            455
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        230
+      ]
+    },
+    "colors": {
+      "c": "#0c0a0d"
+    },
+    "home": "c",
+    "color": "#0c0a0d",
+    "maps": [
+      "c"
+    ],
+    "fill": "#535e2b"
+  },
+  {
+    "name": "Videnya",
+    "id": "videnya",
+    "nation": "videnya",
+    "vault": "World/Nations/Central Erisdar/Videnya.md",
+    "source": {
+      "c": [
+        {
+          "i": 229,
+          "label": "VIDENYA",
+          "xy": [
+            435,
+            390
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        231
+      ]
+    },
+    "colors": {
+      "c": "#c59aef"
+    },
+    "home": "c",
+    "color": "#c59aef",
+    "maps": [
+      "c"
+    ],
+    "fill": "#a49c8b"
+  },
+  {
+    "name": "Winneber",
+    "id": "winneber",
+    "nation": "winneber",
+    "vault": "World/Nations/Central Erisdar/Winneber.md",
+    "source": {
+      "c": [
+        {
+          "i": 228,
+          "label": "WINNEBER",
+          "xy": [
+            807,
+            432
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        232
+      ]
+    },
+    "colors": {
+      "c": "#9ae1ef"
+    },
+    "home": "c",
+    "color": "#9ae1ef",
+    "maps": [
+      "c"
+    ],
+    "fill": "#8bb685"
+  },
+  {
+    "name": "Venkradian Republic",
+    "id": "venkradian-republic",
+    "nation": "venkradian-republic",
+    "vault": "World/Nations/North Erisdar/Venkradian Republic.md",
+    "source": {
+      "c": [
+        {
+          "i": 66,
+          "label": "VENKRADIAN\nREPUBLIC",
+          "xy": [
+            3362,
+            65
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        233
+      ]
+    },
+    "colors": {
+      "c": "#41f4b1"
+    },
+    "home": "c",
+    "color": "#41f4b1",
+    "maps": [
+      "c"
+    ],
+    "fill": "#69bb72"
+  },
+  {
+    "name": "Darkne",
+    "id": "darkne",
+    "nation": "darkne",
+    "vault": "World/Nations/Central Erisdar/Darkne.md",
+    "source": {
+      "c": [
+        {
+          "i": 231,
+          "label": "DARKNE",
+          "xy": [
+            4173,
+            70
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        234
+      ]
+    },
+    "colors": {
+      "c": "#f44141"
+    },
+    "home": "c",
+    "color": "#f44141",
+    "maps": [
+      "c"
+    ],
+    "fill": "#b56e44"
+  },
+  {
+    "name": "AfBeg",
+    "id": "afbeg",
+    "nation": "afbeg",
+    "vault": "World/Nations/Central Erisdar/AfBeg.md",
+    "source": {
+      "c": [
+        {
+          "i": 232,
+          "label": "AFBEG",
+          "xy": [
+            5271,
+            345
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        235
+      ]
+    },
+    "colors": {
+      "c": "#ddbbbb"
+    },
+    "home": "c",
+    "color": "#ddbbbb",
+    "maps": [
+      "c"
+    ],
+    "fill": "#afa67c"
+  },
+  {
+    "name": "Starsh",
+    "id": "starsh",
+    "nation": "starsh",
+    "vault": "World/Nations/Central Erisdar/Starsh.md",
+    "source": {
+      "c": [
+        {
+          "i": 233,
+          "label": "STARSH",
+          "xy": [
+            6602,
+            124
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        236
+      ]
+    },
+    "colors": {
+      "c": "#ffffff"
+    },
+    "home": "c",
+    "color": "#ffffff",
+    "maps": [
+      "c"
+    ],
+    "fill": "#b8bb91"
+  },
+  {
+    "name": "Dromeda",
+    "id": "dromeda",
+    "nation": "dromeda",
+    "vault": "World/Nations/Central Erisdar/Dromeda.md",
+    "source": {
+      "c": [
+        {
+          "i": 234,
+          "label": "DROMEDA",
+          "xy": [
+            7255,
+            400
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        237
+      ]
+    },
+    "colors": {
+      "c": "#fc9aff"
+    },
+    "home": "c",
+    "color": "#fc9aff",
+    "maps": [
+      "c"
+    ],
+    "fill": "#bb9494"
+  },
+  {
+    "name": "Kosled",
+    "id": "kosled",
+    "nation": "kosled",
+    "vault": "World/Nations/Central Erisdar/Kosled.md",
+    "source": {
+      "c": [
+        {
+          "i": 235,
+          "label": "KOSLED",
+          "xy": [
+            7657,
+            740
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        238
+      ]
+    },
+    "colors": {
+      "c": "#adffba"
+    },
+    "home": "c",
+    "color": "#adffba",
+    "maps": [
+      "c"
+    ],
+    "fill": "#9bc178"
+  },
+  {
+    "name": "Elemet",
+    "id": "elemet",
+    "nation": "elemet",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Elemet.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 236,
+          "label": "ELEMET",
+          "xy": [
+            7287,
+            1097
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        239
+      ]
+    },
+    "colors": {
+      "c": "#f7ff00"
+    },
+    "home": "c",
+    "color": "#f7ff00",
+    "maps": [
+      "c"
+    ],
+    "fill": "#bccc2b"
+  },
+  {
+    "name": "Talis",
+    "id": "talis",
+    "nation": "talis",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Talis.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 237,
+          "label": "TALIS",
+          "xy": [
+            7715,
+            1155
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        240,
+        241
+      ]
+    },
+    "colors": {
+      "c": "#003aff"
+    },
+    "home": "c",
+    "color": "#003aff",
+    "maps": [
+      "c"
+    ],
+    "fill": "#517596"
+  },
+  {
+    "name": "Tenac",
+    "id": "tenac",
+    "nation": "tenac",
+    "vault": "World/Nations/Central Erisdar/Tenac.md",
+    "source": {
+      "c": [
+        {
+          "i": 238,
+          "label": "TENAC",
+          "xy": [
+            7749,
+            868
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        242
+      ]
+    },
+    "colors": {
+      "c": "#4b4e5a"
+    },
+    "home": "c",
+    "color": "#4b4e5a",
+    "maps": [
+      "c"
+    ],
+    "fill": "#75845d"
+  },
+  {
+    "name": "Matin",
+    "id": "matin",
+    "nation": "matin",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Matin.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 239,
+          "label": "MATIN",
+          "xy": [
+            3243,
+            904
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        243
+      ]
+    },
+    "colors": {
+      "c": "#4b4e5a"
+    },
+    "home": "c",
+    "color": "#4b4e5a",
+    "maps": [
+      "c"
+    ],
+    "fill": "#7f764f"
+  },
+  {
+    "name": "Tenibra",
+    "id": "tenibra",
+    "nation": "tenibra",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Tenibra.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 240,
+          "label": "TENIBRA",
+          "xy": [
+            3408,
+            813
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        244
+      ]
+    },
+    "colors": {
+      "c": "#6ed1eb"
+    },
+    "home": "c",
+    "color": "#6ed1eb",
+    "maps": [
+      "c"
+    ],
+    "fill": "#8fb08e"
+  },
+  {
+    "name": "Masge",
+    "id": "masge",
+    "nation": "masge",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Masge.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 241,
+          "label": "MASGE",
+          "xy": [
+            3226,
+            493
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        245
+      ]
+    },
+    "colors": {
+      "c": "#7eeb6e"
+    },
+    "home": "c",
+    "color": "#7eeb6e",
+    "maps": [
+      "c"
+    ],
+    "fill": "#8eb450"
+  },
+  {
+    "name": "Magna",
+    "id": "magna",
+    "nation": "magna",
+    "vault": "World/Nations/Central Erisdar/Magna.md",
+    "capital": "Hall of Echoes",
+    "government": "Dwarven Council Confederation",
+    "source": {
+      "c": [
+        {
+          "i": 76,
+          "label": "MAGNA",
+          "xy": [
+            4745,
+            223
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        246
+      ]
+    },
+    "colors": {
+      "c": "#ffaf17"
+    },
+    "home": "c",
+    "color": "#ffaf17",
+    "maps": [
+      "c"
+    ],
+    "fill": "#bca335"
+  },
+  {
+    "name": "Ellit",
+    "id": "ellit",
+    "nation": "ellit",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Ellit.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 242,
+          "label": "ELLIT",
+          "xy": [
+            1582,
+            2492
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        247
+      ]
+    },
+    "colors": {
+      "c": "#4b3d3d"
+    },
+    "home": "c",
+    "color": "#4b3d3d",
+    "maps": [
+      "c"
+    ],
+    "fill": "#6b8561"
+  },
+  {
+    "name": "Nilit",
+    "id": "nilit",
+    "nation": "nilit",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Nilit.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 243,
+          "label": "NILIT",
+          "xy": [
+            1940,
+            1831
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        248
+      ]
+    },
+    "colors": {
+      "c": "#edf080"
+    },
+    "home": "c",
+    "color": "#edf080",
+    "maps": [
+      "c"
+    ],
+    "fill": "#bcb579"
+  },
+  {
+    "name": "Plaice",
+    "id": "plaice",
+    "nation": "plaice",
+    "source": {
+      "c": [
+        {
+          "i": 244,
+          "label": "PLAICE",
+          "xy": [
+            4845,
+            1369
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        249
+      ]
+    },
+    "colors": {
+      "c": "#edf080"
+    },
+    "home": "c",
+    "color": "#edf080",
+    "maps": [
+      "c"
+    ],
+    "fill": "#c8cd7f"
+  },
+  {
+    "name": "Aidon",
+    "id": "aidon",
+    "nation": "aidon",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Aidon.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 245,
+          "label": "AIDON",
+          "xy": [
+            4149,
+            1702
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        250
+      ]
+    },
+    "colors": {
+      "c": "#edf080"
+    },
+    "home": "c",
+    "color": "#edf080",
+    "maps": [
+      "c"
+    ],
+    "fill": "#a6d377"
+  },
+  {
+    "name": "Beaut",
+    "id": "beaut",
+    "nation": "beaut",
+    "vault": "World/Nations/Central Erisdar/Beaut.md",
+    "source": {
+      "c": [
+        {
+          "i": 246,
+          "label": "BEAUT",
+          "xy": [
+            749,
+            1707
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        251
+      ]
+    },
+    "colors": {
+      "c": "#d2bf5a"
+    },
+    "home": "c",
+    "color": "#d2bf5a",
+    "maps": [
+      "c"
+    ],
+    "fill": "#94a45c"
+  },
+  {
+    "name": "Leve",
+    "id": "leve",
+    "nation": "leve",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Leve.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 247,
+          "label": "LEVE",
+          "xy": [
+            3321,
+            2237
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        252
+      ]
+    },
+    "colors": {
+      "c": "#ffffff"
+    },
+    "home": "c",
+    "color": "#ffffff",
+    "maps": [
+      "c"
+    ],
+    "fill": "#b1d793"
+  },
+  {
+    "name": "Nigda",
+    "id": "nigda",
+    "nation": "nigda",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Nigda.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 248,
+          "label": "NIGDA",
+          "xy": [
+            3437,
+            2240
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        253
+      ]
+    },
+    "colors": {
+      "c": "#0b0b0b"
+    },
+    "home": "c",
+    "color": "#0b0b0b",
+    "maps": [
+      "c"
+    ],
+    "fill": "#476d29"
+  },
+  {
+    "name": "Ine",
+    "id": "ine",
+    "nation": "ine",
+    "source": {
+      "c": [
+        {
+          "i": 249,
+          "label": "INE",
+          "xy": [
+            3316,
+            2319
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        254
+      ]
+    },
+    "colors": {
+      "c": "#badcff"
+    },
+    "home": "c",
+    "color": "#badcff",
+    "maps": [
+      "c"
+    ],
+    "fill": "#99cd98"
+  },
+  {
+    "name": "Abelik Dwarnov",
+    "id": "abelik-dwarnov",
+    "nation": "abelik-dwarnov",
+    "vault": "World/Nations/Central Erisdar/Erisian Empire/Counties/Abelik Dwarnov.md",
+    "parent": "Erisian Empire",
+    "source": {
+      "c": [
+        {
+          "i": 250,
+          "label": "ABELIK\nDWARNOV",
+          "xy": [
+            976,
+            3707
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "c": [
+        255
+      ]
+    },
+    "colors": {
+      "c": "#3eba30"
+    },
+    "home": "c",
+    "color": "#3eba30",
+    "maps": [
+      "c"
+    ],
+    "fill": "#679b52"
+  },
+  {
+    "name": "Ruins of Baoth",
+    "id": "ruins-of-baoth",
+    "nation": "ruins-of-baoth",
+    "source": {
+      "c": [
+        {
+          "i": 224,
+          "label": "RUINS OF BAOTH",
+          "xy": [
+            1965,
+            718
+          ]
+        }
+      ]
+    },
+    "polygons": {},
+    "colors": {},
+    "kind": "Landmark",
+    "vault": "World/Locations/Continents/Erisdar/Central Erisdar/Ruins of Baoth.md",
+    "home": "c",
+    "color": "#9a9660",
+    "maps": [
+      "c"
+    ],
+    "fill": "#849b48"
+  },
+  {
+    "name": "Venner Melior",
+    "id": "venner-melior",
+    "nation": "vennerian-trade-republic",
+    "vault": "World/Nations/South Erisdar/Melior.md",
+    "source": {
+      "g": [
+        {
+          "i": 7,
+          "label": "VENNER\nMELIOR",
+          "xy": [
+            466,
+            4956
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "g": [
+        2
+      ]
+    },
+    "colors": {
+      "g": "#5eebef"
+    },
+    "home": "g",
+    "color": "#5eebef",
+    "maps": [
+      "g"
+    ],
+    "kind": "Holding",
+    "parent": "Vennerian Trade Republic",
+    "fill": "#7eba99"
+  },
+  {
+    "name": "Anos Plutocracy",
+    "id": "anos-plutocracy",
+    "nation": "anos-plutocracy",
+    "vault": "World/Nations/South Erisdar/Anos Plutocracy.md",
+    "source": {
+      "g": [
+        {
+          "i": 1,
+          "label": "ANOS",
+          "xy": [
+            2649,
+            4201
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "g": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "colors": {
+      "g": "#fff853"
+    },
+    "home": "g",
+    "color": "#fff853",
+    "maps": [
+      "g"
+    ],
+    "fill": "#c1c25b"
+  },
+  {
+    "name": "Scarlet Order",
+    "id": "scarlet-order",
+    "nation": "scarlet-order",
+    "vault": "World/Nations/South Erisdar/Scarlet Order.md",
+    "source": {
+      "g": [
+        {
+          "i": 0,
+          "label": "SCARLET ORDER",
+          "xy": [
+            1247,
+            4240
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "g": [
+        18,
+        19,
+        55
+      ]
+    },
+    "colors": {
+      "g": "#ff0000"
+    },
+    "home": "g",
+    "color": "#ff0000",
+    "maps": [
+      "g"
+    ],
+    "fill": "#b95a2a"
+  },
+  {
+    "name": "Charia",
+    "id": "charia",
+    "nation": "charia",
+    "vault": "World/Nations/South Erisdar/Charia.md",
+    "source": {
+      "g": [
+        {
+          "i": 14,
+          "label": "CHARIA",
+          "xy": [
+            2289,
+            2028
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "g": [
+        20
+      ]
+    },
+    "colors": {
+      "g": "#0081ff"
+    },
+    "home": "g",
+    "color": "#0081ff",
+    "maps": [
+      "c",
+      "g"
+    ],
+    "fill": "#479395"
+  },
+  {
+    "name": "Lukka",
+    "id": "lukka",
+    "nation": "lukka",
+    "vault": "World/Nations/South Erisdar/Lukka.md",
+    "source": {
+      "g": [
+        {
+          "i": 15,
+          "label": "LUKKA",
+          "xy": [
+            2543,
+            2038
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "g": [
+        21
+      ]
+    },
+    "colors": {
+      "g": "#e290ff"
+    },
+    "home": "g",
+    "color": "#e290ff",
+    "maps": [
+      "g"
+    ],
+    "fill": "#b495a5"
+  },
+  {
+    "name": "Elkenloft",
+    "id": "elkenloft",
+    "nation": "elkenloft",
+    "vault": "World/Nations/South Erisdar/Elkenloft.md",
+    "source": {
+      "g": [
+        {
+          "i": 21,
+          "label": "ELKENLOFT",
+          "xy": [
+            1310,
+            2288
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "g": [
+        28
+      ]
+    },
+    "colors": {
+      "g": "#ffde48"
+    },
+    "home": "g",
+    "color": "#ffde48",
+    "maps": [
+      "c",
+      "g"
+    ],
+    "fill": "#bbc04c"
+  },
+  {
+    "name": "Migah",
+    "id": "migah",
+    "nation": "migah",
+    "vault": "World/Nations/South Erisdar/Migah.md",
+    "source": {
+      "g": [
+        {
+          "i": 23,
+          "label": "MIGAH",
+          "xy": [
+            1547,
+            1990
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "g": [
+        30
+      ]
+    },
+    "colors": {
+      "g": "#4860ff"
+    },
+    "home": "g",
+    "color": "#4860ff",
+    "maps": [
+      "c",
+      "g"
+    ],
+    "fill": "#6f8e9d"
+  },
+  {
+    "name": "Malinya",
+    "id": "malinya",
+    "nation": "malinya",
+    "vault": "World/Nations/South Erisdar/Malinya.md",
+    "source": {
+      "g": [
+        {
+          "i": 26,
+          "label": "MALINYA",
+          "xy": [
+            950,
+            2236
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "g": [
+        31
+      ]
+    },
+    "colors": {
+      "g": "#ff48cd"
+    },
+    "home": "g",
+    "color": "#ff48cd",
+    "maps": [
+      "g"
+    ],
+    "fill": "#c1738e"
+  },
+  {
+    "name": "Limnya",
+    "id": "limnya",
+    "nation": "limnya",
+    "vault": "World/Nations/South Erisdar/Limnya.md",
+    "source": {
+      "g": [
+        {
+          "i": 25,
+          "label": "LIMNYA",
+          "xy": [
+            1068,
+            2653
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "g": [
+        32
+      ]
+    },
+    "colors": {
+      "g": "#7848ff"
+    },
+    "home": "g",
+    "color": "#7848ff",
+    "maps": [
+      "g"
+    ],
+    "fill": "#807e99"
+  },
+  {
+    "name": "Cronia",
+    "id": "cronia",
+    "nation": "cronia",
+    "vault": "World/Nations/South Erisdar/Cronia.md",
+    "source": {
+      "g": [
+        {
+          "i": 24,
+          "label": "CRONIA",
+          "xy": [
+            1415,
+            2825
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "g": [
+        34
+      ]
+    },
+    "colors": {
+      "g": "#5c5c5a"
+    },
+    "home": "g",
+    "color": "#5c5c5a",
+    "maps": [
+      "g"
+    ],
+    "fill": "#7a9058"
+  },
+  {
+    "name": "Mystili",
+    "id": "mystili",
+    "nation": "mystili",
+    "vault": "World/Nations/South Erisdar/Mystili.md",
+    "source": {
+      "g": [
+        {
+          "i": 37,
+          "label": "Mystili",
+          "xy": [
+            1031,
+            2949
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "g": [
+        35
+      ]
+    },
+    "colors": {
+      "g": "#ffffff"
+    },
+    "home": "g",
+    "color": "#ffffff",
+    "maps": [
+      "g"
+    ],
+    "fill": "#bcce9b"
+  },
+  {
+    "name": "Lamoro",
+    "id": "lamoro",
+    "nation": "lamoro",
+    "vault": "World/Nations/South Erisdar/Lamoro.md",
+    "source": {
+      "g": [
+        {
+          "i": 27,
+          "label": "LAMORO",
+          "xy": [
+            1854,
+            2944
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "g": [
+        36
+      ]
+    },
+    "colors": {
+      "g": "#f0ff45"
+    },
+    "home": "g",
+    "color": "#f0ff45",
+    "maps": [
+      "g"
+    ],
+    "fill": "#bbd54f"
+  },
+  {
+    "name": "Ferroson",
+    "id": "ferroson",
+    "nation": "ferroson",
+    "vault": "World/Nations/South Erisdar/Ferroson.md",
+    "source": {
+      "g": [
+        {
+          "i": 29,
+          "label": "FERROSON",
+          "xy": [
+            2356,
+            2887
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "g": [
+        37
+      ]
+    },
+    "colors": {
+      "g": "#ff45a5"
+    },
+    "home": "g",
+    "color": "#ff45a5",
+    "maps": [
+      "g"
+    ],
+    "fill": "#ba7d73"
+  },
+  {
+    "name": "Koel Order",
+    "id": "koel-order",
+    "nation": "koel-order",
+    "vault": "World/Nations/South Erisdar/Koel Order.md",
+    "source": {
+      "g": [
+        {
+          "i": 31,
+          "label": "KOEL\nORDER",
+          "xy": [
+            1594,
+            3759
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "g": [
+        38
+      ]
+    },
+    "colors": {
+      "g": "#a5b4e6"
+    },
+    "home": "g",
+    "color": "#a5b4e6",
+    "maps": [
+      "g"
+    ],
+    "fill": "#85a57a"
+  },
+  {
+    "name": "Nortrasdor",
+    "id": "nortrasdor",
+    "nation": "nortrasdor",
+    "vault": "World/Nations/South Erisdar/Nortrasdor.md",
+    "source": {
+      "g": [
+        {
+          "i": 32,
+          "label": "NORTRASDOR",
+          "xy": [
+            1922,
+            3659
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "g": [
+        39
+      ]
+    },
+    "colors": {
+      "g": "#e6bba5"
+    },
+    "home": "g",
+    "color": "#e6bba5",
+    "maps": [
+      "g"
+    ],
+    "fill": "#a2a75e"
+  },
+  {
+    "name": "Arisdian",
+    "id": "arisdian",
+    "nation": "arisdian",
+    "vault": "World/Nations/South Erisdar/Arisdian.md",
+    "source": {
+      "g": [
+        {
+          "i": 28,
+          "label": "ARISDIAN",
+          "xy": [
+            2083,
+            3325
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "g": [
+        41
+      ]
+    },
+    "colors": {
+      "g": "#7a00ff"
+    },
+    "home": "g",
+    "color": "#7a00ff",
+    "maps": [
+      "g"
+    ],
+    "fill": "#80609a"
+  },
+  {
+    "name": "Tundranya",
+    "id": "tundranya",
+    "nation": "tundranya",
+    "vault": "World/Nations/South Erisdar/Tundranya.md",
+    "source": {
+      "g": [
+        {
+          "i": 30,
+          "label": "TUNDRANYA",
+          "xy": [
+            2495,
+            3209
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "g": [
+        42
+      ]
+    },
+    "colors": {
+      "g": "#000000"
+    },
+    "home": "g",
+    "color": "#000000",
+    "maps": [
+      "g"
+    ],
+    "fill": "#4b5f2b"
+  },
+  {
+    "name": "Centaapoli",
+    "id": "centaapoli",
+    "nation": "centaapoli",
+    "vault": "World/Nations/South Erisdar/Centaapoli.md",
+    "source": {
+      "g": [
+        {
+          "i": 33,
+          "label": "CENTAAPOLI",
+          "xy": [
+            2172,
+            4154
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "g": [
+        43
+      ]
+    },
+    "colors": {
+      "g": "#ff9898"
+    },
+    "home": "g",
+    "color": "#ff9898",
+    "maps": [
+      "g"
+    ],
+    "fill": "#bb986f"
+  },
+  {
+    "name": "Asheng",
+    "id": "asheng",
+    "nation": "asheng",
+    "vault": "World/Nations/South Erisdar/Asheng.md",
+    "source": {
+      "g": [
+        {
+          "i": 34,
+          "label": "Asheng\n",
+          "xy": [
+            2468,
+            3746
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "g": [
+        44
+      ]
+    },
+    "colors": {
+      "g": "#ffe398"
+    },
+    "home": "g",
+    "color": "#ffe398",
+    "maps": [
+      "g"
+    ],
+    "fill": "#b4bb66"
+  },
+  {
+    "name": "Evern",
+    "id": "evern",
+    "nation": "evern",
+    "vault": "World/Nations/South Erisdar/Evern.md",
+    "source": {
+      "g": [
+        {
+          "i": 35,
+          "label": "EVERN\n",
+          "xy": [
+            1310,
+            4772
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "g": [
+        45
+      ]
+    },
+    "colors": {
+      "g": "#98e7ff"
+    },
+    "home": "g",
+    "color": "#98e7ff",
+    "maps": [
+      "g"
+    ],
+    "fill": "#8bbe95"
+  },
+  {
+    "name": "Syacmori",
+    "id": "syacmori",
+    "nation": "syacmori",
+    "vault": "World/Nations/South Erisdar/Syacmori.md",
+    "source": {
+      "g": [
+        {
+          "i": 36,
+          "label": "SYACMORI",
+          "xy": [
+            1644,
+            4552
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "g": [
+        46
+      ]
+    },
+    "colors": {
+      "g": "#ffffff"
+    },
+    "home": "g",
+    "color": "#ffffff",
+    "maps": [
+      "g"
+    ],
+    "fill": "#bdc79e"
+  },
+  {
+    "name": "Tarol",
+    "id": "tarol",
+    "nation": "tarol",
+    "vault": "World/Nations/South Erisdar/Tarol.md",
+    "source": {
+      "g": [
+        {
+          "i": 38,
+          "label": "TAROL",
+          "xy": [
+            2183,
+            4876
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "g": [
+        47,
+        48
+      ]
+    },
+    "colors": {
+      "g": "#c183ff"
+    },
+    "home": "g",
+    "color": "#c183ff",
+    "maps": [
+      "g"
+    ],
+    "fill": "#a18d9c"
+  },
+  {
+    "name": "Linitra",
+    "id": "linitra",
+    "nation": "linitra",
+    "vault": "World/Nations/South Erisdar/Linitra.md",
+    "source": {
+      "g": [
+        {
+          "i": 19,
+          "label": "LINITRA",
+          "xy": [
+            457,
+            4823
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "g": [
+        49
+      ]
+    },
+    "colors": {
+      "g": "#c183ff"
+    },
+    "home": "g",
+    "color": "#c183ff",
+    "maps": [
+      "g"
+    ],
+    "fill": "#a98ca2"
+  },
+  {
+    "name": "Order of Niccas",
+    "id": "order-of-niccas",
+    "nation": "order-of-niccas",
+    "vault": "World/Nations/South Erisdar/Order of Niccas.md",
+    "source": {
+      "g": [
+        {
+          "i": 18,
+          "label": "ORDER\nOF NICCAS",
+          "xy": [
+            227,
+            4863
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "g": [
+        50,
+        51
+      ]
+    },
+    "colors": {
+      "g": "#e3dc2f"
+    },
+    "home": "g",
+    "color": "#e3dc2f",
+    "maps": [
+      "g"
+    ],
+    "fill": "#adad3a"
+  },
+  {
+    "name": "Elmfer",
+    "id": "elmfer",
+    "nation": "elmfer",
+    "vault": "World/Nations/South Erisdar/Elmfer.md",
+    "source": {
+      "g": [
+        {
+          "i": 40,
+          "label": "ELMFER",
+          "xy": [
+            983,
+            3469
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "g": [
+        52
+      ]
+    },
+    "colors": {
+      "g": "#38d036"
+    },
+    "home": "g",
+    "color": "#38d036",
+    "maps": [
+      "g"
+    ],
+    "fill": "#65a32d"
+  },
+  {
+    "name": "Romanium Dwarnov",
+    "id": "romanium-dwarnov",
+    "nation": "romanium-dwarnov",
+    "vault": "World/Nations/South Erisdar/Romanium Dwarnov.md",
+    "source": {
+      "g": [
+        {
+          "i": 39,
+          "label": "ROMANIUM\nDWARNOV",
+          "xy": [
+            868,
+            3846
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "g": [
+        53
+      ]
+    },
+    "colors": {
+      "g": "#c3bcff"
+    },
+    "home": "g",
+    "color": "#c3bcff",
+    "maps": [
+      "g"
+    ],
+    "fill": "#c191a9"
+  },
+  {
+    "name": "Pinc Republic",
+    "id": "pinc-republic",
+    "nation": "pinc-republic",
+    "vault": "World/Nations/South Erisdar/Pinc Republic.md",
+    "source": {
+      "g": [
+        {
+          "i": 41,
+          "label": "PINC\nREP.",
+          "xy": [
+            2035,
+            2430
+          ]
+        }
+      ]
+    },
+    "polygons": {
+      "g": [
+        54
+      ]
+    },
+    "colors": {
+      "g": "#ff0000"
+    },
+    "home": "g",
+    "color": "#ff0000",
+    "maps": [
+      "g"
+    ],
+    "fill": "#bb7b21"
+  }
+]

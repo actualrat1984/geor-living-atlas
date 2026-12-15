@@ -1,0 +1,122 @@
+Ge’or Living Atlas 8.0 | 2026-12-15
+
+The extracted 7.0 archive passed all SHA-256 checks before changes.
+All 92 compiled files match 7.0, including 1,676 articles and the
+separately regenerated living register. The native geographic and vault
+compilers were not rerun. Repacking the snapshot produced identical HTML.
+
+npm test covered geometry, native canvas, a simulated DOM and simulated
+downloads. The transport tests include a symmetry check over 1,089 pairs
+of endpoint choices under the default policy, unavailable and same-point
+requests included. Separate scenarios exercise access windows, alternate
+routes, tolls, unknown elevator timing, site ownership, traveler classes,
+supply requirements, time interpolation, restore and malformed inputs.
+
+Five Playwright scripts ran offline with disposable profiles and synthetic
+edits in Chromium 153. They covered real downloads, reload, import, merge
+policies, desktop and phone-size viewports, zoom and movement. Physical
+touchscreens and other browser engines remain untested. Inspected network,
+bay, goods, report, relay and phone views in build/transport*.jpg.
+
+These checks cover implementation consistency. Route drawing is schematic.
+Elapsed time, costs and market viability are estimates. The test profiles
+include a synthetic travel deadline in the review queue.
+ac30ddf3a9c39ae2e732a03e52ce0bc3a6c19ef5967e2be15215727650eb0695  Geor-Atlas-8.0.html
+
+> geor-living-atlas@8.0.0 test
+> npm run pack:html && python3 tests/geometry.py && python3 tests/world.py && python3 tests/timeline.py && node tests/render.cjs && node tests/living.cjs && python3 tests/release.py Geor-Atlas-8.0.html
+
+
+> geor-living-atlas@8.0.0 pack:html
+> python3 app/pack.py Geor-Atlas-8.0.html
+
+Geor-Atlas-8.0.html 27620674
+276 unique places / 270 shared records including landmark
+Common cells 5823290 including coast and sea. Mismatches 0.
+c 252 places, 251 on-land label centres, 31952018 cells reproduced by pointer data.
+g 67 places, 67 on-land label centres, 22523100 cells reproduced by pointer data.
+World route c 239 places
+World route g 38 places
+Enclaves, split territories, source polygon coverage, label placement, world routes and pointer masks passed.
+Baoth is outside the ownership grid. Central land and label anchors preserved. Checked ten shared frontiers.
+Joined 129,024,000 cells. Exact Grimmel ownership and packaged hit data match.
+north 7994 paired edge cells, 0 changes across the crop
+west 3997 paired edge cells, 0 changes across the crop
+east 3997 paired edge cells, 0 changes across the crop
+south 4182 paired edge cells, 0 changes across the crop
+Verified 20 provisional extensions. Darkne and Venner have 116917 564884 additional cells respectively.
+All 80 tile sizes and bleeds passed.
+Sampled provisional offshore groups south of Venner.
+Vector pairs 79528 Unpaired edges 16932
+0 not touching unowned terrain []
+Paired every land-to-land edge with its reverse.
+World references verified. 291 area IDs, 718 rings and 2841 paired edges. Zero regional ownership overlaps in the reference grid.
+Snapshot timeline verified. 75 dated rows, 14 other dates, alias preservation, Year 0 and missing final separator passed.
+Passed both world routes and pointer hover, selection, record and close for all 275 political places.
+Passed provisional hover, search, eight camera scales and jumps.
+Passed full east and west loops at Locationwide, longitude rollover, wheel anchoring, drag, phone viewport and original record IDs.
+[
+  12,
+  1676,
+  {
+    faith: 11,
+    culture: 56,
+    species: 20,
+    tongue: 34,
+    economy: 18,
+    magic: 3,
+    roads: 6,
+    colony: 14
+  }
+]
+Painted sky, surface, road, village, household and orrery.
+Opened all tools and read articles
+275 selections and 12 stacked owners at both scales passed
+Draft imperial affiliation and rollback passed.
+Layered draft ownership, revision dates, polygon validation, shared vertex edits and ambiguous article paths passed.
+Journeys, year zero, drafts, undo/redo and full text search passed
+World pin discrepancies []
+291 world pins passed at three zooms. Region zoom, area edits, bookmarks and combined backup round trip passed.
+Route checks passed. Enclave re-entry, retracing, long crossings in reverse, edge ambiguity, ground under both sky groups, world areas, wrap, old archives and invalid data.
+Calendar, article links, comparison, inclusive date ranges, private pins, backup conflicts, prior versions and invalid events passed.
+Simulated archive search, all entry details, editing, local reload, delete, and three button export/import round trips passed.
+84 profiles × three tabs, 2 households, 85 sourced relationship pairs, shortest paths, alias lookup, 34 biography entries, 20 name references, place filtering, personal pins, route isolation and backup round trip passed.
+791 source references, Kent disambiguation, article saving, conflict policies, legacy and invalid reading data passed.
+269 political groups, 275 holdings, draft expiration, filters, all eight thematic comparisons, overlaps and bookmark restoration passed.
+Daylight, polar seasons, inverse projection, globe interaction, adjustable periods, ring chronology, orbital repeat, playback, bounds and JSON restore passed.
+6.0 checks passed. Revision chains and conflicts, point history, layers, self-intersections, seams, shared edges, enclosure, duplicate pins, parent mismatch, dates, 1,078 baseline findings, review merge and unchanged lore.
+7.0 checks passed. Georeferenced sites, unique addresses, Pinc exclusion, household distance, journey and walk agreement, interior, bookmark, search, backup validation and unchanged book.
+8.0 checks passed. 33 × 33 pairs, 23 links, 7 direct closures, 20 goods, storms and seasons, modes, exclusions, route priorities, supply delays, tolls, margins, animation samples, backward compatibility and malformed plans.
+Verified eight controls, unique static IDs, embedded scripts, hit grid, records and all 83 WebP payloads.
+[
+  [ 'Grimmel Republic', 43.55779631324394 ],
+  [ 'Pinc Republic', 135.86637722822155 ],
+  [ 'Grimmel Republic', 43.496769343394305 ]
+]
+Timeline passed. Reference maps, comparison, archive, broad dates, pin placement, editing, deletion, reload and backup restore on desktop, mobile layout and new event.
+People, alias match, connection search, map pins, profile event and family tree passed.
+Offline browser 153.0.8010.12 passed. Desktop and phone viewports, Pinc, article navigation, day steps, map clicks, drag, editor round trip, local reload and downloaded JSON reimport.
+Source checks and one saved route {
+  Travel: 1,
+  Borders: 242,
+  Ownership: 4,
+  Membership: 11,
+  Coordinates: 6,
+  Duplicates: 24,
+  Links: 791
+}
+Offline Chromium 153.0.8010.12 passed v6 revision editing, map clicks, preview, undo and redo, review notes, route limits, downloads, reload, phone layout and reimport.
+Grimmel geometry {
+  sites: 266,
+  buildings: 260,
+  rooms: 1042,
+  lots: [ 130, 132 ],
+  nodes: 542,
+  straight: 11.99999999999211,
+  walk: 12.829820075352623,
+  errors: []
+}
+Offline Chromium 153.0.8010.12 passed Grimmel selection, room hit testing, search, event placement, filters, walks, playback, tracer, JSON download, reload, merge policies, older backup and phone layout.
+Chromium motion enabled. Zoom to Eisenheart, follow walker, arrive at Mortvagn and enter interior passed.
+Register [ 23, 33, 20, [] ]
+Offline Chromium 153.0.8010.12 passed v8 map selection, cargo links, ledger, network filters, tolls, relay, closed service, saved routes, report download, reload, backup conflict policies, desktop and phone layout.

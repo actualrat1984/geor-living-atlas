@@ -1,0 +1,189 @@
+# Ge’or • Living Atlas
+
+Private offline edition · 8.0 · 597 AGD
+
+Open **Geor-Atlas-8.0.html** in a desktop browser with JavaScript enabled. The downloaded HTML includes the book and the map. The first load can take several seconds. No server is required. This edition contains the private World text, including future events. Keep it private.
+
+## Trade & transport in 8.0
+
+Choose **Explore → Trade & transport**. The desk combines 33 endpoints, 23 links and seven closed direct pairs. It covers selected networks in the 597 AGD book. Lines connect reference positions on the map. Only links sharing a named hub can form a connection. Link distances come from the source tables unless marked as estimates.
+
+### Try three journeys
+
+1. **Grain to Erisdar.** Choose **Plan a passage → Calculate passage** with the defaults. The Dissenbarg shipment covers 4,900 km. At 150 km per day that takes 32.67 days under way, or 33 whole travel days. The model requires six intermediate calls at an 800 km range with even spacing. The recorded chain has gaps up to 1,200 km. Confirm additional provision points before treating this plan as viable. Move the slider to inspect progress. Set **Days at each call** to one and recalculate to add six days.
+2. **Bay markets.** Set Lumina → Xeti, Merchant and Fastest. Compare with Shortest using **Save copy → Edit**. Under the defaults the sea route is faster. The two road links via Marti have a shorter midpoint distance and a toll. Choose Wagon caravan and avoid known tolls to see the access problem. The Xeti Sea → Beast's Bay canal is a separate link. A rate per 185 m cable is converted to 65 billable units for the 12 km cut. Rounding up and the entered price are assumptions.
+3. **Expedition.** Under **Closed passages**, select Erisdar ↔ Tabontabar. The direct sailing remains closed. **Check indirect services** tests an illustrative relay via Dissenbarg and Merratodoni. Regular-only access rules out that relay. A chain of routes does not establish matching departure times or return service.
+
+### Work with the map
+
+- Select a network and a link. Choose **Plan forward** or **Plan reverse**. Select a map hub to set either endpoint. Colored strokes indicate access windows. Dashed strokes represent sea connections. Red dotted strokes indicate excluded links.
+- Choose a merchant, ship captain, wagon caravan, pilgrim, mounted courier or walker. Changing traveler restores its suggested paces. Adjust speeds, sea range, supply delays and transfer time under **Speed, supply & delays**. The reference sailing pace is 150 km/day. Other speeds and vehicle eligibility model a scenario.
+- Use **Border rules & closures** to exclude a territory on road sketches, apply a closure, avoid tolls or consider indirect service. **Check a saved route** applies the current road speed and border settings to paths saved in the tracer. The report retains repeated enclave entries. Water and unknown ground require review. Neither schematic lines nor the static 597 AGD register establish political permission.
+- Select a report leg to focus it. **Fit passage** returns to the whole chain. The slider uses source distance and elapsed time. Its position along the drawing is indicative. **Copy sketch** sends the geometry to the existing route tracer, which measures the printed line independently. **Follow the local road** opens the detailed Grimmel walk.
+- **Economy** searches 20 resources, 25 currencies, 16 guilds, 12 infrastructure articles and 28 ships. Resource cards show the goods table and link to matching segments where available. Cargo classifications and suggested routes are editable planning aids. An unusually long documented shipment can coexist with a general cargo warning.
+- **Costs & trade margin** uses your prices and expenses in Vennerian Ducats. A zero toll input leaves known tolls unpriced. No exchange rate, market quote or chance of loss is supplied. Margin is sale revenue minus purchase, travel cost and entered tolls. Break-even is total cost divided by units.
+
+### Save and compare
+
+Calculate a plan and choose **Save copy**. Calculate a second plan, open **Compare saved plans**, then choose **Compare** beside the first plan. **Export JSON** downloads a readable scenario report. To transfer all saved inputs, use **Explore → Backup & restore → Download full backup** and import that backup in 8.0. Browser storage may differ between downloaded files. Keep the 7.0 file and its backup for rollback.
+
+## Explore Grimmel in 7.0
+
+Choose **Explore → Grimmel survey**. The two households are 12 km apart in the source. I used that distance to build an illustrative route between two villages in the Grimmel Republic. The direction of travel, exact sites, buildings, occupations, street names, watercourse, bridge and room plans are proposals. **Hide draft survey** removes this layer. Local notes stay on the device.
+
+1. Choose **Republic** and then **Regional road**. Select a village label or a landmark. You can also open **Interior** directly from the survey to zoom from the world map into either house.
+2. Choose **Village** to inspect a settlement. Select a district or street to highlight its plots. Pick a property, then choose **Enter building**. Select a room on the map or in the panel to see its floor area. **Keep roofs on** suppresses automatic cutaways. **Property** returns to the plot.
+3. Under **Private record**, save a name, note or star. Search with **/** or filter **Local register** by area and type. The local register covers 260 principal buildings, two squares and four landmarks. Sheds, stalls, roadside shelters and other background details have no separate record. Saving local records does not edit the source book.
+4. Choose **Walk between households**. The proposed road measures 12.83 km, about 3 h 13 min at 4 km/h with no breaks. Change either endpoint or use **Walk here** and **Walk from here** on a site. Use **Follow walker** and **Play** to follow the route, drag the position slider or jump to a named section under **Directions**. Playback speed changes the animation alone. Pace changes travel time.
+5. Choose **Copy to route tracer** to inspect, edit and save the path. The suggested daily distance assumes six hours of walking. **Pin a personal event** starts an event at the selected site. Save the event separately. Active playback, unsaved fields and the working path are temporary.
+6. Use **Explore → Backup & restore → Download full backup** before changing files. Import a prior full backup with **Choose full backup → Add missing only**. Keep the old HTML and backup for rollback. Use 7.0 or later for the local annotations and roof setting.
+
+This pilot covers the two settlements and their connecting countryside. Wider travel times, delays and the regional economy remain separate from this walking model. The rest of the atlas retains its existing level of detail.
+
+## Features introduced in 6.0
+
+The editor now supports corrections to saved features. The consistency report connects review candidates to the relevant map positions, articles, revisions, personal events and routes. Work stays in this browser until you download a backup.
+
+### Edit a saved road
+
+1. Open **Explore → Trace a route → Through the Pinc enclave**. Choose **Road** and **Save revision**. The road is a private example.
+2. In **History**, open the road and choose **Edit this feature**. Select the first point, choose **Insert after** and click inside Pinc. Choose **Move** to reposition a point. **Undo point** and **Redo point** affect the current sketch.
+3. **Check draft** shows the surface crossings in order and any review candidates. Lengths and areas use the printed map scale. **Save revision** records the corrected version. **Undo** and **Redo** act on saved changes. History retains previous versions until you rewind and start a new branch.
+4. A correction replaces the whole date interval. To represent successive historical claims, create separate dated features using non-overlapping years. Start and end years are inclusive. To continue an unfinished sketch after leaving the panel, choose **Resume**. Save it before reloading the file.
+
+### Inspect ownership over time
+
+Choose **Explore → Ownership history** or open a territory and choose **Ownership at reference pin**. Click the map, select Surface, Sky or Underground and enter a year. The date buttons move to the start of a claim or the first year after it ends. The list includes current revisions, even if the draft overlay is hidden. The original register remains the 597 AGD reference. The inspector lists concurrent claims and affiliations for potential owners. It excludes changes to individual border vertices and the separate world register. Read the source before drawing historical conclusions.
+
+### Review consistency
+
+Open **Explore → Consistency report**. Filter by category or search by name, article path or review note. **My work** includes local features, personal events and route deadlines. The fresh snapshot has 1,078 candidates. The 791 unresolved source links, 242 border mentions, 24 duplicate titles, 11 inferred memberships, six cities without indexed coordinates and four ownership questions need context. A duplicated title may refer to distinct entities.
+
+- Open a border finding to compare the article and the two mapped territories when available. Choose **Coordinates** to inspect a city. **Draft city location** preselects its article and any unambiguous mapped parent. Supply a position only if you have evidence.
+- Overlap checks consider dates, elevation and area type. A shared edge alone is allowed. Enclave checks examine a drawn perimeter and flag changes affecting the Pinc reference pin. A city outside its assigned 597 AGD parent can be intentional in another year. A personal event preceding a documented birth may be retrospective.
+- Save a private note or choose **Mark reviewed**. Use **Reviewed → Reopen** to reconsider. These decisions leave the original articles and polygons untouched. **Export report** downloads JSON. It includes private notes, names and paths, so keep it private.
+- **Travel times** checks the distance of a saved route against its daily pace and an allowance in whole days. Save a deadline to include overruns in the report. Delays and terrain require separate judgment.
+
+### Compatibility
+
+For edits from 7.0, 6.0, 5.0 or 4.1 through 4.4, use the earlier file's **Download full backup**, then **Explore → Backup & restore → Choose full backup** here. Keep a copy of the previous application and backup. Use 6.0 or later to read linked revisions. Import refuses divergent edits to the same prior revision before applying changes. Retain both backups if that happens. A review report is separate from a restorable backup.
+
+## Features introduced in 5.0
+
+This cumulative release finishes the v4 encyclopedia and search work and adds the political hierarchy and comparative maps from v5. It also extends the sky study from 4.4. Open the guide in the app for a short tour. The atlas uses the 4.4 book snapshot and preserves its geography.
+
+### Follow a political record
+
+1. Choose **Explore → Political hierarchy**. Search **Davis**. Kennberg appears once, with one matching holding out of three. Open the record to frame the whole group and select any of its territories. Use the source articles to check how each is described.
+2. Return to **All records** and clear filters. Choose **Inferred member** for the 11 inferred territories, or **Ethimas** under Location to see six sky territories. Filters apply to each territory before grouping. The counts separate the 269 shared political records from the 275 map territories. The Ruins of Baoth remain a landmark.
+3. An affiliation draft changes the membership display for its active years. A local declaration of independence has its own status. The absence of a membership record alone establishes no claim to independence. The group list and shared borders use the 597 AGD baseline. The direct rule view highlights only Kennberg proper.
+
+### Compare subjects
+
+Choose **Map modes → Cultural**. Pick one article under A and a second under B. Gold shows A alone, teal B alone and lilac both. Expand a results group, choose a place, then open its references for source passages. A right arrow points from a subject to a place. A left arrow indicates the reverse. The double arrow indicates both directions. Use **Fit all matches** to include world areas. Select the same mode again to return to its controls. Saved views preserve both subjects.
+
+The same comparison works in Religious, Species, Linguistic, Economic, Magical, Colonial and Infrastructure. The results include both directions of a direct link. They measure coverage in the book. A name in an article cannot establish a territorial boundary, ruler, population or majority.
+
+### Read and resolve links
+
+**Explore → Encyclopedia** searches the text and fields of 1,676 articles. Narrow by collection, title or alias, mapped articles, saved articles or unresolved references. Open an article and choose **Save article**. **Reading list** brings it back.
+
+In **Link review**, search **Kent**. Inspect the source passage and each candidate path before choosing **Use here**. The diamond marks a personal choice for that name inside one article. The destination gains a personal backlink. Choose **My choices** to undo it. The original book, thematic evidence and relationships remain unchanged. The 791 cases are distinct source and name pairs, including 777 ambiguous and 14 missing references. They cover 35 different target names.
+
+### Explore the sky
+
+Open **Explore → The night sky**. The three tabs share the atlas year, day and time. Use the sliders, day buttons or signed playback speeds. The calendar uses 12 months of 40 days, a 26-hour day and signed years with Year 0. This model uses Year 0 for the Silver Bride, following Complete Timeline. The ring article gives a conflicting history.
+
+- **Moons** shows Maenar and Keg around Ge’or, with Amelia around Maenar. Try different periods. The starting examples of 36, 8 and 112 days are editable assumptions.
+- **System** shows ten planets ordered by distance from Golias. Choose a planet to inspect its period, modeled separation from Ge’or and relative sunlight. The view compresses distance. Planet sizes, orbital phases and circular paths are illustrative.
+- **Daylight** uses the actual map image with a 19.8° tilt. Drag to rotate, click an observer location and select **Local noon**. Change season to compare daylight duration. **Open on map** returns to that location. Longitude zero is at the sheet midpoint. The year starts at the northward equinox by convention. Rise and set use the geometric horizon without terrain, refraction, atmospheric effects or ring shadows.
+
+Use **Save view** within the sky panel to preserve the date, observer, facing, planet selection and lunar periods. Restore it from **Saved views**. Playback resumes paused. Save a full backup before changing files or browsers.
+
+## People and families
+
+Open **Explore → People & families**. The index covers 82 character articles and two family articles. Some articles describe multiple people or a previous life. Search by title or alias, or filter to a particular year, dated references, places or your own events.
+
+1. **Try the household charts.** Open **Eisenheart** and choose Emrys. Choose **Links** to see his parents, his twin and other connections. Expand **Source passages** for the text behind each link. In the Mortvagn household, children appear in birth order. The household study is a removable design, with only the 12 km separation documented.
+2. **Find a connection.** Choose Annika Eisenheart and Lucien, then check **Only links with a stated role**. The shortest chain runs through Emrys. Each step shows the direction of the source statement. With the filter off, ordinary article links also count. A chain alone cannot establish kinship.
+3. **Follow a life.** Open Hermes Kennensbach. Choose 557 AGD, then Later to reach his accession around 570 AGD. Life combines reviewed biography passages, timeline entries and personal events. Multiple sources can cover the same date. The tilde preserves approximate dates. Empty timelines mean the index has no linked dates.
+4. **Locate a reference.** In Aelis, choose **Locate Moonfang Dominion**. In Kirivis, locate the Ruins of Baoth. Gold pins indicate places mentioned in either direction. Lettering can sit offshore. Territory pins represent an area. Neither marker establishes an exact address or proves a visit.
+5. **Record personal events.** Choose **Add event** inside a profile. Its article is preselected. Choose dates, click a point on the map and save. Under **Places** you can select all personal pins or only those active in the selected year. Teal pins open the corresponding event.
+6. **Sketch a journey.** With at least two distinct personal pins, choose **Trace personal pins**. It copies all pinned entries in order of start year, including dates outside the filter. Check the order, add intermediate stops, then save a copy. Only your own pins feed this action. The map uses the 597 AGD reference surface.
+
+## Explore history
+
+1. Select the date in the map toolbar. Enter **−421** in Exact year, then choose **Show references on map** to see the Ruins of Baoth and the rise of Ethimas together. Open Map references to focus on one pin.
+2. Choose **Compare years** and enter **0**. Each list shows entries active at one endpoint only, including any personal events and dated drafts. The comparison includes all elevations. Switch between the two dates to see the map at each endpoint. End comparison restores the Add event control.
+3. Use Previous, Next or the slider to step between indexed years. Each step is an event, biography or draft endpoint, or a calendar reference such as the present. Steps have equal width regardless of elapsed time. The exact field accepts any year from −15000 to 610.
+4. **Search the timeline** includes 75 dated entries and 14 others, including the cosmic prelude and dates such as “500s AGD”. Try **Rustred** to see the restored entry at about 442 AGD. Follow its linked references. The original spelling and source article remain intact.
+5. **Add event** accepts a title, year or inclusive range, notes, an optional article and one optional map pin. Click the map to position the pin. Save before leaving the form. To edit or delete an event, open its details. To find all your entries, select **My events** in the archive.
+6. Open an article, character, territory or world record and look for **Timeline mentions**. These links come from explicit references. A linked place can be the subject of a passage without being the exact site of the event. The 597 AGD political map remains the reference. Only dated editor drafts can change its borders.
+
+## Try the route tracer
+
+1. Open **Explore → Trace a route → Through the Pinc enclave**. The three colored stretches show Grimmel, Pinc and Grimmel again. Click a stretch to move there. Use its book icon where available to open the linked article.
+2. Move the slider or advance a day at a time. The teal section shows the distance covered at your chosen pace. The yellow section lies ahead. The white dots mark surface transitions.
+3. Choose **New path**. Click the map to add up to 128 stops. Drag to pan and scroll or pinch to zoom. You can also use **Add to route** in a surface territory record. Use **Move** beside a stop and click its new position. Undo, redo, reverse and fit work on the current sketch.
+4. Enter a name and select **Save a copy**. Only saved copies persist after reload and travel in the combined backup. The saved list sits below the examples.
+5. To turn the path into a draft, choose **Road** or **Shipping lane**, check the dates and metadata, then select **Save revision**. To inspect a saved surface road, river or shipping lane of up to 128 points, open it in the journal and choose **Trace this path**.
+
+Each leg takes the shortest east–west wrap. Use intermediate stops to follow a longer way around the planet. The calculation follows printed distances and the original 597 AGD surface borders even if other years or drafts are visible. Grey areas include water and missing ownership data. A line along a border is flagged separately. A drawn line does not establish travel permissions, road conditions or safe passage. See **Plan a journey** for named lore routes and documented maritime distances.
+
+## Start with the world register
+
+Open **Explore → World register → Tour a country** to visit Moonfang Dominion. At Worldwide, click a region to move closer. Hover and click land at the closer scales to read the entry. Use **Inspect source lettering** to see the 372 original text positions. Nearby names and guide lines are clues. An island, sea or settlement name alone cannot establish who owns a polygon.
+
+There are 291 additional areas outside the detailed regional coverage. Choose an unlabelled area by its WD number. Add a local name, notes and an article if known, mark it reviewed when satisfied, and choose **Save record**. The original source lettering stays available. Local changes do not rewrite the map or private book.
+
+Use **Explore → Saved views** to return to a position, zoom, year, elevation and map mode. Active journeys and temporary link highlights are excluded.
+
+## A tour in six stops
+
+1. Press 0 and then 2 to frame both regions. Scroll to zoom, drag to pan and use 1 through 8 for the eight scales. Press E to reveal the empire.
+2. Open **Explore → Surface & sky → Ethimas**. Click a country, follow its article, then take the elevator down from Ryarion. Surface resolves those coordinates to Orion. Azurian ground ownership is open. The Underground view is an empty drafting surface.
+3. Press / and search for the Sky Elevator. Article links, reverse references and place links connect the vault to the atlas. Full search lives in **Explore → Encyclopedia**. Duplicate article names retain distinct paths. A question mark opens the source link for review or a search if the key is absent.
+4. Choose **Explore → Grimmel survey → Regional road**, then Village, Household and Interior. Only the 12 km separation of the households comes from the family notes. The entire layout is an optional design exercise. Use Hide draft survey to remove it.
+5. In **Plan a journey**, try the Dissenbarg sailing, Basilica Road and Grimmel road. In **Timeline**, select 421 BGD, Year 0 and 597 AGD. In **The night sky**, open the ten worlds of Golias. Back to map restores your previous location.
+6. Open **Map editor**, choose a feature, select an elevation and press Start. Click to place points. Drag the map between points. Save revision, then use Undo or Redo. To adjust a shared boundary, zoom deeply into a ground border and drag a displayed vertex. For Merge choose both source and target. For Transfer draw the replacement area. A county or enclave is a selectable draft polygon. Choosing Affiliation applies the selected imperial status. Draft dates are inclusive, with negative years for BGD.
+
+## Keep your work
+
+To move from 4.1, 4.2, 4.3, 4.4, 5.0, 6.0 or 7.0, download the full backup in the old atlas. Open **Explore → Backup & restore → Choose full backup** in 8.0. Choose **Add missing only** to preserve matching local records.
+
+Before moving from 4.0, export nation records from the old book icon and the draft journal from the old Map editor. Import each with the same control in 8.0. There is no automatic migration across filenames.
+
+In 8.0 use **Explore → Backup & restore → Download full backup**. One JSON file covers regional records, draft revisions, world cards, saved views, saved routes, personal events, saved articles, local link choices, review notes, travel deadlines, local Grimmel records and saved travel plans. Keep the atlas HTML separately. Choose a backup to check its contents, then add missing entries or replace matching nation records, world cards, personal events, link choices, review notes, deadlines, local Grimmel records and travel plans. Both options append missing revisions, views and routes. A different local file may not see the previous browser storage. Copying the HTML alone does not transfer edits. A new operation after Undo discards the redo branch. Export the journal before rewinding. The editor never writes the Wonderdraft sources or the vault.
+
+## How to read the evidence
+
+- Political ownership uses the approved composite mesh with elevation-specific selection. The official regional art remains in the base layer. The projected sky footprints are inherited. The crater, lift and treatment of the linked islets are schematic. A slate patch indicates unknown ground.
+- Map modes use the same camera. Direct rule highlights Kennberg, the documented personal domain. Administration uses available ranks. A grey area has no positive result for the selected filter. Religious, species, language, colonial, magical, economic, infrastructure and cultural views index explicit article relationships. They cannot establish local majorities, full jurisdictions or precise extents. Terrain mutes political pigment over the source relief.
+- World label anchors are text positions. Title matches may need review. Sea and vortex markers open articles. The Venner Sea and Groom have approximate positions. No precise maritime boundary survey is included.
+- The year control changes event evidence, dated edits and the ring. The underlying map stays at 597 AGD. Signed years range from 15000 BGD to 610 AGD. Future lore is visible. Character views show associations and timeline references. A reference does not establish physical presence.
+- The journey network uses selected named links and shortest documented distance within the implemented graph. Dashed strokes illustrate links. Other pairs use a wrapped ruler. The local road is a design study. Printed distance assumes 6.172 km per world unit. The article estimate for the globe is 54,900 km, while the full sheet measures 49,376 km. The UI keeps the original horizontal wrap. Supply counts are planning estimates. Sailing uses 150 km per day by default. Walking and wagon examples are editable scenarios.
+- The night sky illustrates the moons and ring. The system view uses a logarithmic display radius and the ten documented periods. Initial phases, circular tracks and artwork are illustrative. It is not an ephemeris.
+- The consistency report identifies suspected gaps for review. Border comparisons use shared segments against linked names in Borders lines. Older names, corner contacts and cross-elevation relationships can produce discrepancies. The tool does not infer a new border from a link.
+
+## Rebuild and verify
+
+From the extracted project directory with Python 3.11+ installed, run the first command to repack the included snapshot. The other commands need the listed development dependencies and Node 22.13+.
+
+```bash
+python3 app/pack.py candidate.html
+python3 -m pip install -r requirements.txt
+npm install
+npm test
+```
+
+To refresh the private text, pass the vault directory containing World. The first command replaces the compiled snapshot. Run the second to pack the result. The optional watcher recompiles when Markdown changes. Reload the HTML after it changes.
+
+```bash
+python3 src/library.py "$HOME/Documents/Lore/Lore"
+python3 app/pack.py
+python3 src/library.py "$HOME/Documents/Lore/Lore" --watch
+```
+
+The compiler includes only Markdown under World. It skips external symlinks and drafts. It renders a subset of Markdown and Obsidian syntax. Attachments, plugins and external resources are omitted. Article IDs are derived from the full vault-relative path. A rename needs a migration of draft links. Map IDs remain independent.
+
+Read **AGENTS.md**, **DECISIONS.md**, **Geor-Atlas-Handbook.md** and **validation.txt** before changing this project. The older geographic pipeline remains available in rebuild.sh for work requiring the private source maps. The included compiled snapshot is sufficient for frontend development.

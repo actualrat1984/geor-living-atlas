@@ -1,0 +1,80 @@
+# Ge’or atlas • Decision log
+
+## 14 December 2026 • v3 handoff
+
+- **v1 established identity.** Wonderdraft labels, territory masks and local lore informed the initial registry. Stable keys link holdings and preserve edits.
+- **v2 joined the world.** One wrapping camera replaced the sheet switch. Grimmel determines overlap ownership. Central and southern Grimmel supply the visual references. Twenty geographic continuations remain provisional.
+- **v3 refined ownership and style.** Shared arcs replaced the gaps around Orion and Doetinch. Countrywide and Duchywide bridge the earlier scale jump. Imperial affiliation has its own overlay. The Ruins of Baoth retain a searchable point and no political ID.
+- **Evidence.** See sources.sha256, app/compiled/register.csv and sections 2, 5 and 12 of the handbook. The 11 inferred memberships and four ownership questions still require better evidence.
+- **Verification.** See validation.txt. During documentation, the supplied assets repacked byte for byte. Geometry, simulated canvas and release checks passed. The geographic compiler and native browser were not rerun during documentation.
+- **Rollback.** Keep Geor-Atlas-v3.html and the original handoff archive unchanged. Work in a separate extracted copy. The original maps, private lore and browser edits live separately.
+
+## Living Atlas · 14 December 2026
+
+- Elevation supersedes the old interpretation of the Orion repair. The inherited composite mesh is retained for the painted map only. Read Sky Islands, Ethimas Sky Island, Azurian Sky Islands, Allnight Capital and Sky Elevator. The printed fan and circular sky borders convey political geography. Avoid smoothing away intentional shapes.
+- The definitions of the Erisian Empire and Countism distinguish personal domain, affiliation and local rank. The eleven inherited inferred members are now an explicit allowlist in the geographic compiler.
+- Article paths disambiguate homonyms. World label candidates remain approximate. No new story or political assignment is created by the compiler. Print distance and physical circumference remain separate pending a projection decision.
+- The browser journal previews geographic changes. Before promoting a revision to the source mesh, inspect overlap, topology, matching labels and all elevation layers. Draft edits do not regenerate native art or update the vault.
+- Extension priorities are survey confirmation in Grimmel, review of ambiguous links and ownership, historical evidence layers and actual routes. Never assign population percentages or visit dates from backlink counts.
+
+## 4.1 preview 1 · 2026-12-14
+
+- Add 291 selectable world reference areas while retaining every regional ownership cell. Use welded paths at sheet joins. The coarser source sets a limit on detail outside Erisdar.
+- Separate name evidence from local identifications. Preserve original text, keep ambiguous areas numbered, and avoid extending imperial affiliation by inference.
+- Preserve old export readers. Add a combined personal backup and camera bookmarks. An import requires a merge choice and replacement requires confirmation. The atlas and private book remain separate from user data.
+- Scope world IDs to the current Wonderdraft polygon order. A changed source requires an identity check before reuse.
+
+## 4.2 preview 1 · 2026-12-15
+
+- Replace sampled, globally deduplicated ground crossings with ordered intersections of the shipped vector boundaries. Remove the 6,000 km cutoff. Keep repeated visits, unknown areas and coincident boundary stretches visible.
+- Introduce a route workspace, pacing, article navigation and explicit copying between surface line drafts and routes. Do not infer travel feasibility or historical ownership from a line. Preserve the private book, geography, artwork and prior release.
+- Extend combined backups with an optional validated routes array. Keep separate IDs for editable journal revisions and saved paths. Existing 4.1 backups remain readable.
+- Use a disposable offline Chromium session for desktop and narrow viewport interactions in addition to the simulated canvas suite.
+
+## 4.3 preview 1 · 2026-12-15
+
+- Continued the history stage after the route release. Added an indexed calendar, comparison of two years, searchable source entries, direct article references and personal dated events. The same year selects editor revisions. No historical frontier or character journey has been inferred.
+- Rebuilt the event index from Complete Timeline. A missing final separator hid Rustred’s departure from Glemor around 442 AGD. The 74 previous dated entries are intact. Fourteen more entries retain their original date labels outside the slider.
+- No source article, geographic ID, original image or border changed. The private HTML and source bundle include the same 1,676 articles. Optional events extend full backups. A 4.2 archive imports without events. Preserve a current backup when reverting to the unchanged 4.2 release.
+- See validation.txt for simulated tests and limitations. Browser launch was unavailable. The source bundle includes an optional real-browser regression test.
+
+## 4.4 preview 1 · 2026-12-15
+
+- Continued the roadmap with character geography, sourced relationships and life timelines. The private 4.3 book, place IDs, borders and reference art remain identical. The 4.2 attachment is an earlier release. The current source includes 4.3 history and backward-compatible readers.
+- Added two household charts and a shortest-chain finder. A field must supply an explicit role for the restricted search. A textual mention, a role and a personal pin remain separate. In particular, the shared previous-life article does not make the two protagonists the same person.
+- The calendar and profile index include selected dated biography passages. A profile's own events use the original article UID. A route sketch copies only personal coordinates after an explicit action. No new canonical journey or date was created.
+- Rollback to 4.3 retains personal events through a full JSON backup. Earlier versions without the events field cannot re-export them. See validation.txt for the test methods and browser limitation.
+
+## 15 December 2026 • 5.0
+
+- **Scope.** Continued from the verified 4.4 release. Included the remaining encyclopedia and search changes, an interactive sky study and the v5 political and thematic map tools in one offline file. All 92 compiled files match 4.4. No source borders, place IDs, lore or personal archives were changed.
+- **Book.** The local reading list and choices for 791 ambiguous or missing source references are optional backup fields. A choice affects only the originating article and literal link name. It leaves the source graph intact.
+- **Hierarchy.** Group the 275 territories by their 269 nation IDs and filter by rank, location and membership evidence. Display active affiliation revisions independently. Preserve Kennberg as the only documented personal domain. The 291 world areas remain a separate register.
+- **Comparisons.** The eight article-based lenses support two subjects, overlap, direction and source passages. These results describe article links. No demographic proportions or territorial claims follow from them.
+- **Sky.** Use the timeline date for the Silver Bride and keep the contrary account visible. The 19.8° tilt, 26-hour day and 480-day year inform the solar model. Orbital phases and lunar periods are illustrative. Store the observer and settings in a saved sky view.
+- **Release.** The automated checks and identical repack passed. Chromium could not launch under the host restrictions. See validation.txt. Deliver Geor-Atlas-5.0.html and Geor-Atlas-5.0-Source.zip. Use a full backup for 4.1 through 4.4 migration. For rollback use the retained 4.4 application with its pre-upgrade backup. Older versions cannot display the new filters or keep new reading preferences.
+
+## 15 December 2026 • 6.0
+
+- **Scope.** Continued the roadmap from the verified 5.0 source archive with geographic revision editing and a consistency report. All 92 compiled files are unchanged. The living register was independently regenerated. The geography, 1,676 articles and existing IDs remain intact.
+- **Editing.** Added correction chains, point selection and movement, insertion, deletion, sketch undo and redo, area and length previews and pre-save checks. The newest revision replaces the whole interval. Successive historical periods need their own dated operations. Divergent imports are rejected before modifying local records.
+- **History.** Ownership history displays the original elevation-specific regional grid plus dated assignments and possible affiliations at a clicked point. It deliberately lists overlapping claims. World polygons and individual vertex shifts are outside that index.
+- **Review.** Added a searchable queue with map evidence, article paths, local notes, reversible review status and JSON export. The initial 1,078 candidates include ambiguous references and legitimate duplicate names. No candidate was automatically adjudicated. The geometry checks are bounded by available evidence. Travel deadlines use a saved path and pace, with no inference about terrain or actual journeys.
+- **Verification.** The automated suite and both offline Chromium scripts passed using synthetic records. See validation.txt and the example views under build. These demonstrate Chromium at desktop and mobile viewport sizes. Physical touch devices and other browser engines were outside the run.
+- **Delivery and rollback.** Geor-Atlas-6.0.html and Geor-Atlas-6.0-Source.zip. Use the retained 5.0 application and its pre-upgrade export for rollback. Full backups from the earlier editions load without a review section. Keep the 6.0 backup for all review notes, travel deadlines and linked corrections.
+
+## 15 December 2026 • v7.0 Grimmel pilot
+
+- **Scope.** Built on the verified 6.0 archive. All 92 compiled files, including the independently regenerated living register, match the earlier release. The source contains 1,676 articles.
+- **Evidence.** Preserved 12 km between Eisenheart and Mortvagn. Used the Grimmel pin as the midpoint. The east-west orientation, field boundaries, sites, districts, trails and interiors are illustrative. They create no new political holdings or permanent character locations.
+- **Local detail.** Two villages contain 262 selectable properties including two squares. The 260 principal buildings share plan templates with 1,042 selectable rooms. Four regional landmarks bring the local index to 266 sites. Auxiliary buildings remain decorative.
+- **Walking.** The proposed household walk follows 12.83 km of roads and paths. Shortest paths minimize distance. The tracer copies the path and uses an editable daily estimate based on six hours on foot. The 12 km straight line remains separate.
+- **Continuity.** Local records use stable site IDs and are included in full backups. The 6.0 release and earlier backups are retained separately. Older apps cannot preserve new annotations when re-exporting. See validation.txt for test boundaries.
+
+## 15 December 2026 • v8.0 transportation and trade
+
+- **Continuity.** Extracted a separate copy of the verified 7.0 source archive. All 92 compiled assets match, including the independently regenerated living register. The geography and 1,676 source articles are unchanged.
+- **Evidence.** Used Trade Routes and the road articles. Preserved the difference between ranges and exact table entries. The Demonic Sea uses the 6,400 km measured entry. The canal and wagon crossing have separate endpoints and toll assumptions. The 12 km canal uses the engineering article rather than the identically titled outpost entry.
+- **Scope.** The desk covers 33 endpoints, 23 selectable links and seven explicitly rejected direct pairs. Geographic positions illustrate connectivity. No direct sailings, timetables, harbor coordinates, toll prices or currency conversions were inferred from geographic proximity. Existing private paths can be checked against user-defined travel and border settings.
+- **Planning.** The scenario engine compares fastest and shortest chains under traveler and access constraints. Costs, classes, goods examples, transfer assumptions and private closures are editable. A relay models a sequence of services. It cannot reopen a forbidden edge. The goods directory preserves documented exceptions to general distance guidelines.
+- **Recovery.** Keep the old app and pre-upgrade backup. Use 8.0 full backups for saved inputs and the JSON report for a readable calculation. See validation.txt for coverage and limits.

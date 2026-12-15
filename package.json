@@ -1,0 +1,14 @@
+{
+  "name": "geor-living-atlas",
+  "version": "9.0.0",
+  "private": true,
+  "scripts": {
+    "pack:html": "python3 app/pack.py Geor-Atlas-9.0.html",
+    "test": "npm run pack:html && python3 tests/geometry.py && python3 tests/world.py && python3 tests/timeline.py && node tests/render.cjs && node tests/living.cjs && python3 tests/release.py Geor-Atlas-9.0.html"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.100",
+    "sharp": "0.35.6",
+    "jsdom": "29.1.1"
+  }
+}

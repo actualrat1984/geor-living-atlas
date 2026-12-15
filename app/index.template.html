@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Ge’or · Living Atlas 9.0</title>
+<link rel="icon" href="data:,">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="compass" viewBox="0 0 52 52"><g fill="none" stroke="currentColor"><circle cx="26" cy="26" r="19"/><circle cx="26" cy="26" r="16" stroke-dasharray="1 3.18"/><path d="M11 11 41 41M41 11 11 41M26 1l4 21 21 4-21 4-4 21-4-21-21-4 21-4Z"/></g><path fill="currentColor" d="M26 1v25l-4-4Zm0 50V26l4 4ZM1 26h25l-4 4Zm50 0H26l4-4Z"/><circle cx="26" cy="26" r="2" fill="currentColor"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="fit" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5M4 4l6 6m4 4 6 6M4 20l6-6m4-4 6-6"/></symbol>
+<symbol id="close-icon" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q9 3 2 4v15q7-1 10 2 3-3 10-2V4Q15 3 12 6v15"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+<symbol id="world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+<symbol id="crown" viewBox="0 0 24 24"><path d="m2 7 5.3 4L12 4l4.7 7L22 7l-2.6 10H4.6Z" fill="currentColor" stroke="none"/><path d="M5.2 20h13.6" stroke-width="2"/><g fill="currentColor" stroke="none"><circle cx="2" cy="5.8" r="1.25"/><circle cx="12" cy="2.7" r="1.25"/><circle cx="22" cy="5.8" r="1.25"/></g></symbol>
+<symbol id="ruin" viewBox="0 0 24 24"><path d="M3 20h18M5 17h14M7 17V8M12 17v-5m5 5V8M4 8l8-5 8 5H4Z"/></symbol>
+</defs></svg>
+<header>
+ <button id="logo" title="World map"><svg><use href="#compass"/></svg><span>Ge’or<small>Living Atlas</small></span></button>
+ <nav aria-label="Zoom scales">
+  <button data-level="0" aria-pressed="true" title="1 · Worldwide">Worldwide</button>
+  <button data-level="1" aria-pressed="false" title="2 · Nationwide">Nationwide</button>
+  <button data-level="2" aria-pressed="false" title="3 · Countrywide">Countrywide</button>
+  <button data-level="3" aria-pressed="false" title="4 · Duchywide">Duchywide</button>
+  <button data-level="4" aria-pressed="false" title="5 · Countywide">Countywide</button>
+  <button data-level="5" aria-pressed="false" title="6 · Regionwide">Regionwide</button>
+  <button data-level="6" aria-pressed="false" title="7 · Citywide">Citywide</button>
+  <button data-level="7" aria-pressed="false" title="8 · Locationwide">Locationwide</button>
+ </nav>
+ <section class="actions">
+  <button id="lookup" title="Search the atlas (Ctrl K)" aria-label="Search the atlas"><svg><use href="#search"/></svg><span>Find a place</span><kbd>/</kbd></button>
+  <button id="guide" title="Atlas guide and data" aria-label="Atlas guide and data"><svg><use href="#book"/></svg></button>
+ </section>
+</header>
+<main>
+ <div id="stage">
+  <canvas id="terrain" aria-label="Map"></canvas>
+  <canvas id="ink" tabindex="0" aria-label="Interactive atlas. Use the eight scales, arrow keys to pan, plus and minus to zoom or search to select a place."></canvas>
+  <section id="pastRail" aria-label="Historical timeline" hidden></section>
+  <div id="dock" aria-label="Atlas tools">
+<button data-act="home" title="Atlas desk" aria-label="Atlas desk"><svg><use href="#layers"/></svg>Explore</button>
+<button data-act="strata" id="stratum">Combined</button>
+<button data-act="lenses" id="lens">Political</button>
+<button data-act="epochs" id="time">597 AGD</button><button data-act="bookmarks" id="saveView" title="Saved views" aria-label="Saved views"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
+</div><div id="ribbon" hidden></div>
+<div id="markers">
+   <svg id="leaders" width="100%" height="100%"><path id="lc"/><path id="lg"/><circle id="pc" r="4"/><circle id="pg" r="4"/></svg>
+   <button id="mc" class="pin"><span>Central Erisdar</span><svg><use href="#arrow"/></svg></button>
+   <button id="mg" class="pin"><span>Grimmel Peninsula</span><svg><use href="#arrow"/></svg></button>
+  </div>
+  <section id="controls" aria-label="Map controls">
+    <button id="plus" title="Zoom in (+)" aria-label="Zoom in">+</button>
+    <button id="minus" title="Zoom out (−)" aria-label="Zoom out">−</button>
+    <button id="reset" title="Fit map (0)" aria-label="Fit map"><svg><use href="#fit"/></svg></button>
+    <button id="expandBtn" title="Toggle fullscreen" aria-label="Toggle fullscreen"><svg><use href="#expand"/></svg></button>
+  </section>
+  <div id="empireKey" hidden><div><svg><use href="#crown"/></svg><strong>Erisian Empire</strong><button aria-label="Hide the imperial layer" id="dismissEmpire"><svg><use href="#close-icon"/></svg></button></div>
+  <p><i></i>Documented <span>194</span></p><p><i class="hatch"></i>Inferred <span>11</span></p>
+  <small>Shields mark Kennberg, Mirenburg and Prassen-Albridge.</small></div>
+  <div id="worldTools"><button id="imperial" aria-pressed="false" title="Show the Erisian Empire (E)"><svg><use href="#crown"/></svg><span><span class="longName">Erisian </span>Empire</span></button><button id="borders" aria-pressed="true" title="Toggle the painted names and terrain">Artwork</button>
+  <button id="names" aria-pressed="true">Region names</button><button id="grid" aria-pressed="false" title="Show coordinates and distance grid">Grid</button></div>
+  <div id="locator" hidden aria-hidden="true"><span id="locatorTitle"></span><div><img id="locatorImage" alt=""><i id="locatorPin"></i></div></div>
+  <div id="survey" hidden><span id="location"></span><small id="accuracy"></small></div>
+  <div id="tooltip" role="tooltip" hidden></div><div id="loading">Opening the atlas…</div>
+ </div>
+ <aside hidden id="panel" aria-label="Place details"></aside>
+</main>
+<footer><div><b id="sheet">World of Ge’or</b><em>✧</em><span id="era">597 AGD</span></div><span id="tip">Choose a region or scroll to zoom</span><div><span id="scale"></span><span id="zoom">1.0×</span></div></footer>
+<dialog id="finder"><div class="dialogtop"><svg><use href="#search"/></svg><input type="search" id="term" autocomplete="off" aria-label="Place name" placeholder="Find a place or search the lore"><button data-dismiss aria-label="Close search"><svg><use href="#close-icon"/></svg></button></div>
+<div class="filterbar"><div class="caption" id="hits"></div><button id="filter" aria-pressed="false">For review</button></div><div id="choices"></div></dialog>
+<dialog id="info"><div class="dialogtop"><h2>Atlas guide</h2><button data-dismiss aria-label="Close guide"><svg><use href="#close-icon"/></svg></button></div>
+<div class="guidebody">
+<h3>Living Atlas · Private edition</h3><p>Explore opens the encyclopedia, map modes, survey, editor, journeys and celestial chart. The World register covers 291 areas beyond the detailed regions. Saved views and Backup &amp; restore keep your views and edits portable. Combined shows the original political projection. Switch to Surface or Sky for independent selection. Dates show historical evidence on present geography. Drafts have a separate JSON export in the editor.</p><h3>Trade &amp; transport · 8.0</h3>
+<p>Choose Explore → Trade &amp; transport. Select a network to see its links, or choose a map hub to set an endpoint. Dashed lines show sea links. Select a link to check conditions, plan either direction or close it in your own scenario. Coincident lines do not connect unless they share a named hub.</p>
+<p>Plan a passage compares registered links by time or distance. Choose a traveler, a service window and cargo. Expand the controls below Calculate to edit daily speeds, supply intervals, border restrictions and costs. An unavailable passage has no travel estimate. Check indirect services only models relays through separate links.</p>
+<p>Drag the report slider through each leg. The marker shows relative progress along an illustration. Sea calls are estimates. Copy sketch sends geometry to the ruler, whose measurement can differ from the source distance. Economy opens goods, currencies, guilds, infrastructure and ships. Save a plan to compare it with another. Report JSON is for reading. Use a full backup for restore.</p>
+<h3>Grimmel survey · 7.0</h3>
+<p>Choose Explore → Grimmel survey. Start at Republic, follow the regional road, open either village and select a plot. Enter a building to see the floor plan. Click a room to inspect its size. Save local names and notes in the property panel. Stars, local names and notes travel in full backups.</p>
+<p>Walk between households follows the proposed roads. Change either endpoint, pace or playback speed. Choose Follow walker for a close view or Fit walk for the whole route. Copy the walk to the tracer to save a path. Its suggested daily pace assumes six walking hours.</p>
+<p>The 12 km spacing is documented. Both settlements, the landscape, addresses, plans and local network are illustrations. Hide draft survey removes the layer without changing your notes.</p>
+<h3>Editing and review in 6.0</h3>
+<p>In Map editor, choose a feature and press Start. Select a point and use Move or Insert after, then click the map. Check draft lists potential conflicts and traces surface crossings. Save revision records the change. To correct an existing feature, open History and choose Edit this feature. The correction replaces its entire date range. Use separate drafts for successive periods.</p>
+<p>Open Ownership history and click a point to inspect the original register alongside local drafts. Change elevation or year to compare claims. A shared vertex move affects the map separately.</p>
+<p>Open Consistency report to filter, locate and annotate findings. My work isolates your drafts, events and route deadlines. Mark reviewed records a private decision. Export report saves a JSON summary. Use a full backup to carry edits, review notes and deadlines to another copy.</p>
+<h3>Political hierarchy and comparisons</h3>
+<p>In Explore → Political hierarchy, search Davis to find the Kennberg record. Fit holdings shows all its territories. Choose a holding for its local record. Filters distinguish documented or inferred memberships, local revisions and missing evidence.</p>
+<p>In Map modes, choose Cultural or another thematic view. Select A, then B. Gold marks A alone, teal marks B alone and lilac marks both. Expand the results to see which article cites which place.</p>
+<h3>Personal library</h3>
+<p>Save an article to your reading list. Select a question mark to inspect an unresolved reference. Use here selects a destination for that name in this source only. A diamond marks your choice. Full backups carry your saved articles and choices.</p>
+<h3>The night sky</h3>
+<p>Open Daylight to turn the globe by dragging. Click a location to set your observer, then choose Local noon or a season. The year follows the atlas timeline. Save view preserves the observer, date and model settings. The lunar periods are editable illustrations.</p>
+<h3>People and families</h3>
+<p>Choose Explore → People &amp; families. Search a name or alias, or open either Grimmel household. Select a family member to follow their dates, look up relationships or locate references. In Find a connection, use the stated roles filter to exclude ordinary article links.</p>
+<p>Use Add event on a profile to link a personal entry automatically. Click the map to place a pin and save. After adding at least two distinct pins, open Places → Trace personal pins to copy them into a route sketch. Save a copy in the route editor to keep that sketch.</p>
+<h3>Explore the timeline</h3>
+<p>Select the year on the map. Enter −421 and choose Show references on map to see Baoth and Ethimas. Select Compare years, then enter 0 to see what changed. The slider steps between indexed dates. Type any year for a date between stops.</p>
+<p>Search the timeline includes the cosmic prelude and dates without a precise year. Choose Add event to write a personal entry, link an article or set a pin. Save the event before leaving the form. Full backups include personal events.</p>
+<h3>Trace a route</h3>
+<p>Choose Explore → Trace a route. Click stops on the map or choose Add to route in a territory record. The colored strip follows each crossing in order. Press a stretch to locate it or the book icon to read about it. The slider and day buttons follow the path at your chosen pace. Save a copy before closing the file. Full backups include saved routes.</p>
+<p>Crossings follow the 597 AGD surface drawing. Draft revisions, sky boundaries and historical changes are excluded. Named maritime distances live in Plan a journey. Freehand paths do not establish navigability.</p>
+<h3>One continuous map</h3>
+<p>Use the wheel or pinch to zoom toward a point. Drag or use the arrow keys to pan. Travel east or west and you’ll circle Ge’or. The northern and southern edges stop at the poles.</p>
+<p>Press 0 and choose Nationwide to frame both regions. At larger scales the zoom buttons keep your location. Use search to fly to either region or a specific holding. Hover over a territory to trace its borders and click to open its record.</p>
+<p><kbd>/</kbd> Search &nbsp; <kbd>0</kbd> World &nbsp; <kbd>1</kbd> – <kbd>8</kbd> Scales &nbsp; <kbd>+</kbd> <kbd>−</kbd> Zoom &nbsp; <kbd>Esc</kbd> Close</p>
+<h3>The Erisian Empire</h3>
+<p>Use the crown or press <kbd>E</kbd> to see the imperial states together. Gold highlights documented membership. Hatching marks inferred membership where a map label lacks an exact vault match. The count includes separate holdings. Each member retains its own border, name and record. Click its crown in the record to toggle the layer.</p>
+<p>The Ruins of Baoth are a landmark. Search takes you to the island. No political territory is assigned there.</p>
+<h3>Coverage · 597 AGD</h3>
+<p>Grimmel’s borders take precedence in the overlap. Central Erisdar uses shared borders. Ethimas floats above Orion. Switch between Surface and Sky in Explore. Ground ownership beneath Azurian remains unresolved. Both regions use Wonderdraft labels. Twenty territories have provisional extensions beyond the original drawings. Hover over an extension to identify it. World areas use the original coarser boundaries. Their lettering and suggested article links can be reviewed in the World register.</p>
+<p>Countrywide and Duchywide bridge the gap between Nationwide and Countywide. All scales use the geography currently available. The inset tracks your position as you travel. The optional grid appears automatically at high magnification. Use Grid to change its visibility. Its origin is the centre of the world map. Distances are approximate, using the same east–west scale as the original atlas.</p>
+<p>Four ownership decisions and twelve vault names are flagged for review. You can inspect the source lettering in each record.</p><button class="wide" id="review">Review 16 places <svg><use href="#arrow"/></svg></button>
+<button class="wide" id="extensions">Inspect provisional borders <svg><use href="#arrow"/></svg></button>
+<h3>Local records</h3>
+<p id="storage">Edits are saved in this browser. Export a copy before moving this file or clearing site data. You can import your earlier atlas JSON here. Import merges records by nation ID and replaces matching entries.</p>
+<div class="row"><button id="export">Export JSON</button><button id="import">Import JSON</button><input hidden type="file" accept=".json,application/json" id="pick"></div><p id="message" role="status"></p>
+</div></dialog>
+<script>const atlas=/*DATA*/null;const plates=/*PLATES*/null;</script>
+<script>/*CODE*/</script>
+</body></html>
