@@ -134,3 +134,9 @@ Titles fix
 src/world_owners.py: 272 of 272 non-empty areas named (250 colour, 6 ruling, 16 printed). src/relabel.py moved 12 titles; erased regions inspected at 1:1 for ghosts.
 Offline Chromium passed tests/owners.cjs: rulings, multi-label names, no 'Area WD' names, Aladin loaded, 12 moved titles, screenshots of the north, Mercur and Meble.
 Title layout: 174 world titles and 12 moved regional titles placed by src/title_layout.py. tests/owners.cjs passed with screenshots of the north, Meble, Lumina/Tuba and Luzia.
+
+9.0 offline candidate | Search, restores and globe navigation
+
+- Parsed 42 Python files and 41 JavaScript/CommonJS files. npm run test:data passed the packed release, geometry, world and timeline checks. Checked embedded title references, owner IDs, Aladin font bytes and all 83 WebP payloads. Regenerated the living register in memory and compared it byte-for-byte. Two packs produced identical HTML (26,606,324 bytes).
+- npm run test:browser passed all nine scripts in offline Chromium 149 with disposable data. Desktop and simulated phone viewports covered search scopes, world IDs, accented and Japanese names, saved settings, globe picking and gestures, ownership, article navigation, timeline, history, workshop, transport, Grimmel and walking. Checked malformed imports, both merge policies, downloads and reload. The history test uses the visible home control while its dock is hidden.
+- npm test completed the Python checks but stopped when tests/render.cjs could not load @napi-rs/canvas. The native canvas and simulated DOM suites (render.cjs and living.cjs) remain unverified in this environment. No physical phone testing or fresh source-map compilation was performed. The source consistency report flags review candidates only. No source map, book entry or stable ID was edited.

@@ -4,6 +4,12 @@ Private offline edition · 9.0 · 597 AGD
 
 Open **Geor-Atlas-9.0.html** in a desktop browser with JavaScript enabled. The downloaded HTML includes the book and the map. The first load can take several seconds. No server is required. This edition contains the private World text, including future events. Keep it private.
 
+## Find places and saved work
+
+Press `/` and choose **Places**, **World areas**, **Articles** or **Saved items** to narrow the results. Try **WD12** for **WD-012**. The world register shows the full list when more than 35 areas match. Saved items include views, routes, travel plans and starred articles. Use the arrow keys and Enter to open a result, or Escape to close search.
+
+In **Backup & restore**, check the matching local entries before choosing **Add missing only** or **Replace matching records**. Both keep the local version of an existing saved route or view. A file with duplicate route or view IDs, unrecognized nation fields or oversized nation notes is rejected as a whole. Keep the original file for review.
+
 ## World-map owners
 
 Colonies and outlying islands on the world map now carry their owner. Hover a Vennerian colony and every Venner piece lights up, homeland included. Open a nation's record to see its **Overseas holdings**. A name marked *unconfirmed* comes only from nearby lettering; check it before relying on it. Titles across the atlas use Aladin, the lettering of the Central Erisdar map. Run `python3 src/world_owners.py` after changing the world register or the book, then repack. `node tests/owners.cjs` checks the behaviour in Chromium (set `ATLAS_BROWSER`).
@@ -12,7 +18,7 @@ Colonies and outlying islands on the world map now carry their owner. Hover a Ve
 
 Choose **Globe** beside **Explore**, or open the offline file with `#map=globe`. Drag or use the arrow keys to rotate. Scroll, pinch or use + and − to zoom. Press 0 to fit Ge’or. Choose **Hide panel** for a wider view.
 
-Select a point, then **Open on map** for the detailed atlas. The eight scale buttons open the flat map at the globe’s center. **Flat map** returns to the previous framing. **Save view** keeps the globe orientation, zoom, observer and clock.
+Select a point, then **Open on map** for the detailed atlas. The eight scale buttons open the flat map at the globe’s center. **Flat map** returns to the previous framing. **Save view** keeps the globe orientation, zoom, observer, lettering setting and clock speed. Playback starts paused when you reopen a saved view. A selected point links directly to the territory or world record when available.
 
 The Silver Bride appears from Year 0. Maenar and Keg orbit Ge’or and Amelia orbits Maenar. Select a moon to read its article. Zoom out to identify distant planets in view. The clock, seasons and lunar periods are shared with the other sky tabs. Display sizes and distances are compressed. Phases, inclinations, star positions and shadows are illustrative.
 
@@ -189,6 +195,10 @@ python3 -m pip install -r requirements.txt
 npm install
 npm test
 ```
+
+Run `npm run pack:html` for the default 9.0 file or `npm run test:data` to pack and check the release, geometry, world and timeline. Set `PYTHON` to a Python executable if needed. The default is `py` on Windows and `python3` elsewhere.
+
+With Playwright and Chromium installed, `npm run test:browser` runs the offline browser workflows. Set `ATLAS_BROWSER` to use a specific Chromium executable. The npm test runners print the private preview directory. Set `ATLAS_SHOTS` to choose a different folder. Keep previews out of version control.
 
 To refresh the private text, pass the vault directory containing World. The first command replaces the compiled snapshot. Run the second to pack the result. The optional watcher recompiles when Markdown changes. Reload the HTML after it changes.
 

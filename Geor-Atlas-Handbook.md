@@ -109,7 +109,7 @@ The reference surface maps Ethimas to Orion and leaves Azurian ground unverified
 
 Saved routes use geor.atlas.routes.1. The optional routes list in geor-backup-1 contains id, title, pace and pts in wrapped world coordinates. A 4.1 file lacking the field imports as an empty incoming list. Both merge choices preserve routes with existing IDs. Save a copy creates a new ID. The editor exchange copies coordinates. Only Save revision commits a journal entry. Do not promote these sketches into the geographic compiler without author review.
 
-Run npm test on the packed candidate. tests/living.cjs covers geometry, wrap, retracing, edge ambiguity, stacked ownership and older backups. For the optional offline browser test, install Playwright and its Chromium headless shell in the development environment. Run node tests/browser.cjs from the project root. ATLAS_BROWSER can point to an existing headless shell. The disposable browser profile tests file URLs at 1440 × 900 and 390 × 844. Temporary screenshots are written under /tmp.
+Run npm test on the packed candidate. tests/living.cjs covers geometry, wrap, retracing, edge ambiguity, stacked ownership and older backups. For the optional offline browser test, install Playwright and its Chromium headless shell in the development environment. Run node tests/browser.cjs from the project root. ATLAS_BROWSER can point to an existing headless shell. The disposable browser profile tests file URLs at 1440 × 900 and 390 × 844. Run the full browser suite with npm run test:browser. The runner prints the preview directory and respects ATLAS_SHOTS.
 
 ## 4.1 world coverage and personal data
 
@@ -164,7 +164,7 @@ Give a new agent the complete handoff ZIP. Extract it into its own directory. Ke
 
 **First five minutes**
 
-1. Read `AGENTS.md`, then open `Geor-Atlas-8.0.html` in a desktop browser. The atlas works offline. Use the downloaded file if a preview viewer disables scripts.
+1. Read `AGENTS.md`, then open `Geor-Atlas-9.0.html` in a desktop browser. The atlas works offline. Use the downloaded file if a preview viewer disables scripts.
 2. Press **0**, then **2**. Central Erisdar and Grimmel should appear together. Pan south across the imperial frontier without changing screens.
 3. Choose Combined, find Orion and check all six projected states. On Surface, the same footprint belongs to Orion. On Sky each nation remains independently selectable.
 4. Press **E** to inspect the empire. Compare Kennberg with neighbouring nonmembers. Toggle E again. Search for **Ruins of Baoth** and click the island. No nation panel should appear.
@@ -384,7 +384,7 @@ Only Python 3 is needed for packaging. Run from the extracted directory.
 python3 app/pack.py candidate.html
 ```
 
-On Linux, compare the repack with the supplied candidate using `cmp Geor-Atlas-8.0.html candidate.html`. See SHA256SUMS for the release hashes.
+On Linux, compare the repack with the supplied candidate using `cmp Geor-Atlas-9.0.html candidate.html`. See SHA256SUMS for the release hashes.
 
 ### Prepare a development copy
 
@@ -542,9 +542,9 @@ Files delivered and rollback reference
 
 ## 9.0 globe candidate
 
-Use Globe beside Explore or add `#map=globe` to the offline file URL. Select a point to see its reference name and coordinates. Open on map takes the observer to the detailed map. Flat map returns to the old camera. Drag to turn, pinch or scroll to zoom, and press 0 to fit. Hide panel expands the scene. Zoom in for optional original lettering and out for planet names. A moon opens its book article. The clock supports signed playback, seasons and the Year 0 transition.
+Use Globe beside Explore or add `#map=globe` to the offline file URL. Select a point to see its reference name and coordinates. Open on map takes the observer to the detailed map. Flat map returns to the old camera. Drag to turn, pinch or scroll to zoom, and press 0 to fit. Hide panel expands the scene. Zoom in for map titles or out for planet names. Select land to inspect the available territory or world record. A moon opens its book article. The clock supports signed playback, seasons and the Year 0 transition.
 
-The globe samples the combined political plate. Detailed tiles, edits, elevation layers and historical evidence remain on the flat map. The reference name uses the compiled regional grid before the coarser world grid. The world lettering retains the source positions and can be unconfirmed. The view stores optional globeZoom from 0.4 to 8 in the sky bookmark. Older sky views default to 1.
+The globe samples the combined political plate. Detailed tiles, edits, elevation layers and historical evidence remain on the flat map. The reference name uses the compiled regional grid before the coarser world grid. The globe uses the map title placements and local world names. Overlapping titles and those near the horizon are hidden. Original inscriptions remain in the world register. A label alone does not confirm ownership. The view stores optional globeZoom from 0.4 to 8 in the sky bookmark. Older sky views default to zoom 1, lettering enabled and one day per second. Restoring a view pauses playback.
 
 Lighting uses the solar model from Daylight. The equatorial ring casts an approximate shadow. The scene uses compressed distances, illustrative orbital planes and phases, procedural moon surfaces and a synthetic star field. Distant worlds use the circular A256 orbits. These positions are for exploration and do not predict eclipses.
 

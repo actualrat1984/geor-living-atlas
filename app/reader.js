@@ -21,9 +21,9 @@ function lookup(q,category=''){
  }
  return matches.sort((a,b)=>a[0]-b[0]||docs[a[1]].name.localeCompare(docs[b[1]].name)).map(m=>m[1])
 }
-function bookResults(q){
+function bookResults(q,only=false){
  const found=lookup(q);
- $('hits').textContent+=' · '+found.length+' articles';
+ $('hits').textContent=(only?'':$('hits').textContent+' · ')+found.length+' articles';
  if(found.length){
   const exists=choices.querySelector('button');
   if(!exists)choices.innerHTML='';

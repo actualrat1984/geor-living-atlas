@@ -3,7 +3,8 @@ const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('nod
 const {createCanvas,Path2D,loadImage}=require('@napi-rs/canvas')
 const read=f=>fs.readFileSync('app/'+f,'utf8')
 const data=f=>JSON.parse(read('compiled/'+f+'.json'))
-const atlas={world:data('world'),book:data('book'),parts:data('places'),earth:data('earth')};
+const atlas={world:data('world'),book:data('book'),parts:data('places'),earth:data('earth'),
+ worldOwners:data('world-owners'),worldTitles:data('world-titles'),relabels:data('relabels')};
 const els={},events={},save={},writes={};
 class Stub{
  constructor(id){this.id=id;this.classList={add(){},remove(){}};this.style={};this.dataset={};this.hidden=true;this.clientWidth=1440;this.clientHeight=784;this.offsetWidth=id==='mc'?172:196;this.offsetHeight=46}
@@ -48,7 +49,7 @@ async function render(f,tiles=false){
  run('dirty=true;paint()');
  const c=createCanvas(els.terrain.width,els.terrain.height),g=c.getContext('2d')
  g.fillStyle='#111e23';g.fillRect(0,0,c.width,c.height);g.drawImage(els.terrain,0,0);g.drawImage(els.ink,0,0)
- fs.writeFileSync('build/'+f+'.jpg',c.toBuffer('image/jpeg',95))
+ fs.writeFileSync(require('node:path').join(process.env.ATLAS_SHOTS||'build',f+'.jpg'),c.toBuffer('image/jpeg',95))
 }
 const event=(a,b,type='pointerup')=>({clientX:a,clientY:b,pointerId:1,pointerType:'mouse',button:0,type})
 function click(a,b){els.ink.onpointerdown(event(a,b,'pointerdown'));els.ink.onpointerup(event(a,b))}

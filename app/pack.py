@@ -18,5 +18,5 @@ def js(obj):return json.dumps(obj,ensure_ascii=False,separators=(',',':')).repla
 html=read('index.template.html').replace('/*STYLE*/',font+read('atlas.css')+read('desk.css')).replace('/*CODE*/',read('atlas.js')+'\n'+''.join(read(n+'.js')+'\n' for n in ['desk','world','backup','reader','editor','survey','network','journeys','routes','chronicle','people','shelf','council','revise','checks','settlements','properties','promenade','exchange','eras','pastmap','historydesk','cosmos','sky','globe'])+'boot();').replace('/*DATA*/null',js(data)).replace('/*PLATES*/null',js(images))
 html=html.replace('Review 16 places', 'Review '+str(sum(bool(p and (p.get('review') or not p.get('vault'))) for p in data['parts']))+' places')
 target=Path(sys.argv[1]) if len(sys.argv)>1 else here.parent/'Geor-Atlas-9.0.html'
-target.write_text(html,encoding='utf-8')
+target.write_bytes(html.encode('utf-8'))
 print(target, target.stat().st_size)

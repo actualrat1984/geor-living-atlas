@@ -137,4 +137,4 @@ if '--watch' in sys.argv:
   time.sleep(4);now=stamp()
   if last!=now:
    import subprocess
-   build();subprocess.run([sys.executable,str(out.parent/'pack.py'),str(out.parents[1]/'Geor-Atlas-7.0.html')],check=True);last=now
+   build();subprocess.run([sys.executable,str(out.parent/'pack.py')],check=True);last=now

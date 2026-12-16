@@ -14,7 +14,7 @@ actions.globePanel=()=>{setGlobePanel(panel.classList.contains('globeHidden'));r
 actions.toggleGlobe=()=>onGlobe()?actions.earthView():openView('globe');
 actions.globeNames=()=>{globeNames=!globeNames;pressed('globeNames',globeNames);requestPaint()};
 views.globe=()=>['Globe of Ge’or',
- '<div id="globePoint"></div>'+
+ '<div id="globePoint" role="status"></div><div id="globeRecord"></div>'+
  bar(btn('landHere','Open on map'),btn('faceHere','Face observer'))+
  note('Drag to turn. Select a point to explore it on the map. Zoom out to identify planets in view.')+
  skyClock('globe')+
@@ -39,13 +39,21 @@ function syncGlobeControls(){
  }
  if(active)$('sheet').textContent='Ge’or · '+globeZoom.toFixed(1)+'×'
 }
-function showGlobePoint(){
- const el=$('globePoint');if(!el)return;
- if(panel.classList.contains('globeHidden'))actions.globePanel();
+// The globe uses the reference plate even when a sky or surface layer
+// was active on the flat map. Give the detailed regional mesh priority.
+function globeLocation(){
  const [u,v]=observer,i=(u-ox)/ux,j=(v-oy)/uy;
  const inside=u>=ox&&u<bx&&v>=oy&&v<by;
  const place=inside?owner(earth,i,j):0;
- const area=inside?owner(margin,i,j):owner(outer,u,v);
+ const area=place?0:inside?owner(margin,i,j):owner(outer,u,v);
+ return {place,area}
+}
+function showGlobePoint(){
+ const el=$('globePoint');if(!el)return;
+ if(panel.classList.contains('globeHidden'))actions.globePanel();
+ const [u,v]=observer,{place,area}=globeLocation();
+ $('globeRecord').innerHTML=place?btn('place','Inspect territory',place,'Regional map'):
+  area?btn('area','Inspect area',area,areas[area].id.toUpperCase()):'';
  const title=place?parts[place].name:area?areaName(area):'Observer';
  const deg=(a,pos,neg)=>Math.abs(a*180/Math.PI).toFixed(1)+'°'+(a<0?neg:pos);
  el.textContent=title+' · '+deg(toLat(v),'N','S')+' '+deg(toLon(u),'E','W')
@@ -239,21 +247,30 @@ function drawSatellite(c,i,x0,y0,r,sun,eclipsed){
  }
  ctx.putImageData(im,0,0);c.drawImage(tile,x0-r,y0-r,2*r,2*r)
 }
+// Reuse the flat map's vetted placements and personal names. Source
+// lettering remains available in the World register for comparison.
 function globeLettering(c,u,v,r){
  if(!globeNames||globeZoom<1.18)return;
  const occupied=[];
- c.save();c.font='bold 12px Georgia,serif';c.textAlign='center';c.lineWidth=3;
- c.fillStyle='#fff4d4';c.strokeStyle='#081525aa';
- for(const [title,x0,y0] of globe.labels){
-  if(title.length<3||title.length>35)continue;
-  const [a,b,f]=projectGlobe([x0,y0]);if(f<.42)continue;
+ c.save();c.textAlign='center';c.lineJoin='round';c.lineWidth=3;
+ c.fillStyle='#fff4d4';c.strokeStyle='#081525c9';
+ function draw(title,point,size){
+  const [a,b,f]=projectGlobe(point);if(f<.42)return;
   const px=u+r*a,py=v-r*b;
-  if(py<52||py>H-12||px<0||px>W)continue;
-  const rad=c.measureText(title).width/2+10;
-  if(px<rad||px>W-rad||Math.hypot(Math.abs(a)+rad/r,b)>.98)continue;
-  if(occupied.some(([cx,cy,h])=>Math.abs(cx-px)<rad+h&&Math.abs(cy-py)<27))continue;
+  if(py<52||py>H-12||px<0||px>W)return;
+  const height=size*r*tauSky/PW;
+  if(height<3)return;
+  c.font=lim(height,14,22)+'px Aladin,Georgia,serif';
+  const rad=c.measureText(title).width/2+8;
+  if(px<rad||px>W-rad||Math.hypot(Math.abs(a)+rad/r,b)>.98)return;
+  if(occupied.some(([cx,cy,h])=>Math.abs(cx-px)<rad+h&&Math.abs(cy-py)<26))return;
   occupied.push([px,py,rad]);c.strokeText(title,px,py);c.fillText(title,px,py)
  }
+ for(const t of worldTitles){
+  const n=areaById.get(t.id);
+  if(n!==undefined)draw(card(n)?.name||t.name,[t.x,t.y],t.size)
+ }
+ for(const t of atlas.relabels||[])draw(t.lines.join(' '),chart(t.x,t.y),t.size*ux)
  c.restore()
 }
 function drawOrbitalView(c){

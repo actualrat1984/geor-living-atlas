@@ -104,3 +104,11 @@
 - **Problem.** Mikhail: world titles were off-centre and screen-sized, unlike the painted Central Erisdar lettering, which sits in the middle of each territory and grows with it.
 - **Layout.** `src/title_layout.py` computes every world-area title and the twelve moved regional titles at build time. For each title it finds the point inside the visible territory where the text fits at the largest size, tries one, two and three lines, and keeps 74% of that size. Sizes are in map units, so titles scale with zoom like the painted ones. Titles under 5.5 px on screen are hidden, as small painted lettering becomes unreadable when zoomed out. One title per name per region (600 world units).
 - **Names.** Lettered areas use the article title's spelling (Lumina Kingdom, South Sun Empire).
+
+## 9.0 search, saved work and globe consistency
+
+- Keep search scopes separate so a broad article or area query does not hide saved work. World IDs accept abbreviated input. Latin accent folding leaves other scripts searchable. Display names and stable IDs stay unchanged.
+- The globe shares the flat map's title placements and local world names. Regional hit data takes priority when opening a record. A title is not evidence of ownership. Original lettering is still available in the register. The visual model, compressed distances and illustrative orbital elements are unchanged.
+- Store marker visibility, globe lettering and clock speed as optional bookmark fields. Restore paused. Keep prior formats readable and preserve local saved views and routes on ID collisions.
+- Reject ambiguous route or view IDs within a backup and reject nation imports that would discard fields or shorten notes. A checked archive shows matching local categories before the user chooses a merge policy. Browser storage can still fail, so retain an exported copy.
+- Repack the current edition for each test suite and for watched vault changes. Keep screenshots and personal exports outside the release. Write the packed HTML as UTF-8 with consistent newlines across Windows and Linux.

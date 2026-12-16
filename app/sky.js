@@ -1,6 +1,7 @@
 // Mean solar clock. The epoch, projection and longitude origin are modeling choices.
 const tauSky=2*Math.PI,tiltSky=19.8*Math.PI/180;
 let skyPage='cosmos',animateSky=false,skyTime=0,skyRate=1,skyDay=.5,observer=[4000,2000],lookAt=[4000,2000],periods=[36,8,112],chosenWorld=1;
+const skyRates=[-40,-1,.05,.25,1,10,40,480];
 const skyPages=['cosmos','system','daylight','globe'];
 const toLat=v=>Math.PI*(.5-v/PH),toLon=u=>tauSky*(u/PW-.5);
 const skyCoord=(lon,lat)=>[wrap(PW*(.5+lon/tauSky)),lim(PH*(.5-lat/Math.PI),0,PH)];
@@ -40,7 +41,10 @@ function solarPanel(){
 function updateClock(){
  if(!$('skyDate'))return;
  $('skyDate').textContent=dayLabel();$('skyHour').textContent=clockText(skyDay%1*26);
- $('skyDateSlider').value=Math.floor(skyDay);$('skyHours').value=Math.floor(skyDay%1*1560);
+ $('skyDateSlider').value=Math.floor(skyDay);
+ $('skyHours').value=Math.floor(skyDay%1*1560+1e-6);
+ $('skyDateSlider').setAttribute('aria-valuetext','Day '+(Math.floor(skyDay)+1)+' of 480');
+ $('skyHours').setAttribute('aria-valuetext',$('skyHour').textContent);
  if($('skyYear')!==document.activeElement)$('skyYear').value=year;
  if($('sunData'))$('sunData').innerHTML=solarPanel();
  if($('worldStats'))$('worldStats').innerHTML=orbitDetails();
@@ -54,7 +58,7 @@ function skyClock(tab){
  '<input id="skyHours" type="range" min="0" max="1559" step="1" aria-label="Minute of the 26-hour day">'+
  '<div class="timeEnds"><span>00:00</span><span>Reference time</span><span>25:59</span></div>'+
  '<div class="skyNav"><button data-act="shiftSky" data-arg="-1">−1 day</button><button data-act="spin" id="skyPlay">'+(animateSky?'Pause':'Play')+'</button><button data-act="shiftSky" data-arg="1">+1 day</button></div>'+
- '<div class="yearPair">'+inp('skyYear','Year · −BGD',year,'number')+combo('skyRate','Days / sec',[[-40,'−40'],[-1,'−1'],[.05,'0.05'],[.25,'0.25'],[1,'1'],[10,'10'],[40,'40'],[480,'480']],skyRate)+'</div></div>'+
+ '<div class="yearPair">'+inp('skyYear','Year · −BGD',year,'number')+combo('skyRate','Days / sec',skyRates.map(rate=>[rate,String(rate).replace('-','−')]),skyRate)+'</div></div>'+
  bar(btn('earthView','Back to map'),btn('keepSky','Save view'))
 }
 function startSky(tab){
@@ -77,15 +81,20 @@ function skyFrame(){
  setSkyDay(skyEpoch()+dt*skyRate)
 }
 function skySnapshot(){
- return {tab:skyPage,...(onGlobe()?{globeZoom}:{}),day:skyDay,point:observer.slice(),look:lookAt.slice(),periods:periods.slice(),planet:chosenWorld}
+ return {tab:skyPage,rate:skyRate,...(onGlobe()?{globeZoom,globeNames}:{}),day:skyDay,point:observer.slice(),look:lookAt.slice(),periods:periods.slice(),planet:chosenWorld}
 }
 function validSky(s){
  const coord=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&p[0]>=0&&p[0]<PW&&p[1]>=0&&p[1]<=PH;
- return s&&(s.globeZoom===undefined||Number.isFinite(s.globeZoom)&&s.globeZoom>=.4&&s.globeZoom<=8)&&skyPages.includes(s.tab)&&Number.isFinite(s.day)&&s.day>=0&&s.day<480&&coord(s.point)&&coord(s.look)&&Array.isArray(s.periods)&&s.periods.length===3&&s.periods.every(p=>Number.isFinite(p)&&p>=1&&p<=5000)&&Number.isInteger(s.planet)&&s.planet>=0&&s.planet<10
+ return s&&(s.rate===undefined||skyRates.includes(s.rate))&&
+  (s.globeNames===undefined||typeof s.globeNames==='boolean')&&
+  (s.globeZoom===undefined||Number.isFinite(s.globeZoom)&&s.globeZoom>=.4&&s.globeZoom<=8)&&skyPages.includes(s.tab)&&Number.isFinite(s.day)&&s.day>=0&&s.day<480&&coord(s.point)&&coord(s.look)&&Array.isArray(s.periods)&&s.periods.length===3&&s.periods.every(p=>Number.isFinite(p)&&p>=1&&p<=5000)&&Number.isInteger(s.planet)&&s.planet>=0&&s.planet<10
 }
 function restoreSky(s){
  stopSky();
- if(validSky(s)){globeZoom=s.globeZoom??1;skyDay=s.day;observer=s.point.slice();lookAt=s.look.slice();periods=s.periods.slice();chosenWorld=s.planet;openView(s.tab)}
+ if(validSky(s)){
+  globeZoom=s.globeZoom??1;globeNames=s.globeNames??true;skyRate=s.rate??1;
+  skyDay=s.day;observer=s.point.slice();lookAt=s.look.slice();periods=s.periods.slice();chosenWorld=s.planet;openView(s.tab)
+ }
  else{observer=[wrap(centre()[0]),lim(centre()[1],0,PH)];lookAt=observer.slice();openView('cosmos')}
 }
 Object.assign(actions,{
