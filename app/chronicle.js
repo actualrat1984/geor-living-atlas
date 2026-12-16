@@ -52,7 +52,7 @@ const entriesAt=t=>datedEntries().filter(e=>activeIn(e,t));
 const calendarStops=()=>[...new Set([-15000,0,597,610,...datedEntries().flatMap(e=>[e.start,e.end]),...[...lifeFacts.values()].flat().map(e=>e.start),...currentDrafts().flatMap(d=>[d.start,d.end]).filter(inCalendar)])].sort((a,b)=>a-b);
 function setYear(n,keepSky=false){
  historyMarkers=null;
- year=lim(Math.round(n)||0,-15000,610);
+ year=lim(Math.round(n)||0,-15000,610);Studio.invalidate();
  $('time').textContent=$('era').textContent=dateName(year);
  if(!keepSky&&mode!=='history')setMode('history');
  applyVertices();requestPaint()

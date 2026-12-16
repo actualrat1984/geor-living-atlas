@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
 const {JSDOM}=require('jsdom'),{Path2D,createCanvas,loadImage,Image}=require('@napi-rs/canvas');
-const html=fs.readFileSync(process.argv[2]||'Geor-Atlas-10.0.html','utf8');
+const html=fs.readFileSync(process.argv[2]||'Geor-Atlas-11.6.html','utf8');
 const [head,data,code]=html.split('<script>');
 const dom=new JSDOM(head+'</body></html>',{url:'https://example.invalid/',runScripts:'outside-only',pretendToBeVisual:true});
 const w=dom.window,ctx=dom.getInternalVMContext(),$=id=>w.document.getElementById(id);

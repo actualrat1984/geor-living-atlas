@@ -270,3 +270,39 @@ body:not(.orbital) #globePanel,.orbital .globeHidden{display:none}
  #pathRail10 strong{font-size:14px}
  #pathRail10 .railRow9{gap:3px}
 }
+
+/* Map Studio keeps the tools on the chart, clear of the scrolling inspector. */
+#rail11{display:none}
+.editing11 #rail11{display:block;position:absolute;inset:0;z-index:6;pointer-events:none}
+.editing11 :is(#dock,#ribbon,#survey,#locator,#markers,.pinline){display:none!important}
+.editing11.fold11 #panel{display:none}
+.palette11,.action11,.hint11{display:flex;position:absolute;align-items:center;gap:3px;background:#142328f7;color:#f0e7d1;box-shadow:0 4px 19px #0c171f44;border:1px solid #bca06ca8;border-radius:9px;padding:5px;pointer-events:auto}
+.palette11{left:14px;top:14px;flex-direction:column;max-height:calc(100% - 94px);overflow:auto}
+.palette11 button{width:100%;justify-content:flex-start;min-height:30px}
+.action11{top:14px;right:14px;max-width:calc(100% - 137px);flex-wrap:wrap;justify-content:flex-end}
+.hint11{bottom:14px;left:14px;right:14px;gap:12px;justify-content:space-between;font-size:13px;padding:10px 14px}
+.hint11 small{color:#cfdaac;white-space:nowrap}
+#rail11 .mini11,#panel .mini11{padding:7px 10px;font:500 13px/1.2 system-ui;border:1px solid transparent;border-radius:5px;color:#ecdfc4;background:#ffffff06;min-height:31px;white-space:nowrap}
+#rail11 .mini11.on,#panel .mini11.on,#studioButton{background:#d9ba7830;color:#ffdf9b;border-color:#dfbd757a}
+#rail11 .mini11:hover,#panel .mini11:hover{background:#d9ba7844}
+.tabs11{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:15px}
+.studio11 .pair11{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.studio11 .field,.pair11>*{min-width:0}
+.studio11 :is(select,input,textarea){width:100%;min-width:0;accent-color:#c09954}
+.studio11 input[type=color]{height:32px;padding:3px}
+.studio11 input[type=range]{padding:0}
+.studio11 .tick11{display:flex;gap:9px;align-items:center;font-size:14px;margin:9px 0}
+.studio11 .tick11 input{width:16px;height:16px}
+.studio11 .cluster{display:flex;gap:4px;flex-wrap:wrap;margin:9px 0}
+.studio11 .cluster button{flex:1 1 auto}
+.period11,.layer11,.upload11{display:block;border:1px solid #bca06c4d;padding:10px;border-radius:7px;margin:12px 0;font-size:13px}
+.period11 summary{cursor:pointer;color:#debf88}
+.swatches11{display:flex;gap:5px}
+.swatches11 button{height:25px;min-width:0;flex:1;border-radius:4px}
+.emblem11{max-width:44%;max-height:125px;margin:4px}
+@media(max-width:750px){
+ .action11{left:105px;max-width:none;right:5px;top:5px}
+ .palette11{left:5px;top:5px;max-height:calc(100% - 80px)}
+ #rail11 .mini11{padding:5px;font-size:12px}
+ .hint11{bottom:4px;left:5px;right:5px;font-size:11px}
+}

@@ -1,8 +1,32 @@
 # Ge’or • Living Atlas
 
-Private offline edition · 10.0 · 597 AGD
+Private offline edition · 11.6 · 597 AGD
 
-Open **Geor-Atlas-10.0.html** in a desktop browser with JavaScript enabled. The downloaded HTML includes the book and the map. The first load can take several seconds. No server is required. This edition contains the private World text, including future events. Keep it private.
+Open **Geor-Atlas-11.6.html** in a desktop browser with JavaScript enabled. The downloaded HTML includes the book and the map. The first load can take several seconds. No server is required. This edition contains the private World text, including future events. Keep it private.
+
+## Map Studio in 11.6
+
+Choose **Edit map** in the toolbar or **Explore → Map Studio**. The inspector stays beside the atlas. Use the left palette to choose a tool. Scroll to zoom and hold Alt or Space while dragging to pan. Select **Done** to browse your edited map.
+
+1. In **Nations**, select a territory or choose **New nation**. Give it a name and color. Save the record before placing the capital or importing a flag or arms. **Clone** copies the descriptive fields and assigns a new ID. It leaves the new territory empty.
+2. In **Borders**, choose the recipient above the date control. Outline a region with **Polygon** and press Enter or **Finish**. Backspace removes a corner and Escape cancels. **Freehand** closes on release. **Paint** adds land and **Erase** releases ownership. Mapped land is the default constraint. Turn that off for an unrestricted drawing.
+3. To transfer part of another nation, choose it under **Transfer only from**. Use **Annex** for a stroke, **Split** for an outline or **Enclave** for an interior polygon. **Merge** transfers its territory while preserving both records. **Vertex** drags a corner and **Insert** drags from a segment. Select a handle to delete, smooth or roughen that corner. Three-way junctions are pinned by default.
+4. In **Terrain**, raise a new island before painting it, lower land into water, or shade a biome or elevation. In **Artwork**, click to place a label or symbol. Drag with **Move**. Set a label on several lines, adjust curvature and spacing or fit it to the selected territory. Roads and rivers use control points followed by Enter. Imported symbols and emblems are rasterized locally to self-contained PNGs.
+5. Use **Layers** to change stacking, visibility, opacity and locks. Choose **Clean political map** to replace the original illustrated plates with vector fills and your own lettering. Expand the date control to change elevation, preview year or inclusive dates for new edits. The historical comparison uses Studio edits when local changes are enabled.
+6. In **Project**, make a checkpoint or revisit an earlier operation. Creating an edit after rewinding discards the redo branch. **Save .geor** includes undo, redo and checkpoints. **Patch JSON** exports only the current state. **View PNG** captures the visible map and **World PNG** renders the 8,000 × 4,000 overview. **Full backup & restore** also carries the other atlas journals. Add missing keeps an existing Studio journal intact. Replace uses the incoming nonempty project as a unit.
+
+Browser storage can be cleared, blocked or scoped to a particular HTML file. Download a project before moving or updating the atlas. Images, notes and all edited records travel with the project. Separate projects can be kept as separate files. Open one with **Project → Open project or patch**.
+
+### Build a private edition
+
+With Python 3.10+ and Node installed, run the following from the repository root.
+
+~~~sh
+python3 src/apply_studio.py Geor.geor --check
+python3 src/apply_studio.py Geor.geor --output Geor-Atlas-Studio.html
+~~~
+
+Add --install to keep the validated project in app/compiled/studio.json for future builds. Without that switch the compiler restores any previous seed after packing. Each baked edition gets separate browser storage. Keep personal files and generated editions private. The source book, survey and original map plates remain untouched.
 
 ## Character journeys in 10.0
 
@@ -66,7 +90,7 @@ For the view from a particular place, choose **Local sky** in a territory or wor
 
 The Silver Bride appears from Year 0. Maenar and Keg orbit Ge’or and Amelia orbits Maenar. Select a moon to read its article. Zoom out to identify distant planets in view. The clock, seasons and lunar periods are shared with the other sky tabs. Display sizes and distances are compressed. Phases, inclinations, star positions and shadows are illustrative.
 
-Rebuild from the repository root with `python3 app/pack.py Geor-Atlas-10.0.html`. Run `node tests/globe.cjs` with Playwright and Chromium for the offline interaction tests.
+Rebuild from the repository root with `python3 app/pack.py Geor-Atlas-11.6.html`. Run `node tests/globe.cjs` with Playwright and Chromium for the offline interaction tests.
 
 ## Trade & transport in 8.0
 

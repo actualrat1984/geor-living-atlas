@@ -384,10 +384,12 @@ function paint(){
   dirty=false;resetContext(base);visible.clear();waiting.clear();
   if(page==='past'){measure();drawPast()}else{
    if(mode!=='stars'){copies(terrain);pump();evict();measure();layoutPins()}
-   drawDesk()
+   drawDesk();
+   if(mode!=='stars')Studio.draw(base,year,strata)
   }
  }
  resetContext(over);
+ if(page==='studio'){Studio.preview();return}
  const age=performance.now()-flash,boost=reduced||age>560?0:Math.sin(age*Math.PI/560)**2;
  if(mode==='stars')return;
  if(active10()){drawTraveler10();return}
@@ -569,7 +571,7 @@ function release(e){
 }
 ink.onpointerup=ink.onpointercancel=ink.onlostpointercapture=release;
 ink.onpointerleave=()=>{if(!drag)clearHover()};
-ink.ondblclick=e=>{if((onGlobe()||view!=='w')&&!selected)zoomAt(z*1.6,...point(e))};
+ink.ondblclick=e=>{if(page==='studio')return;if((onGlobe()||view!=='w')&&!selected)zoomAt(z*1.6,...point(e))};
 const storeKey='geor.atlas.records.v1';
 let records=Object.create(null),stored=true;
 const fields={capital:'Capital',government:'Government',link:'Reference URL',notes:'Notes'};
@@ -706,7 +708,8 @@ function results(){
  if(q&&!reviewing&&!extended){
   if(scope==='all')worldSearch(q);
   localResults(q);
-  if(scope==='all')bookResults(q)
+  if(scope==='all')bookResults(q);
+  Studio.search(q)
  }
  focusFirstResult()
 }
@@ -759,6 +762,7 @@ window.addEventListener('keydown',e=>{
  if(e.isComposing||e.target.matches('select'))return;
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openFinder();return}
  if(e.target.matches('input,textarea,[contenteditable]')){if(e.key==='Escape')e.target.blur();return}
+ if(page==='studio'&&Studio.key(e))return;
  if(page==='editor'&&!e.altKey&&(e.ctrlKey||e.metaKey)&&['z','y'].includes(e.key.toLowerCase())){
   e.preventDefault();
   if(e.shiftKey||e.key.toLowerCase()==='y')actions.sketchNext();else actions.sketchBack();
@@ -796,6 +800,7 @@ async function init(){
  const seam=imgs.seam=document.createElement('canvas');
  seam.width=1;seam.height=PH;
  seam.getContext('2d').drawImage(imgs.planet,0,0,1,PH,0,0,1,PH);
+ await Studio.init();window.addEventListener('pagehide',Studio.flush);
  resize(true);ready=true;$('loading').hidden=true;
  if(k)select(k,true);else fly(t,false);
  if(args.get('empire')==='1')changeEmpire(true);

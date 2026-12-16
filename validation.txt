@@ -1,3 +1,24 @@
+Ge’or Living Atlas 11.6 | 2026-12-16
+
+The integration worktree combines the two open review branches and Map Studio.
+All 95 compiled source files are unchanged relative to the journeys branch.
+Recreating living-register.csv from the compiled book and register produced
+identical bytes. The native geography and vault compilers were not rerun.
+
+npm test passed the release integrity, Python geography, timeline, world,
+native canvas and simulated DOM workflows. npm run test:browser passed all
+15 offline Chromium scripts. Studio coverage includes a new nation, an
+existing nation's name, an enclave and shared vertices, locks, dated claims,
+wrapped longitude, worker brush, road, label, stamp, terrain, visibility,
+search, backup policies, patch import, PNG download, mobile panel and reload.
+
+A separate CLI build from a seven-operation project passed release checks.
+A fresh offline browser loaded those edits and resolved the test nation on
+the globe. A second clean HTML build matched byte for byte. No test nation
+or personal project is embedded in the clean release. See the handbook for
+the limits of the viewer overlay and reference survey.
+
+---
 Ge’or Living Atlas 10.0 | 2026-12-15
 
 Base archive Geor-Atlas-9.0-Source.zip

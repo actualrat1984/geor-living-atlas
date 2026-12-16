@@ -14,3 +14,8 @@ __pycache__/
 *.npy
 *.bin
 node_modules/
+
+# Private Map Studio projects and installed edition
+*.geor
+app/compiled/studio.json
+Geor-patch.json

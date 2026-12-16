@@ -141,7 +141,7 @@ function worldBase(){
  base.save();base.strokeStyle='#392f24cf';base.lineWidth=1.03;
  for(const [p,alpha]of lines){base.globalAlpha=alpha;base.stroke(p)}
  base.restore();
- if(!worldNames||view==='w'||mode!=='political'||z>250)return;
+ if(!Studio.original()||!worldNames||view==='w'||mode!=='political'||z>250)return;
  // Titles placed and sized at build time (src/title_layout.py), in map units
  // like the painted Central Erisdar lettering, so they scale with the map.
  const used=[];base.save();

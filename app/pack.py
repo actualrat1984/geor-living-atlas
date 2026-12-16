@@ -17,9 +17,16 @@ for p in [root/'planet.webp',root/'atlas.webp',root/'political.webp',*sorted((ro
  images[p.stem]='data:image/webp;base64,'+base64.b64encode(p.read_bytes()).decode('ascii')
 assert len(images)==83
 def js(obj):return json.dumps(obj,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
-html=read('index.template.html').replace('/*STYLE*/',font+read('atlas.css')+read('desk.css')).replace('/*CODE*/',read('atlas.js')+'\n'+''.join(read(n+'.js')+'\n' for n in ['desk','world','backup','reader','editor','survey','network','journeys','routes','chronicle','people','shelf','council','revise','checks','settlements','properties','promenade','exchange','eras','pastmap','lifeatlas','historydesk','itineraries','traveler','journeyeditor','cosmos','sky','globe','horizon'])+'boot();').replace('/*DATA*/null',js(data)).replace('/*PLATES*/null',js(images))
+modules=['desk','world','backup','reader','editor','survey','network','journeys','routes','chronicle','people','shelf','council','revise','checks','settlements','properties','promenade','exchange','eras','pastmap','lifeatlas','historydesk','itineraries','traveler','journeyeditor','cosmos','sky','globe','horizon','vendor/poly','studio','geometry11','paint11','workspace11']
+seed=json.loads(read('compiled/studio.json')) if (root/'studio.json').exists() else None
+license_text=read('vendor/LICENSE.md')
+code=(read('atlas.js')+'\n/* polygon-clipping 0.15.7\n'+license_text+'*/\n'
+      +';globalThis.studioPolySource='+js(read('vendor/poly.js'))+';globalThis.studioSeed='+js(seed)+';\n'
+      +''.join(read(n+'.js')+'\n' for n in modules)+'boot();')
+html=(read('index.template.html').replace('/*STYLE*/',font+read('atlas.css')+read('desk.css'))
+      .replace('/*DATA*/null',js(data)).replace('/*PLATES*/null',js(images)).replace('/*CODE*/',code))
 html=html.replace('Review 16 places', 'Review '+str(sum(bool(p and (p.get('review') or not p.get('vault'))) for p in data['parts']))+' places')
-target=Path(sys.argv[1]) if len(sys.argv)>1 else here.parent/'Geor-Atlas-10.0.html'
+target=Path(sys.argv[1]) if len(sys.argv)>1 else here.parent/'Geor-Atlas-11.6.html'
 # A browser or a concurrent test runner must never read a partial release.
 stage=None
 try:

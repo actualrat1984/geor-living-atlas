@@ -81,15 +81,15 @@ actions.applyViewName=i=>{
  $('viewStatus').textContent=bookmarkStored?'Renamed to '+name+'.':'Session only. Export before closing.'
 };
 actions.cancelViewName=showViews;
-const backupObject=()=>({format:'geor-backup-1',records,world:cards,views:bookmarks,drafts,routes,events:memories,shelf,review,fieldNotes,manifests,itineraries:personal10});
+const backupObject=()=>({format:'geor-backup-1',records,world:cards,views:bookmarks,drafts,routes,events:memories,shelf,review,fieldNotes,manifests,itineraries:personal10,studio:Studio.backup()});
 function validBundle(v){
  if(!v||v.format!=='geor-backup-1'||!v.records||Array.isArray(v.records)||typeof v.records!=='object'||!validJournal(v.drafts)||!validList(v.views,validBookmark))throw Error('Unsupported archive');
  if(v.routes!==undefined&&!validList(v.routes,validRoute))throw Error('Invalid saved route');
  if(v.events!==undefined&&!validMemories(v.events))throw Error('Invalid personal event');
  const cleanRecords=checkedRecords(v.records);
- return {itineraries:readPaths10(v.itineraries),records:cleanRecords,world:readCards(v.world),views:v.views,drafts:v.drafts,routes:v.routes||[],events:v.events||[],review:readReview(v.review),fieldNotes:readFields(v.fieldNotes),manifests:readManifests(v.manifests),shelf:checkShelf(v.shelf===undefined?{stars:[],choices:[]}:v.shelf)}
+ return {studio:v.studio===undefined?null:Studio.check(v.studio),itineraries:readPaths10(v.itineraries),records:cleanRecords,world:readCards(v.world),views:v.views,drafts:v.drafts,routes:v.routes||[],events:v.events||[],review:readReview(v.review),fieldNotes:readFields(v.fieldNotes),manifests:readManifests(v.manifests),shelf:checkShelf(v.shelf===undefined?{stars:[],choices:[]}:v.shelf)}
 }
-const bundleStats=v=>[Object.keys(v.records).length+' nation records',Object.keys(v.world).length+' world records',v.drafts.length+' edits',v.views.length+' saved views',v.routes.length+' saved routes',v.events.length+' personal events',v.shelf.stars.length+' saved articles',v.shelf.choices.length+' link choices',v.review.notes.length+' review notes',v.review.limits.length+' travel deadlines',v.fieldNotes.length+' Grimmel records',v.manifests.length+' travel plans',v.itineraries.length+' character journeys'].join(' · ');
+const bundleStats=v=>[Object.keys(v.records).length+' nation records',Object.keys(v.world).length+' world records',v.drafts.length+' edits',v.views.length+' saved views',v.routes.length+' saved routes',v.events.length+' personal events',v.shelf.stars.length+' saved articles',v.shelf.choices.length+' link choices',v.review.notes.length+' review notes',v.review.limits.length+' travel deadlines',v.fieldNotes.length+' Grimmel records',v.manifests.length+' travel plans',v.itineraries.length+' character journeys',(v.studio?.cursor||0)+' Studio operations'].join(' · ');
 function mergedRows(local,rows,replace,key=r=>r.id){
  const result=new Map(local.map(r=>[key(r),r]));
  for(const row of rows)if(replace||!result.has(key(row)))result.set(key(row),row);
@@ -140,6 +140,7 @@ function combineBundle(v,replace,session=false){
   [freightKey,manifests,mergedRows(manifests,v.manifests,replace),value=>{manifests=value},ok=>{freightStored=ok}]
  ].filter(([,old,value])=>JSON.stringify(old)!==JSON.stringify(value));
  if(!session&&!storeChanges(changes))return false;
+ Studio.importBackup(v.studio,replace,session);
  for(const [,,value,apply,setStored] of changes){
   // Apply only after the last write succeeded or the user chose session mode.
   apply(value);setStored(!session)
@@ -168,7 +169,7 @@ views.backup=()=>['Backup & restore',note('A single JSON file holds your changes
  btn('everything','Download full backup')+
  btn('pickBackup','Choose full backup')+'<input type="file" accept=".json,application/json" id="bundleFile" hidden>'+
  '<p role="status">'+esc(backupStatus)+'</p>'+
- (incoming?cap('File contents')+note(bundleStats(incoming))+note(replacementSummary(incoming))+note('Both choices add missing items. Replace updates matching records. Existing saved routes and views keep their original versions.')+
+ (incoming?cap('File contents')+note(bundleStats(incoming))+note(replacementSummary(incoming))+note('Both choices add missing items. Replace updates matching records. Replace also replaces a matching Studio project. Existing saved routes and views keep their original versions.')+
  btn('merge','Add missing only','add')+btn('merge','Replace matching records','replace')+
  (failedPolicy?btn('sessionMerge','Load for this session',failedPolicy,failedPolicy==='replace'?'Replace matches':'Add missing only'):'')+btn('discard','Cancel'):'')+
  cap('Previous editions')+note('Use the book for earlier nation exports. Import an older edit journal in the Map editor.')+

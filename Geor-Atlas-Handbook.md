@@ -200,7 +200,7 @@ Give a new agent the complete handoff ZIP. Extract it into its own directory. Ke
 
 **First five minutes**
 
-1. Read `AGENTS.md`, then open `Geor-Atlas-10.0.html` in a desktop browser. The atlas works offline. Use the downloaded file if a preview viewer disables scripts.
+1. Read `AGENTS.md`, then open `Geor-Atlas-11.6.html` in a desktop browser. The atlas works offline. Use the downloaded file if a preview viewer disables scripts.
 2. Press **0**, then **2**. Central Erisdar and Grimmel should appear together. Pan south across the imperial frontier without changing screens.
 3. Choose Combined, find Orion and check all six projected states. On Surface, the same footprint belongs to Orion. On Sky each nation remains independently selectable.
 4. Press **E** to inspect the empire. Compare Kennberg with neighbouring nonmembers. Toggle E again. Search for **Ruins of Baoth** and click the island. No nation panel should appear.
@@ -420,7 +420,7 @@ Only Python 3 is needed for packaging. Run from the extracted directory.
 python3 app/pack.py candidate.html
 ```
 
-On Linux, compare the repack with the supplied candidate using `cmp Geor-Atlas-10.0.html candidate.html`. See SHA256SUMS for the release hashes.
+On Linux, compare the repack with the supplied candidate using `cmp Geor-Atlas-11.6.html candidate.html`. See SHA256SUMS for the release hashes.
 
 ### Prepare a development copy
 
@@ -588,4 +588,16 @@ The clock at the top uses the atlas reference meridian. Local time depends on lo
 
 Lighting uses the solar model from Daylight. The equatorial ring casts an approximate shadow. The scene uses compressed distances, illustrative orbital planes and phases, procedural moon surfaces and a synthetic star field. Distant worlds use the circular A256 orbits. These positions are for exploration and do not predict eclipses.
 
-Repack with `python3 app/pack.py Geor-Atlas-10.0.html` and run `node tests/globe.cjs` with Playwright and Chromium. Use ATLAS_BROWSER to select a browser executable.
+Repack with `python3 app/pack.py Geor-Atlas-11.6.html` and run `node tests/globe.cjs` with Playwright and Chromium. Use ATLAS_BROWSER to select a browser executable.
+
+## 11.6 • Offline Studio
+
+The release concatenates studio.js, geometry11.js, paint11.js and workspace11.js into a single private Studio scope. The packer also embeds the MIT-licensed polygon-clipping 0.15.7 library and worker source. No network fetch or native rebuild is required. Long brush strokes run their union in a blob worker. Polygon differences, scene composition and PNG generation still run on the main thread.
+
+Stable references prefix regional and world records with r- and w-. A new object uses an s- identifier. The geor-studio-1 journal stores ordered transactions, each containing replacement records or explicit removals. A cursor selects a prefix of those transactions. Read and validate every entry before replay. Checkpoints refer to cursor positions. IndexedDB stores the active project. A localStorage fallback and manual downloads cover environments with reduced storage.
+
+A claim consists of closed multipolygon rings in wrapped world coordinates, a layer, a target or neutral owner, an elevation plane and inclusive years. Brush and polygon tools split seam-crossing geometry into periodic copies. Visible claims resolve in journal order. A shared-edge change transfers the difference on both sides of the new line in one transaction. The scene merges repeated strokes before drawing. Layer order controls appearance, while the last active claim determines ownership. The original plates include lettering and boundaries baked into pixels. Use the clean map for a fully vector political background.
+
+The compiler installs a validated project seed for the viewer. It preserves the underlying survey, native Wonderdraft files, route distances, historical source evidence, original register and lore. The existing draft editor remains available with its independent review history. A capital point marks a focus and a city symbol. Elevation and biome strokes are illustrative. They do not calculate drainage or alter the physical globe mesh. Existing records are edited as a single dated override. Create separate dated claims for successive boundary changes. Large paths, deep undo histories and many imported pictures can increase memory and storage use. Keep independent .geor backups.
+
+Run npm test and npm run test:browser. The Studio workflows use real offline Chromium contexts, generate disposable records and export into ATLAS_SHOTS. Exercise the compiler on a disposable project and open the output with fresh browser storage before distributing a new edition.

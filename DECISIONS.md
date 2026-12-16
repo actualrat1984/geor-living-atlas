@@ -142,3 +142,10 @@
 - Five reviewed journeys use regional markers. Key places in Shuttil, Venner and Lumina have no precise coordinates. Julian’s two stops on the island share an anchor. The Nethra sequence retains the date conflict in its notes and assigns neither year.
 - Playback illustrates order. The date lookup never interpolates a location. An undated stop, an article mention or an affiliation alone cannot place a character in a region. Users may record several locations in a year.
 - Treat additions as private snapshots. Copying from routes, event pins and book sequences keeps their original data independent. Backups validate journey IDs and profile links before merge. A separate JSON report includes the evidence and any personal notes.
+
+## 11.6 Map Studio · 16 December 2026
+
+- Reconcile the search, recovery and horizon changes with v10 journeys before introducing the Studio. Preserve the earlier draft journal and original record IDs.
+- Keep the compiled reference survey and native artwork immutable during normal editing. Apply dated changes in the viewer, historical comparison and globe. Store a project as one validated history in backups, with a separate export of the active state for private builds.
+- Keep polygon clipping offline. A continuous transfer owns the area once and can be undone in one operation. Store closed world rings and split at the seam. Geographic evidence and travel reports continue to use the reference survey.
+- The author chooses whether to install a project seed. Keep compiled seeds and personal exports out of version control.

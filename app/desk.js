@@ -15,7 +15,7 @@ function setStrata(v,close=true){
  if(close&&selected&&((v==='surface'&&sky.has(selected))||(v==='sky'&&!sky.has(selected))||v==='below'))closePanel();
  strata=v;applyVertices();const s=earth.shapes[orion];
  s.d=v==='surface'?ground:original;delete s.path;delete s.loops;arms=null;
- $('stratum').textContent=names[v];clearHover();requestPaint()
+ $('stratum').textContent=names[v];clearHover();Studio.invalidate()
 }
 const names={combined:'Combined',surface:'Surface',sky:'Sky',below:'Underground'};
 const needsGeometry=()=>strata!=='combined'||mode!=='political'||drafts.length;
@@ -109,6 +109,7 @@ function drawDesk(){
 }
 const tap=(a,b)=>pins.findLast(p=>p.l<=a&&p.r>=a&&p.t<=b&&p.b>=b||Math.hypot(p.a0-a,p.b0-b)<=(p.radius||6));
 function deskClick(a,b){
+ if(page==='studio')return true;
  if(page==='past')return pastClick(a,b);
  const xy=coordinates(a,b);
  if(page==='edit10'){if(xy[1]>=0&&xy[1]<=PH)place10(xy);return true}
@@ -118,6 +119,7 @@ function deskClick(a,b){
  if(page==='route'&&drawing){addWaypoint(xy);return true}
  if(tool){if(xy[1]>=0&&xy[1]<=PH)editPoint(xy);return true}
  const p=tap(a,b);if(mode==='stars'&&!p){if(turnableSky())pickGlobe(a,b);return true}if(!p){
+  if(Studio.click(xy))return true;
   if(view!=='w'&&draftHit(a,b))return true;
   const site=studyHit(xy);if(site){pickSite(site);return true}
   return externalClick(xy)
@@ -125,11 +127,13 @@ function deskClick(a,b){
  invoke(p.action,p.arg);return true
 }
 function deskHover(a,b){
+ if(page==='studio')return true;
  if(active10()){ink.style.cursor=page==='edit10'?'crosshair':tap(a,b)?'pointer':'grab';return true}
  if(page==='past'){ink.style.cursor=tap(a,b)?'pointer':'crosshair';return true}
  if(mode==='stars'){if(onGlobe())globeHover(a,b);else ink.style.cursor=tap(a,b)?'pointer':turnableSky()?'grab':'default';return true}
  if(page==='probe'||page==='memory'||page==='route'&&drawing){clearHover();ink.style.cursor='crosshair';return true}
  if(!tap(a,b)&&!tool){
+  if(Studio.hoverAt(a,b))return true;
   const site=studyHit(coordinates(a,b));if(site){hoverSite(site,a,b);return true}
   return externalHover(a,b)
  }
@@ -143,6 +147,7 @@ const combo=(id,label,rows,value)=>'<label class="field">'+esc(label)+'<select i
 const bar=(...args)=>'<div class="cluster">'+args.join('')+'</div>';
 const views={},actions={};
 function deskExit(){
+ if(page==='studio')Studio.exit();
  exit10();
  if(page==='past')leavePast();
  if(page==='promenade')stopWalk();
@@ -151,6 +156,7 @@ function deskExit(){
  page='';tool='';historyStack=[];lastPlace=0;requestPaint()}
 function openView(id,arg='',back=false){
  if(!views[id])return;
+ if(page==='studio'&&page!==id)Studio.exit();
  if(page!==id)exit10();
  if(onGlobe())setGlobePanel(true);
  if(page==='past'&&id!=='past')leavePast();
@@ -183,7 +189,7 @@ Object.assign(actions,{
 views.home=()=>['Explore Ge’or',note(docs.length.toLocaleString('en-US')+' articles  ·  275 territories  ·  12 sky nations')+
  cap('World')+btn('globe','Globe','', 'Ge’or and its moons')+btn('areas','World register','',areaKeys.length+' areas')+btn('strata','Surface & sky','',names[strata])+btn('lenses','Map modes','',modes[mode])+btn('hierarchy','Political hierarchy','',holdingGroups.size+' records')+btn('empire','Erisian Empire')+btn('pilot','Grimmel survey')+
  cap('Explore')+btn('library','Encyclopedia')+btn('openExchange','Trade & transport','','597 AGD')+btn('journeys10','Character journeys','','Life & travels')+btn('journey','Plan a journey')+btn('route','Trace a route','','Border crossings')+btn('past','Historical atlas','','Compare maps')+btn('epochs','Timeline','',dateName(year))+btn('people','People & families','',people.length+' articles')+btn('cosmos','The night sky')+
- cap('Workshop')+btn('bookmarks','Saved views')+btn('backup','Backup & restore')+btn('editor','Map editor')+btn('inspectPoint','Ownership history')+btn('audit','Consistency report')+btn('guidebook','Controls & records')];
+ cap('Workshop')+btn('studio','Map Studio')+btn('bookmarks','Saved views')+btn('backup','Backup & restore')+btn('editor','Map editor')+btn('inspectPoint','Ownership history')+btn('audit','Consistency report')+btn('guidebook','Controls & records')];
 views.strata=()=>['Surface & sky',note('Change elevation without moving the camera. Combined preserves the political projection on the original sheet.')+
  Object.entries(names).map(([id,n])=>btn('depth',n,id,strata===id?'Active':'')).join('')+
  cap('Floating nations')+btn('cluster','Ethimas','eth','6 nations')+btn('cluster','Azurian','azu','6 nations')+

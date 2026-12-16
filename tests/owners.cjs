@@ -4,7 +4,7 @@ let chromium;
 try{({chromium}=require('playwright'))}catch{({chromium}=require('playwright-core'))}
 const assert=require('node:assert/strict');
 const path=require('node:path');
-const url=require('node:url').pathToFileURL(path.resolve('Geor-Atlas-10.0.html')).href;
+const url=require('node:url').pathToFileURL(path.resolve('Geor-Atlas-11.6.html')).href;
 const shots=process.env.ATLAS_SHOTS||'build';
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.ATLAS_BROWSER});

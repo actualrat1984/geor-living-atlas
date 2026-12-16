@@ -11,7 +11,7 @@ const {pathToFileURL}=require('node:url'),{resolve}=require('node:path');
  page.setDefaultTimeout(6500);
  const click=a=>page.locator('[data-act="'+a+'"]').first().click();
  const state=s=>page.evaluate(s);
- await page.goto(pathToFileURL(resolve('Geor-Atlas-10.0.html')).href);
+ await page.goto(pathToFileURL(resolve('Geor-Atlas-11.6.html')).href);
  await page.waitForFunction('typeof ready!=="undefined"&&ready');
  await click('home');await click('hierarchy');
  await page.locator('#realmTerm').fill('Davis');

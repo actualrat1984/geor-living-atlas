@@ -22,6 +22,8 @@ const visibleRegion9=(k,t)=>pastLayer!=='below'&&(!eth.has(k)||t>=-421)&&(pastLa
 function pointAt9(p,t){
  const [u,v]=p,i=(u-ox)/ux,j=(v-oy)/uy;
  const rows=atlasHistory9.local?periodDrafts9(t):[];
+ const custom=atlasHistory9.local?Studio.pick(p,t,pastLayer,true):null;
+ if(custom!==null)return {k:0,world:0,here:[],known:[],ref:Studio.nation(custom)?.name||'Unclaimed'};
  const moved=periodShapes9(rows);
  let k=owner(earth,i,j);
  if(moved.size||z>=12){
@@ -102,6 +104,7 @@ function pastPane9(t,L,R,offset){
  const ocean=c.createLinearGradient(0,0,W*.5,H);ocean.addColorStop(0,'#1c4550');ocean.addColorStop(1,'#285360');
  c.fillStyle=ocean;c.fillRect(L,0,R-L,H);
  pastPlate9(t,rows,offset);
+ if(atlasHistory9.local)Studio.draw(c,t,pastLayer,x+offset);
  c.lineWidth=.7;c.strokeStyle='#dde6c52a';const step=PW*z/2**Math.round(Math.log2(PW*z/100));
  c.beginPath();for(let u=wrap(x+offset,step);u<W;u+=step){c.moveTo(u,0);c.lineTo(u,H)}
  for(let v=wrap(y,step);v<H;v+=step){c.moveTo(L,v);c.lineTo(R,v)}c.stroke();

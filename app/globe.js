@@ -48,6 +48,7 @@ function syncGlobeControls(){
 // The globe uses the reference plate even when a sky or surface layer
 // was active on the flat map. Give the detailed regional mesh priority.
 function globeLocation(point=observer){
+ const id=Studio.pick(point,year,'combined',true);if(id!==null)return {place:0,area:0,studio:id};
  const [u,v]=point,i=(u-ox)/ux,j=(v-oy)/uy;
  const inside=u>=ox&&u<bx&&v>=oy&&v<by;
  const place=inside?owner(earth,i,j):0;
@@ -61,8 +62,9 @@ function globeHover(a,b){
  const [u,v,r]=orbitalDisk(),hit=globeAt((a-u)/r,(v-b)/r);
  if(!hit){el.hidden=true;ink.style.cursor='default';return}
  ink.style.cursor='grab';
- const {place,area}=globeLocation(hit);
- if(place){
+ const {place,area,studio}=globeLocation(hit);
+ if(studio!==undefined)el.textContent=Studio.nation(studio)?.name||'Unclaimed';
+ else if(place){
   const p=parts[place];
   el.innerHTML=esc(p.name)+(p.empire?'<small class="liege">'+icon('crown')+'Erisian Empire'+(p.empire==='inferred'?' · inferred':p.empire==='draft'?' · draft':'')+'</small>':'<small>Regional map</small>')
  }else if(area){
@@ -76,10 +78,10 @@ function globeHover(a,b){
 function showGlobePoint(){
  const el=$('globePoint');if(!el)return;
  if(panel.classList.contains('globeHidden'))actions.globePanel();
- const [u,v]=observer,{place,area}=globeLocation();
- $('globeRecord').innerHTML=place?btn('place','Inspect territory',place,'Regional map'):
+ const [u,v]=observer,{place,area,studio}=globeLocation();
+ $('globeRecord').innerHTML=studio?btn('sRecord','Inspect nation',studio):place?btn('place','Inspect territory',place,'Regional map'):
   area?btn('area','Inspect area',area,areas[area].id.toUpperCase()):'';
- const title=place?parts[place].name:area?areaName(area):'Observer';
+ const title=studio?Studio.nation(studio).name:place?parts[place].name:area?areaName(area):'Observer';
  el.textContent=title+' · '+globeDeg(toLat(v),'N','S')+' '+globeDeg(toLon(u),'E','W')
 }
 function fitGlobe(){globeZoom=1;requestPaint()}
@@ -173,6 +175,7 @@ function shadeWorld(c,u,v,r,sun){
  if(!orbitalTexture){
   const plate=document.createElement('canvas');plate.width=4096;plate.height=2048;
   const ctx=plate.getContext('2d');ctx.drawImage(imgs.planet,0,0,4096,2048);
+  Studio.draw(ctx,year,'combined',0,0,4096/PW,4096,2048,true);
   orbitalTexture=ctx.getImageData(0,0,4096,2048).data
  }
  const w=Math.min(W,2*r),h=Math.min(H+38,2*r);
@@ -282,7 +285,7 @@ function drawSatellite(c,i,x0,y0,r,sun,eclipsed){
 // Reuse the flat map's vetted placements and personal names. Source
 // lettering remains available in the World register for comparison.
 function globeLettering(c,u,v,r){
- if(!globeNames||globeZoom<1.18)return;
+ if(!globeNames||!Studio.original()||globeZoom<1.18)return;
  const occupied=[];
  c.save();c.textAlign='center';c.lineJoin='round';c.lineWidth=3;
  c.fillStyle='#fff4d4';c.strokeStyle='#081525c9';
@@ -321,7 +324,7 @@ function drawOrbitalView(c){
  }
  layer(false);silverBride(c,u,v,r,sun,false);
  shadeWorld(c,u,v,r,sun);silverBride(c,u,v,r,sun,true);
- globeLettering(c,u,v,r);
+ globeLettering(c,u,v,r);Studio.globeArt(c,u,v,r);
  const [a,b,d]=projectGlobe(observer);
  if(d>0){
   c.beginPath();c.arc(u+r*a,v-r*b,4.5,0,tauSky);

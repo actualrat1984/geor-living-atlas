@@ -48,7 +48,7 @@ function capture(){
  if(!$('edType'))return;
  form={...(form.replaces?{replaces:form.replaces}:{}),type:$('edType').value,affiliation:$('edAff').value,name:$('edName').value.trim(),start:$('edStart').valueAsNumber,end:$('edEnd').valueAsNumber,target:['Affiliation','Merge','Transfer','County','Enclave',...draftPoints].includes($('edType').value)?+$('edOwner').value:0,source:$('edType').value==='Merge'?+$('edFrom').value:0,fill:$('edFill').value,uid:$('edDoc').value,layer:$('edLayer').value,note:$('edNote').value}
 }
-views.editor=()=>['Map editor',note('Draft journal · '+drafts.length+' changes · '+(savedDraft?'stored in this browser':'session only, export before closing'))+
+views.editor=()=>['Map editor',btn('studio','Open Map Studio')+note('Draft journal · '+drafts.length+' changes · '+(savedDraft?'stored in this browser':'session only, export before closing'))+
  bar(btn('undo','Undo'),btn('redo','Redo'),btn('showDraft',draftVisible?'Hide':'Show'))+
  editorHeading()+
  combo('edType','Feature',types.map(t=>[t,t]),form.type)+inp('edName','Feature name or change title',form.name||'')+

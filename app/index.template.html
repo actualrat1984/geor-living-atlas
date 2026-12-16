@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<title>Ge’or · Living Atlas 10.0</title>
+<title>Ge’or · Living Atlas 11.6</title>
 <link rel="icon" href="data:,">
 <style>/*STYLE*/</style>
 </head>
@@ -43,11 +43,13 @@
  <div id="stage">
   <canvas id="terrain" aria-label="Map"></canvas>
   <canvas id="ink" tabindex="0" aria-label="Interactive atlas. Use the eight scales, arrow keys to pan, plus and minus to zoom or search to select a place."></canvas>
+  <section id="rail11" aria-label="Map Studio tools"></section>
   <section id="pathRail10" aria-label="Journey playback" hidden></section>
   <section id="pastRail" aria-label="Historical timeline" hidden></section>
   <div id="dock" aria-label="Atlas tools">
 <button data-act="home" title="Atlas desk" aria-label="Atlas desk"><svg><use href="#layers"/></svg>Explore</button>
 <button data-act="toggleGlobe" id="globeButton" aria-pressed="false" title="Switch between globe and flat map"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20M4 6q8 4 16 0M4 18q8-4 16 0"/></svg><span id="globeText">Globe</span></button>
+<button data-act="studio" id="studioButton">Edit map</button>
 <button id="globePanel" data-act="globePanel" aria-controls="panel" aria-expanded="true">Hide panel</button>
 <button data-act="strata" id="stratum">Combined</button>
 <button data-act="lenses" id="lens">Political</button>

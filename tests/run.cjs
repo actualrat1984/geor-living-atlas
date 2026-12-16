@@ -6,7 +6,7 @@ const {join,resolve}=require('node:path');
 const suite=process.argv[2];
 if(!['pack','data','browser','all'].includes(suite))throw Error('Unknown test suite');
 const python=process.env.PYTHON||(process.platform==='win32'?'py':'python3');
-const html='Geor-Atlas-10.0.html';
+const html='Geor-Atlas-11.6.html';
 process.env.PYTHONUTF8='1';
 function run(command,...args){
  const result=spawnSync(command,args,{stdio:'inherit',cwd:resolve(__dirname,'..')});
@@ -24,6 +24,6 @@ const shots=process.env.ATLAS_SHOTS||mkdtempSync(join(tmpdir(),'geor-'));
 mkdirSync(shots,{recursive:true});process.env.ATLAS_SHOTS=shots;
 console.log('Preview directory',shots);
 const scripts=suite==='browser'
- ?['character','character-motion','usability','recovery','globe','horizon','owners','browser','workshop','history','transport','grimmel','walk-motion']
+ ?['studio','studio-geometry','character','character-motion','usability','recovery','globe','horizon','owners','browser','workshop','history','transport','grimmel','walk-motion']
  :['render','living'];
 for(const name of scripts)run(process.execPath,'tests/'+name+'.cjs')
