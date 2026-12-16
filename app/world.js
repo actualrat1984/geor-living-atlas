@@ -11,6 +11,7 @@ const card=n=>cards[areas[n].id];
 // Owner rulings from src/world_owners.py: a nation and its colonies share one
 // colour on the world map. Lettering-based names stay marked unconfirmed.
 const worldOwners=atlas.worldOwners||{};
+const areaById=new Map(areaKeys.map(n=>[areas[n].id,n]));
 const ownerOf=n=>worldOwners[areas[n].id];
 const pathDoc=new Map(docs.map((d,i)=>[d.path,i]));
 const ownerDoc=n=>{const o=ownerOf(n);if(!o)return -1;return pathDoc.get(o.holding)??pathDoc.get(o.article)??pathDoc.get(o.proposal)??-1};
@@ -40,7 +41,7 @@ function sourceStatus(n){
  return evidence(n).state
 }
 const areaFill=n=>{const k=ownerNation(n);return k?parts[keys[k]].fill:areas[n].fill};
-const areaBtn=n=>btn('area',areaName(n),n,sourceStatus(n));
+const areaBtn=n=>btn('area',areaName(n),n,areas[n].id.toUpperCase()+' · '+sourceStatus(n));
 function readCards(input){
  const accepted=Object.create(null);
  if(!input||typeof input!=='object'||Array.isArray(input))throw Error('Invalid register');
@@ -143,9 +144,9 @@ function worldBase(){
  if(!worldNames||view==='w'||mode!=='political'||z>250)return;
  // Titles placed and sized at build time (src/title_layout.py), in map units
  // like the painted Central Erisdar lettering, so they scale with the map.
- const used=[],byId=new Map(areaKeys.map(n=>[areas[n].id,n]));base.save();
+ const used=[];base.save();
  for(const t of worldTitles){
-  const n=byId.get(t.id);if(n===undefined)continue;
+  const n=areaById.get(t.id);if(n===undefined)continue;
   if(page==='whereabouts')continue;
   const renamed=card(n)?.name,size=t.size*z;
   if(size<5.5)continue;
@@ -155,7 +156,7 @@ function worldBase(){
   let wide=Math.max(...lines.map(l=>base.measureText(l).width)),scale=1;
   if(renamed){const room=Math.max(...t.lines.map(l=>base.measureText(l).width));if(wide>room)scale=room/wide}
   const s2=size*scale,[a,b]=screen([t.x,t.y]),half=wide*scale/2,tall=s2*(.5+.51*(lines.length-1));
-  if(a+half<0||a-half>W||b+tall<0||b-tall>H||half>W*1.2)continue;
+  if(s2<5.5||a+half<0||a-half>W||b+tall<0||b-tall>H||half>W*1.2)continue;
   if(used.some(([l,tp,r,d])=>l<a+half&&r>a-half&&tp<b+tall&&d>b-tall))continue;
   used.push([a-half,b-tall,a+half,b+tall]);
   base.font=s2+'px Aladin,Georgia,serif';
@@ -237,24 +238,33 @@ function externalClick(xy){
  return true
 }
 function worldMatches(q){
- const term=normal(q);
- return areaKeys.filter(n=>normal(areaName(n)+' '+areas[n].id+' '+rawTexts(n).join(' ')+' '+(ownerOf(n)?.owner||'')+' '+(docs[areaDoc(n)]?.name||'')).includes(term)).sort((a,b)=>areaName(a).localeCompare(areaName(b)))
+ const term=normal(q).replace(/^wd\s*(\d{1,3})$/,(_,id)=>'wd '+id.padStart(3,'0'));
+ const matches=[];
+ for(const n of areaKeys){
+  const title=areaName(n),name=normal(title),id=normal(areas[n].id);
+  const aliases=normal([ownerOf(n)?.name,ownerOf(n)?.owner,...rawTexts(n),docs[areaDoc(n)]?.name].join(' '));
+  const score=!term||name===term||id===term?0:name.startsWith(term)?1:name.includes(term)?2:id.includes(term)||aliases.includes(term)?3:4;
+  if(score<4)matches.push({n,title,score})
+ }
+ return matches.sort((a,b)=>a.score-b.score||a.title.localeCompare(b.title)).map(r=>r.n)
 }
-function worldSearch(q){
+actions.allWorldResults=q=>{areaFilter='all';areaTerm=q;openView('areas')};
+function worldSearch(q,only=false){
  const list=worldMatches(q);
  if(!list.length)return;
  if(!choices.querySelector('button'))choices.innerHTML='';
- $('hits').textContent+=' · '+list.length+' world areas';
- choices.insertAdjacentHTML('beforeend',list.slice(0,35).map(areaBtn).join(''))
+ $('hits').textContent=(only?'':$('hits').textContent+' · ')+list.length+' world areas';
+ const more=list.length>35?btn('allWorldResults','All '+list.length+' world areas',q):'';
+ choices.insertAdjacentHTML('beforeend',list.slice(0,35).map(areaBtn).join('')+more)
 }
 const showAreaList=()=>{
- const list=worldMatches(areaTerm).filter(n=>areaFilter==='all'||areaFilter==='matched'&&areaDoc(n)>=0||areaFilter==='pending'&&!card(n)?.confirmed||areaFilter==='blank'&&!rawTexts(n).length&&!card(n)?.name&&!ownerOf(n)||areaFilter==='edited'&&card(n));
+ const list=worldMatches(areaTerm).filter(n=>areaFilter==='all'||areaFilter==='matched'&&areaDoc(n)>=0||areaFilter==='unlinked'&&areaDoc(n)<0||areaFilter==='pending'&&!card(n)?.confirmed||areaFilter==='edited'&&card(n));
  $('areaList').innerHTML=note(list.length+' areas')+list.map(areaBtn).join('')
 };
-views.areas=()=>['World register',note('291 additional areas from Wonderdraft. At Worldwide, click a region to zoom. At closer levels click land to inspect its source and record.')+
- btn('lettering','Inspect source lettering','','372 labels')+btn('toggleWorld',worldNames?'Hide world lettering':'Show world lettering')+
+views.areas=()=>['World register',note(areaKeys.length+' areas from Wonderdraft. At Worldwide, click a region to zoom. At closer levels click land to inspect its source and record.')+
+ btn('lettering','Inspect source lettering','',globe.labels.length+' labels')+btn('toggleWorld',worldNames?'Hide world lettering':'Show world lettering')+
  bar(btn('backup','Backup'),btn('sample','Tour a country'))+
- combo('areaFilter','Show',[['all','All areas'],['matched','With a linked article'],['blank','No name yet'],['pending','Waiting for review'],['edited','My records']],areaFilter)+
+ combo('areaFilter','Show',[['all','All areas'],['matched','With a linked article'],['unlinked','Without a linked article'],['pending','Waiting for review'],['edited','My records']],areaFilter)+
  inp('areaTerm','Search names or source IDs',areaTerm,'search')+'<div id="areaList"></div>',()=>{
  $('areaFilter').onchange=e=>{areaFilter=e.target.value;showAreaList()};
  $('areaTerm').oninput=e=>{areaTerm=e.target.value;showAreaList()};showAreaList()
@@ -262,8 +272,10 @@ views.areas=()=>['World register',note('291 additional areas from Wonderdraft. A
 views.area=id=>{
  const n=+id,p=areas[n],d=areaDoc(n),c=card(n)||{},ev=evidence(n),texts=rawTexts(n),o=ownerOf(n),nation=ownerNation(n);
  const adjacent=(p.neighbors||[]).map(areaBtn);
+ const worldLinks=docs.map(d=>[d.uid,d.name+' · '+dir(d)]).sort((a,b)=>a[1].localeCompare(b[1]));
+ if(c.article&&!Object.hasOwn(byUid,c.article))worldLinks.unshift([c.article,'Article unavailable · keep link']);
  return [areaName(n),note(p.id.toUpperCase()+' · '+sourceStatus(n))+
- bar(btn('area','Locate',n),btn('areas','Register'))+
+ bar(btn('area','Locate',n),btn('horizon','Local sky','w'+n),btn('areas','Register'))+
  (o?.owner?cap('Held by '+o.owner)+note(o.note+'.'+(kin(n).length>1?' '+kin(n).length+' world pieces share this owner.':''))+(nation?btn('place',parts[keys[nation]].name,keys[nation],'Homeland'):''):o?note(o.note+'. Confirm the owner before relying on it.'):'')+
  (d>=0?docBtn(d)+peopleAt(d)+timelineLinks(d)+summaryList('Other areas linked to this article',areaKeys.filter(j=>j!==n&&areaDoc(j)===d).map(areaBtn)):note('No unique linked nation.'))+
  (ev.state==='Spelling candidate'?note('The linked title differs from the source. Confirm its identity before treating it as canonical.'):'')+
@@ -273,7 +285,7 @@ views.area=id=>{
  summaryList('Nearby lettering · unconfirmed',ev.near.map(([distance,i])=>btn('compare',globe.labels[i][0],i,Math.round(distance*kmUnit)+' km')))+
  btn('endCompare','Clear label guide')+summaryList('Shared edges',adjacent)+btn('worldTrip','Travel from here',n)+btn('addStop','Add to route','w'+n)+
  cap('My record')+note('Save edits before opening another record.')+inp('localName','Display name',c.name??'')+
- combo('worldArticle','Article',[['auto','Use source match'],['','No linked article'],...docs.map(d=>[d.uid,d.name+' · '+dir(d)]).sort((a,b)=>a[1].localeCompare(b[1]))],c.article??'auto')+
+ combo('worldArticle','Article',[['auto','Use source match'],['','No linked article'],...worldLinks],c.article??'auto')+
  '<label class="field">Notes<textarea id="localNotes" rows="4" maxlength="20000">'+esc(c.notes||'')+'</textarea></label>'+
  '<label class="checkrow"><input id="confirmed" type="checkbox" '+(c.confirmed?'checked':'')+'> I reviewed this identification</label>'+
  btn('saveCard','Save record',n)+note(worldStored?'Changes stay on this device. Use Backup before moving the atlas.':'Storage unavailable. Export a backup before leaving.')+

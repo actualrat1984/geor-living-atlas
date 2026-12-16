@@ -144,7 +144,7 @@ views.epochs=()=>['Timeline',
  cap('Sources')+readBtn('Complete Timeline')+readBtn("Ages of Ge'or")+btn('present','Return to 597 AGD'),()=>{
  if(mode!=='history')setMode('history');
  $('clock').oninput=e=>{setYear(calendarStops()[+e.target.value]);polishDate()};
- $('yearInput').onchange=e=>{if(e.target.value!=='')setYear(+e.target.value);polishDate()};
+ $('yearInput').onchange=e=>{const n=e.target.valueAsNumber;if(Number.isFinite(n))setYear(n);polishDate()};
  polishDate()
 }];
 function jumpDate(n){

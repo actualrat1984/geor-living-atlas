@@ -486,8 +486,8 @@ function fly(t,animate=true){
 }
 function goLevel(n){
  if(!ready)return;
- if(onGlobe()){
-  const point=lookAt.slice();actions.earthView();
+ if(mode==='stars'){
+  const point=(onGlobe()?lookAt:observer).slice();actions.earthView();
   return glide(...point,fit*presets[n])
  }
  if(page==='past')return n===0?glide(PW/2,PH/2,fit):glide(...centre(),fit*presets[n]);
@@ -527,7 +527,7 @@ ink.addEventListener('wheel',e=>{
 ink.onpointerdown=e=>{
  if(e.button!==0||!ready)return;
  halt();ink.setPointerCapture(e.pointerId);const p=point(e);pointers.set(e.pointerId,p);
- if(pointers.size===1){drag={p,x,y,moved:false};ink.style.cursor='grabbing'}
+ if(pointers.size===1){drag={p,x,y,moved:false};ink.style.cursor='grabbing';if(mode==='stars')$('tooltip').hidden=true}
  else if(pointers.size===2){drag.moved=true;drag.multi=pinch();clearHover()}
 };
 ink.onpointermove=e=>{
@@ -582,6 +582,18 @@ function clean(input){
   result[id]=rec
  }
  return result
+}
+function checkedRecords(input){
+ if(!input||typeof input!=='object'||Array.isArray(input))throw Error('Invalid nation records');
+ const next=clean(input);
+ for(const [id,row] of Object.entries(input)){
+  if(!Object.hasOwn(next,id)||Array.isArray(row))throw Error('Invalid nation record');
+  for(const [field,value] of Object.entries(row)){
+   if(typeof value!=='string'||!Object.hasOwn(next[id],field)||next[id][field]!==value)
+    throw Error('Invalid or oversized nation field')
+  }
+ }
+ return next
 }
 try{records=clean(JSON.parse(localStorage.getItem(storeKey)||'{}'))}catch(e){stored=false}
 function save(){
@@ -648,11 +660,39 @@ function select(k,auto=false,where=null){
 }
 function jump(k){select(k,true)}
 const finder=$('finder'),term=$('term'),choices=$('choices'),guide=$('info');
-const normal=s=>s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,' ').trim();
+const normal=s=>s.toLowerCase().normalize('NFKD').replace(/(\p{Script=Latin})\p{M}+/gu,'$1').normalize('NFC').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const index=parts.map((p,i)=>p&&({i,s:normal(p.name),alt:normal([p.id,p.nation,...Object.values(p.source).flat().map(l=>l.label)].join(' '))})).filter(Boolean);
 let cursor=0,reviewing=false,extended=false;
+const findScope=$('findScope');
+function savedResults(q){
+ const rows=[];
+ const add=(label,action,arg,kind)=>{
+  if(normal(label+' '+kind).includes(q))rows.push(btn(action,label,arg,kind))
+ };
+ bookmarks.forEach((v,i)=>add(v.name,'visit',i,viewSummary(v)));
+ routes.forEach((r,i)=>add(r.title,'openRoute',i,'Saved route'));
+ manifests.forEach(m=>add(m.name,'recall8',m.id,'Travel plan'));
+ for(const uid of shelf.stars){
+  const i=byUid[uid];if(i!==undefined)add(docs[i].name,'article',i,'Saved article')
+ }
+ $('hits').textContent=rows.length+' saved items';
+ choices.innerHTML=rows.join('')||note(q?'No matching saved items.':'Save a view, route, travel plan or article to find it here.')
+}
+function focusFirstResult(){
+ cursor=0;choices.scrollTop=0;choices.querySelector('button')?.classList.add('focus')
+}
 function results(){
- const q=normal(term.value);
+ const q=normal(term.value),scope=findScope.value||'all';
+ $('filter').hidden=!['all','places'].includes(scope);
+ if(term.value.trim()&&!q){
+  $('hits').textContent='No matches';choices.innerHTML=note('Try a name or a map ID.');cursor=0;return
+ }
+ if(scope==='saved'){savedResults(q);return focusFirstResult()}
+ if(scope==='world'||scope==='book'){
+  choices.innerHTML=note('No matches. Try another name or ID.');$('hits').textContent='0 matches';
+  if(scope==='world')worldSearch(q,true);else bookResults(q,true);
+  return focusFirstResult()
+ }
  const match=index.filter(r=>(!extended||parts[r.i].extension)&&(!reviewing||parts[r.i].review||!parts[r.i].vault)&&(!q||r.alt.includes(q)||r.s.includes(q)));
  const region=reviewing||extended?[]:Object.keys(titles).filter(t=>!q||normal(titles[t]).includes(q));
  const rank=r=>r.s===q?0:r.s.startsWith(q)?1:r.s.includes(q)?2:3;
@@ -663,10 +703,17 @@ function results(){
   const p=parts[i];if(p.kind==='Landmark')return '<button data-go="'+i+'">'+icon('ruin')+esc(p.name)+'<small>Landmark · Fly here</small></button>';
   return '<button data-go="'+i+'"><i class="dot" style="--swatch:'+p.fill+'"></i><span>'+esc(p.name)+'</span><small>'+(extended?'Provisional':reviewing?(p.review?'Ownership':'Vault name'):p.empire?icon('crown')+' Erisian Empire'+(p.empire==='inferred'?' ?':''):p.maps.length>1?'Both regions':p.maps[0]==='c'?'Central Erisdar':'Grimmel')+'</small></button>'
  }).join('')+(!match.length&&!region.length?'<p>Try part of the name as it appears on the map.</p>':'');
- if(q&&!reviewing&&!extended){worldSearch(q);localResults(q);bookResults(q)}
- cursor=0;choices.scrollTop=0;choices.querySelector('button')?.classList.add('focus')
+ if(q&&!reviewing&&!extended){
+  if(scope==='all')worldSearch(q);
+  localResults(q);
+  if(scope==='all')bookResults(q)
+ }
+ focusFirstResult()
 }
-function openFinder(onlyReview=false,drafts=false){if(guide.open||finder.open||!ready)return;clearHover();term.value='';reviewing=onlyReview===true;extended=drafts;$('filter').textContent=extended?'Show all':'For review';pressed('filter',reviewing||extended);results();finder.showModal();term.focus()}
+function openFinder(onlyReview=false,drafts=false){if(guide.open||finder.open||!ready)return;clearHover();findScope.value='all';term.value='';reviewing=onlyReview===true;extended=drafts;$('filter').textContent=extended?'Show all':'For review';pressed('filter',reviewing||extended);results();finder.showModal();term.focus()}
+findScope.onchange=()=>{
+ reviewing=extended=false;pressed('filter',false);$('filter').textContent='For review';results();term.focus()
+};
 $('lookup').onclick=()=>openFinder();term.oninput=results;
 $('filter').onclick=()=>{reviewing=!extended&&!reviewing;extended=false;$('filter').textContent='For review';pressed('filter',reviewing);results();term.focus()};
 $('extensions').onclick=()=>{guide.close();openFinder(false,true)};
@@ -676,6 +723,8 @@ choices.onclick=e=>{
  if(Object.hasOwn(titles,go))fly(go);else jump(+go)
 };
 term.onkeydown=e=>{
+ if(e.isComposing)return;
+ if(e.key==='Escape'){e.preventDefault();e.stopPropagation();finder.close();return}
  const rows=choices.querySelectorAll('button');if(!rows.length)return;
  if(e.key==='Enter'){e.preventDefault();rows[cursor].click();return}
  if(!['ArrowDown','ArrowUp'].includes(e.key))return;e.preventDefault();
@@ -697,22 +746,37 @@ $('pick').onchange=async e=>{
  try{
   if(f.size>15000000)throw Error();
   const data=JSON.parse(await f.text());
-  if(data.version!==1||!data.records||typeof data.records!=='object'||Array.isArray(data.records))throw Error();
-  let next=clean(data.records);const n=Object.keys(next).length;
-  if(n!==Object.keys(data.records).length)throw Error();
+  if(data.version!==1)throw Error();
+  const next=checkedRecords(data.records),n=Object.keys(next).length;
   if(Object.keys(next).some(k=>Object.hasOwn(records,k))&&!confirm('Replace your existing entries for the same records?'))return;
   Object.assign(records,next);save();if(selected)select(selected);
   $('message').textContent=n+' records imported.'+(stored?'':' Export before closing this session.')
- }catch{$('message').textContent='Choose a valid Ge’or records JSON export.'}
+ }catch{$('message').textContent='Choose a valid nation records export. For a full backup, use Backup & restore.'}
  finally{e.target.value=''}
 };
 window.addEventListener('keydown',e=>{
  if(!ready||finder.open||guide.open)return;
- if(e.target.matches('select'))return;
+ if(e.isComposing||e.target.matches('select'))return;
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openFinder();return}
  if(e.target.matches('input,textarea,[contenteditable]')){if(e.key==='Escape')e.target.blur();return}
+ if(page==='editor'&&!e.altKey&&(e.ctrlKey||e.metaKey)&&['z','y'].includes(e.key.toLowerCase())){
+  e.preventDefault();
+  if(e.shiftKey||e.key.toLowerCase()==='y')actions.sketchNext();else actions.sketchBack();
+  return
+ }
+ if(page==='route'&&!e.altKey&&(e.ctrlKey||e.metaKey)&&['z','y'].includes(e.key.toLowerCase())){
+  e.preventDefault();
+  if(e.shiftKey||e.key.toLowerCase()==='y')actions.redoRoute();else actions.undoRoute();
+  return
+ }
  if(e.ctrlKey||e.metaKey||e.altKey)return;
- if(mode==='stars'&&(onGlobe()?/^e$/:/^[0-8e+=-]$/).test(e.key))return;
+ if(e.key===' '&&!e.target.matches('button,a,summary,[contenteditable]')&&
+    (page==='past'||mode==='stars'&&skyPages.includes(page))){
+  e.preventDefault();
+  if(!e.repeat){if(page==='past')actions.play9();else actions.spin()}
+  return
+ }
+ if(mode==='stars'&&(onGlobe()?/^e$/:/^[0e+=-]$/).test(e.key))return;
  if(/^[1-8]$/.test(e.key)){e.preventDefault();goLevel(+e.key-1);return}
  const act={'e':()=>changeEmpire(!imperial),'/':openFinder,Escape:()=>!panel.hidden?closePanel():view!=='w'&&fly('w'),'+':()=>zoomAt(z*1.45),'=':()=>zoomAt(z*1.45),'-':()=>zoomAt(z/1.45),'0':()=>$('reset').click()}[e.key];
  if(act){e.preventDefault();act();return}
@@ -736,7 +800,12 @@ async function init(){
  if(k)select(k,true);else fly(t,false);
  if(args.get('empire')==='1')changeEmpire(true);
  if(args.get('map')==='globe'&&!k)openView('globe');
- if(!stored)$('storage').textContent='Browser storage is unavailable. Export any edited entries before you close this tab.';
+ if(args.get('map')==='horizon'){
+  if(k&&earth.shapes[k])openView('horizon','p'+k);
+  else if(k){openView('horizon');observer=chart(...parts[k].point);lookAt=observer.slice()}
+  else openView('horizon')
+ }
+ if(!stored)$('storage').textContent='Browser storage is unavailable. Download a full backup before closing.';
  paint()
 }
 function boot(){setupDesk();init().catch(e=>{$('loading').hidden=false;$('loading').textContent='The atlas could not open. '+e.message});

@@ -153,6 +153,7 @@ function bindPast9(){
  $('speed9').onchange=e=>{const again=pastRun;pause9();pastSpeed=+e.target.value;if(again)play9()};
  for(const k of Object.keys(atlasHistory9))$('opt9_'+k).onchange=e=>{atlasHistory9[k]=e.target.checked;refreshPast9()};
 }
+const historySpeeds=[800,1800,3500,6000];
 views.past=()=>{
  document.body.classList.add('pastActive');
  if(mode!=='history')setMode('history');
@@ -166,7 +167,7 @@ views.past=()=>{
  '<div class="pastCaption9">Negative years mean BGD. Both panes share one camera.<br><span id="key9"></span></div>'+
  '<details><summary>Time, layers & playback</summary>'+combo('when9','Jump to an age',ageTitles.map((v,i)=>[i,i+' · '+v]),ageAt9(year))+
  combo('track9','Steps',[['changes','Geographic changes'],['profile','Profile dates'],['all','All indexed dates'],['ages','Ages & present']],pastTrack)+
- combo('speed9','Time per step',[[800,'0.8 seconds'],[1800,'1.8 seconds'],[3500,'3.5 seconds'],[6000,'6 seconds']],pastSpeed)+
+ combo('speed9','Time per step',historySpeeds.map(ms=>[ms,ms/1000+' seconds']),pastSpeed)+
  '<label class="checkrow"><input type="checkbox" id="follow9" checked>Follow changes on the map</label>'+
  combo('layer9','Projection',Object.entries(names),pastLayer)+
  Object.entries({...categories9,local:'Private events & drafts',outlines:'Reference outlines',imperial:'Imperial membership in 597'}).map(([k,v])=>'<label class="checkrow"><input type="checkbox" id="opt9_'+k+'">'+esc(v)+'</label>').join('')+
@@ -179,12 +180,14 @@ views.past=()=>{
  btn('lookupYear10','Who was where','',dateName(year))+cap('Your history')+bar(btn('draft9','Author a map change'),btn('newMemory','Add event'))+btn('pastSave9','Save historical view')+btn('export9','Export evidence JSON')+
  bar(btn('epochs','Timeline'),btn('archive','Search events'))+readBtn("Ages of Ge'or")+btn('present','Return to present map'),bindPast9]
 };
-const validPast9=o=>o&&typeof o==='object'&&(o.left===null||inCalendar(o.left))&&typeof o.layer==='string'&&Object.hasOwn(names,o.layer)&&
- (o.profile===undefined||o.profile===''||typeof o.profile==='string'&&Object.hasOwn(byUid,o.profile)&&people.includes(byUid[o.profile]))&&
+const validHistoryPoint=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&p[0]>=0&&p[0]<PW&&p[1]>=0&&p[1]<=PH;
+const validPast9=o=>o&&typeof o==='object'&&(o.left===null||inCalendar(o.left))&&Object.hasOwn(names,o.layer)&&typeof o.layer==='string'&&
+ (o.point===undefined||o.pick===''&&validHistoryPoint(o.point))&&
+ (o.profile===undefined||o.profile===''||who10(o.profile)>=0)&&(o.speed===undefined||historySpeeds.includes(o.speed))&&
  (o.pick===''||!!case9(o.pick))&&typeof o.fold==='boolean'&&['changes','ages','all','profile'].includes(o.steps)&&Object.keys(atlasHistory9).every(k=>typeof o.layers?.[k]==='boolean');
-const snapshot9=()=>({profile:docs[followed9]?.uid||'',left:pastCompare,layer:pastLayer,pick:pastPick,fold:pastFold,steps:pastTrack,layers:{...atlasHistory9}});
+const snapshot9=()=>({profile:docs[followed9]?.uid||'',left:pastCompare,layer:pastLayer,pick:pastPick,...(pastPoint?{point:pastPoint.slice()}:{}),speed:pastSpeed,fold:pastFold,steps:pastTrack,layers:{...atlasHistory9}});
 function restore9(o){
- pause9();followed9=o.profile?byUid[o.profile]:-1;pastCompare=o.left;pastLayer=o.layer;pastPick=o.pick;pastPoint=null;pastFold=o.fold;pastTrack=o.steps;
+ pause9();followed9=o.profile?byUid[o.profile]:-1;pastCompare=o.left;pastLayer=o.layer;pastPick=o.pick;pastPoint=o.point?.slice()??null;pastSpeed=o.speed??1800;pastFold=o.fold;pastTrack=o.steps;
  for(const k of Object.keys(atlasHistory9))atlasHistory9[k]=o.layers[k];
  openView('past')
 }
@@ -203,7 +206,7 @@ Object.assign(actions,{
   openView('editor')
  },
  pastSave9:()=>{
-  pause9();const v=snapshot((pastCompare===null?'':dateName(pastCompare)+' / ')+dateName(year)+' · '+(docs[followed9]?.name||case9(pastPick)?.title||ageLabel9(year)));
+  pause9();const v=snapshot((pastCompare===null?'':dateName(pastCompare)+' / ')+dateName(year)+' · '+(pastPoint?'Selected point':docs[followed9]?.name||case9(pastPick)?.title||ageLabel9(year)));
   v.past=snapshot9();if(!validBookmark(v))return;
   bookmarks.unshift(v);saveBookmarks();openView('bookmarks')
  },

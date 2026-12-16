@@ -29,9 +29,13 @@ input[type=range]{width:100%;accent-color:var(--brass)}
 .reading td{padding:6px;border-bottom:1px solid var(--rule);min-width:80px;vertical-align:top}
 @media(max-width:760px){#dock,#ribbon{left:8px;max-width:calc(100% - 16px)}#dock{top:8px;overflow:auto}#dock button{font-size:11px;padding:5px 7px}#ribbon{top:53px}#survey{left:9px;top:91px}#panel .desk h2{font-size:24px}#locator{display:none}}
 @media(max-height:550px){#survey{display:none}#ribbon{max-width:75%}}
-.bm{display:flex;gap:5px}
-.bm .wide:first-child{flex:1}.bm .wide:last-child{width:36px!important;justify-content:center}
-.bm .wide:last-child svg{display:none}.bm .wide:last-child span{font-size:19px}
+.bm{display:flex;align-items:center;gap:4px}
+#panel .bm .wide{display:grid;flex:1;min-width:0;gap:3px;justify-items:start}
+.bm .wide small{text-align:left}
+.bm button[data-act=renameView],.bm button[data-act=renameRoute]{font-size:12px;color:#d7be8b;padding:6px}
+.bm button[data-act=forget],.bm button[data-act=forgetRoute]{min-width:34px;font-size:19px}
+.renameForm{padding:8px;border:1px solid var(--rule);border-radius:5px}
+.revNote{white-space:pre-wrap}
 #panel .checkrow{display:flex;align-items:center;gap:9px;margin:14px 0;font-size:13px;color:#dfcfac}
 #panel .checkrow input{margin:0;width:auto;accent-color:#cfac68}
 #panel input[hidden]{display:none!important}
@@ -223,12 +227,21 @@ input[type=range]{width:100%;accent-color:var(--brass)}
 
 #globeButton{color:#bce4e4;display:flex;align-items:center;gap:5px}
 #globeButton[aria-pressed=true]{background:#28545b;color:#fff0bc}
-.profileTabs.skyTabs{grid-template-columns:repeat(4,minmax(0,1fr))}
-.skyTabs button{padding:5px 1px}
-.orbital #stratum,.orbital #lens,.orbital #time,.orbital #saveView{display:none}
+.profileTabs.skyTabs{grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+.skyTabs button{padding:5px 0;font-size:12px}
+#skySite{display:grid;gap:4px;margin:10px 0 14px;font-variant-numeric:tabular-nums}
+#skySite strong{font:21px var(--serif);color:#ffe0a1}
+#skySite small{color:#a5d5cd}
+#panel .skyObject{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 10px;width:100%;padding:9px;text-align:left;border-bottom:1px solid #c9dad51f;border-radius:0}
+.skyObject span{font:17px var(--serif);color:#ffe7b7}
+.skyObject small{font-size:11px;color:#a1b8c0}
+.skyObject b{color:#b6e8d8;font:13px var(--ui);font-variant-numeric:tabular-nums;text-align:right}
+.skyObject b.low{color:#a1b8c0}
+.skyObject small:last-child{text-align:right}
+.orbital #stratum,.orbital #lens,.orbital #time,.astral #saveView{display:none}
 body:not(.orbital) #globePanel,.orbital .globeHidden{display:none}
 .orbital #controls{display:flex}
-.orbital nav button{cursor:zoom-in}
+.astral nav button{cursor:zoom-in}
 #globePoint{color:#ffe2a3;display:block;margin:12px 0 6px}
 @media(max-width:520px){#globeButton svg{display:none}.orbital #controls button{height:32px;width:32px}}
 

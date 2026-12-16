@@ -159,9 +159,7 @@ function readManifests(list=[]){
 }
 function initFreight(){try{manifests=readManifests(JSON.parse(localStorage.getItem(freightKey)||'[]'))}catch{freightStored=false}}
 function mergeManifests(list,replace){
- const map=new Map(manifests.map(m=>[m.id,m]));
- for(const v of list)if(replace||!map.has(v.id))map.set(v.id,v);
- manifests=[...map.values()];
+ manifests=mergedRows(manifests,list,replace);
  try{localStorage.setItem(freightKey,JSON.stringify(manifests));freightStored=true}catch{freightStored=false}
 }
 

@@ -105,6 +105,29 @@
 - **Layout.** `src/title_layout.py` computes every world-area title and the twelve moved regional titles at build time. For each title it finds the point inside the visible territory where the text fits at the largest size, tries one, two and three lines, and keeps 74% of that size. Sizes are in map units, so titles scale with zoom like the painted ones. Titles under 5.5 px on screen are hidden, as small painted lettering becomes unreadable when zoomed out. One title per name per region (600 world units).
 - **Names.** Lettered areas use the article title's spelling (Lumina Kingdom, South Sun Empire).
 
+## 9.0 search, saved work and globe consistency
+
+- Keep search scopes separate so a broad article or area query does not hide saved work. World IDs accept abbreviated input. Latin accent folding leaves other scripts searchable. Display names and stable IDs stay unchanged.
+- The globe shares the flat map's title placements and local world names. Regional hit data takes priority when opening a record. A title is not evidence of ownership. Original lettering is still available in the register. The visual model, compressed distances and illustrative orbital elements are unchanged.
+- Store marker visibility, globe lettering and clock speed as optional bookmark fields. Restore paused. Keep prior formats readable and preserve local saved views and routes on ID collisions.
+- Reject ambiguous route or view IDs within a backup and reject nation imports that would discard fields or shorten notes. A checked archive shows matching local categories before the user chooses a merge policy. Stage backup merges before writing to `localStorage`, roll back on write failure, and offer an explicit session-only fallback (**Load for this session**) when browser storage is full.
+- Filter and rename saved views inline with view-kind and year summaries (also searchable under **Saved items**). Historical atlas bookmarks preserve the selected map point and playback speed with bounds validation.
+- Harden editor sketch workflows: Ctrl/Cmd+Z / Shift+Z / Y sketch shortcuts, multi-line revision notes, confirmation before clearing an unfinished sketch on type change, undo-preserving Redraw, `lostpointercapture`/cancel-safe shared vertex dragging, retention of unavailable-article links, and non-destructive journal rewind and import.
+- Improve globe, route tracer, and data resilience: hover tooltips and quick season/ring year buttons on the globe, Spacebar playback toggle for sky and historical atlas, route tracer Ctrl/Cmd+Z / Shift+Z / Y undo/redo, saved-route filtering/inline renaming, defensive route coordinate cloning, unavailable-article preservation in the world register, prototype-free `byUid`, numeric input `NaN` guards, and automatic cleanup of empty unchecked review-note stubs.
+- Repack the current edition for each test suite and for watched vault changes. Keep screenshots and personal exports outside the release. Write the packed HTML as UTF-8 with consistent newlines across Windows and Linux.
+
+## 9.0 playback and route names
+
+- Use the minute in progress on Ge’or’s 26-hour clock. The last minute is 25:59 through the end of the day. A new year and its ring state begin together at 00:00.
+- Keep Space available for article reading and native controls. Ignore repeated keydown events when toggling playback.
+- Track the active saved route by its ID. Renaming a saved copy updates a matching working title, preserves a separately typed title and leaves its waypoints independent.
+
+## 9.0 horizon chart
+
+- Project local east, north and up onto a stereographic chart. Subtract the surface observer from the moon positions for parallax and orient the lit sides toward Golias. Planet directions and Ge’or’s shadow use the same calculations as the globe.
+- Keep the sky time and location in existing bookmark fields. Save Horizon as an optional Daylight projection. Earlier builds can reopen its location and time on the Daylight tab.
+- A map record uses its reference pin. Choosing a point on the globe overrides the location. Distances and inclinations are illustrative. Only centres above the geometric horizon are plotted. The readout also lists bodies below it.
+- Write the packed HTML to a temporary file beside the destination before replacing it. This prevents readers from seeing an incomplete HTML file during a rebuild. Allow a short retry for Windows file locks.
 ## 9.0 historical atlas and profile maps · 15 December 2026
 
 - The release integrates the workspace globe, owner rulings, title layout and revised tiles with the historical atlas. The book and living register match the 8.0 archive.

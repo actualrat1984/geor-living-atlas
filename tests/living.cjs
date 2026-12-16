@@ -14,7 +14,7 @@ w.HTMLCanvasElement.prototype.getContext=function(){this.c??=['terrain','ink'].i
 Object.defineProperties($('stage'),{clientWidth:{value:1320},clientHeight:{value:740}});
 run(data.split('</script>')[0]);run(code.split('</script>')[0].replace(/boot\(\);\s*$/,''));
 const click=sel=>{const el=w.document.querySelector(sel);assert(el,sel);el.click()};
-const save=name=>{run('requestPaint();paint()');fs.writeFileSync('build/'+name+'.jpg',$('terrain').c.toBuffer('image/jpeg',92))};
+const save=name=>{run('requestPaint();paint()');fs.writeFileSync(require('node:path').join(process.env.ATLAS_SHOTS||'build',name+'.jpg'),$('terrain').c.toBuffer('image/jpeg',92))};
 (async()=>{
  fs.mkdirSync('build',{recursive:true});
  for(const k of ['planet','atlas','political']){w.image=await loadImage('app/compiled/'+k+'.webp');run('imgs["'+k+'"]=image')}

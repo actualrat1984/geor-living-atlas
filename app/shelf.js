@@ -18,12 +18,10 @@ function checkShelf(data){
  return {stars:data.stars.slice(),choices:data.choices.map(({source,key,dest})=>({source,key,dest}))}
 }
 function saveShelf(){try{localStorage.setItem(shelfKey,JSON.stringify(shelf));shelfStored=true}catch{shelfStored=false}}
-function mergeShelf(data,replace){
- shelf.stars=[...new Set([...shelf.stars,...data.stars])];
- const all=new Map(shelf.choices.map(r=>[shelfId(r),r]));
- for(const r of data.choices)if(replace||!all.has(shelfId(r)))all.set(shelfId(r),r);
- shelf.choices=[...all.values()];saveShelf()
+function mergedShelf(data,replace){
+ return {stars:[...new Set([...shelf.stars,...data.stars])],choices:mergedRows(shelf.choices,data.choices,replace,shelfId)}
 }
+function mergeShelf(data,replace){shelf=mergedShelf(data,replace);saveShelf()}
 const privateTarget=r=>byUid[shelf.choices.find(v=>shelfId(v)===shelfId(r))?.dest]??-1;
 function unresolvedButton(d,key,title){
  const row=issuesBySource.get(d.uid+'|'+key),id=row?privateTarget(row):-1;

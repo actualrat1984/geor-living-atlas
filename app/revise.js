@@ -78,7 +78,7 @@ function conflict(a,b){
   eb.some(([p,q])=>inside(p,A,ea)||inside([(p[0]+q[0])/2,(p[1]+q[1])/2],A,ea))
 }
 let handleIndex=0,handleMode='',sketchUndo=[],sketchRedo=[];
-function resetHandles(){handleIndex=0;handleMode='';sketchUndo=[];sketchRedo=[]}
+function resetHandles(){grip=null;handleIndex=0;handleMode='';sketchUndo=[];sketchRedo=[]}
 function resetSketch(){resetHandles();form={};tool='';sketch=[];editMsg=''}
 function rememberSketch(){sketchUndo.push(sketch.slice());if(sketchUndo.length>80)sketchUndo.shift();sketchRedo=[]}
 function placeHandle(xy){
@@ -93,7 +93,7 @@ function placeHandle(xy){
 }
 function editorHeading(){
  return (form.replaces?'<div class="revBanner">Revising a saved feature. The previous version stays in History. Changing the dates replaces its whole interval.</div>':'')+
- note('Choose a feature and press Start. Click the map to add points. Drag to pan. Check draft previews its effects before saving.')+
+ note('Choose a feature and press Start. Click the map to add points. Drag to pan. Check draft previews its effects before saving. Use Ctrl or ⌘ with Z to undo a point and Shift+Z to redo it.')+
  btn('audit','Consistency report')
 }
 function journalList(){
@@ -111,13 +111,14 @@ const editCoords=d=>d.xy.length?d.xy:[d.source,d.target].filter(Boolean).map(mar
 function locateEdit(d){frame(editCoords(d),fit*1200)}
 function beginSketch(clear){
  capture();
- if(clear){resetHandles();sketch=[]}
+ if(clear&&sketch.length){rememberSketch();sketch=[];handleIndex=0;handleMode=''}
  tool=form.type;draftVisible=true;setStrata(form.layer,false);applyVertices();editPoint();
  if(tool==='Border vertex')toast('Drag a shared ground vertex at high zoom.')
 }
 function bindEditor(){
  $('edType').disabled=!!form.replaces;
  $('edName').maxLength=180;
+ if(form.uid&&!Object.hasOwn(byUid,form.uid))$('edDoc').add(new Option('Article unavailable · keep link',form.uid,true,true));
  $('edLayer').onchange=e=>{if(tool)setStrata(e.target.value,false)};
  if(form.layer==='combined')$('edLayer').add(new Option('Combined','combined',true,true));
  function fields(){
@@ -126,8 +127,13 @@ function bindEditor(){
    $(id).parentElement.hidden=hide
   }
  }
- $('edType').onchange=()=>{tool='';resetHandles();sketch=[];fields();capture();editPoint()};
- for(const el of panel.querySelectorAll('input,select'))el.addEventListener('change',()=>{capture();$('preflight').innerHTML=''});
+ $('edType').onchange=e=>{
+  if(sketch.length&&!confirm('Changing the feature type clears the unfinished sketch. Continue?')){
+   e.target.value=form.type;return
+  }
+  tool='';resetHandles();sketch=[];fields();capture();editPoint()
+ };
+ for(const el of panel.querySelectorAll('input,select,textarea'))el.addEventListener('change',()=>{capture();$('preflight').innerHTML=''});
  fields();renderHandles()
 }
 function renderHandles(){
@@ -139,7 +145,7 @@ function renderHandles(){
  $('handleTools').innerHTML=(stats?'<div class="revBanner">'+esc(stats)+' · printed scale</div>':'')+
  (n&&t!=='Border vertex'?combo('editHandle','Selected point',sketch.map(([a,b],i)=>[i,(i+1)+' · '+a.toFixed(5)+', '+b.toFixed(5)]),handleIndex)+
  bar(btn('handle','Move','move'),draftPoints.includes(t)?'':btn('handle','Insert after','insert'),btn('dropHandle','Remove')):'')+
- ((n||sketchRedo.length)?bar(btn('sketchBack','Undo point'),btn('sketchNext','Redo point'),n?btn('fitEdit','Fit sketch'):''):'');
+ ((n||sketchUndo.length||sketchRedo.length)?bar(btn('sketchBack','Undo point'),btn('sketchNext','Redo point'),n?btn('fitEdit','Fit sketch'):''):'');
  if($('editHandle'))$('editHandle').onchange=e=>{handleIndex=+e.target.value;handleMode='';editPoint()}
 }
 function drawHandles(){
@@ -151,7 +157,7 @@ function drawHandles(){
  }
 }
 function rewindPoint(src,dst){
- if(!src.length)return;
+ if(grip||!src.length)return;
  dst.push(sketch.slice());sketch=src.pop();handleMode='';editPoint()
 }
 function checkSketch(){

@@ -76,8 +76,10 @@
  <aside hidden id="panel" aria-label="Place details"></aside>
 </main>
 <footer><div><b id="sheet">World of Ge’or</b><em>✧</em><span id="era">597 AGD</span></div><span id="tip">Choose a region or scroll to zoom</span><div><span id="scale"></span><span id="zoom">1.0×</span></div></footer>
-<dialog id="finder"><div class="dialogtop"><svg><use href="#search"/></svg><input type="search" id="term" autocomplete="off" aria-label="Place name" placeholder="Find a place or search the lore"><button data-dismiss aria-label="Close search"><svg><use href="#close-icon"/></svg></button></div>
-<div class="filterbar"><div class="caption" id="hits"></div><button id="filter" aria-pressed="false">For review</button></div><div id="choices"></div></dialog>
+<dialog id="finder"><div class="dialogtop"><svg><use href="#search"/></svg><input type="search" id="term" autocomplete="off" aria-label="Search places, world areas and articles" aria-controls="choices" placeholder="Find a place or search the lore"><button data-dismiss aria-label="Close search"><svg><use href="#close-icon"/></svg></button></div>
+<div class="filterbar"><select id="findScope" aria-label="Search in">
+<option value="all">All results</option><option value="places">Places</option><option value="world">World areas</option><option value="book">Articles</option><option value="saved">Saved items</option>
+</select><div class="caption" id="hits" role="status"></div><button id="filter" aria-pressed="false">For review</button></div><div id="choices"></div></dialog>
 <dialog id="info"><div class="dialogtop"><h2>Atlas guide</h2><button data-dismiss aria-label="Close guide"><svg><use href="#close-icon"/></svg></button></div>
 <div class="guidebody">
 <h3>Living Atlas · Private edition</h3><p>Explore opens the encyclopedia, map modes, survey, editor, journeys and celestial chart. The World register covers 291 areas beyond the detailed regions. Saved views and Backup &amp; restore keep your views and edits portable. Combined shows the original political projection. Switch to Surface or Sky for independent selection. Dates show historical evidence on present geography. Drafts have a separate JSON export in the editor.</p><h3>Character journeys · 10.0</h3>
@@ -129,8 +131,12 @@
 <p>Four ownership decisions and twelve vault names are flagged for review. You can inspect the source lettering in each record.</p><button class="wide" id="review">Review 16 places <svg><use href="#arrow"/></svg></button>
 <button class="wide" id="extensions">Inspect provisional borders <svg><use href="#arrow"/></svg></button>
 <h3>Local records</h3>
+<h3>Move or restore the atlas</h3>
+<p>Download a full backup before moving or replacing the HTML file. Browser storage can change with the file path. Restore the backup in the new copy to recover notes, routes, saved views, edits and travel plans.</p>
+<button data-act="fullBackup" class="wide">Backup &amp; restore</button>
+<h3>Nation records only</h3>
 <p id="storage">Edits are saved in this browser. Export a copy before moving this file or clearing site data. You can import your earlier atlas JSON here. Import merges records by nation ID and replaces matching entries.</p>
-<div class="row"><button id="export">Export JSON</button><button id="import">Import JSON</button><input hidden type="file" accept=".json,application/json" id="pick"></div><p id="message" role="status"></p>
+<div class="row"><button id="export">Export nation JSON</button><button id="import">Import nation JSON</button><input hidden type="file" accept=".json,application/json" id="pick"></div><p id="message" role="status"></p>
 </div></dialog>
 <script>const atlas=/*DATA*/null;const plates=/*PLATES*/null;</script>
 <script>/*CODE*/</script>

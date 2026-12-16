@@ -1,16 +1,24 @@
 // Mean solar clock. The epoch, projection and longitude origin are modeling choices.
 const tauSky=2*Math.PI,tiltSky=19.8*Math.PI/180;
 let skyPage='cosmos',animateSky=false,skyTime=0,skyRate=1,skyDay=.5,observer=[4000,2000],lookAt=[4000,2000],periods=[36,8,112],chosenWorld=1;
-const skyPages=['cosmos','system','daylight','globe'];
+const skyRates=[-40,-1,.05,.25,1,10,40,480];
+const skyTabs={cosmos:'Moons',system:'System',daylight:'Daylight',globe:'Globe',horizon:'Horizon'};
+const skyPages=Object.keys(skyTabs);
 const toLat=v=>Math.PI*(.5-v/PH),toLon=u=>tauSky*(u/PW-.5);
 const skyCoord=(lon,lat)=>[wrap(PW*(.5+lon/tauSky)),lim(PH*(.5-lat/Math.PI),0,PH)];
 const skyEpoch=()=>year*480+skyDay;
 const starAngle=(days=skyDay)=>Math.asin(Math.sin(tiltSky)*Math.sin(days/480*tauSky));
 const starLon=(days=skyDay)=>Math.PI-(days%1)*tauSky;
 const ringPresent=()=>year>=0;
-const clockText=h=>{const m=wrap(Math.round(h*60),1560);return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+// Display the minute in progress. The tolerance absorbs epoch subtraction
+// error at the earliest dates without rounding up to the next day.
+const skyMinute=h=>Math.min(1559,Math.floor(wrap(h,26)*60+1e-6));
+const clockText=h=>{const m=skyMinute(h);return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 function sunlight(point,days=skyDay){
- const lat=toLat(point[1]),lon=toLon(point[0]),dec=starAngle(days),local=wrap(days%1+lon/tauSky,1)*26;
+ const lat=toLat(point[1]),lon=toLon(point[0]),dec=starAngle(days);
+ const fraction=wrap(days%1+lon/tauSky,1);
+ // Epoch arithmetic can put local midnight a fraction of a millisecond before zero.
+ const local=fraction>1-5e-10?0:fraction*26;
  const c=-Math.tan(lat)*Math.tan(dec),lit=Math.acos(lim(c,-1,1))/Math.PI*26;
  const height=Math.asin(lim(Math.sin(lat)*Math.sin(dec)+Math.cos(lat)*Math.cos(dec)*Math.cos(lon-starLon(days)),-1,1))*180/Math.PI;
  return {local,lit,height,rise:13-lit/2,set:13+lit/2}
@@ -40,21 +48,24 @@ function solarPanel(){
 function updateClock(){
  if(!$('skyDate'))return;
  $('skyDate').textContent=dayLabel();$('skyHour').textContent=clockText(skyDay%1*26);
- $('skyDateSlider').value=Math.floor(skyDay);$('skyHours').value=Math.floor(skyDay%1*1560);
+ $('skyDateSlider').value=Math.floor(skyDay);
+ $('skyHours').value=skyMinute(skyDay%1*26);
+ $('skyDateSlider').setAttribute('aria-valuetext','Day '+(Math.floor(skyDay)+1)+' of 480');
+ $('skyHours').setAttribute('aria-valuetext',$('skyHour').textContent);
  if($('skyYear')!==document.activeElement)$('skyYear').value=year;
  if($('sunData'))$('sunData').innerHTML=solarPanel();
  if($('worldStats'))$('worldStats').innerHTML=orbitDetails();
  if($('ringLabel'))$('ringLabel').textContent=ringPresent()?'Silver Bride · present':'Before Year 0 · ring hidden'
 }
 function skyClock(tab){
- return '<div class="profileTabs skyTabs">'+skyPages.map((id,k)=>'<button data-act="'+id+'" '+(id===tab?'aria-current="page"':'')+'>'+['Moons','System','Daylight','Globe'][k]+'</button>').join('')+'</div>'+
+ return '<div class="profileTabs skyTabs">'+skyPages.map(id=>'<button data-act="'+id+'" '+(id===tab?'aria-current="page"':'')+'>'+skyTabs[id]+'</button>').join('')+'</div>'+
  '<div class="timeBox celestial"><div class="dateRow"><b id="skyDate"></b><strong id="skyHour"></strong></div>'+
  '<input id="skyDateSlider" type="range" min="0" max="479" step="1" aria-label="Day of the year">'+
  '<div class="timeEnds"><span>Day 1</span><span>480-day year</span><span>Day 480</span></div>'+
  '<input id="skyHours" type="range" min="0" max="1559" step="1" aria-label="Minute of the 26-hour day">'+
  '<div class="timeEnds"><span>00:00</span><span>Reference time</span><span>25:59</span></div>'+
  '<div class="skyNav"><button data-act="shiftSky" data-arg="-1">−1 day</button><button data-act="spin" id="skyPlay">'+(animateSky?'Pause':'Play')+'</button><button data-act="shiftSky" data-arg="1">+1 day</button></div>'+
- '<div class="yearPair">'+inp('skyYear','Year · −BGD',year,'number')+combo('skyRate','Days / sec',[[-40,'−40'],[-1,'−1'],[.05,'0.05'],[.25,'0.25'],[1,'1'],[10,'10'],[40,'40'],[480,'480']],skyRate)+'</div></div>'+
+ '<div class="yearPair">'+inp('skyYear','Year · −BGD',year,'number')+combo('skyRate','Days / sec',skyRates.map(rate=>[rate,String(rate).replace('-','−')]),skyRate)+'</div></div>'+
  bar(btn('earthView','Back to map'),btn('keepSky','Save view'))
 }
 function startSky(tab){
@@ -67,25 +78,45 @@ function startSky(tab){
  halt();setMode('stars');skyPage=tab;skyTime=performance.now();
  $('skyDateSlider').oninput=e=>{stopSky();setSkyDay(year*480+Number(e.target.value)+skyDay%1)};
  $('skyHours').oninput=e=>{stopSky();setSkyDay(year*480+Math.floor(skyDay)+Number(e.target.value)/1560)};
- $('skyYear').onchange=e=>{stopSky();setSkyDay(lim(Math.round(e.target.valueAsNumber||0),-15000,610)*480+skyDay)};
+ const yearField=$('skyYear');
+ yearField.min=-15000;yearField.max=610;
+ yearField.onchange=()=>{
+  stopSky();const n=yearField.valueAsNumber;
+  if(Number.isFinite(n))setSkyDay(lim(Math.round(n),-15000,610)*480+skyDay);
+  yearField.value=year
+ };
  $('skyRate').onchange=e=>{skyRate=Number(e.target.value)};
  updateClock()
+}
+function localSkyTime(fraction){
+ stopSky();
+ setSkyDay(year*480+Math.floor(skyDay)+wrap(fraction-toLon(observer[0])/tauSky,1))
 }
 function skyFrame(){
  if(!animateSky)return;
  const now=performance.now(),dt=lim((now-skyTime)/1000,0,.1);skyTime=now;
  setSkyDay(skyEpoch()+dt*skyRate)
 }
+// Earlier builds reject unknown sky tabs. Store the chart as an optional
+// Daylight projection so those builds retain the observer and clock.
+const savedSkyTab=s=>s.horizon===true?'horizon':s.tab;
 function skySnapshot(){
- return {tab:skyPage,...(onGlobe()?{globeZoom}:{}),day:skyDay,point:observer.slice(),look:lookAt.slice(),periods:periods.slice(),planet:chosenWorld}
+ const tab=skyPage==='horizon'?{tab:'daylight',horizon:true}:{tab:skyPage};
+ return {...tab,rate:skyRate,globeZoom,globeNames,day:skyDay,point:observer.slice(),look:lookAt.slice(),periods:periods.slice(),planet:chosenWorld}
 }
 function validSky(s){
  const coord=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&p[0]>=0&&p[0]<PW&&p[1]>=0&&p[1]<=PH;
- return s&&(s.globeZoom===undefined||Number.isFinite(s.globeZoom)&&s.globeZoom>=.4&&s.globeZoom<=8)&&skyPages.includes(s.tab)&&Number.isFinite(s.day)&&s.day>=0&&s.day<480&&coord(s.point)&&coord(s.look)&&Array.isArray(s.periods)&&s.periods.length===3&&s.periods.every(p=>Number.isFinite(p)&&p>=1&&p<=5000)&&Number.isInteger(s.planet)&&s.planet>=0&&s.planet<10
+ return s&&(s.horizon===undefined||s.tab==='daylight'&&typeof s.horizon==='boolean')&&
+  (s.rate===undefined||skyRates.includes(s.rate))&&
+  (s.globeNames===undefined||typeof s.globeNames==='boolean')&&
+  (s.globeZoom===undefined||Number.isFinite(s.globeZoom)&&s.globeZoom>=.4&&s.globeZoom<=8)&&skyPages.includes(s.tab)&&Number.isFinite(s.day)&&s.day>=0&&s.day<480&&coord(s.point)&&coord(s.look)&&Array.isArray(s.periods)&&s.periods.length===3&&s.periods.every(p=>Number.isFinite(p)&&p>=1&&p<=5000)&&Number.isInteger(s.planet)&&s.planet>=0&&s.planet<10
 }
 function restoreSky(s){
  stopSky();
- if(validSky(s)){globeZoom=s.globeZoom??1;skyDay=s.day;observer=s.point.slice();lookAt=s.look.slice();periods=s.periods.slice();chosenWorld=s.planet;openView(s.tab)}
+ if(validSky(s)){
+  globeZoom=s.globeZoom??1;globeNames=s.globeNames??true;skyRate=s.rate??1;
+  skyDay=s.day;observer=s.point.slice();lookAt=s.look.slice();periods=s.periods.slice();chosenWorld=s.planet;openView(savedSkyTab(s))
+ }
  else{observer=[wrap(centre()[0]),lim(centre()[1],0,PH)];lookAt=observer.slice();openView('cosmos')}
 }
 Object.assign(actions,{
@@ -95,10 +126,10 @@ Object.assign(actions,{
  landHere:()=>{const p=observer.slice();actions.earthView();glide(...p,fit*35)},
  faceHere:()=>{lookAt=observer.slice();requestPaint()},
  faceDay:()=>{lookAt=skyCoord(starLon(),starAngle());requestPaint()},
- noon:()=>{stopSky();setSkyDay(year*480+Math.floor(skyDay)+wrap(.5-toLon(observer[0])/tauSky,1))},
+ noon:()=>localSkyTime(.5),midnight:()=>localSkyTime(0),
  season:n=>{stopSky();setSkyDay(year*480+Number(n)+skyDay%1)},
  keepSky:()=>{
-  stopSky();const v=snapshot(({globe:'Globe',daylight:'Daylight',cosmos:'Moons',system:'Golias'})[skyPage]+' · '+dayLabel()+' · '+clockText(skyDay%1*26));
+  stopSky();const v=snapshot(skyTabs[skyPage]+' · '+dayLabel()+' · '+clockText(skyDay%1*26));
   if(!validBookmark(v))return;
   bookmarks.unshift(v);saveBookmarks();
   const b=panel.querySelector('[data-act="keepSky"] span');if(b)b.textContent=bookmarkStored?'Saved ✓':'Session only'

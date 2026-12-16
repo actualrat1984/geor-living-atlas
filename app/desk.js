@@ -127,7 +127,7 @@ function deskClick(a,b){
 function deskHover(a,b){
  if(active10()){ink.style.cursor=page==='edit10'?'crosshair':tap(a,b)?'pointer':'grab';return true}
  if(page==='past'){ink.style.cursor=tap(a,b)?'pointer':'crosshair';return true}
- if(mode==='stars'){ink.style.cursor=tap(a,b)?'pointer':turnableSky()?'grab':'default';return true}
+ if(mode==='stars'){if(onGlobe())globeHover(a,b);else ink.style.cursor=tap(a,b)?'pointer':turnableSky()?'grab':'default';return true}
  if(page==='probe'||page==='memory'||page==='route'&&drawing){clearHover();ink.style.cursor='crosshair';return true}
  if(!tap(a,b)&&!tool){
   const site=studyHit(coordinates(a,b));if(site){hoverSite(site,a,b);return true}
@@ -181,7 +181,7 @@ Object.assign(actions,{
  find:()=>openFinder()
 });
 views.home=()=>['Explore Ge’or',note(docs.length.toLocaleString('en-US')+' articles  ·  275 territories  ·  12 sky nations')+
- cap('World')+btn('globe','Globe','', 'Ge’or and its moons')+btn('areas','World register','','291 areas')+btn('strata','Surface & sky','',names[strata])+btn('lenses','Map modes','',modes[mode])+btn('hierarchy','Political hierarchy','',holdingGroups.size+' records')+btn('empire','Erisian Empire')+btn('pilot','Grimmel survey')+
+ cap('World')+btn('globe','Globe','', 'Ge’or and its moons')+btn('areas','World register','',areaKeys.length+' areas')+btn('strata','Surface & sky','',names[strata])+btn('lenses','Map modes','',modes[mode])+btn('hierarchy','Political hierarchy','',holdingGroups.size+' records')+btn('empire','Erisian Empire')+btn('pilot','Grimmel survey')+
  cap('Explore')+btn('library','Encyclopedia')+btn('openExchange','Trade & transport','','597 AGD')+btn('journeys10','Character journeys','','Life & travels')+btn('journey','Plan a journey')+btn('route','Trace a route','','Border crossings')+btn('past','Historical atlas','','Compare maps')+btn('epochs','Timeline','',dateName(year))+btn('people','People & families','',people.length+' articles')+btn('cosmos','The night sky')+
  cap('Workshop')+btn('bookmarks','Saved views')+btn('backup','Backup & restore')+btn('editor','Map editor')+btn('inspectPoint','Ownership history')+btn('audit','Consistency report')+btn('guidebook','Controls & records')];
 views.strata=()=>['Surface & sky',note('Change elevation without moving the camera. Combined preserves the political projection on the original sheet.')+
