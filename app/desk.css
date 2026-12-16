@@ -32,8 +32,8 @@ input[type=range]{width:100%;accent-color:var(--brass)}
 .bm{display:flex;align-items:center;gap:4px}
 #panel .bm .wide{display:grid;flex:1;min-width:0;gap:3px;justify-items:start}
 .bm .wide small{text-align:left}
-.bm button[data-act=renameView]{font-size:12px;color:#d7be8b;padding:6px}
-.bm button[data-act=forget]{min-width:34px;font-size:19px}
+.bm button[data-act=renameView],.bm button[data-act=renameRoute]{font-size:12px;color:#d7be8b;padding:6px}
+.bm button[data-act=forget],.bm button[data-act=forgetRoute]{min-width:34px;font-size:19px}
 .renameForm{padding:8px;border:1px solid var(--rule);border-radius:5px}
 .revNote{white-space:pre-wrap}
 #panel .checkrow{display:flex;align-items:center;gap:9px;margin:14px 0;font-size:13px;color:#dfcfac}

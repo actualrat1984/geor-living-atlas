@@ -99,6 +99,34 @@ const {resolve}=require('node:path'),{pathToFileURL}=require('node:url');
   await click('revise');
   assert.equal(await at('#edDoc').inputValue(),journal.rows[0].uid);
   assert.equal(await at('#edNote').inputValue(),notes);
+
+  // Prototype-free byUid, unavailable world article preservation, route tracer hardening & timeline input guard.
+  assert.equal(await state('!("toString" in byUid)'),true);
+  await state('cards["wd-012"]={name:"Test area",notes:"Before",confirmed:false,article:"deadbeef12345678"};openView("area",areaById.get("wd-012"))');
+  await at('#localNotes').fill('After');await click('saveCard');
+  assert.equal(await state('cards["wd-012"].article'),'deadbeef12345678');
+
+  await click('home');await click('route');
+  for(const x of [420,470,520])await at('#ink').click({position:{x,y:360}});
+  assert.equal(await state('course.length'),3);
+  await page.keyboard.press('Control+z');assert.equal(await state('course.length'),2);
+  await page.keyboard.press('Control+Shift+z');assert.equal(await state('course.length'),3);
+  await at('#tracePace').fill('');await at('#tracePace').press('Tab');
+  assert.equal(await state('Number.isFinite(coursePace)&&coursePace===24'),true);
+  await at('#traceName').fill('Harbor <run>');await click('keepRoute');
+  assert.equal(await state('routes[0].pts!==course'),true);
+  await click('renameRoute');await at('#renameRouteInput').fill('Harbor renamed');await at('#renameRouteInput').press('Enter');
+  assert.equal(await state('routes[0].title'),'Harbor renamed');
+  await at('#routeFilter').fill('Harbor renamed');
+  assert.equal(await at('#savedRoutesList [data-act=openRoute]').count(),1);
+  await page.setViewportSize({width:390,height:844});
+  assert(await state('panel.scrollWidth<=panel.clientWidth+1'));
+  await page.setViewportSize({width:1440,height:900});
+
+  await click('home');await click('epochs');
+  await at('#yearInput').fill('');await at('#yearInput').press('Tab');
+  assert.equal(await state('year'),597);
+
   assert.deepEqual(errors,[]);
   console.log('Historical pins, view names, failed writes, session restore, sketch shortcuts, notes, links and journal rewind passed.')
  }finally{await browser.close()}

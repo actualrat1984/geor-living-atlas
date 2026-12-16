@@ -120,7 +120,7 @@ function deskClick(a,b){
 }
 function deskHover(a,b){
  if(page==='past'){ink.style.cursor=tap(a,b)?'pointer':'crosshair';return true}
- if(mode==='stars'){ink.style.cursor=tap(a,b)?'pointer':turnableSky()?'grab':'default';return true}
+ if(mode==='stars'){if(onGlobe())globeHover(a,b);else ink.style.cursor=tap(a,b)?'pointer':turnableSky()?'grab':'default';return true}
  if(page==='probe'||page==='memory'||page==='route'&&drawing){clearHover();ink.style.cursor='crosshair';return true}
  if(!tap(a,b)&&!tool){
   const site=studyHit(coordinates(a,b));if(site){hoverSite(site,a,b);return true}

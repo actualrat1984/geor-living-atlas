@@ -272,6 +272,8 @@ views.areas=()=>['World register',note(areaKeys.length+' areas from Wonderdraft.
 views.area=id=>{
  const n=+id,p=areas[n],d=areaDoc(n),c=card(n)||{},ev=evidence(n),texts=rawTexts(n),o=ownerOf(n),nation=ownerNation(n);
  const adjacent=(p.neighbors||[]).map(areaBtn);
+ const worldLinks=docs.map(d=>[d.uid,d.name+' · '+dir(d)]).sort((a,b)=>a[1].localeCompare(b[1]));
+ if(c.article&&!Object.hasOwn(byUid,c.article))worldLinks.unshift([c.article,'Article unavailable · keep link']);
  return [areaName(n),note(p.id.toUpperCase()+' · '+sourceStatus(n))+
  bar(btn('area','Locate',n),btn('areas','Register'))+
  (o?.owner?cap('Held by '+o.owner)+note(o.note+'.'+(kin(n).length>1?' '+kin(n).length+' world pieces share this owner.':''))+(nation?btn('place',parts[keys[nation]].name,keys[nation],'Homeland'):''):o?note(o.note+'. Confirm the owner before relying on it.'):'')+
@@ -283,7 +285,7 @@ views.area=id=>{
  summaryList('Nearby lettering · unconfirmed',ev.near.map(([distance,i])=>btn('compare',globe.labels[i][0],i,Math.round(distance*kmUnit)+' km')))+
  btn('endCompare','Clear label guide')+summaryList('Shared edges',adjacent)+btn('worldTrip','Travel from here',n)+btn('addStop','Add to route','w'+n)+
  cap('My record')+note('Save edits before opening another record.')+inp('localName','Display name',c.name??'')+
- combo('worldArticle','Article',[['auto','Use source match'],['','No linked article'],...docs.map(d=>[d.uid,d.name+' · '+dir(d)]).sort((a,b)=>a[1].localeCompare(b[1]))],c.article??'auto')+
+ combo('worldArticle','Article',[['auto','Use source match'],['','No linked article'],...worldLinks],c.article??'auto')+
  '<label class="field">Notes<textarea id="localNotes" rows="4" maxlength="20000">'+esc(c.notes||'')+'</textarea></label>'+
  '<label class="checkrow"><input id="confirmed" type="checkbox" '+(c.confirmed?'checked':'')+'> I reviewed this identification</label>'+
  btn('saveCard','Save record',n)+note(worldStored?'Changes stay on this device. Use Backup before moving the atlas.':'Storage unavailable. Export a backup before leaving.')+

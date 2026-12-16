@@ -13,6 +13,7 @@ function setGlobePanel(open){
 actions.globePanel=()=>{setGlobePanel(panel.classList.contains('globeHidden'));resize()};
 actions.toggleGlobe=()=>onGlobe()?actions.earthView():openView('globe');
 actions.globeNames=()=>{globeNames=!globeNames;pressed('globeNames',globeNames);requestPaint()};
+actions.skyYearTo=y=>{stopSky();setSkyDay(Number(y)*480+skyDay)};
 views.globe=()=>['Globe of Ge’or',
  '<div id="globePoint" role="status"></div><div id="globeRecord"></div>'+
  bar(btn('landHere','Open on map'),btn('faceHere','Face observer'))+
@@ -20,7 +21,8 @@ views.globe=()=>['Globe of Ge’or',
  skyClock('globe')+
  '<button id="globeNames" data-act="globeNames" aria-pressed="'+globeNames+'">Lettering on zoom</button>'+
  '<div id="sunData"></div>'+bar(btn('noon','Local noon'),btn('faceDay','Face Golias'))+
- cap('The Silver Bride')+'<p id="ringLabel"></p>'+
+ cap('Northern seasons')+bar(btn('season','Spring',0),btn('season','Summer',120))+bar(btn('season','Autumn',240),btn('season','Winter',360))+
+ cap('The Silver Bride')+'<p id="ringLabel"></p>'+bar(btn('skyYearTo','1 BGD',-1),btn('skyYearTo','Year 0',0),btn('skyYearTo','597 AGD',597))+
  note('The ring appears in Year 0. Moon sizes, compressed distances, inclinations and starting phases are illustrative. Adjust periods in Moons. Lighting follows the 26-hour day. The star field is illustrative.')+
  readBtn('The Silver Bride')+readBtn('Maenar')+readBtn('Amelia (Moon)')+readBtn('Keg')+readBtn('Golias'),
  ()=>{startSky('globe');showGlobePoint()}];
@@ -41,12 +43,31 @@ function syncGlobeControls(){
 }
 // The globe uses the reference plate even when a sky or surface layer
 // was active on the flat map. Give the detailed regional mesh priority.
-function globeLocation(){
- const [u,v]=observer,i=(u-ox)/ux,j=(v-oy)/uy;
+function globeLocation(point=observer){
+ const [u,v]=point,i=(u-ox)/ux,j=(v-oy)/uy;
  const inside=u>=ox&&u<bx&&v>=oy&&v<by;
  const place=inside?owner(earth,i,j):0;
  const area=place?0:inside?owner(margin,i,j):owner(outer,u,v);
  return {place,area}
+}
+const globeDeg=(a,pos,neg)=>Math.abs(a*180/Math.PI).toFixed(1)+'°'+(a<0?neg:pos);
+function globeHover(a,b){
+ const el=$('tooltip');
+ if(tap(a,b)){el.hidden=true;ink.style.cursor='pointer';return}
+ const [u,v,r]=orbitalDisk(),hit=globeAt((a-u)/r,(v-b)/r);
+ if(!hit){el.hidden=true;ink.style.cursor='default';return}
+ ink.style.cursor='grab';
+ const {place,area}=globeLocation(hit);
+ if(place){
+  const p=parts[place];
+  el.innerHTML=esc(p.name)+(p.empire?'<small class="liege">'+icon('crown')+'Erisian Empire'+(p.empire==='inferred'?' · inferred':p.empire==='draft'?' · draft':'')+'</small>':'<small>Regional map</small>')
+ }else if(area){
+  el.innerHTML=esc(areaName(area))+'<small>'+esc(areas[area].id.toUpperCase()+' · World map')+'</small>'
+ }else{
+  el.innerHTML='Open sea<small>'+globeDeg(toLat(hit[1]),'N','S')+' · '+globeDeg(toLon(hit[0]),'E','W')+'</small>'
+ }
+ el.hidden=false;el.style.left=lim(a+15,6,W-el.offsetWidth-6)+'px';
+ el.style.top=lim(b-el.offsetHeight-14,5,H-el.offsetHeight-4)+'px'
 }
 function showGlobePoint(){
  const el=$('globePoint');if(!el)return;
@@ -55,8 +76,7 @@ function showGlobePoint(){
  $('globeRecord').innerHTML=place?btn('place','Inspect territory',place,'Regional map'):
   area?btn('area','Inspect area',area,areas[area].id.toUpperCase()):'';
  const title=place?parts[place].name:area?areaName(area):'Observer';
- const deg=(a,pos,neg)=>Math.abs(a*180/Math.PI).toFixed(1)+'°'+(a<0?neg:pos);
- el.textContent=title+' · '+deg(toLat(v),'N','S')+' '+deg(toLon(u),'E','W')
+ el.textContent=title+' · '+globeDeg(toLat(v),'N','S')+' '+globeDeg(toLon(u),'E','W')
 }
 function fitGlobe(){globeZoom=1;requestPaint()}
 function zoomGlobe(factor,a,b){

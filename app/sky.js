@@ -71,7 +71,7 @@ function startSky(tab){
  halt();setMode('stars');skyPage=tab;skyTime=performance.now();
  $('skyDateSlider').oninput=e=>{stopSky();setSkyDay(year*480+Number(e.target.value)+skyDay%1)};
  $('skyHours').oninput=e=>{stopSky();setSkyDay(year*480+Math.floor(skyDay)+Number(e.target.value)/1560)};
- $('skyYear').onchange=e=>{stopSky();setSkyDay(lim(Math.round(e.target.valueAsNumber||0),-15000,610)*480+skyDay)};
+ $('skyYear').onchange=e=>{stopSky();const n=e.target.valueAsNumber;if(Number.isFinite(n))setSkyDay(lim(Math.round(n),-15000,610)*480+skyDay);else e.target.value=year};
  $('skyRate').onchange=e=>{skyRate=Number(e.target.value)};
  updateClock()
 }

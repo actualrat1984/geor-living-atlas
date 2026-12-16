@@ -7,7 +7,7 @@ const related=i=>[...new Set([...Object.values(docs[i]?.links||{}),...docs[i]?.b
 const docBtn=i=>btn('article',docs[i].name,i,docs[i].cat);
 const dir=d=>d.path.slice(6,d.path.lastIndexOf('/'));
 let libraryFilter='',libraryQuery='',topic='',subject=-1;
-let findIndex=[],byUid={},tagged=new Map();
+let findIndex=[],byUid=Object.create(null),tagged=new Map();
 function initReader(){
  findIndex=docs.map((d,i)=>{byUid[d.uid]=i;return {i,name:normal(d.name),alt:normal([d.path,...d.alias].join(' ')),content:normal([d.text,...Object.values(d.fields)].join(' '))}});
  indexTags()

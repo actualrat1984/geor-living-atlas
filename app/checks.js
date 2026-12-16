@@ -191,9 +191,12 @@ function paintCheck(){
  base.restore()
 }
 function storeCheck(i,toggle){
- const r=findings.find(f=>f.id===i),n=noteFor(r)||{id:r.id,checked:false};
+ const r=findings.find(f=>f.id===i);if(!r)return;
+ const n=noteFor(r)||{id:r.id,checked:false};
  n.text=$('reviewText').value.slice(0,1500);if(toggle)n.checked=!n.checked;
- if(!review.notes.includes(n))review.notes.push(n);saveReview();
+ if(!n.checked&&!n.text.trim())review.notes=review.notes.filter(x=>x.id!==r.id);
+ else if(!review.notes.includes(n))review.notes.push(n);
+ saveReview();
  if(toggle)refresh();
  $('checkStatus').textContent=reviewStored?'Saved locally.':'Session only. Export a backup.'
 }
