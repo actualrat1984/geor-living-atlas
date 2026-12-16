@@ -540,11 +540,15 @@ Files delivered and rollback reference
 
 > Continue the Ge’or atlas from the supplied project. Read AGENTS.md, Geor-Atlas-Handbook.md and DECISIONS.md, then inspect the current source and tests. Preserve the continuous world camera, Grimmel’s canonical overlap, every separate holding and the stable nation keys. Check both artwork and ownership before changing a border. Keep the ruins of Baoth nonpolitical. Distinguish confirmed lore from provisional geography and inferred imperial membership. Work on a copy. Run the relevant checks, inspect the affected places at several zoom levels, and deliver the updated offline atlas with source, results and a record of any remaining uncertainty. The owner’s current request follows.
 
-## 9.0 globe candidate
+## 9.0 globe and local sky
 
 Use Globe beside Explore or add `#map=globe` to the offline file URL. Select a point to see its reference name and coordinates. Open on map takes the observer to the detailed map. Flat map returns to the old camera. Drag to turn, pinch or scroll to zoom, and press 0 to fit. Hide panel expands the scene. Zoom in for map titles or out for planet names. Select land to inspect the available territory or world record. A moon opens its book article. The clock supports signed playback, seasons and the Year 0 transition.
 
 The globe samples the combined political plate. Detailed tiles, edits, elevation layers and historical evidence remain on the flat map. The reference name uses the compiled regional grid before the coarser world grid. The globe uses the map title placements and local world names. Overlapping titles and those near the horizon are hidden. Original inscriptions remain in the world register. A label alone does not confirm ownership. The view stores optional globeZoom from 0.4 to 8 in the sky bookmark. Older sky views default to zoom 1, lettering enabled and one day per second. Restoring a view pauses playback.
+
+Horizon uses the selected observer. You can also choose Local sky in a world-area or political record to use its reference pin. The centre of the chart is the zenith and the outside circle is the geometric horizon. The internal circles mark altitudes of 30° and 60°. With north up, east is to the left. The list shows signed altitudes and compass bearings measured clockwise from north. Select a row even when an object is below the horizon to open its article or orbit.
+
+The clock at the top uses the atlas reference meridian. Local time depends on longitude. One hour advances the clock by 1/26 of a day. Local noon and midnight use the current reference day. The chart plots centres above the horizon regardless of daylight glare, terrain, refraction or ring obstruction. Moon directions and phases use the globe’s illustrative distances and positions. The star field is synthetic.
 
 Lighting uses the solar model from Daylight. The equatorial ring casts an approximate shadow. The scene uses compressed distances, illustrative orbital planes and phases, procedural moon surfaces and a synthetic star field. Distant worlds use the circular A256 orbits. These positions are for exploration and do not predict eclipses.
 

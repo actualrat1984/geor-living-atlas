@@ -44,14 +44,15 @@ function skyBody(c,u,v,r,color){
  fill.addColorStop(0,'#fff3dc');fill.addColorStop(.55,color);fill.addColorStop(1,'#102433');
  c.beginPath();c.arc(u,v,r,0,tauSky);c.fillStyle=fill;c.fill()
 }
-function skyLabel(c,x0,y0,r,name,action,arg,highlight=false){
+function skyLabel(c,x0,y0,r,name,action,arg,highlight=false,obstacles=[]){
  const title=name.split(' (')[0],size=W<550?11:14;
  c.font=size+'px Georgia,serif';c.textAlign='center';
  const half=c.measureText(title).width/2+4,a=lim(x0,half+3,W-half-3);
  let yText=0;
- for(const shift of [r+17,-r-8,r+34,-r-25,r+51]){
+ for(const shift of [r+17,-r-8,r+34,-r-25,r+51,-r-42]){
   const t=y0+shift;
   if(t<25||t>H-5||pins.some(p=>p.l<a+half&&p.r>a-half&&p.t<t+6&&p.b>t-size-4))continue;
+  if(obstacles.some(p=>Math.abs(p.px-a)<half+p.size&&p.py-p.size<t+6&&p.py+p.size>t-size-4))continue;
   yText=t;break
  }
  if(yText){
@@ -59,7 +60,7 @@ function skyLabel(c,x0,y0,r,name,action,arg,highlight=false){
   c.lineWidth=3;c.strokeStyle='#091827';c.strokeText(title,a,yText);
   c.fillStyle=highlight?'#ffda85':'#f5ead0';c.fillText(title,a,yText)
  }
- pins.push({l:a-half,r:a+half,t:yText?yText-size-3:y0-r,b:yText?yText+4:y0+r,a0:x0,b0:y0,radius:Math.max(7,r+2),action,arg})
+ pins.push({l:yText?a-half:x0-r,r:yText?a+half:x0+r,t:yText?yText-size-3:y0-r,b:yText?yText+4:y0+r,a0:x0,b0:y0,radius:Math.max(7,r+2),action,arg})
 }
 function skyTrack(c,u,v,r,lit=false){
  c.beginPath();c.arc(u,v,r,0,tauSky);c.strokeStyle=lit?'#efd593ba':'#adc6da44';c.lineWidth=lit?1.45:1;c.stroke()
@@ -105,6 +106,7 @@ function drawOrrery(){
  if(mode!=='stars')return;
  skyFrame();pins=[];
  if(onGlobe()){drawOrbitalView(base);return}
+ if(skyPage==='horizon'){drawHorizon(base);return}
  const c=base,u=W/2,v=H/2+18,r=Math.max(38,Math.min(W*.41,(H-83)*.435));
  c.save();const bg=c.createRadialGradient(u,v,0,u,v,Math.hypot(W,H)*.56);
  bg.addColorStop(0,'#193949');bg.addColorStop(.7,'#0a1829');bg.addColorStop(1,'#050e19');c.fillStyle=bg;c.fillRect(0,0,W,H);

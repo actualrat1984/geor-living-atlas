@@ -24,6 +24,8 @@ Choose **Globe** beside **Explore**, or open the offline file with `#map=globe`.
 
 Select a point, then **Open on map** for the detailed atlas. The eight scale buttons open the flat map at the globe’s center. **Flat map** returns to the previous framing. **Save view** keeps the globe orientation, zoom, observer, lettering setting and clock speed. Playback starts paused when you reopen a saved view. A selected point links directly to the territory or world record when available.
 
+For the view from a particular place, choose **Local sky** in a territory or world-area record. This uses the record’s reference pin. For an exact spot, click the globe and choose **Horizon**. You can also append `#map=horizon&place=pinc-republic` to the offline file URL. Older 9.0 builds open saved Horizon views in Daylight. In Horizon the eight scale buttons return to the flat map at the observer.
+
 The Silver Bride appears from Year 0. Maenar and Keg orbit Ge’or and Amelia orbits Maenar. Select a moon to read its article. Zoom out to identify distant planets in view. The clock, seasons and lunar periods are shared with the other sky tabs. Display sizes and distances are compressed. Phases, inclinations, star positions and shadows are illustrative.
 
 Rebuild from the repository root with `python3 app/pack.py Geor-Atlas-9.0.html`. Run `node tests/globe.cjs` with Playwright and Chromium for the offline interaction tests.
@@ -116,8 +118,10 @@ In **Link review**, search **Kent**. Inspect the source passage and each candida
 
 ### Explore the sky
 
-Open **Explore → The night sky**. The three tabs share the atlas year, day and time. Use the sliders, day buttons or signed playback speeds. The calendar uses 12 months of 40 days, a 26-hour day and signed years with Year 0. This model uses Year 0 for the Silver Bride, following Complete Timeline. The ring article gives a conflicting history.
+Open **Explore → The night sky**. The five tabs share the atlas year, day and time. Use the sliders, day buttons or signed playback speeds. The calendar uses 12 months of 40 days, a 26-hour day and signed years with Year 0. This model uses Year 0 for the Silver Bride, following Complete Timeline. The ring article gives a conflicting history.
 
+- **Globe** lets you rotate Ge’or and click a point to set the observer. Change tabs to see the same time and location from the ground.
+- **Horizon** shows the sky overhead. Select **Local midnight** to see the stars, step by an hour or use Play. North is at the top and east is on the left as you look up. Select a planet to inspect its orbit or a moon to read its article. The list includes objects below the horizon.
 - **Moons** shows Maenar and Keg around Ge’or, with Amelia around Maenar. Try different periods. The starting examples of 36, 8 and 112 days are editable assumptions.
 - **System** shows ten planets ordered by distance from Golias. Choose a planet to inspect its period, modeled separation from Ge’or and relative sunlight. The view compresses distance. Planet sizes, orbital phases and circular paths are illustrative.
 - **Daylight** uses the actual map image with a 19.8° tilt. Drag to rotate, click an observer location and select **Local noon**. Change season to compare daylight duration. **Open on map** returns to that location. Longitude zero is at the sheet midpoint. The year starts at the northward equinox by convention. Rise and set use the geometric horizon without terrain, refraction, atmospheric effects or ring shadows.

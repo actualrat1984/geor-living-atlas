@@ -39,7 +39,11 @@ function syncGlobeControls(){
   $('reset').title=active?'Fit globe (0)':'Fit map (0)';
   $('reset').setAttribute('aria-label',active?'Fit globe':'Fit map')
  }
- if(active)$('sheet').textContent='Ge’or · '+globeZoom.toFixed(1)+'×'
+ if(active)$('sheet').textContent='Ge’or · '+globeZoom.toFixed(1)+'×';
+ else if(mode==='stars'){
+  $('sheet').textContent=skyTabs[skyPage];
+  for(const b of buttons)if(b.getAttribute?.('aria-pressed')==='true')b.setAttribute('aria-pressed','false')
+ }
 }
 // The globe uses the reference plate even when a sky or surface layer
 // was active on the flat map. Give the detailed regional mesh priority.
@@ -96,13 +100,13 @@ function zoomGlobe(factor,a,b){
 
 // Camera orientation relative to distant stars. One more sidereal turn per year.
 const siderealTurn=()=>tauSky*(skyDay-.5+skyDay/480);
-function satellites(){
+function satellites(center=lookAt){
  const phases=moonAngles(),spin=siderealTurn();
  const point=(i,r)=>{
   const angle=phases[i]+[1.42,-.6,.02][i],tilt=[.5,.25,-.18][i];
   const lat=Math.asin(Math.sin(angle)*Math.sin(tilt));
   const lon=Math.atan2(Math.sin(angle)*Math.cos(tilt),Math.cos(angle))-spin;
-  return projectGlobe(skyCoord(lon,lat)).map(q=>q*r)
+  return projectGlobe(skyCoord(lon,lat),center).map(q=>q*r)
  };
  const parent=point(0,2.02);
  return [parent,point(1,.43).map((q,k)=>q+parent[k]),point(2,2.75)]
@@ -112,6 +116,18 @@ const orbitalStars=Array.from({length:6500},(_,i)=>{
  const y=2*rnd(5)-1,r=Math.sqrt(1-y*y),a=tauSky*rnd(17);
  return [r*Math.sin(a),y,r*Math.cos(a),rnd(98)**6]
 });
+// Geocentric direction shared by the exterior and local sky views.
+function planetSightline(i){
+ const season=skyDay/480*tauSky;
+ const ascension=t=>Math.atan2(Math.sin(t)*Math.cos(tiltSky),Math.cos(t));
+ const au=orbits[i][1],delta=orbitalAngle(i)-orbitalAngle(1);
+ const angle=season+Math.atan2(-au*Math.sin(delta),orbits[1][1]-au*Math.cos(delta));
+ return skyCoord(starLon()+ascension(angle)-ascension(season),Math.asin(Math.sin(tiltSky)*Math.sin(angle)))
+}
+function inPlanetShadow([a,b,d],sun){
+ const dot=a*sun[0]+b*sun[1]+d*sun[2];
+ return dot<0&&a*a+b*b+d*d-dot*dot<1
+}
 function distantSky(c,u,v,r){
  const bg=c.createRadialGradient(u,v,0,u,v,Math.hypot(W,H)*.56);
  bg.addColorStop(0,'#122838');bg.addColorStop(.58,'#081220');bg.addColorStop(1,'#030710');
@@ -130,13 +146,9 @@ function distantSky(c,u,v,r){
  c.globalAlpha=1;
  // Project distant planets along sight lines relative to Ge’or. They
  // remain points of light. The system tab carries their orbital detail.
- const season=skyDay/480*tauSky;
- const ascension=t=>Math.atan2(Math.sin(t)*Math.cos(tiltSky),Math.cos(t));
  for(let i=0;i<orbits.length;i++){
   if(i===1)continue;
-  const [name,au]=orbits[i],delta=orbitalAngle(i)-orbitalAngle(1);
-  const angle=season+Math.atan2(-au*Math.sin(delta),orbits[1][1]-au*Math.cos(delta));
-  const at=skyCoord(starLon()+ascension(angle)-ascension(season),Math.asin(Math.sin(tiltSky)*Math.sin(angle)));
+  const name=orbits[i][0],at=planetSightline(i);
   const [east,north,depth]=projectGlobe(at);
   if(depth>=-.1)continue;
   const px=u-f*east/depth,py=v+f*north/depth;
@@ -302,8 +314,7 @@ function drawOrbitalView(c){
    if((d>=0)!==front)continue;
    const x0=u+a*r,y0=v-b*r,size=r*[.122,.053,.078][i];
    if(x0< -size||x0>W+size||y0< -size||y0>H+size)continue;
-   const dot=a*sun[0]+b*sun[1]+d*sun[2];
-   drawSatellite(c,i,x0,y0,size,sun,dot<0&&a*a+b*b+d*d-dot*dot<1);
+   drawSatellite(c,i,x0,y0,size,sun,inPlanetShadow([a,b,d],sun));
    if(x0<0||x0>W||y0<0||y0>H||!front&&Math.hypot(a,b)<1+size/r)continue;
    skyLabel(c,x0,y0,size,satelliteNames[i],'article',docId(satelliteNames[i]))
   }

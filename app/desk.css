@@ -227,11 +227,20 @@ input[type=range]{width:100%;accent-color:var(--brass)}
 
 #globeButton{color:#bce4e4;display:flex;align-items:center;gap:5px}
 #globeButton[aria-pressed=true]{background:#28545b;color:#fff0bc}
-.profileTabs.skyTabs{grid-template-columns:repeat(4,minmax(0,1fr))}
-.skyTabs button{padding:5px 1px}
-.orbital #stratum,.orbital #lens,.orbital #time,.orbital #saveView{display:none}
+.profileTabs.skyTabs{grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+.skyTabs button{padding:5px 0;font-size:12px}
+#skySite{display:grid;gap:4px;margin:10px 0 14px;font-variant-numeric:tabular-nums}
+#skySite strong{font:21px var(--serif);color:#ffe0a1}
+#skySite small{color:#a5d5cd}
+#panel .skyObject{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 10px;width:100%;padding:9px;text-align:left;border-bottom:1px solid #c9dad51f;border-radius:0}
+.skyObject span{font:17px var(--serif);color:#ffe7b7}
+.skyObject small{font-size:11px;color:#a1b8c0}
+.skyObject b{color:#b6e8d8;font:13px var(--ui);font-variant-numeric:tabular-nums;text-align:right}
+.skyObject b.low{color:#a1b8c0}
+.skyObject small:last-child{text-align:right}
+.orbital #stratum,.orbital #lens,.orbital #time,.astral #saveView{display:none}
 body:not(.orbital) #globePanel,.orbital .globeHidden{display:none}
 .orbital #controls{display:flex}
-.orbital nav button{cursor:zoom-in}
+.astral nav button{cursor:zoom-in}
 #globePoint{color:#ffe2a3;display:block;margin:12px 0 6px}
 @media(max-width:520px){#globeButton svg{display:none}.orbital #controls button{height:32px;width:32px}}

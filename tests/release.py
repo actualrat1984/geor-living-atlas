@@ -1,9 +1,16 @@
 """Offline release integrity verification, no browser required."""
 from pathlib import Path
 from html.parser import HTMLParser
-import json, sys, base64, re
+import json, sys, base64, re, time
 root=Path(__file__).resolve().parents[1]/'app'
-text=Path(sys.argv[1]).read_text(encoding='utf8')
+# Windows may deny a read briefly while another runner replaces the HTML.
+for attempt in range(6):
+ try:
+  text=Path(sys.argv[1]).read_text(encoding='utf8')
+  break
+ except PermissionError:
+  if sys.platform!='win32' or attempt==5:raise
+  time.sleep(.1)
 class Check(HTMLParser):
  def __init__(self):
   super().__init__();self.ids=set();self.scales=[]
@@ -34,7 +41,7 @@ assert set(a['worldOwners'])<=area_ids
 assert all(t['id'] in area_ids and t['size']>0 and t['lines'] for t in a['worldTitles'])
 place_ids={p['id'] for p in a['parts'] if p}
 assert all(t['key'] in place_ids and t['size']>0 and t['lines'] for t in a['relabels'])
-for name in ('desk','world','backup','reader','editor','survey','network','journeys','routes','chronicle','people','shelf','council','revise','checks','settlements','properties','promenade','exchange','eras','pastmap','historydesk','cosmos','sky','globe'):
+for name in ('desk','world','backup','reader','editor','survey','network','journeys','routes','chronicle','people','shelf','council','revise','checks','settlements','properties','promenade','exchange','eras','pastmap','historydesk','cosmos','sky','globe','horizon'):
  assert (root/(name+'.js')).read_text(encoding='utf-8') in text
 assert set(im)=={'planet','atlas','political'}|{f'{col}-{row}' for col in range(10) for row in range(8)}
 for k,uri in im.items():

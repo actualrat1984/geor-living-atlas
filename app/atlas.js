@@ -485,8 +485,8 @@ function fly(t,animate=true){
 }
 function goLevel(n){
  if(!ready)return;
- if(onGlobe()){
-  const point=lookAt.slice();actions.earthView();
+ if(mode==='stars'){
+  const point=(onGlobe()?lookAt:observer).slice();actions.earthView();
   return glide(...point,fit*presets[n])
  }
  if(page==='past')return n===0?glide(PW/2,PH/2,fit):glide(...centre(),fit*presets[n]);
@@ -775,7 +775,7 @@ window.addEventListener('keydown',e=>{
   if(!e.repeat){if(page==='past')actions.play9();else actions.spin()}
   return
  }
- if(mode==='stars'&&(onGlobe()?/^e$/:/^[0-8e+=-]$/).test(e.key))return;
+ if(mode==='stars'&&(onGlobe()?/^e$/:/^[0e+=-]$/).test(e.key))return;
  if(/^[1-8]$/.test(e.key)){e.preventDefault();goLevel(+e.key-1);return}
  const act={'e':()=>changeEmpire(!imperial),'/':openFinder,Escape:()=>!panel.hidden?closePanel():view!=='w'&&fly('w'),'+':()=>zoomAt(z*1.45),'=':()=>zoomAt(z*1.45),'-':()=>zoomAt(z/1.45),'0':()=>$('reset').click()}[e.key];
  if(act){e.preventDefault();act();return}
@@ -799,6 +799,11 @@ async function init(){
  if(k)select(k,true);else fly(t,false);
  if(args.get('empire')==='1')changeEmpire(true);
  if(args.get('map')==='globe'&&!k)openView('globe');
+ if(args.get('map')==='horizon'){
+  if(k&&earth.shapes[k])openView('horizon','p'+k);
+  else if(k){openView('horizon');observer=chart(...parts[k].point);lookAt=observer.slice()}
+  else openView('horizon')
+ }
  if(!stored)$('storage').textContent='Browser storage is unavailable. Download a full backup before closing.';
  paint()
 }

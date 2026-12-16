@@ -121,3 +121,10 @@
 - Use the minute in progress on Ge’or’s 26-hour clock. The last minute is 25:59 through the end of the day. A new year and its ring state begin together at 00:00.
 - Keep Space available for article reading and native controls. Ignore repeated keydown events when toggling playback.
 - Track the active saved route by its ID. Renaming a saved copy updates a matching working title, preserves a separately typed title and leaves its waypoints independent.
+
+## 9.0 horizon chart
+
+- Project local east, north and up onto a stereographic chart. Subtract the surface observer from the moon positions for parallax and orient the lit sides toward Golias. Planet directions and Ge’or’s shadow use the same calculations as the globe.
+- Keep the sky time and location in existing bookmark fields. Save Horizon as an optional Daylight projection. Earlier builds can reopen its location and time on the Daylight tab.
+- A map record uses its reference pin. Choosing a point on the globe overrides the location. Distances and inclinations are illustrative. Only centres above the geometric horizon are plotted. The readout also lists bodies below it.
+- Write the packed HTML to a temporary file beside the destination before replacing it. This prevents readers from seeing an incomplete HTML file during a rebuild. Allow a short retry for Windows file locks.

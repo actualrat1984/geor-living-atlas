@@ -31,7 +31,7 @@ function loadView(i){
  else glide(v.u,v.v,fit*v.zoom);requestPaint()
 }
 function viewSummary(v){
- const kind=v.past?'Historical atlas':v.sky?({globe:'Globe',cosmos:'Moons',system:'System',daylight:'Daylight'})[v.sky.tab]:names[v.layer];
+ const kind=v.past?'Historical atlas':v.sky?skyTabs[savedSkyTab(v.sky)]:names[v.layer];
  return kind+' · '+dateName(v.year)
 }
 function showViews(){

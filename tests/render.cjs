@@ -29,7 +29,7 @@ const rail=Array.from({length:8},(_,i)=>{let s=new Stub('tab'+i);s.dataset.level
 const ctx=vm.createContext({assert,atlas,plates:{planet:'planet',atlas:'atlas'},console,document:{addEventListener:()=>{},createElement:()=>createCanvas(1,1),getElementById:$,querySelectorAll(s){return s==='[data-level]'?rail:[]},body:$('body')},window:win,Path2D,matchMedia:()=>({matches:true}),ResizeObserver:class{observe(){}},atob,URL,URLSearchParams,devicePixelRatio:1,performance,location:{hash:''},localStorage:{setItem(k,v){save[k]=v},getItem(k){return save[k]||null}},requestAnimationFrame:()=>++frameNum})
 function run(code){return vm.runInContext(code,ctx)}
 const js=read('atlas.js')
-run(js+'\n'+['desk','world','backup','reader','editor','survey','network','journeys','routes','chronicle','people','shelf','council','revise','checks','settlements','properties','promenade','exchange','eras','pastmap','historydesk','cosmos','sky','globe'].map(n=>read(n+'.js')).join('\n')+'\nsetupDesk()')
+run(js+'\n'+['desk','world','backup','reader','editor','survey','network','journeys','routes','chronicle','people','shelf','council','revise','checks','settlements','properties','promenade','exchange','eras','pastmap','historydesk','cosmos','sky','globe','horizon'].map(n=>read(n+'.js')).join('\n')+'\nsetupDesk()')
 const plate=async (key)=>{
  const f='app/compiled/'+(key.includes('-')?'tiles/':'')+key+'.webp'
  ctx.im=await loadImage(f);

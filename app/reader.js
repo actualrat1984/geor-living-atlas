@@ -70,7 +70,7 @@ function placeCard(k){
  (b.rank?note(b.rank+(parts[k].empire==='documented'?' · Erisian Empire · Hermes Kennensbach':'')):'')+
  (d?btn('article','Read '+d.name,b.doc,b.stub?'Stub':'Vault')+summaryList('Linked lore',related(b.doc).map(docBtn)):btn('query','Find related lore',parts[k].name))+
  peopleAt(b.doc)+timelineLinks(b.doc)+summaryList('Shared borders',b.adj.map(i=>btn('place',parts[i].name,i)))+
- (parts[k].empire?btn('empire','Explore imperial institutions'):'')+btn('estate','Political hierarchy',parts[k].nation)+btn('inspectPoint','Ownership at reference pin',k)+btn('tripFrom','Travel from here',k)+(sky.has(k)?'':btn('addStop','Add to route','p'+k))
+ (parts[k].empire?btn('empire','Explore imperial institutions'):'')+btn('estate','Political hierarchy',parts[k].nation)+btn('inspectPoint','Ownership at reference pin',k)+btn('horizon','Local sky','p'+k,'Reference pin')+btn('tripFrom','Travel from here',k)+(sky.has(k)?'':btn('addStop','Add to route','p'+k))
 }
 views.article=arg=>{
  const i=+arg,d=docs[i];if(!d)return ['Unresolved article',note('No unique article found.')];
