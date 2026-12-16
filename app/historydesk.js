@@ -16,6 +16,7 @@ function labelRail9(){
  $('stamp9').textContent=dateName(year);$('age9').textContent=ageLabel9(year);
  if(!pastFold){
   const steps=historicalSteps9(),el=$('scrub9');
+  $('play9').disabled=steps.length<2&&year===steps[0];
   el.max=steps.length-1;el.value=Math.max(0,steps.findLastIndex(v=>v<=year));
   el.setAttribute('aria-valuetext',dateName(year));$('play9').textContent=pastRun?'Pause':'Play'
  }
@@ -29,12 +30,22 @@ function step9(dir,automatic=false){
  if(t===undefined){pause9();return}
  go9(t,automatic);
  const e=earthCases.find(r=>r.t===t&&r.at&&atlasHistory9[r.kind]);
- if(e&&$('follow9').checked)focus9(e);
+ const person=recordsFor9(followed9).find(row=>row.at&&activeIn(row.e,t));
+ if($('follow9').checked){
+  if(person)focus9({at:person.at,width:person.e.id?70:390});
+  else if(e&&followed9<0)focus9(e)
+ }
  if(automatic&&t===steps.at(-1))pause9()
 }
 function play9(){
  if(pastRun){pause9();return}
- if(year>=historicalSteps9().at(-1))go9(historicalSteps9()[0]);
+ const steps=historicalSteps9();
+ if(year>=steps.at(-1)){
+  go9(steps[0]);
+  const first=recordsFor9(followed9).find(row=>row.at&&activeIn(row.e,year));
+  if(first&&$('follow9').checked)focus9({at:first.at,width:first.e.id?70:390})
+ }
+ if(steps.length===1)return;
  pastRun=setInterval(()=>{if(page!=='past'){pause9();return}step9(1,true)},pastSpeed);
  labelRail9()
 }
@@ -50,7 +61,7 @@ function focus9(e){
 function visit9(id,compare=false,keepDate=false){
  pause9();const e=case9(id);if(!e)return;
  pastPoint=null;pastPick=id;atlasHistory9[e.kind]=true;
- if(!keepDate){pastLayer='combined';setYear(e.t);if(compare)pastCompare=Math.max(-15000,e.t-1)}
+ if(!keepDate){followed9=-1;pastLayer='combined';setYear(e.t);if(compare)pastCompare=Math.max(-15000,e.t-1)}
  refreshPast9();focus9(e);panel.scrollTop=0
 }
 function caseRow9(e){
@@ -77,6 +88,7 @@ function pointInfo9(p){
 function datedRows9(){
  const e=case9(pastPick),local=periodDrafts9(year);
  let html=pastPoint?pointInfo9(pastPoint):e?caseInfo9(e):'';
+ html+=lifePanel9();
  if(pastCompare!==null){
   const changed=between9(pastCompare,year),draft=periodDiff9(pastCompare,year);
   html+=cap('Between the two dates')+(changed.length?changed.slice(0,4).map(caseRow9).join('')+summaryList('More changes',changed.slice(4).map(caseRow9)):note('No catalogued geographic transition in this interval.'))+
@@ -96,6 +108,10 @@ function datedRows9(){
 }
 function refreshPast9(){
  if(page!=='past')return;
+ const dates=profileDates9();
+ if(!dates.length&&pastTrack==='profile')pastTrack='changes';
+ $('track9').querySelector('[value=profile]').disabled=!dates.length;
+ $('track9').value=pastTrack;
  labelRail9();
  $('year9').value=year;$('layer9').value=pastLayer;
  $('baseBox9').hidden=pastCompare===null;
@@ -104,12 +120,15 @@ function refreshPast9(){
  $('swap9').hidden=pastCompare===null;
  $('period9').textContent=ageLabel9(year);
  $('side9').textContent=pastCompare===null?'Year':'Right year';
- $('when9').value=ageAt9(year);
+ $('when9').value=ageAt9(year);$('profile9').value=followed9;
  $('tour9').value=eraSubjects9.find(row=>row[0]===pastPick)?.[0]||'';
  for(const k of Object.keys(atlasHistory9))$('opt9_'+k).checked=atlasHistory9[k];
  $('results9').innerHTML=datedRows9();
- $('legend9').textContent=(year===597||pastCompare===597?'597 AGD shows the reference map. '+(atlasHistory9.imperial?'Gold marks imperial members. Stripes indicate uncertain ties. ':''):'')+
-  'Other dates use modern coastlines. Hatched shapes locate a change using a later outline. Pins show the last recorded event for each subject.';
+ $('key9').textContent=!atlasHistory9.outlines?'Reference outlines hidden.':year===597&&pastCompare===null?
+   (atlasHistory9.imperial?'Gold shows imperial membership. Stripes mark uncertain ties.':'Colors show the 597 AGD register.'):
+   'Hatching locates changes on 597 outlines. Earlier borders are unknown.';
+ $('legend9').textContent=(atlasHistory9.outlines&&(year===597||pastCompare===597)?'597 AGD shows the reference map. '+(atlasHistory9.imperial?'Gold marks imperial members. Stripes indicate uncertain ties. ':''):'')+
+  'The map uses 597 coastlines as a reference. Pins mark recorded events. Earlier and future frontiers are unknown.';
  requestPaint()
 }
 function catalog9(){
@@ -127,12 +146,14 @@ function bindPast9(){
  $('when9').onchange=e=>go9(ageStarts[+e.target.value]);
  $('layer9').onchange=e=>{pastLayer=e.target.value;refreshPast9()};
  $('tour9').onchange=e=>{if(e.target.value)visit9(e.target.value,true)};
+ $('profile9').onchange=e=>{if(+e.target.value===-1)actions.unfollow9();else follow9(+e.target.value)};
  $('scope9').onchange=e=>{pastScope=e.target.value;catalog9()};
  $('find9').oninput=catalog9;
  $('track9').onchange=e=>{pause9();pastTrack=e.target.value;labelRail9()};
  $('speed9').onchange=e=>{const again=pastRun;pause9();pastSpeed=+e.target.value;if(again)play9()};
  for(const k of Object.keys(atlasHistory9))$('opt9_'+k).onchange=e=>{atlasHistory9[k]=e.target.checked;refreshPast9()};
 }
+const historySpeeds=[800,1800,3500,6000];
 views.past=()=>{
  document.body.classList.add('pastActive');
  if(mode!=='history')setMode('history');
@@ -142,27 +163,31 @@ views.past=()=>{
  '<div class="yearPair"><div id="baseBox9"><label class="field">Left year<input id="baseYear9" type="number" min="-15000" max="610" step="1"></label></div>'+
  '<label class="field"><span id="side9">Year</span><input id="year9" type="number" min="-15000" max="610" step="1"></label></div>'+
  '<div class="pastOps9"><button id="compare9" data-act="compare9"></button><button id="swap9" data-act="swap9">Swap</button><button data-act="today9">597 AGD</button></div>'+
- combo('tour9','Compare a turning point',[['','Choose a change…'],...eraSubjects9.map(([id,title,t,v])=>[id,dateName(v)+' · '+title])],pastPick)+
- '<div class="pastCaption9">Negative years mean BGD. Both panes share one camera.</div>'+
+ combo('tour9','Compare a turning point',[['','Choose a change…'],...eraSubjects9.map(([id,title,t,v])=>[id,chronLabel9(case9(id))+' · '+title])],pastPick)+
+ '<div class="pastCaption9">Negative years mean BGD. Both panes share one camera.<br><span id="key9"></span></div>'+
  '<details><summary>Time, layers & playback</summary>'+combo('when9','Jump to an age',ageTitles.map((v,i)=>[i,i+' · '+v]),ageAt9(year))+
- combo('track9','Steps',[['changes','Geographic changes'],['all','All indexed dates'],['ages','Ages & present']],pastTrack)+
- combo('speed9','Time per step',[[800,'0.8 seconds'],[1800,'1.8 seconds'],[3500,'3.5 seconds'],[6000,'6 seconds']],pastSpeed)+
+ combo('track9','Steps',[['changes','Geographic changes'],['profile','Profile dates'],['all','All indexed dates'],['ages','Ages & present']],pastTrack)+
+ combo('speed9','Time per step',historySpeeds.map(ms=>[ms,ms/1000+' seconds']),pastSpeed)+
  '<label class="checkrow"><input type="checkbox" id="follow9" checked>Follow changes on the map</label>'+
  combo('layer9','Projection',Object.entries(names),pastLayer)+
  Object.entries({...categories9,local:'Private events & drafts',outlines:'Reference outlines',imperial:'Imperial membership in 597'}).map(([k,v])=>'<label class="checkrow"><input type="checkbox" id="opt9_'+k+'">'+esc(v)+'</label>').join('')+
  note('Steps are equally spaced. A tilde marks approximate dating. Enter any whole year between −15000 and 610. The current age begins on a shared boundary year.')+'</details>'+
  '<details><summary>Browse '+earthCases.length+' geographic changes</summary>'+inp('find9','Place, year or source','','search')+
  combo('scope9','Topic',[['all','All changes'],...Object.entries(categories9)],pastScope)+'<div id="records9"></div></details>'+
+ combo('profile9','Follow a profile',[[-1,'All people and families'],...people.map(i=>[i,profileName(i)])],followed9)+
  '<div id="results9"></div>'+
  cap('Evidence key')+'<p class="muted" id="legend9"></p>'+note('Terrain effects are symbolic. A dated event does not establish continuous ownership. Select a location for a comparison.')+
- cap('Your history')+bar(btn('draft9','Author a map change'),btn('newMemory','Add event'))+btn('pastSave9','Save historical view')+btn('export9','Export evidence JSON')+
+ btn('lookupYear10','Who was where','',dateName(year))+cap('Your history')+bar(btn('draft9','Author a map change'),btn('newMemory','Add event'))+btn('pastSave9','Save historical view')+btn('export9','Export evidence JSON')+
  bar(btn('epochs','Timeline'),btn('archive','Search events'))+readBtn("Ages of Ge'or")+btn('present','Return to present map'),bindPast9]
 };
+const validHistoryPoint=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&p[0]>=0&&p[0]<PW&&p[1]>=0&&p[1]<=PH;
 const validPast9=o=>o&&typeof o==='object'&&(o.left===null||inCalendar(o.left))&&Object.hasOwn(names,o.layer)&&typeof o.layer==='string'&&
- (o.pick===''||!!case9(o.pick))&&typeof o.fold==='boolean'&&['changes','ages','all'].includes(o.steps)&&Object.keys(atlasHistory9).every(k=>typeof o.layers?.[k]==='boolean');
-const snapshot9=()=>({left:pastCompare,layer:pastLayer,pick:pastPick,fold:pastFold,steps:pastTrack,layers:{...atlasHistory9}});
+ (o.point===undefined||o.pick===''&&validHistoryPoint(o.point))&&
+ (o.profile===undefined||o.profile===''||who10(o.profile)>=0)&&(o.speed===undefined||historySpeeds.includes(o.speed))&&
+ (o.pick===''||!!case9(o.pick))&&typeof o.fold==='boolean'&&['changes','ages','all','profile'].includes(o.steps)&&Object.keys(atlasHistory9).every(k=>typeof o.layers?.[k]==='boolean');
+const snapshot9=()=>({profile:docs[followed9]?.uid||'',left:pastCompare,layer:pastLayer,pick:pastPick,...(pastPoint?{point:pastPoint.slice()}:{}),speed:pastSpeed,fold:pastFold,steps:pastTrack,layers:{...atlasHistory9}});
 function restore9(o){
- pause9();pastCompare=o.left;pastLayer=o.layer;pastPick=o.pick;pastPoint=null;pastFold=o.fold;pastTrack=o.steps;
+ pause9();followed9=o.profile?byUid[o.profile]:-1;pastCompare=o.left;pastLayer=o.layer;pastPick=o.pick;pastPoint=o.point?.slice()??null;pastSpeed=o.speed??1800;pastFold=o.fold;pastTrack=o.steps;
  for(const k of Object.keys(atlasHistory9))atlasHistory9[k]=o.layers[k];
  openView('past')
 }
@@ -170,7 +195,7 @@ Object.assign(actions,{
  step9:d=>step9(+d),play9,fold9:()=>{pastFold=!pastFold;drawRail9();labelRail9()},
  compare9:()=>{pause9();pastCompare=pastCompare===null?Math.max(-15000,year-1):null;refreshPast9()},
  swap9:()=>{if(pastCompare===null)return;pause9();const v=pastCompare;pastCompare=year;setYear(v);refreshPast9()},
- today9:()=>{pastCompare=null;pastLayer='combined';go9(597);glide(4510,1348,Math.min(W/1230,H/1020))},
+ today9:()=>{followed9=-1;pastCompare=null;pastLayer='combined';go9(597);glide(4510,1348,Math.min(W/1230,H/1020))},
  visit9:id=>visit9(id),case9:id=>visit9(id,false,true),before9:id=>visit9(id,true),focus9:id=>focus9(case9(id)),
  clear9:()=>{pastPoint=null;pastPick='';refreshPast9()},
  probe9:()=>{if(!pastPoint)return;probePoint=pastPoint.slice();probeLayer=pastLayer==='combined'?'surface':pastLayer;openView('probe')},
@@ -181,7 +206,7 @@ Object.assign(actions,{
   openView('editor')
  },
  pastSave9:()=>{
-  pause9();const v=snapshot((pastCompare===null?'':dateName(pastCompare)+' / ')+dateName(year)+' · '+(case9(pastPick)?.title||ageLabel9(year)));
+  pause9();const v=snapshot((pastCompare===null?'':dateName(pastCompare)+' / ')+dateName(year)+' · '+(pastPoint?'Selected point':docs[followed9]?.name||case9(pastPick)?.title||ageLabel9(year)));
   v.past=snapshot9();if(!validBookmark(v))return;
   bookmarks.unshift(v);saveBookmarks();openView('bookmarks')
  },

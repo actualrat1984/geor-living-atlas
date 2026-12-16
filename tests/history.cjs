@@ -8,13 +8,13 @@ const {pathToFileURL}=require('node:url'),{resolve}=require('node:path');
  const errors=[];page.on('pageerror',e=>{errors.push(e.message);console.log('ERROR',e.message)});
  page.setDefaultTimeout(5000);
  const at=s=>page.locator(s),click=a=>at('#panel [data-act="'+a+'"]').first().click(),state=s=>page.evaluate(s);
- const home=()=>at('#dock button').first().click();
- const shot=async name=>{await at('#panel').evaluate(p=>p.scrollTop=0);await page.screenshot({path:'build/'+name+'.jpg',quality:88})};
+ const home=()=>at('#panel .paneltop [data-act=home]:visible, #dock [data-act=home]:visible').first().click();
+ const shot=async name=>{await at('#panel').evaluate(p=>p.scrollTop=0);await page.screenshot({path:resolve(process.env.ATLAS_SHOTS||'build',name+'.jpg'),quality:88})};
  const capture=async action=>{
   const pending=page.waitForEvent('download');await click(action);const file=await pending;
   return JSON.parse(fs.readFileSync(await file.path(),'utf8'))
  };
- await page.goto(pathToFileURL(resolve('Geor-Atlas-9.0.html')).href);
+ await page.goto(pathToFileURL(resolve('Geor-Atlas-11.6.html')).href);
  await page.waitForFunction('typeof ready!=="undefined"&&ready');
  const act=(a,id)=>at('#panel [data-act="'+a+'"][data-arg="'+id+'"]').first().click();
  const past=async()=>{await home();await click('past')};
@@ -23,6 +23,16 @@ const {pathToFileURL}=require('node:url'),{resolve}=require('node:path');
  await past();await click('today9');await shot('history-present');
  assert.equal(await state('year'),597);
  console.log('Chronology',await state('[earthCases.length,earthCases.filter(e=>docId(e.source)<0||e.id!=="strife"&&!e.at).map(e=>e.id),ageTitles.length,historicalSteps9().length]'));
+ await at('#profile9').selectOption(String(await state('profileId("Emrys")')));
+ await shot('history-emrys');
+ assert.equal(await state('year'),597);
+ await click('pastSave9');await click('visit');
+ assert.equal(await state('followed9===profileId("Emrys")&&pastTrack==="profile"'),true);
+ await click('person');await click('follow9');
+ await at('#profile9').selectOption(String(await state('profileId("Aelis")')));
+ assert.equal(await state('year'),600);
+ const bio=await capture('export9');assert(bio.right.following.entries.some(r=>r.kind==='Biography'&&r.referencePoint));
+ await click('unfollow9');
  await tour('fall');await shot('history-fall');
  assert.deepEqual(await state('[pastCompare,year]'),[-422,-421]);
  await tour('rise');await shot('history-ethimas');
@@ -50,7 +60,7 @@ const {pathToFileURL}=require('node:url'),{resolve}=require('node:path');
  assert(await state('panel.scrollWidth<=panel.clientWidth+1'));await at('#play9').click();await home();
  assert(await state('pastRun===0&&$("pastRail").hidden'));
  assert.deepEqual(errors,[]);
- console.log('Offline Chromium',browser.version(),'passed historical atlas date comparison, collapse, playback, journal drawing, point inspection, bookmark restore, JSON report and full backup, phone viewport and exit.');
+ console.log('Offline Chromium',browser.version(),'passed profile selection, saved biography, historical atlas date comparison, collapse, playback, journal drawing, point inspection, bookmark restore, JSON report and full backup, phone viewport and exit.');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})
 

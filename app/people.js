@@ -209,7 +209,7 @@ views.person=arg=>{
   bar(btn('article','Read article',i),btn('lifeAdd','+ Add event',i))+
   (!isHouse(i)&&n!==undefined?profileBtn(profileId(families[n]),'Household chart'):'')+
   (!eventsStored?note('Session only. Export your full backup before closing.'):'')+
-  profileTimeline(i)+btn('pathFinder','Find a connection',i)+btn('people','All profiles')]
+  btn('journeys10','Character journeys',i)+btn('follow9','Follow on historical atlas',i)+profileTimeline(i)+btn('pathFinder','Find a connection',i)+btn('people','All profiles')]
 };
 actions.lifeAdd=i=>openView('memory','profile-'+docs[i].uid);
 actions.lifeYear=t=>{
@@ -329,7 +329,7 @@ views.whereabouts=arg=>{
  return [docs[i].name,profileHead(i)+
   combo('lifeScope','Map content',[['all','All references and personal pins'],['pins','Personal pins · all dates'],['year','Personal pins · '+dateName(year)]],lifeScope)+
   note('Gold marks article references. Labels show original lettering positions. Teal marks your event pins. A reference alone cannot establish a visit.')+
-  bar(btn('lifeAdd','+ Add event',i),btn('epochs','Timeline', '',dateName(year)))+
+  btn('journeys10','Character journeys',i)+bar(btn('lifeAdd','+ Add event',i),btn('epochs','Timeline', '',dateName(year)))+
   '<div id="pointList"></div>'+
   (n!==undefined?btn('study','Visit household study','h'+n,'Illustrative'):'')+
   (pts.length>1?cap('Route sketch')+note('Copy all personal pins in order of start year. The sketch uses 597 AGD surface geography. No journey is assumed or saved.')+

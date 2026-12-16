@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
 const {JSDOM}=require('jsdom'),{Path2D,createCanvas,loadImage,Image}=require('@napi-rs/canvas');
-const html=fs.readFileSync(process.argv[2]||'Geor-Atlas-9.0.html','utf8');
+const html=fs.readFileSync(process.argv[2]||'Geor-Atlas-11.6.html','utf8');
 const [head,data,code]=html.split('<script>');
 const dom=new JSDOM(head+'</body></html>',{url:'https://example.invalid/',runScripts:'outside-only',pretendToBeVisual:true});
 const w=dom.window,ctx=dom.getInternalVMContext(),$=id=>w.document.getElementById(id);
@@ -14,7 +14,7 @@ w.HTMLCanvasElement.prototype.getContext=function(){this.c??=['terrain','ink'].i
 Object.defineProperties($('stage'),{clientWidth:{value:1320},clientHeight:{value:740}});
 run(data.split('</script>')[0]);run(code.split('</script>')[0].replace(/boot\(\);\s*$/,''));
 const click=sel=>{const el=w.document.querySelector(sel);assert(el,sel);el.click()};
-const save=name=>{run('requestPaint();paint()');fs.writeFileSync('build/'+name+'.jpg',$('terrain').c.toBuffer('image/jpeg',92))};
+const save=name=>{run('requestPaint();paint()');fs.writeFileSync(require('node:path').join(process.env.ATLAS_SHOTS||'build',name+'.jpg'),$('terrain').c.toBuffer('image/jpeg',92))};
 (async()=>{
  fs.mkdirSync('build',{recursive:true});
  for(const k of ['planet','atlas','political']){w.image=await loadImage('app/compiled/'+k+'.webp');run('imgs["'+k+'"]=image')}
@@ -463,4 +463,64 @@ const save=name=>{run('requestPaint();paint()');fs.writeFileSync('build/'+name+'
  assert.throws(()=>run('validBundle({...backupObject(),manifests:[m8,m8]})'));
  assert(run('baseline6===JSON.stringify(book)'));
  console.log('8.0 checks passed. 33 × 33 pairs, 23 links, 7 direct closures, 20 goods, storms and seasons, modes, exclusions, route priorities, supply delays, tolls, margins, animation samples, backward compatibility and malformed plans.');
+ run('closePanel();drafts=[];setYear(597);openView("past");visit9("rise",true)');
+ assert(run('earthCases.length===34&&new Set(earthCases.map(e=>e.id)).size===34'));
+ assert(run('earthCases.every((e,i)=>docId(e.source)>=0&&(!e.shape||keys[e.shape])&&(e.at?e.at.every(Number.isFinite):e.id==="strife")&&(!i||e.t>=earthCases[i-1].t))'));
+ assert(run('ageStarts.every((t,i)=>ageAt9(t)===i&&ageSource9(t)>=0)&&eraSubjects9.every(([id,title,a,b])=>case9(id).t===b&&a<b)'));
+ assert(run('!state9(-422).ethimas&&state9(-421).ethimas&&!state9(-1).vortex&&state9(0).vortex'));
+ assert(run('between9(-422,-421).length===2&&between9(444,443)[0].id==="quake"&&between9(27,27).length===0'));
+ assert(run('pointAt9(ETH9,-422).k===orion&&pointAt9(ETH9,-421).k===keys.ryarion'));
+ run('pastLayer="surface"');assert(run('pointAt9(ETH9,597).k===orion&&pointAt9(mark(keys.auris),597).k===0'));
+ run('pastLayer="sky"');assert(run('!pointAt9(ETH9,-422).k&&pointAt9(ETH9,-421).k===keys.ryarion'));
+ run('pastLayer="combined";window.b9={...snapshot("Period"),past:snapshot9()}');
+ assert(run('validBundle({...backupObject(),views:[b9]}).views[0].past.left===-422'));
+ for(const change of ['{left:-16000}','{left:0.5}','{pick:"missing"}','{layer:"x"}','{layers:{}}','{steps:"x"}','{profile:"unavailable"}']){
+  assert.throws(()=>run('validBundle({...backupObject(),views:[{...b9,past:{...b9.past,...'+change+'}}]})'))
+ }
+ assert(run('!validBookmark({...b9,mode:"political"})'));
+ run('drafts=[{...d6,type:"Border vertex",start:200,end:210,xy:[v,[v[0]+.01,v[1]+.01]]}]');
+ assert(run('periodDrafts9(199).length===0&&periodDrafts9(200).length===1&&periodDrafts9(210).length===1&&periodDiff9(210,211).length===1'));
+ assert(run('periodShapes9(periodDrafts9(200)).size>=2&&periodShapes9(periodDrafts9(211)).size===0&&patches.size===0'));
+ run('drafts=[];closePanel();setYear(597);follow9(profileId("Emrys"))');
+ assert(run('year===597&&lifeReport9(597).entries.some(r=>r.kind==="Biography"&&r.referencePoint===origin)&&!lifeReport9(596).entries.some(r=>r.kind==="Biography")'));
+ assert(run('validPast9(snapshot9())&&validPast9({...snapshot9(),profile:undefined})'));
+ assert(run('people.every(i=>recordsFor9(i).every(r=>r.e.raw||r.e.id||r.e.journey||!r.at))'));
+ run('follow9(profileId("Aelis"))');
+ assert(run('year===600&&lifeReport9(600).entries.some(r=>r.referencePoint===case9("aelis").at)'));
+ run('window.m9={id:"m-study",title:"Private stop",uid:docs[followed9].uid,text:"",point:origin,start:602,end:605};memories=[m9];refreshPast9()');
+ assert(run('pastTrack==="profile"&&historicalSteps9().includes(602)&&historicalSteps9().includes(605)&&lifeReport9(603).entries.some(e=>e.kind==="Private event")'));
+ run('atlasHistory9.local=false;refreshPast9()');
+ assert(run('!lifeReport9(603).entries.some(e=>e.kind==="Private event")'));
+ run('memories=[];atlasHistory9.local=true;actions.unfollow9();closePanel();setYear(597)');
+ assert(run('pastTrack==="changes"'));
+ console.log('Profile maps passed. Timeline mentions across 84 profiles, birth references in Grimmel and Moonfang, private pins and date filters.');
+ assert(run('baseline6===JSON.stringify(book)'));
+ console.log('9.0 checks passed. 34 source links, 12 age starts, 13 paired maps, Year 0, Ethimas projections, date intervals, shared borders, historical view validation and unchanged book.');
+ assert(run('stories10.length===5&&stories10.every(p=>who10(p.uid)>=0&&p.stops.every(s=>s.source>=0&&s.at.every(Number.isFinite)&&s.companions.every(u=>who10(u)>=0)))'));
+ assert(run('locations10(-528).filter(r=>r.s.name==="Dragonreach").length===5&&locations10(-527).every(r=>r.s.name!=="Dragonreach")'));
+ assert(run('locations10(170).filter(r=>r.path==="tino").length===2'));
+ assert(run('Math.abs(sample10([[PW-2,700],[2,704]],.5)[0])<1e-6&&sample10([[PW-2,700],[2,704]],.5)[1]===702'));
+ run('visitPath10(julian10);paint();seek10(3);paint();begin10("copy");paint()');
+ assert(run('working10.stops[3].companions.length===4&&validPath10(working10)'));
+ run('window.a10=working10;window.b10=a10.stops[0];b10.at[0]+=1');
+ assert(run('b10.at[0]!==stories10[0].stops[0].at[0]'));
+ assert(run('validBundle({...backupObject(),itineraries:undefined}).itineraries.length===0'));
+ assert.throws(()=>run('validBundle({...backupObject(),itineraries:[a10,a10]})'));
+ for(const change of ['{start:0,end:-1}','{start:null,end:1}','{start:-15001,end:610}','{start:2.5,end:3}','{kind:"Other"}','{companions:[a10.uid]}','{companions:[uid10("Diana"),uid10("Diana")]}','{at:[0,NaN]}','{at:[PW,0]}','{at:[0,PH+1]}','{at:[0]}','{note:1}','{name:""}','{extra:1}']){
+  assert.throws(()=>run('validBundle({...backupObject(),itineraries:[{...a10,stops:[{...b10,...'+change+'}]}]})'))
+ }
+ assert(run('!validPath10({...a10,uid:"constructor"})&&!validPath10({...a10,stops:[]})&&!validPath10({...a10,stops:Array(129).fill(b10)})'));
+ run('window.z10={...a10,title:"One",stops:[{...b10,start:-2,end:0,kind:"Affiliation"},{...b10,start:0,end:2,kind:"Education",companions:[uid10("Diana")]}]};mergePaths10([z10],false);mergePaths10([{...z10,title:"Two"}],false)');
+ assert(run('personal10.length===1&&personal10[0].title==="One"&&!validPath10({...z10,stops:[...z10.stops].reverse()})'));
+ run('mergePaths10([{...z10,title:"Two"}],true)');
+ assert(run('personal10.length===1&&personal10[0].title==="Two"&&personal10[0].stops!==z10.stops'));
+ assert(run('[-1,0,1,2,3].map(t=>locations10(t).filter(r=>r.path===z10.id).length).join()==="0,2,2,2,0"'));
+ assert(run('locations10(0,false).every(r=>r.path!==z10.id)&&recordsFor9(julian10).some(r=>r.e.journey===z10.id&&r.at===null)'));
+ run('follow9(profileId("Diana"));go9(0);paint()');
+ assert(run('lifeReport9(0).entries.some(r=>r.source===z10.id&&r.referencePoint)&&profileDates9().includes(2)'));
+ run('atlasHistory9.local=false;refreshPast9()');
+ assert(run('!lifeReport9(0).entries.some(r=>r.source===z10.id)'));
+ run('atlasHistory9.local=true;actions.unfollow9();closePanel();working10=null;personal10=[];persist10();setYear(597)');
+ assert(run('baseline6===JSON.stringify(book)'));
+ console.log('10.0 checks passed. Five book journeys, no inferred stays, all companions, seam crossing, affiliation exclusion, date bounds, chronological order, copy isolation, both merge policies, malformed imports and history filters.');
 })().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>dom.window.close())

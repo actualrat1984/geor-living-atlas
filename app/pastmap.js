@@ -22,6 +22,8 @@ const visibleRegion9=(k,t)=>pastLayer!=='below'&&(!eth.has(k)||t>=-421)&&(pastLa
 function pointAt9(p,t){
  const [u,v]=p,i=(u-ox)/ux,j=(v-oy)/uy;
  const rows=atlasHistory9.local?periodDrafts9(t):[];
+ const custom=atlasHistory9.local?Studio.pick(p,t,pastLayer,true):null;
+ if(custom!==null)return {k:0,world:0,here:[],known:[],ref:Studio.nation(custom)?.name||'Unclaimed'};
  const moved=periodShapes9(rows);
  let k=owner(earth,i,j);
  if(moved.size||z>=12){
@@ -45,7 +47,6 @@ function pastPlate9(t,rows,offset){
  const c=base,ref=t===597&&atlasHistory9.outlines,moved=periodShapes9(rows);
  const changes=new Map();
  for(const e of activeCases9(t))if(e.shape)changes.set(keys[e.shape],e);
- const pick=case9(pastPick);
  const land=[],islands=[];
  copies((left,X,Y,A,B)=>{
   left+=offset;X+=offset;
@@ -59,7 +60,7 @@ function pastPlate9(t,rows,offset){
    if(!visibleRegion9(k,t))continue;
    const s=k===orion&&(t< -421||pastLayer==='surface')?orionGround9:moved.get(k)||fixedRegions9.get(k);
    const path=chartPath(s,X,Y,A,B);if(!path)continue;
-   (eth.has(k)?islands:land).push([k,path,parts[k].fill])
+   (sky.has(k)?islands:land).push([k,path,parts[k].fill])
   }
  });
  const fill=c.createLinearGradient(0,0,0,H);
@@ -75,7 +76,7 @@ function pastPlate9(t,rows,offset){
  for(const [k,p,color] of land){
   if(ref){
    const status=k&&atlasHistory9.imperial&&priorAffiliation[k];
-   c.fillStyle=status?'#d6ab5e':color;c.globalAlpha=status?.92:.7;c.fill(p,'evenodd');c.globalAlpha=1;
+   c.fillStyle=status?'#d6ab5e':color;c.globalAlpha=status ? .92 : .7;c.fill(p,'evenodd');c.globalAlpha=1;
    c.strokeStyle='#263c3bba';c.lineWidth=.75;c.stroke(p);
    if(status==='inferred')hatch(p,'#6e492e')
   }else if(atlasHistory9.outlines&&changes.has(k)){
@@ -92,7 +93,7 @@ function pastPlate9(t,rows,offset){
   for(const [,p]of islands)top.addPath(p);
   c.save();c.fillStyle='#89c7b2';c.shadowColor='#173338d9';c.shadowBlur=10;c.shadowOffsetY=7;c.fill(top,'evenodd');c.restore();
   for(const [k,p,cl]of islands){
-   c.fillStyle=ref?cl:'#8ac7b7';c.fill(p,'evenodd');c.lineWidth=ref?.8:.55;c.strokeStyle=ref?'#264a47':'#8ac7b7';c.stroke(p)
+   c.fillStyle=ref?cl:'#8ac7b7';c.fill(p,'evenodd');c.lineWidth=ref ? .8 : .55;c.strokeStyle=ref?'#264a47':'#8ac7b7';c.stroke(p)
   }
  }
 }
@@ -102,10 +103,11 @@ function pastPane9(t,L,R,offset){
  c.save();c.beginPath();c.rect(L,0,R-L,H);c.clip();
  const ocean=c.createLinearGradient(0,0,W*.5,H);ocean.addColorStop(0,'#1c4550');ocean.addColorStop(1,'#285360');
  c.fillStyle=ocean;c.fillRect(L,0,R-L,H);
- c.lineWidth=.7;c.strokeStyle='#bfd5c11c';const step=PW*z/2**Math.round(Math.log2(PW*z/100));
+ pastPlate9(t,rows,offset);
+ if(atlasHistory9.local)Studio.draw(c,t,pastLayer,x+offset);
+ c.lineWidth=.7;c.strokeStyle='#dde6c52a';const step=PW*z/2**Math.round(Math.log2(PW*z/100));
  c.beginPath();for(let u=wrap(x+offset,step);u<W;u+=step){c.moveTo(u,0);c.lineTo(u,H)}
  for(let v=wrap(y,step);v<H;v+=step){c.moveTo(L,v);c.lineTo(R,v)}c.stroke();
- pastPlate9(t,rows,offset);
  const visible=(a,b,r=0)=>a>=L-r&&a<=R+r&&b>=-r&&b<=H+r;
  const labels=[];
  const add=(at,name,action,arg,color,priority=0)=>{if(at)labels.push({at,name,action,arg,color,priority})};
@@ -148,7 +150,7 @@ function pastPane9(t,L,R,offset){
  if(t>=214&&t<=236&&surface&&atlasHistory9.rule)add(mark(keys['prassen-albridge']),'Prassen-Albridge','case9','conflict',palette9.rule,3);
  if(t>=544&&surface&&atlasHistory9.rule)for(const title of ['Neopao','Koln'])add(label9(title),title,'case9','minir',palette9.rule,2);
  for(const e of activeCases9(t)){
-  if(e.id==='rise'?!skyView&&!surface:!surface)continue;
+  if(!surface&&!(skyView&&e.id==='rise'))continue;
   let title=e.title;
   if(e.id==='fall'||e.id==='ruins')title='Ruins of Baoth';
   if(e.id==='rise')title=skyView?'Ethimas · raised':'Crater · schematic';
@@ -164,10 +166,15 @@ function pastPane9(t,L,R,offset){
   const prev={fall:'Baoth · seat',rise:'Before the uplift',groom:'MELKOR',venner:'Before independence',rustred:'Glemor · parent duchy',quake:'Aelefer · vassal',taberis:'Taberis',minir:'Dukedam',aelefer:'Dagar succession',empire:'Before foundation',tino:'Lumina coast'};
   if(t===pick.t-1&&prev[pick.id])add(pick.at,prev[pick.id],'case9',pick.id,'#e0d8bf',12)
  }
- if(surface&&atlasHistory9.people)for(const m of markersFor(t)){
+ if((surface||skyView)&&atlasHistory9.people)for(const m of markersFor(t)){
+  const k=registerOwner(m.at,'combined');
+  if(m.kind==='Territory'?!visibleRegion9(k,t):!surface)continue;
   if(m.kind!=='Milestone'&&m.kind!=='My pin')add(m.at,m.name,'episode',m.key,'#f7d6eb',0)
  }
- if(atlasHistory9.local)for(const m of memories)if(m.point&&activeIn(m,t))add(m.point,m.title,'episode',m.id,'#bde9ff',7);
+ if(surface&&followed9>=0)for(const {e,at} of recordsFor9(followed9)){
+  if(at&&activeIn(e,t))add(at,docs[followed9].name+' · '+e.title,e.journey?'linked10':e.id?'episode':'person',e.journey?e.journey+':'+e.stop:e.id||followed9,e.id||e.own?'#bde9ff':'#ffbfde',20)
+ }
+ if(surface&&atlasHistory9.local)for(const m of memories)if(m.point&&activeIn(m,t))add(m.point,m.title,'episode',m.id,'#bde9ff',7);
  for(const d of rows){
   const poly=areaTypes.includes(d.type),line=lineTypes.includes(d.type);
   if(poly||line){

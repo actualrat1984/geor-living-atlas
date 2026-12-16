@@ -29,9 +29,13 @@ input[type=range]{width:100%;accent-color:var(--brass)}
 .reading td{padding:6px;border-bottom:1px solid var(--rule);min-width:80px;vertical-align:top}
 @media(max-width:760px){#dock,#ribbon{left:8px;max-width:calc(100% - 16px)}#dock{top:8px;overflow:auto}#dock button{font-size:11px;padding:5px 7px}#ribbon{top:53px}#survey{left:9px;top:91px}#panel .desk h2{font-size:24px}#locator{display:none}}
 @media(max-height:550px){#survey{display:none}#ribbon{max-width:75%}}
-.bm{display:flex;gap:5px}
-.bm .wide:first-child{flex:1}.bm .wide:last-child{width:36px!important;justify-content:center}
-.bm .wide:last-child svg{display:none}.bm .wide:last-child span{font-size:19px}
+.bm{display:flex;align-items:center;gap:4px}
+#panel .bm .wide{display:grid;flex:1;min-width:0;gap:3px;justify-items:start}
+.bm .wide small{text-align:left}
+.bm button[data-act=renameView],.bm button[data-act=renameRoute]{font-size:12px;color:#d7be8b;padding:6px}
+.bm button[data-act=forget],.bm button[data-act=forgetRoute]{min-width:34px;font-size:19px}
+.renameForm{padding:8px;border:1px solid var(--rule);border-radius:5px}
+.revNote{white-space:pre-wrap}
 #panel .checkrow{display:flex;align-items:center;gap:9px;margin:14px 0;font-size:13px;color:#dfcfac}
 #panel .checkrow input{margin:0;width:auto;accent-color:#cfac68}
 #panel input[hidden]{display:none!important}
@@ -223,11 +227,82 @@ input[type=range]{width:100%;accent-color:var(--brass)}
 
 #globeButton{color:#bce4e4;display:flex;align-items:center;gap:5px}
 #globeButton[aria-pressed=true]{background:#28545b;color:#fff0bc}
-.profileTabs.skyTabs{grid-template-columns:repeat(4,minmax(0,1fr))}
-.skyTabs button{padding:5px 1px}
-.orbital #stratum,.orbital #lens,.orbital #time,.orbital #saveView{display:none}
+.profileTabs.skyTabs{grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+.skyTabs button{padding:5px 0;font-size:12px}
+#skySite{display:grid;gap:4px;margin:10px 0 14px;font-variant-numeric:tabular-nums}
+#skySite strong{font:21px var(--serif);color:#ffe0a1}
+#skySite small{color:#a5d5cd}
+#panel .skyObject{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 10px;width:100%;padding:9px;text-align:left;border-bottom:1px solid #c9dad51f;border-radius:0}
+.skyObject span{font:17px var(--serif);color:#ffe7b7}
+.skyObject small{font-size:11px;color:#a1b8c0}
+.skyObject b{color:#b6e8d8;font:13px var(--ui);font-variant-numeric:tabular-nums;text-align:right}
+.skyObject b.low{color:#a1b8c0}
+.skyObject small:last-child{text-align:right}
+.orbital #stratum,.orbital #lens,.orbital #time,.astral #saveView{display:none}
 body:not(.orbital) #globePanel,.orbital .globeHidden{display:none}
 .orbital #controls{display:flex}
-.orbital nav button{cursor:zoom-in}
+.astral nav button{cursor:zoom-in}
 #globePoint{color:#ffe2a3;display:block;margin:12px 0 6px}
 @media(max-width:520px){#globeButton svg{display:none}.orbital #controls button{height:32px;width:32px}}
+
+/* Character journeys */
+.traveling10 #ribbon,.traveling10 #markers,.traveling10 #dock,.traveling10 #worldTools,.traveling10 #survey,.traveling10 #locator{display:none!important}
+#pathRail10{position:absolute;z-index:5;left:20px;right:78px;bottom:18px;max-width:610px;margin:auto;background:#10252afa;border:1px solid #e8c58c80;border-radius:9px;box-shadow:0 8px 28px #1119;padding:12px 16px}
+#pathRail10 button,.editRow10>button{background:#e8ce970b;border:1px solid var(--rule);padding:6px 10px;border-radius:5px}
+#pathRail10 #play10{background:#215750;color:#c2ffe8;min-width:62px}
+#pathRail10 input{accent-color:#ebc782}
+#pathRail10 strong{overflow:hidden;text-overflow:ellipsis}
+#count10{white-space:nowrap}
+.meta10{font-size:12px;color:#9bdac9;margin-top:14px}
+#panel .stop10{display:grid;grid-template-columns:24px 1fr auto;gap:8px;width:100%;text-align:left;align-items:center;border-radius:0;padding:9px 5px;border-bottom:1px solid var(--rule)}
+.stop10 span{border:1px solid var(--rule);border-radius:50%;text-align:center;line-height:22px;color:#edcf9d}
+.stop10 b{font:15px var(--serif);overflow-wrap:anywhere}
+.stop10 small{color:#acbebb;font-size:11px}
+#panel .stop10[aria-current=true]{background:#1c4a48;color:#c6ffec}
+.editRow10{display:flex;gap:4px;align-items:center;margin-bottom:4px}
+.editRow10 .wide{flex:1;min-width:0;overflow-wrap:anywhere}
+#stops10{max-height:220px;overflow:auto}
+#panel #detail10{margin-top:8px}
+@media(max-width:760px){
+ #pathRail10{left:6px;right:55px;bottom:5px;padding:6px}
+ #pathRail10 button{padding:5px 7px;font-size:12px}
+ #pathRail10 #play10{min-width:46px}
+ #pathRail10 strong{font-size:14px}
+ #pathRail10 .railRow9{gap:3px}
+}
+
+/* Map Studio keeps the tools on the chart, clear of the scrolling inspector. */
+#rail11{display:none}
+.editing11 #rail11{display:block;position:absolute;inset:0;z-index:6;pointer-events:none}
+.editing11 :is(#dock,#ribbon,#survey,#locator,#markers,.pinline){display:none!important}
+.editing11.fold11 #panel{display:none}
+.palette11,.action11,.hint11{display:flex;position:absolute;align-items:center;gap:3px;background:#142328f7;color:#f0e7d1;box-shadow:0 4px 19px #0c171f44;border:1px solid #bca06ca8;border-radius:9px;padding:5px;pointer-events:auto}
+.palette11{left:14px;top:14px;flex-direction:column;max-height:calc(100% - 94px);overflow:auto}
+.palette11 button{width:100%;justify-content:flex-start;min-height:30px}
+.action11{top:14px;right:14px;max-width:calc(100% - 137px);flex-wrap:wrap;justify-content:flex-end}
+.hint11{bottom:14px;left:14px;right:14px;gap:12px;justify-content:space-between;font-size:13px;padding:10px 14px}
+.hint11 small{color:#cfdaac;white-space:nowrap}
+#rail11 .mini11,#panel .mini11{padding:7px 10px;font:500 13px/1.2 system-ui;border:1px solid transparent;border-radius:5px;color:#ecdfc4;background:#ffffff06;min-height:31px;white-space:nowrap}
+#rail11 .mini11.on,#panel .mini11.on,#studioButton{background:#d9ba7830;color:#ffdf9b;border-color:#dfbd757a}
+#rail11 .mini11:hover,#panel .mini11:hover{background:#d9ba7844}
+.tabs11{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:15px}
+.studio11 .pair11{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.studio11 .field,.pair11>*{min-width:0}
+.studio11 :is(select,input,textarea){width:100%;min-width:0;accent-color:#c09954}
+.studio11 input[type=color]{height:32px;padding:3px}
+.studio11 input[type=range]{padding:0}
+.studio11 .tick11{display:flex;gap:9px;align-items:center;font-size:14px;margin:9px 0}
+.studio11 .tick11 input{width:16px;height:16px}
+.studio11 .cluster{display:flex;gap:4px;flex-wrap:wrap;margin:9px 0}
+.studio11 .cluster button{flex:1 1 auto}
+.period11,.layer11,.upload11{display:block;border:1px solid #bca06c4d;padding:10px;border-radius:7px;margin:12px 0;font-size:13px}
+.period11 summary{cursor:pointer;color:#debf88}
+.swatches11{display:flex;gap:5px}
+.swatches11 button{height:25px;min-width:0;flex:1;border-radius:4px}
+.emblem11{max-width:44%;max-height:125px;margin:4px}
+@media(max-width:750px){
+ .action11{left:105px;max-width:none;right:5px;top:5px}
+ .palette11{left:5px;top:5px;max-height:calc(100% - 80px)}
+ #rail11 .mini11{padding:5px;font-size:12px}
+ .hint11{bottom:4px;left:5px;right:5px;font-size:11px}
+}

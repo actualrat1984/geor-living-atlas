@@ -7,7 +7,7 @@ const related=i=>[...new Set([...Object.values(docs[i]?.links||{}),...docs[i]?.b
 const docBtn=i=>btn('article',docs[i].name,i,docs[i].cat);
 const dir=d=>d.path.slice(6,d.path.lastIndexOf('/'));
 let libraryFilter='',libraryQuery='',topic='',subject=-1;
-let findIndex=[],byUid={},tagged=new Map();
+let findIndex=[],byUid=Object.create(null),tagged=new Map();
 function initReader(){
  findIndex=docs.map((d,i)=>{byUid[d.uid]=i;return {i,name:normal(d.name),alt:normal([d.path,...d.alias].join(' ')),content:normal([d.text,...Object.values(d.fields)].join(' '))}});
  indexTags()
@@ -21,9 +21,9 @@ function lookup(q,category=''){
  }
  return matches.sort((a,b)=>a[0]-b[0]||docs[a[1]].name.localeCompare(docs[b[1]].name)).map(m=>m[1])
 }
-function bookResults(q){
+function bookResults(q,only=false){
  const found=lookup(q);
- $('hits').textContent+=' · '+found.length+' articles';
+ $('hits').textContent=(only?'':$('hits').textContent+' · ')+found.length+' articles';
  if(found.length){
   const exists=choices.querySelector('button');
   if(!exists)choices.innerHTML='';
@@ -70,7 +70,7 @@ function placeCard(k){
  (b.rank?note(b.rank+(parts[k].empire==='documented'?' · Erisian Empire · Hermes Kennensbach':'')):'')+
  (d?btn('article','Read '+d.name,b.doc,b.stub?'Stub':'Vault')+summaryList('Linked lore',related(b.doc).map(docBtn)):btn('query','Find related lore',parts[k].name))+
  peopleAt(b.doc)+timelineLinks(b.doc)+summaryList('Shared borders',b.adj.map(i=>btn('place',parts[i].name,i)))+
- (parts[k].empire?btn('empire','Explore imperial institutions'):'')+btn('estate','Political hierarchy',parts[k].nation)+btn('inspectPoint','Ownership at reference pin',k)+btn('tripFrom','Travel from here',k)+(sky.has(k)?'':btn('addStop','Add to route','p'+k))
+ (parts[k].empire?btn('empire','Explore imperial institutions'):'')+btn('estate','Political hierarchy',parts[k].nation)+btn('inspectPoint','Ownership at reference pin',k)+btn('horizon','Local sky','p'+k,'Reference pin')+btn('tripFrom','Travel from here',k)+(sky.has(k)?'':btn('addStop','Add to route','p'+k))
 }
 views.article=arg=>{
  const i=+arg,d=docs[i];if(!d)return ['Unresolved article',note('No unique article found.')];

@@ -13,14 +13,16 @@ function setGlobePanel(open){
 actions.globePanel=()=>{setGlobePanel(panel.classList.contains('globeHidden'));resize()};
 actions.toggleGlobe=()=>onGlobe()?actions.earthView():openView('globe');
 actions.globeNames=()=>{globeNames=!globeNames;pressed('globeNames',globeNames);requestPaint()};
+actions.skyYearTo=y=>{stopSky();setSkyDay(Number(y)*480+skyDay)};
 views.globe=()=>['Globe of Ge’or',
- '<div id="globePoint"></div>'+
+ '<div id="globePoint" role="status"></div><div id="globeRecord"></div>'+
  bar(btn('landHere','Open on map'),btn('faceHere','Face observer'))+
  note('Drag to turn. Select a point to explore it on the map. Zoom out to identify planets in view.')+
  skyClock('globe')+
  '<button id="globeNames" data-act="globeNames" aria-pressed="'+globeNames+'">Lettering on zoom</button>'+
  '<div id="sunData"></div>'+bar(btn('noon','Local noon'),btn('faceDay','Face Golias'))+
- cap('The Silver Bride')+'<p id="ringLabel"></p>'+
+ cap('Northern seasons')+bar(btn('season','Spring',0),btn('season','Summer',120))+bar(btn('season','Autumn',240),btn('season','Winter',360))+
+ cap('The Silver Bride')+'<p id="ringLabel"></p>'+bar(btn('skyYearTo','1 BGD',-1),btn('skyYearTo','Year 0',0),btn('skyYearTo','597 AGD',597))+
  note('The ring appears in Year 0. Moon sizes, compressed distances, inclinations and starting phases are illustrative. Adjust periods in Moons. Lighting follows the 26-hour day. The star field is illustrative.')+
  readBtn('The Silver Bride')+readBtn('Maenar')+readBtn('Amelia (Moon)')+readBtn('Keg')+readBtn('Golias'),
  ()=>{startSky('globe');showGlobePoint()}];
@@ -37,18 +39,50 @@ function syncGlobeControls(){
   $('reset').title=active?'Fit globe (0)':'Fit map (0)';
   $('reset').setAttribute('aria-label',active?'Fit globe':'Fit map')
  }
- if(active)$('sheet').textContent='Ge’or · '+globeZoom.toFixed(1)+'×'
+ if(active)$('sheet').textContent='Ge’or · '+globeZoom.toFixed(1)+'×';
+ else if(mode==='stars'){
+  $('sheet').textContent=skyTabs[skyPage];
+  for(const b of buttons)if(b.getAttribute?.('aria-pressed')==='true')b.setAttribute('aria-pressed','false')
+ }
+}
+// The globe uses the reference plate even when a sky or surface layer
+// was active on the flat map. Give the detailed regional mesh priority.
+function globeLocation(point=observer){
+ const id=Studio.pick(point,year,'combined',true);if(id!==null)return {place:0,area:0,studio:id};
+ const [u,v]=point,i=(u-ox)/ux,j=(v-oy)/uy;
+ const inside=u>=ox&&u<bx&&v>=oy&&v<by;
+ const place=inside?owner(earth,i,j):0;
+ const area=place?0:inside?owner(margin,i,j):owner(outer,u,v);
+ return {place,area}
+}
+const globeDeg=(a,pos,neg)=>Math.abs(a*180/Math.PI).toFixed(1)+'°'+(a<0?neg:pos);
+function globeHover(a,b){
+ const el=$('tooltip');
+ if(tap(a,b)){el.hidden=true;ink.style.cursor='pointer';return}
+ const [u,v,r]=orbitalDisk(),hit=globeAt((a-u)/r,(v-b)/r);
+ if(!hit){el.hidden=true;ink.style.cursor='default';return}
+ ink.style.cursor='grab';
+ const {place,area,studio}=globeLocation(hit);
+ if(studio!==undefined)el.textContent=Studio.nation(studio)?.name||'Unclaimed';
+ else if(place){
+  const p=parts[place];
+  el.innerHTML=esc(p.name)+(p.empire?'<small class="liege">'+icon('crown')+'Erisian Empire'+(p.empire==='inferred'?' · inferred':p.empire==='draft'?' · draft':'')+'</small>':'<small>Regional map</small>')
+ }else if(area){
+  el.innerHTML=esc(areaName(area))+'<small>'+esc(areas[area].id.toUpperCase()+' · World map')+'</small>'
+ }else{
+  el.innerHTML='Open sea<small>'+globeDeg(toLat(hit[1]),'N','S')+' · '+globeDeg(toLon(hit[0]),'E','W')+'</small>'
+ }
+ el.hidden=false;el.style.left=lim(a+15,6,W-el.offsetWidth-6)+'px';
+ el.style.top=lim(b-el.offsetHeight-14,5,H-el.offsetHeight-4)+'px'
 }
 function showGlobePoint(){
  const el=$('globePoint');if(!el)return;
  if(panel.classList.contains('globeHidden'))actions.globePanel();
- const [u,v]=observer,i=(u-ox)/ux,j=(v-oy)/uy;
- const inside=u>=ox&&u<bx&&v>=oy&&v<by;
- const place=inside?owner(earth,i,j):0;
- const area=inside?owner(margin,i,j):owner(outer,u,v);
- const title=place?parts[place].name:area?areaName(area):'Observer';
- const deg=(a,pos,neg)=>Math.abs(a*180/Math.PI).toFixed(1)+'°'+(a<0?neg:pos);
- el.textContent=title+' · '+deg(toLat(v),'N','S')+' '+deg(toLon(u),'E','W')
+ const [u,v]=observer,{place,area,studio}=globeLocation();
+ $('globeRecord').innerHTML=studio?btn('sRecord','Inspect nation',studio):place?btn('place','Inspect territory',place,'Regional map'):
+  area?btn('area','Inspect area',area,areas[area].id.toUpperCase()):'';
+ const title=studio?Studio.nation(studio).name:place?parts[place].name:area?areaName(area):'Observer';
+ el.textContent=title+' · '+globeDeg(toLat(v),'N','S')+' '+globeDeg(toLon(u),'E','W')
 }
 function fitGlobe(){globeZoom=1;requestPaint()}
 function zoomGlobe(factor,a,b){
@@ -68,13 +102,13 @@ function zoomGlobe(factor,a,b){
 
 // Camera orientation relative to distant stars. One more sidereal turn per year.
 const siderealTurn=()=>tauSky*(skyDay-.5+skyDay/480);
-function satellites(){
+function satellites(center=lookAt){
  const phases=moonAngles(),spin=siderealTurn();
  const point=(i,r)=>{
   const angle=phases[i]+[1.42,-.6,.02][i],tilt=[.5,.25,-.18][i];
   const lat=Math.asin(Math.sin(angle)*Math.sin(tilt));
   const lon=Math.atan2(Math.sin(angle)*Math.cos(tilt),Math.cos(angle))-spin;
-  return projectGlobe(skyCoord(lon,lat)).map(q=>q*r)
+  return projectGlobe(skyCoord(lon,lat),center).map(q=>q*r)
  };
  const parent=point(0,2.02);
  return [parent,point(1,.43).map((q,k)=>q+parent[k]),point(2,2.75)]
@@ -84,6 +118,18 @@ const orbitalStars=Array.from({length:6500},(_,i)=>{
  const y=2*rnd(5)-1,r=Math.sqrt(1-y*y),a=tauSky*rnd(17);
  return [r*Math.sin(a),y,r*Math.cos(a),rnd(98)**6]
 });
+// Geocentric direction shared by the exterior and local sky views.
+function planetSightline(i){
+ const season=skyDay/480*tauSky;
+ const ascension=t=>Math.atan2(Math.sin(t)*Math.cos(tiltSky),Math.cos(t));
+ const au=orbits[i][1],delta=orbitalAngle(i)-orbitalAngle(1);
+ const angle=season+Math.atan2(-au*Math.sin(delta),orbits[1][1]-au*Math.cos(delta));
+ return skyCoord(starLon()+ascension(angle)-ascension(season),Math.asin(Math.sin(tiltSky)*Math.sin(angle)))
+}
+function inPlanetShadow([a,b,d],sun){
+ const dot=a*sun[0]+b*sun[1]+d*sun[2];
+ return dot<0&&a*a+b*b+d*d-dot*dot<1
+}
 function distantSky(c,u,v,r){
  const bg=c.createRadialGradient(u,v,0,u,v,Math.hypot(W,H)*.56);
  bg.addColorStop(0,'#122838');bg.addColorStop(.58,'#081220');bg.addColorStop(1,'#030710');
@@ -102,13 +148,9 @@ function distantSky(c,u,v,r){
  c.globalAlpha=1;
  // Project distant planets along sight lines relative to Ge’or. They
  // remain points of light. The system tab carries their orbital detail.
- const season=skyDay/480*tauSky;
- const ascension=t=>Math.atan2(Math.sin(t)*Math.cos(tiltSky),Math.cos(t));
  for(let i=0;i<orbits.length;i++){
   if(i===1)continue;
-  const [name,au]=orbits[i],delta=orbitalAngle(i)-orbitalAngle(1);
-  const angle=season+Math.atan2(-au*Math.sin(delta),orbits[1][1]-au*Math.cos(delta));
-  const at=skyCoord(starLon()+ascension(angle)-ascension(season),Math.asin(Math.sin(tiltSky)*Math.sin(angle)));
+  const name=orbits[i][0],at=planetSightline(i);
   const [east,north,depth]=projectGlobe(at);
   if(depth>=-.1)continue;
   const px=u-f*east/depth,py=v+f*north/depth;
@@ -133,6 +175,7 @@ function shadeWorld(c,u,v,r,sun){
  if(!orbitalTexture){
   const plate=document.createElement('canvas');plate.width=4096;plate.height=2048;
   const ctx=plate.getContext('2d');ctx.drawImage(imgs.planet,0,0,4096,2048);
+  Studio.draw(ctx,year,'combined',0,0,4096/PW,4096,2048,true);
   orbitalTexture=ctx.getImageData(0,0,4096,2048).data
  }
  const w=Math.min(W,2*r),h=Math.min(H+38,2*r);
@@ -239,21 +282,30 @@ function drawSatellite(c,i,x0,y0,r,sun,eclipsed){
  }
  ctx.putImageData(im,0,0);c.drawImage(tile,x0-r,y0-r,2*r,2*r)
 }
+// Reuse the flat map's vetted placements and personal names. Source
+// lettering remains available in the World register for comparison.
 function globeLettering(c,u,v,r){
- if(!globeNames||globeZoom<1.18)return;
+ if(!globeNames||!Studio.original()||globeZoom<1.18)return;
  const occupied=[];
- c.save();c.font='bold 12px Georgia,serif';c.textAlign='center';c.lineWidth=3;
- c.fillStyle='#fff4d4';c.strokeStyle='#081525aa';
- for(const [title,x0,y0] of globe.labels){
-  if(title.length<3||title.length>35)continue;
-  const [a,b,f]=projectGlobe([x0,y0]);if(f<.42)continue;
+ c.save();c.textAlign='center';c.lineJoin='round';c.lineWidth=3;
+ c.fillStyle='#fff4d4';c.strokeStyle='#081525c9';
+ function draw(title,point,size){
+  const [a,b,f]=projectGlobe(point);if(f<.42)return;
   const px=u+r*a,py=v-r*b;
-  if(py<52||py>H-12||px<0||px>W)continue;
-  const rad=c.measureText(title).width/2+10;
-  if(px<rad||px>W-rad||Math.hypot(Math.abs(a)+rad/r,b)>.98)continue;
-  if(occupied.some(([cx,cy,h])=>Math.abs(cx-px)<rad+h&&Math.abs(cy-py)<27))continue;
+  if(py<52||py>H-12||px<0||px>W)return;
+  const height=size*r*tauSky/PW;
+  if(height<3)return;
+  c.font=lim(height,14,22)+'px Aladin,Georgia,serif';
+  const rad=c.measureText(title).width/2+8;
+  if(px<rad||px>W-rad||Math.hypot(Math.abs(a)+rad/r,b)>.98)return;
+  if(occupied.some(([cx,cy,h])=>Math.abs(cx-px)<rad+h&&Math.abs(cy-py)<26))return;
   occupied.push([px,py,rad]);c.strokeText(title,px,py);c.fillText(title,px,py)
  }
+ for(const t of worldTitles){
+  const n=areaById.get(t.id);
+  if(n!==undefined)draw(card(n)?.name||t.name,[t.x,t.y],t.size)
+ }
+ for(const t of atlas.relabels||[])draw(t.lines.join(' '),chart(t.x,t.y),t.size*ux)
  c.restore()
 }
 function drawOrbitalView(c){
@@ -265,15 +317,14 @@ function drawOrbitalView(c){
    if((d>=0)!==front)continue;
    const x0=u+a*r,y0=v-b*r,size=r*[.122,.053,.078][i];
    if(x0< -size||x0>W+size||y0< -size||y0>H+size)continue;
-   const dot=a*sun[0]+b*sun[1]+d*sun[2];
-   drawSatellite(c,i,x0,y0,size,sun,dot<0&&a*a+b*b+d*d-dot*dot<1);
+   drawSatellite(c,i,x0,y0,size,sun,inPlanetShadow([a,b,d],sun));
    if(x0<0||x0>W||y0<0||y0>H||!front&&Math.hypot(a,b)<1+size/r)continue;
    skyLabel(c,x0,y0,size,satelliteNames[i],'article',docId(satelliteNames[i]))
   }
  }
  layer(false);silverBride(c,u,v,r,sun,false);
  shadeWorld(c,u,v,r,sun);silverBride(c,u,v,r,sun,true);
- globeLettering(c,u,v,r);
+ globeLettering(c,u,v,r);Studio.globeArt(c,u,v,r);
  const [a,b,d]=projectGlobe(observer);
  if(d>0){
   c.beginPath();c.arc(u+r*a,v-r*b,4.5,0,tauSky);

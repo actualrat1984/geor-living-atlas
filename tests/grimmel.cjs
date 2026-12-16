@@ -9,12 +9,12 @@ const {pathToFileURL}=require('node:url'),{resolve}=require('node:path');
  page.setDefaultTimeout(5000);
  const at=s=>page.locator(s),click=a=>at('#panel [data-act="'+a+'"]').first().click(),state=s=>page.evaluate(s);
  const home=()=>at('#dock button').first().click();
- const shot=async name=>{await at('#panel').evaluate(p=>p.scrollTop=0);await page.screenshot({path:'build/'+name+'.jpg',quality:88})};
+ const shot=async name=>{await at('#panel').evaluate(p=>p.scrollTop=0);await page.screenshot({path:resolve(process.env.ATLAS_SHOTS||'build',name+'.jpg'),quality:88})};
  const capture=async action=>{
   const pending=page.waitForEvent('download');await click(action);const file=await pending;
   return JSON.parse(fs.readFileSync(await file.path(),'utf8'))
  };
- await page.goto(pathToFileURL(resolve('Geor-Atlas-9.0.html')).href);
+ await page.goto(pathToFileURL(resolve('Geor-Atlas-11.6.html')).href);
  await page.waitForFunction('typeof ready!=="undefined"&&ready');
  const act=(a,id)=>at('#panel [data-act="'+a+'"][data-arg="'+id+'"]').first().click();
  const tapMap=async p=>at('#ink').click({position:{x:p[0],y:p[1]}});

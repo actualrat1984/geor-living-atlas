@@ -81,7 +81,7 @@ function atDistance(report,d){
  return l&&along(l.a,l.b,lim((d-l.start)/(l.end-l.start),0,1))
 }
 const traceStore='geor.atlas.routes.1';
-let routes=[],routesStored=true,course=[],courseTitle='',coursePace=24,progressKm=0,
+let routes=[],routesStored=true,activeRouteId=null,course=[],courseTitle='',coursePace=24,progressKm=0,
  report=surveyLine([]),routeMsg='',movePoint=-1,routeRedo=[],routeUndo=[],drawing=true;
 function validRoute(v){
  return v&&typeof v.id==='string'&&v.id.length>0&&v.id.length<=96&&typeof v.title==='string'&&v.title.trim().length>0&&v.title.length<=96&&Number.isFinite(v.pace)&&v.pace>=1&&v.pace<=20000&&
@@ -119,10 +119,11 @@ function focusCourse(){
  const t=Math.min(...vs),b=Math.max(...vs);
  glide((lo+hi)*.5,(t+b)*.5,Math.min(.75*W/Math.max(hi-lo,.0001),.63*H/Math.max(b-t,.0001),fit*(course.length===1?100:90000)))
 }
-function startCourse(pts,title='',pace=24){
- if(course.length&&!routes.some(v=>v.pts===course&&v.title===courseTitle&&v.pace===coursePace)&&!confirm('Replace the current working path? Saved routes will stay available.'))return;
- courseTitle=title;coursePace=pace;drawing=true;routeUndo=[];routeRedo=[];
- readCourse(pts);openView('route');focusCourse()
+const sameCourse=(a,b)=>a.length===b.length&&a.every((p,i)=>p[0]===b[i][0]&&p[1]===b[i][1]);
+function startCourse(pts,title='',pace=24,routeId=null){
+ if(course.length&&!routes.some(v=>sameCourse(v.pts,course)&&v.title===courseTitle&&v.pace===coursePace)&&!confirm('Replace the current working path? Saved routes will stay available.'))return;
+ activeRouteId=routeId;courseTitle=title;coursePace=pace;drawing=true;routeUndo=[];routeRedo=[];
+ readCourse(pts.map(p=>p.slice()));openView('route');focusCourse()
 }
 function routeStatus(){
  if(!report.km)return;
@@ -154,6 +155,17 @@ function stretchRow(s,i){
  return '<div class="stretch" style="--swatch:'+stretchColor(id)+'">'+btn('segment',routeName(id),i,distance(s.end-s.start))+
  (j>=0?'<button class="routeBook" title="Read '+esc(docs[j].name)+'" aria-label="Read '+esc(docs[j].name)+'" data-act="article" data-arg="'+j+'">'+icon('book')+'</button>':'')+'</div>'
 }
+function showSavedRoutes(){
+ const list=$('savedRoutesList');if(!list)return;
+ const q=normal($('routeFilter')?.value||'');
+ list.innerHTML=routes.map((v,i)=>{
+  const dist=distance(measurePath(v.pts));
+  if(!normal(v.title+' '+dist).includes(q))return '';
+  return '<div class="bm">'+btn('openRoute',v.title,i,dist)+
+   '<button data-act="renameRoute" data-arg="'+i+'" aria-label="Rename '+esc(v.title)+'">Rename</button>'+
+   '<button data-act="forgetRoute" data-arg="'+i+'" aria-label="Delete '+esc(v.title)+'" title="Delete saved route">×</button></div>'
+ }).join('')||note(routes.length?'No matching routes.':'No routes saved yet.')
+}
 function courseUI(){
  const r=report;
  return ['Trace a route',
@@ -172,15 +184,21 @@ function courseUI(){
  (r.km?cap('Copy to map editor')+bar(btn('courseDraft','Road','Road'),btn('courseDraft','Shipping lane','Shipping lane'))+note('Opens a draft for review. Save revision in the editor to keep it.'):'')+
  (course.length?cap('Waypoints'):'')+course.map((p,i)=>'<div class="pointRow">'+btn('routePoint',String(i+1)+' · '+p.map(n=>n.toFixed(3)).join(', '),i)+btn('moveRoute','Move',i)+btn('removeRoute','Remove',i)+'</div>').join('')+
  cap('Examples')+btn('pincRoute','Through the Pinc enclave','','Grimmel')+btn('roadRoute','Household road study','','Draft')+
- cap('Saved routes')+(routes.length?btn('deadlines','Check travel times'):'')+(routes.map((v,i)=>'<div class="bm">'+btn('openRoute',v.title,i,distance(measurePath(v.pts)))+btn('forgetRoute','×',i)+'</div>').join('')||note('No routes saved yet.'))+
- note(routesStored?'Saved copies are included in full backups.':'Session only. Export a full backup before leaving.')+btn('backup','Backup & restore')+btn('journey','Named routes & ruler'),()=>{
+ cap('Saved routes · '+routes.length)+(routes.length?btn('deadlines','Check travel times')+inp('routeFilter','Filter saved routes','','search'):'')+'<div id="savedRoutesList"></div>'+
+ '<p class="muted" id="routeStatusMsg" role="status">'+(routesStored?'Saved copies are included in full backups.':'Session only. Export a full backup before leaving.')+'</p>'+btn('backup','Backup & restore')+btn('journey','Named routes & ruler'),()=>{
   if(strata!=='surface')setStrata('surface',false);
   if(mode!=='political')setMode('political');
   trip=null;clearHover();
   $('traceName').maxLength=96;
   $('traceName').oninput=e=>courseTitle=e.target.value;
   $('tracePace').min=1;$('tracePace').max=20000;
-  $('tracePace').onchange=e=>{coursePace=lim(+e.target.value,1,20000);e.target.value=coursePace;$('routeDays').textContent=durationText();routeStatus()};
+  $('tracePace').onchange=e=>{
+   const n=e.target.valueAsNumber;
+   if(Number.isFinite(n))coursePace=lim(n,1,20000);
+   e.target.value=coursePace;$('routeDays').textContent=durationText();routeStatus()
+  };
+  $('routeFilter')?.addEventListener('input',showSavedRoutes);
+  showSavedRoutes();
   if(r.km){$('mile').oninput=e=>visitMile(r.km*e.target.value/10000);routeStatus()}
  }]
 }
@@ -223,12 +241,38 @@ Object.assign(actions,{
  },
  roadRoute:()=>{pilot=true;startCourse(walkBetween('h0','h1').pts,'Grimmel road study',24)},
  keepRoute:()=>{
-  const v={id:crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36),title:courseTitle.trim()||'Route '+(routes.length+1),pace:coursePace,pts:course};
+  const title=(courseTitle.trim()||'Route '+(routes.length+1)).slice(0,96);
+  const v={id:crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36),title,pace:coursePace,pts:course.map(p=>p.slice())};
   if(!validRoute(v))routeMsg='Choose at least two different points.';
-  else {courseTitle=v.title;routes.unshift(v);saveRoutes();routeMsg=routesStored?'Saved '+v.title+'.':'Saved for this session. Export a backup.'}
+  else {activeRouteId=v.id;courseTitle=v.title;routes.unshift(v);saveRoutes();routeMsg=routesStored?'Saved '+v.title+'.':'Saved for this session. Export a backup.'}
   refresh()
  },
- openRoute:i=>{const v=routes[i];startCourse(v.pts,v.title,v.pace)},
+ openRoute:i=>{const v=routes[i];if(!v)return;startCourse(v.pts,v.title,v.pace,v.id)},
+ renameRoute:i=>{
+  showSavedRoutes();
+  const route=routes[i],btnEl=$('savedRoutesList')?.querySelector('[data-act=renameRoute][data-arg="'+i+'"]');
+  if(!route||!btnEl)return;
+  const row=btnEl.parentElement;
+  row.className='renameForm';
+  row.innerHTML=inp('renameRouteInput','Rename saved route',route.title)+bar(btn('applyRouteName','Save name',i),btn('cancelRouteName','Cancel'));
+  const input=$('renameRouteInput');input.maxLength=96;input.focus();input.select();
+  input.onkeydown=e=>{
+   if(e.isComposing||!['Enter','Escape'].includes(e.key))return;
+   e.preventDefault();e.stopPropagation();
+   if(e.key==='Escape')showSavedRoutes();else actions.applyRouteName(i)
+  };
+ },
+ applyRouteName:i=>{
+  const input=$('renameRouteInput'),name=input.value.trim().slice(0,96);
+  if(!name){$('routeStatusMsg').textContent='Enter a name.';input.focus();return}
+  const route=routes[i];
+  if(route.id===activeRouteId&&courseTitle===route.title){
+   courseTitle=name;$('traceName').value=name
+  }
+  route.title=name;saveRoutes();showSavedRoutes();
+  $('routeStatusMsg').textContent=routesStored?'Renamed to '+name+'.':'Session only. Export a full backup before leaving.'
+ },
+ cancelRouteName:showSavedRoutes,
  forgetRoute:i=>{if(confirm('Delete this saved route?')){const [removed]=routes.splice(i,1);review.limits=review.limits.filter(r=>r.id!==removed.id);saveReview();saveRoutes();refresh()}},
  traceTrip:()=>{if(trip?.pts)startCourse(trip.pts,'Map trace · '+(stops[departure]?departure:'Journey'),speed)}
 });

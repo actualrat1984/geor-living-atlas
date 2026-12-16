@@ -15,7 +15,7 @@ function setStrata(v,close=true){
  if(close&&selected&&((v==='surface'&&sky.has(selected))||(v==='sky'&&!sky.has(selected))||v==='below'))closePanel();
  strata=v;applyVertices();const s=earth.shapes[orion];
  s.d=v==='surface'?ground:original;delete s.path;delete s.loops;arms=null;
- $('stratum').textContent=names[v];clearHover();requestPaint()
+ $('stratum').textContent=names[v];clearHover();Studio.invalidate()
 }
 const names={combined:'Combined',surface:'Surface',sky:'Sky',below:'Underground'};
 const needsGeometry=()=>strata!=='combined'||mode!=='political'||drafts.length;
@@ -77,6 +77,10 @@ function drawDesk(){
   return
  }
  pins=[];worldBase();
+ if(active10()){
+  for(const id of ['markers','survey','locator','empireKey','ribbon'])$(id).hidden=true;
+  drawPaths10();return
+ }
  if(strata==='surface'&&z>1.5)ticket(mark(keys.auris),'Ground unverified','strata');
  if(strata==='surface'||strata==='sky'){
   if(strata==='surface'&&z>1.5&&Math.abs(screen(chart(6025,4370))[0]-W/2)<W/2+ux*z*240&&Math.abs(screen(chart(6025,4370))[1]-H/2)<H/2+uy*z*240){
@@ -105,13 +109,17 @@ function drawDesk(){
 }
 const tap=(a,b)=>pins.findLast(p=>p.l<=a&&p.r>=a&&p.t<=b&&p.b>=b||Math.hypot(p.a0-a,p.b0-b)<=(p.radius||6));
 function deskClick(a,b){
+ if(page==='studio')return true;
  if(page==='past')return pastClick(a,b);
  const xy=coordinates(a,b);
+ if(page==='edit10'){if(xy[1]>=0&&xy[1]<=PH)place10(xy);return true}
+ if(page==='journeys10'||page==='where10'){const hit=tap(a,b);if(hit)invoke(hit.action,hit.arg);return true}
  if(page==='probe'){if(xy[1]>=0&&xy[1]<=PH){probePoint=xy;refresh()}return true}
  if(page==='memory'){setEventPoint(xy);return true}
  if(page==='route'&&drawing){addWaypoint(xy);return true}
  if(tool){if(xy[1]>=0&&xy[1]<=PH)editPoint(xy);return true}
  const p=tap(a,b);if(mode==='stars'&&!p){if(turnableSky())pickGlobe(a,b);return true}if(!p){
+  if(Studio.click(xy))return true;
   if(view!=='w'&&draftHit(a,b))return true;
   const site=studyHit(xy);if(site){pickSite(site);return true}
   return externalClick(xy)
@@ -119,10 +127,13 @@ function deskClick(a,b){
  invoke(p.action,p.arg);return true
 }
 function deskHover(a,b){
+ if(page==='studio')return true;
+ if(active10()){ink.style.cursor=page==='edit10'?'crosshair':tap(a,b)?'pointer':'grab';return true}
  if(page==='past'){ink.style.cursor=tap(a,b)?'pointer':'crosshair';return true}
- if(mode==='stars'){ink.style.cursor=tap(a,b)?'pointer':turnableSky()?'grab':'default';return true}
+ if(mode==='stars'){if(onGlobe())globeHover(a,b);else ink.style.cursor=tap(a,b)?'pointer':turnableSky()?'grab':'default';return true}
  if(page==='probe'||page==='memory'||page==='route'&&drawing){clearHover();ink.style.cursor='crosshair';return true}
  if(!tap(a,b)&&!tool){
+  if(Studio.hoverAt(a,b))return true;
   const site=studyHit(coordinates(a,b));if(site){hoverSite(site,a,b);return true}
   return externalHover(a,b)
  }
@@ -136,6 +147,8 @@ const combo=(id,label,rows,value)=>'<label class="field">'+esc(label)+'<select i
 const bar=(...args)=>'<div class="cluster">'+args.join('')+'</div>';
 const views={},actions={};
 function deskExit(){
+ if(page==='studio')Studio.exit();
+ exit10();
  if(page==='past')leavePast();
  if(page==='promenade')stopWalk();
  areaOpen=0;compared=-1;
@@ -143,6 +156,8 @@ function deskExit(){
  page='';tool='';historyStack=[];lastPlace=0;requestPaint()}
 function openView(id,arg='',back=false){
  if(!views[id])return;
+ if(page==='studio'&&page!==id)Studio.exit();
+ if(page!==id)exit10();
  if(onGlobe())setGlobePanel(true);
  if(page==='past'&&id!=='past')leavePast();
  if(page==='promenade'&&id!=='promenade')stopWalk();
@@ -172,9 +187,9 @@ Object.assign(actions,{
  find:()=>openFinder()
 });
 views.home=()=>['Explore Ge’or',note(docs.length.toLocaleString('en-US')+' articles  ·  275 territories  ·  12 sky nations')+
- cap('World')+btn('globe','Globe','', 'Ge’or and its moons')+btn('areas','World register','','291 areas')+btn('strata','Surface & sky','',names[strata])+btn('lenses','Map modes','',modes[mode])+btn('hierarchy','Political hierarchy','',holdingGroups.size+' records')+btn('empire','Erisian Empire')+btn('pilot','Grimmel survey')+
- cap('Explore')+btn('library','Encyclopedia')+btn('openExchange','Trade & transport','','597 AGD')+btn('journey','Plan a journey')+btn('route','Trace a route','','Border crossings')+btn('past','Historical atlas','','Compare maps')+btn('epochs','Timeline','',dateName(year))+btn('people','People & families','',people.length+' articles')+btn('cosmos','The night sky')+
- cap('Workshop')+btn('bookmarks','Saved views')+btn('backup','Backup & restore')+btn('editor','Map editor')+btn('inspectPoint','Ownership history')+btn('audit','Consistency report')+btn('guidebook','Controls & records')];
+ cap('World')+btn('globe','Globe','', 'Ge’or and its moons')+btn('areas','World register','',areaKeys.length+' areas')+btn('strata','Surface & sky','',names[strata])+btn('lenses','Map modes','',modes[mode])+btn('hierarchy','Political hierarchy','',holdingGroups.size+' records')+btn('empire','Erisian Empire')+btn('pilot','Grimmel survey')+
+ cap('Explore')+btn('library','Encyclopedia')+btn('openExchange','Trade & transport','','597 AGD')+btn('journeys10','Character journeys','','Life & travels')+btn('journey','Plan a journey')+btn('route','Trace a route','','Border crossings')+btn('past','Historical atlas','','Compare maps')+btn('epochs','Timeline','',dateName(year))+btn('people','People & families','',people.length+' articles')+btn('cosmos','The night sky')+
+ cap('Workshop')+btn('studio','Map Studio')+btn('bookmarks','Saved views')+btn('backup','Backup & restore')+btn('editor','Map editor')+btn('inspectPoint','Ownership history')+btn('audit','Consistency report')+btn('guidebook','Controls & records')];
 views.strata=()=>['Surface & sky',note('Change elevation without moving the camera. Combined preserves the political projection on the original sheet.')+
  Object.entries(names).map(([id,n])=>btn('depth',n,id,strata===id?'Active':'')).join('')+
  cap('Floating nations')+btn('cluster','Ethimas','eth','6 nations')+btn('cluster','Azurian','azu','6 nations')+
@@ -184,5 +199,5 @@ actions.guidebook=()=>$('guide').click();
 function setupDesk(){
  if(sky.size!==12||sky.has(undefined))throw Error('Sky register mismatch');
  document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;if(finder.open)finder.close();invoke(b.dataset.act,b.dataset.arg)});
- initEditor();initReader();initWorld();initBookmarks();initRoutes();initMemories();indexPeople();initShelf();initReview();initFields();initFreight()
+ initEditor();initReader();initWorld();initBookmarks();initRoutes();initMemories();indexPeople();initShelf();initReview();initFields();initFreight();initPaths10()
 }

@@ -48,7 +48,7 @@ function capture(){
  if(!$('edType'))return;
  form={...(form.replaces?{replaces:form.replaces}:{}),type:$('edType').value,affiliation:$('edAff').value,name:$('edName').value.trim(),start:$('edStart').valueAsNumber,end:$('edEnd').valueAsNumber,target:['Affiliation','Merge','Transfer','County','Enclave',...draftPoints].includes($('edType').value)?+$('edOwner').value:0,source:$('edType').value==='Merge'?+$('edFrom').value:0,fill:$('edFill').value,uid:$('edDoc').value,layer:$('edLayer').value,note:$('edNote').value}
 }
-views.editor=()=>['Map editor',note('Draft journal · '+drafts.length+' changes · '+(savedDraft?'stored in this browser':'session only, export before closing'))+
+views.editor=()=>['Map editor',btn('studio','Open Map Studio')+note('Draft journal · '+drafts.length+' changes · '+(savedDraft?'stored in this browser':'session only, export before closing'))+
  bar(btn('undo','Undo'),btn('redo','Redo'),btn('showDraft',draftVisible?'Hide':'Show'))+
  editorHeading()+
  combo('edType','Feature',types.map(t=>[t,t]),form.type)+inp('edName','Feature name or change title',form.name||'')+
@@ -56,7 +56,7 @@ views.editor=()=>['Map editor',note('Draft journal · '+drafts.length+' changes 
  combo('edOwner','Parent or target territory',nationOptions(),form.target||0)+combo('edFrom','Source for merge',nationOptions(),form.source||0)+
  combo('edAff','For affiliation changes',[['custom','Custom group · notes only'],['member','Erisian Empire'],['independent','Independent']],form.affiliation)+
  combo('edDoc','Linked article',[['','No article'],...docs.map(d=>[d.uid,d.name+' · '+dir(d)]).sort((a,b)=>a[1].localeCompare(b[1]))],form.uid)+
- inp('edNote','Notes or affiliation',form.note||'')+bar(inp('edStart','From year',form.start??year,'number'),inp('edEnd','Until year',form.end??9999,'number'))+
+ '<label class="field">Notes or affiliation<textarea id="edNote" rows="3">'+esc(form.note||'')+'</textarea></label>'+bar(inp('edStart','From year',form.start??year,'number'),inp('edEnd','Until year',form.end??9999,'number'))+
  note('Use negative years for BGD. The start and end years are inclusive.')+inp('edFill','Map color',form.fill||'#d2ac5d','color')+
  bar(btn('start',sketch.length?'Redraw':'Start'),btn('resumeEd','Resume'),btn('cancelEd','Cancel'))+
  '<div id="handleTools"></div>'+
@@ -90,14 +90,19 @@ function nodeAt(q,radius=10){
  return affected.length>1&&affected.every(editable)?chart(...best):null
 }
 ink.addEventListener('pointerdown',e=>{
- if(tool!=='Border vertex'||e.button!==0)return;
+ if(tool!=='Border vertex'||e.button!==0||grip!==null)return;
  const node=nodeAt(point(e));if(!node){toast('Zoom closer to a shared ground node.');return}
- e.stopImmediatePropagation();ink.setPointerCapture(e.pointerId);grip=e.pointerId;rememberSketch();sketch=[node,node]
+ e.stopImmediatePropagation();ink.setPointerCapture(e.pointerId);grip={id:e.pointerId,previous:sketch};sketch=[node,node]
 },true);
-for(const type of ['pointermove','pointerup','pointercancel'])ink.addEventListener(type,e=>{
- if(grip!==e.pointerId)return;
- e.stopImmediatePropagation();sketch[1]=coordinates(...point(e));editPoint();
- if(type!=='pointermove'){grip=null;if(type==='pointercancel')sketch=[];else toast('Shared node moved. Save to preview both sides.')}
+for(const type of ['pointermove','pointerup','pointercancel','lostpointercapture'])ink.addEventListener(type,e=>{
+ if(grip?.id!==e.pointerId)return;
+ e.stopImmediatePropagation();
+ if(type==='pointermove'){sketch[1]=coordinates(...point(e));editPoint();return}
+ const {previous}=grip;grip=null;
+ const node=sketch[0];sketch=previous;
+ if(type!=='pointerup'){editPoint();return}
+ rememberSketch();sketch=[node,coordinates(...point(e))];editPoint();
+ toast('Shared node moved. Save to preview both sides.')
 },true);
 function polygonHas(xy,q){
  if(xy.length<3)return false;const r=flatRing(xy);
@@ -162,8 +167,12 @@ async function loadDraft(e){
   const f=e.target.files[0];if(!f||f.size>10000000)throw Error();
   const v=JSON.parse(await f.text());
   if(!['geor-drafts-1','geor-drafts-2'].includes(v.schema)||!validJournal(v.rows))throw Error();
-  const next=mergedJournal(v.rows);if(!next)return toast('Conflicting revision history. Local edits unchanged.');drafts=next;redo=[];persistDraft();editMsg='Imported unique revisions.';refresh()
- }catch{toast('Invalid journal. Choose a Ge’or draft export.')}
+  const next=mergedJournal(v.rows);
+  if(!next)return toast('Conflicting revision history. Local edits unchanged.');
+  if(next.length!==drafts.length){drafts=next;redo=[];persistDraft()}
+  editMsg='Imported unique revisions.';
+  if(page==='editor')refresh()
+ }catch{toast('Invalid journal. Choose a Ge’or draft export.')}finally{e.target.value=''}
 }
 Object.assign(actions,{
  start:()=>beginSketch(true),resumeEd:()=>beginSketch(false),
@@ -182,12 +191,12 @@ Object.assign(actions,{
  redo:()=>{if(redo.length)drafts.push(redo.pop());persistDraft();refresh()},
  showDraft:()=>{draftVisible=!draftVisible;applyVertices();refresh()},
  draftOut:()=>writeFile('geor-drafts.json',{schema:drafts.some(d=>d.replaces)?'geor-drafts-2':'geor-drafts-1',rows:drafts}),draftIn:()=>$('journalFile').click(),
- restore:n=>{redo=[...drafts.splice(+n+1)].reverse();persistDraft();openView('editor')},
+ restore:n=>{if(!drafts[n])return;redo.push(...drafts.splice(+n+1).reverse());persistDraft();openView('editor')},
  locateDraft:n=>{const d=drafts[n];if(d)locateEdit(d)}
 });
 views.revision=n=>{
  const d=drafts[n];if(!d)return ['Revision unavailable',btn('editor','Return to drafts')];
- return [d.name,note(d.type+' · '+names[d.layer]+' · '+dateName(d.start)+' to '+dateName(d.end))+'<p>'+esc(d.note)+'</p>'+
+ return [d.name,note(d.type+' · '+names[d.layer]+' · '+dateName(d.start)+' to '+dateName(d.end))+'<p class="revNote">'+esc(d.note)+'</p>'+
  revisionTools(d,n)+btn('locateDraft','Locate revision',n)+(lineTypes.includes(d.type)&&d.xy.length<=128&&d.layer==='surface'?btn('traceDraft','Trace this path',n):'')+(d.target?btn('place',parts[d.target].name,d.target):'')+(byUid[d.uid]!=null?docBtn(byUid[d.uid]):'')+
  btn('editor','Open journal')+btn('restore','Rewind to this change',n)+note('Redo restores later revisions until you save a new one.')]
 };
