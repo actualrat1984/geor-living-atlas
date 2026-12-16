@@ -589,7 +589,7 @@ function checkedRecords(input){
  if(!input||typeof input!=='object'||Array.isArray(input))throw Error('Invalid nation records');
  const next=clean(input);
  for(const [id,row] of Object.entries(input)){
-  if(!Object.hasOwn(next,id)||Array.isArray(row))throw Error('Invalid nation record');
+  if(!row||typeof row!=='object'||Array.isArray(row)||!Object.hasOwn(next,id))throw Error('Invalid nation record');
   for(const [field,value] of Object.entries(row)){
    if(typeof value!=='string'||!Object.hasOwn(next[id],field)||next[id][field]!==value)
     throw Error('Invalid or oversized nation field')

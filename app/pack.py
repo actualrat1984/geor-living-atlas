@@ -23,7 +23,8 @@ license_text=read('vendor/LICENSE.md')
 code=(read('atlas.js')+'\n/* polygon-clipping 0.15.7\n'+license_text+'*/\n'
       +';globalThis.studioPolySource='+js(read('vendor/poly.js'))+';globalThis.studioSeed='+js(seed)+';\n'
       +''.join(read(n+'.js')+'\n' for n in modules)+'boot();')
-html=(read('index.template.html').replace('/*STYLE*/',font+read('atlas.css')+read('desk.css'))
+html=(read('index.template.html').replace('{{worldAreaCount}}',str(len(data['world']['areas'])))
+      .replace('/*STYLE*/',font+read('atlas.css')+read('desk.css'))
       .replace('/*DATA*/null',js(data)).replace('/*PLATES*/null',js(images)).replace('/*CODE*/',code))
 html=html.replace('Review 16 places', 'Review '+str(sum(bool(p and (p.get('review') or not p.get('vault'))) for p in data['parts']))+' places')
 target=Path(sys.argv[1]) if len(sys.argv)>1 else here.parent/'Geor-Atlas-11.6.html'
