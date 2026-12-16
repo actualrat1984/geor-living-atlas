@@ -81,7 +81,7 @@ function atDistance(report,d){
  return l&&along(l.a,l.b,lim((d-l.start)/(l.end-l.start),0,1))
 }
 const traceStore='geor.atlas.routes.1';
-let routes=[],routesStored=true,course=[],courseTitle='',coursePace=24,progressKm=0,
+let routes=[],routesStored=true,activeRouteId=null,course=[],courseTitle='',coursePace=24,progressKm=0,
  report=surveyLine([]),routeMsg='',movePoint=-1,routeRedo=[],routeUndo=[],drawing=true;
 function validRoute(v){
  return v&&typeof v.id==='string'&&v.id.length>0&&v.id.length<=96&&typeof v.title==='string'&&v.title.trim().length>0&&v.title.length<=96&&Number.isFinite(v.pace)&&v.pace>=1&&v.pace<=20000&&
@@ -120,9 +120,9 @@ function focusCourse(){
  glide((lo+hi)*.5,(t+b)*.5,Math.min(.75*W/Math.max(hi-lo,.0001),.63*H/Math.max(b-t,.0001),fit*(course.length===1?100:90000)))
 }
 const sameCourse=(a,b)=>a.length===b.length&&a.every((p,i)=>p[0]===b[i][0]&&p[1]===b[i][1]);
-function startCourse(pts,title='',pace=24){
+function startCourse(pts,title='',pace=24,routeId=null){
  if(course.length&&!routes.some(v=>sameCourse(v.pts,course)&&v.title===courseTitle&&v.pace===coursePace)&&!confirm('Replace the current working path? Saved routes will stay available.'))return;
- courseTitle=title;coursePace=pace;drawing=true;routeUndo=[];routeRedo=[];
+ activeRouteId=routeId;courseTitle=title;coursePace=pace;drawing=true;routeUndo=[];routeRedo=[];
  readCourse(pts.map(p=>p.slice()));openView('route');focusCourse()
 }
 function routeStatus(){
@@ -244,10 +244,10 @@ Object.assign(actions,{
   const title=(courseTitle.trim()||'Route '+(routes.length+1)).slice(0,96);
   const v={id:crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36),title,pace:coursePace,pts:course.map(p=>p.slice())};
   if(!validRoute(v))routeMsg='Choose at least two different points.';
-  else {courseTitle=v.title;routes.unshift(v);saveRoutes();routeMsg=routesStored?'Saved '+v.title+'.':'Saved for this session. Export a backup.'}
+  else {activeRouteId=v.id;courseTitle=v.title;routes.unshift(v);saveRoutes();routeMsg=routesStored?'Saved '+v.title+'.':'Saved for this session. Export a backup.'}
   refresh()
  },
- openRoute:i=>{const v=routes[i];if(!v)return;startCourse(v.pts.map(p=>p.slice()),v.title,v.pace)},
+ openRoute:i=>{const v=routes[i];if(!v)return;startCourse(v.pts,v.title,v.pace,v.id)},
  renameRoute:i=>{
   showSavedRoutes();
   const route=routes[i],btnEl=$('savedRoutesList')?.querySelector('[data-act=renameRoute][data-arg="'+i+'"]');
@@ -265,7 +265,11 @@ Object.assign(actions,{
  applyRouteName:i=>{
   const input=$('renameRouteInput'),name=input.value.trim().slice(0,96);
   if(!name){$('routeStatusMsg').textContent='Enter a name.';input.focus();return}
-  routes[i].title=name;saveRoutes();showSavedRoutes();
+  const route=routes[i];
+  if(route.id===activeRouteId&&courseTitle===route.title){
+   courseTitle=name;$('traceName').value=name
+  }
+  route.title=name;saveRoutes();showSavedRoutes();
   $('routeStatusMsg').textContent=routesStored?'Renamed to '+name+'.':'Session only. Export a full backup before leaving.'
  },
  cancelRouteName:showSavedRoutes,

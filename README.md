@@ -8,7 +8,11 @@ Open **Geor-Atlas-9.0.html** in a desktop browser with JavaScript enabled. The d
 
 Press `/` and choose **Places**, **World areas**, **Articles** or **Saved items** to narrow the results. Try **WD12** for **WD-012**. The world register shows the full list when more than 35 areas match. Saved items include views (with kind and year summaries), routes, travel plans and starred articles. In **Saved views**, filter by name, view or year and rename views inline. Use the arrow keys and Enter to open a result, or Escape to close search.
 
-In **Backup & restore**, check the matching local entries before choosing **Add missing only** or **Replace matching records**. Both keep the local version of an existing saved route or view. Merges are staged before writing to browser storage and rolled back if a write fails, with **Load for this session** available as a fallback. A file with duplicate route or view IDs, unrecognized nation fields or oversized nation notes is rejected as a whole. Keep the original file for review. In the **Map editor** and **Trace a route**, use `Ctrl`/`⌘`+`Z` to undo and `Shift`+`Z` or `Y` to redo; saved routes can also be filtered and renamed inline. In **Globe** and **Historical atlas**, press `Space` to play or pause.
+In **Backup & restore**, check the matching local entries before choosing **Add missing only** or **Replace matching records**. Both keep the local version of an existing saved route or view. Merges are staged before writing to browser storage and rolled back if a write fails, with **Load for this session** available as a fallback. A file with duplicate route or view IDs, unrecognized nation fields or oversized nation notes is rejected as a whole. Keep the original file for review.
+
+In **Map editor** and **Trace a route**, press Ctrl+Z to undo a point and Ctrl+Shift+Z or Ctrl+Y to redo it. On a Mac use Command in place of Ctrl. Filter or rename saved routes in **Trace a route**. Renaming the active route updates its working name unless you have typed a different one.
+
+When the map has focus in a sky view or **Historical atlas**, press Space to play or pause. Space still scrolls articles and activates focused controls.
 
 ## World-map owners
 

@@ -769,9 +769,11 @@ window.addEventListener('keydown',e=>{
   return
  }
  if(e.ctrlKey||e.metaKey||e.altKey)return;
- if(e.key===' '&&!e.target.matches('button,a,input,textarea,select,[contenteditable]')){
-  if(mode==='stars'){e.preventDefault();actions.spin();return}
-  if(page==='past'){e.preventDefault();actions.play9();return}
+ if(e.key===' '&&!e.target.matches('button,a,summary,[contenteditable]')&&
+    (page==='past'||mode==='stars'&&skyPages.includes(page))){
+  e.preventDefault();
+  if(!e.repeat){if(page==='past')actions.play9();else actions.spin()}
+  return
  }
  if(mode==='stars'&&(onGlobe()?/^e$/:/^[0-8e+=-]$/).test(e.key))return;
  if(/^[1-8]$/.test(e.key)){e.preventDefault();goLevel(+e.key-1);return}

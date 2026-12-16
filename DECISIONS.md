@@ -115,3 +115,9 @@
 - Harden editor sketch workflows: Ctrl/Cmd+Z / Shift+Z / Y sketch shortcuts, multi-line revision notes, confirmation before clearing an unfinished sketch on type change, undo-preserving Redraw, `lostpointercapture`/cancel-safe shared vertex dragging, retention of unavailable-article links, and non-destructive journal rewind and import.
 - Improve globe, route tracer, and data resilience: hover tooltips and quick season/ring year buttons on the globe, Spacebar playback toggle for sky and historical atlas, route tracer Ctrl/Cmd+Z / Shift+Z / Y undo/redo, saved-route filtering/inline renaming, defensive route coordinate cloning, unavailable-article preservation in the world register, prototype-free `byUid`, numeric input `NaN` guards, and automatic cleanup of empty unchecked review-note stubs.
 - Repack the current edition for each test suite and for watched vault changes. Keep screenshots and personal exports outside the release. Write the packed HTML as UTF-8 with consistent newlines across Windows and Linux.
+
+## 9.0 playback and route names
+
+- Use the minute in progress on Ge’or’s 26-hour clock. The last minute is 25:59 through the end of the day. A new year and its ring state begin together at 00:00.
+- Keep Space available for article reading and native controls. Ignore repeated keydown events when toggling playback.
+- Track the active saved route by its ID. Renaming a saved copy updates a matching working title, preserves a separately typed title and leaves its waypoints independent.

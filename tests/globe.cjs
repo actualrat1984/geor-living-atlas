@@ -22,6 +22,9 @@ const url=require('node:url').pathToFileURL(require('node:path').resolve('Geor-A
   const [u,v,r]=await state('orbitalDisk()');
   const [mx,my]=await state('pins.map(p=>[p.a0,p.b0])[0]');
   await page.mouse.click(x+mx,y+my);assert.equal(await state('page'),'article');
+  // Space scrolls the article without trying to start its absent player.
+  await page.keyboard.press('Space');
+  assert(await state('page==="article"&&!animateSky'));
   await click('back');await frame();assert(await state('onGlobe()'));
   await page.mouse.move(x+u,y+v);await page.mouse.down();
   await page.mouse.move(x+u+r/2,y+v+r/5,{steps:5});await page.mouse.up();
@@ -51,6 +54,11 @@ const url=require('node:url').pathToFileURL(require('node:path').resolve('Geor-A
   assert(await state('mode==="political" && z/fit>30'));
   assert(Math.hypot(...(await state('centre()')).map((q,i)=>q-observer[i]))<1);
   await page.click('#globeButton');await frame();
+  await state('setSkyDay(-0.2/1560)');
+  assert.deepEqual(await state('[year,ringPresent(),$("skyHour").textContent,$("skyHours").value]'),[-1,false,'25:59','1559']);
+  await state('setSkyDay(0)');
+  assert.deepEqual(await state('[year,ringPresent(),$("skyHour").textContent,$("skyHours").value]'),[0,true,'00:00','0']);
+  await state('setSkyDay(597*480+0.5)');
   await page.locator('#skyYear').fill('-1');await page.locator('#skyYear').press('Tab');
   assert.equal(await state('ringPresent()'),false);
   await page.locator('#skyYear').fill('0');await page.locator('#skyYear').press('Tab');
@@ -65,6 +73,9 @@ const url=require('node:url').pathToFileURL(require('node:path').resolve('Geor-A
   assert.equal(await state('Math.floor(skyDay)'),120);
   await page.locator('#ink').focus();await page.keyboard.press('Space');
   await page.waitForFunction('animateSky');
+  await page.keyboard.down('Space');await page.keyboard.down('Space');await page.keyboard.up('Space');
+  assert.equal(await state('animateSky'),false);
+  await page.keyboard.press('Space');
   await page.keyboard.press('Space');
   assert.equal(await state('animateSky'),false);
   await click('spin');await page.waitForFunction('skyDay>.52');await click('spin');

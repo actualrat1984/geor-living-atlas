@@ -9,7 +9,10 @@ const skyEpoch=()=>year*480+skyDay;
 const starAngle=(days=skyDay)=>Math.asin(Math.sin(tiltSky)*Math.sin(days/480*tauSky));
 const starLon=(days=skyDay)=>Math.PI-(days%1)*tauSky;
 const ringPresent=()=>year>=0;
-const clockText=h=>{const m=wrap(Math.round(h*60),1560);return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+// Display the minute in progress. The tolerance absorbs epoch subtraction
+// error at the earliest dates without rounding up to the next day.
+const skyMinute=h=>Math.min(1559,Math.floor(wrap(h,26)*60+1e-6));
+const clockText=h=>{const m=skyMinute(h);return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 function sunlight(point,days=skyDay){
  const lat=toLat(point[1]),lon=toLon(point[0]),dec=starAngle(days),local=wrap(days%1+lon/tauSky,1)*26;
  const c=-Math.tan(lat)*Math.tan(dec),lit=Math.acos(lim(c,-1,1))/Math.PI*26;
@@ -42,7 +45,7 @@ function updateClock(){
  if(!$('skyDate'))return;
  $('skyDate').textContent=dayLabel();$('skyHour').textContent=clockText(skyDay%1*26);
  $('skyDateSlider').value=Math.floor(skyDay);
- $('skyHours').value=Math.floor(skyDay%1*1560+1e-6);
+ $('skyHours').value=skyMinute(skyDay%1*26);
  $('skyDateSlider').setAttribute('aria-valuetext','Day '+(Math.floor(skyDay)+1)+' of 480');
  $('skyHours').setAttribute('aria-valuetext',$('skyHour').textContent);
  if($('skyYear')!==document.activeElement)$('skyYear').value=year;
@@ -71,7 +74,13 @@ function startSky(tab){
  halt();setMode('stars');skyPage=tab;skyTime=performance.now();
  $('skyDateSlider').oninput=e=>{stopSky();setSkyDay(year*480+Number(e.target.value)+skyDay%1)};
  $('skyHours').oninput=e=>{stopSky();setSkyDay(year*480+Math.floor(skyDay)+Number(e.target.value)/1560)};
- $('skyYear').onchange=e=>{stopSky();const n=e.target.valueAsNumber;if(Number.isFinite(n))setSkyDay(lim(Math.round(n),-15000,610)*480+skyDay);else e.target.value=year};
+ const yearField=$('skyYear');
+ yearField.min=-15000;yearField.max=610;
+ yearField.onchange=()=>{
+  stopSky();const n=yearField.valueAsNumber;
+  if(Number.isFinite(n))setSkyDay(lim(Math.round(n),-15000,610)*480+skyDay);
+  yearField.value=year
+ };
  $('skyRate').onchange=e=>{skyRate=Number(e.target.value)};
  updateClock()
 }
