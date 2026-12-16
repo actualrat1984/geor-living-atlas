@@ -13,14 +13,10 @@ function initReview(){
  try{review=readReview(JSON.parse(localStorage.getItem(reviewKey)||'{"notes":[],"limits":[]}'))}catch{reviewStored=false}
 }
 function saveReview(){try{localStorage.setItem(reviewKey,JSON.stringify(review));reviewStored=true}catch{reviewStored=false}}
-function mergeReview(data,replace){
- for(const k of ['notes','limits']){
-  const entries=new Map(review[k].map(v=>[v.id,v]));
-  for(const r of data[k])if(replace||!entries.has(r.id))entries.set(r.id,r);
-  review[k]=[...entries.values()]
- }
- saveReview()
+function mergedReview(data,replace){
+ return {notes:mergedRows(review.notes,data.notes,replace),limits:mergedRows(review.limits,data.limits,replace)}
 }
+function mergeReview(data,replace){review=mergedReview(data,replace);saveReview()}
 function reviewID(values){
  // Stable across list sorting. Include the evidence so changed inputs reopen.
  let a=2166136261,b=52711;

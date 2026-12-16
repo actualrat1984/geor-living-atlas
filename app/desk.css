@@ -29,9 +29,13 @@ input[type=range]{width:100%;accent-color:var(--brass)}
 .reading td{padding:6px;border-bottom:1px solid var(--rule);min-width:80px;vertical-align:top}
 @media(max-width:760px){#dock,#ribbon{left:8px;max-width:calc(100% - 16px)}#dock{top:8px;overflow:auto}#dock button{font-size:11px;padding:5px 7px}#ribbon{top:53px}#survey{left:9px;top:91px}#panel .desk h2{font-size:24px}#locator{display:none}}
 @media(max-height:550px){#survey{display:none}#ribbon{max-width:75%}}
-.bm{display:flex;gap:5px}
-.bm .wide:first-child{flex:1}.bm .wide:last-child{width:36px!important;justify-content:center}
-.bm .wide:last-child svg{display:none}.bm .wide:last-child span{font-size:19px}
+.bm{display:flex;align-items:center;gap:4px}
+#panel .bm .wide{display:grid;flex:1;min-width:0;gap:3px;justify-items:start}
+.bm .wide small{text-align:left}
+.bm button[data-act=renameView]{font-size:12px;color:#d7be8b;padding:6px}
+.bm button[data-act=forget]{min-width:34px;font-size:19px}
+.renameForm{padding:8px;border:1px solid var(--rule);border-radius:5px}
+.revNote{white-space:pre-wrap}
 #panel .checkrow{display:flex;align-items:center;gap:9px;margin:14px 0;font-size:13px;color:#dfcfac}
 #panel .checkrow input{margin:0;width:auto;accent-color:#cfac68}
 #panel input[hidden]{display:none!important}

@@ -24,6 +24,6 @@ const shots=process.env.ATLAS_SHOTS||mkdtempSync(join(tmpdir(),'geor-'));
 mkdirSync(shots,{recursive:true});process.env.ATLAS_SHOTS=shots;
 console.log('Preview directory',shots);
 const scripts=suite==='browser'
- ?['usability','globe','owners','browser','workshop','history','transport','grimmel','walk-motion']
+ ?['usability','recovery','globe','owners','browser','workshop','history','transport','grimmel','walk-motion']
  :['render','living'];
 for(const name of scripts)run(process.execPath,'tests/'+name+'.cjs')

@@ -14,9 +14,7 @@ function initFields(){
  try{fieldNotes=readFields(JSON.parse(localStorage.getItem(localKey)||'[]'))}catch{fieldStored=false}
 }
 function mergeFields(rows,replace){
- const updated=new Map(fieldNotes.map(v=>[v.id,v]));
- for(const v of rows)if(replace||!updated.has(v.id))updated.set(v.id,v);
- fieldNotes=[...updated.values()];
+ fieldNotes=mergedRows(fieldNotes,rows,replace);
  try{localStorage.setItem(localKey,JSON.stringify(fieldNotes));fieldStored=true}catch{fieldStored=false}
 }
 const studyKicker=()=>'<div class="studyTag">Grimmel Republic · design study</div>';

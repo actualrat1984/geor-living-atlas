@@ -666,9 +666,9 @@ const findScope=$('findScope');
 function savedResults(q){
  const rows=[];
  const add=(label,action,arg,kind)=>{
-  if(normal(label).includes(q))rows.push(btn(action,label,arg,kind))
+  if(normal(label+' '+kind).includes(q))rows.push(btn(action,label,arg,kind))
  };
- bookmarks.forEach((v,i)=>add(v.name,'visit',i,'Saved view'));
+ bookmarks.forEach((v,i)=>add(v.name,'visit',i,viewSummary(v)));
  routes.forEach((r,i)=>add(r.title,'openRoute',i,'Saved route'));
  manifests.forEach(m=>add(m.name,'recall8',m.id,'Travel plan'));
  for(const uid of shelf.stars){
@@ -758,6 +758,11 @@ window.addEventListener('keydown',e=>{
  if(e.isComposing||e.target.matches('select'))return;
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openFinder();return}
  if(e.target.matches('input,textarea,[contenteditable]')){if(e.key==='Escape')e.target.blur();return}
+ if(page==='editor'&&!e.altKey&&(e.ctrlKey||e.metaKey)&&['z','y'].includes(e.key.toLowerCase())){
+  e.preventDefault();
+  if(e.shiftKey||e.key.toLowerCase()==='y')actions.sketchNext();else actions.sketchBack();
+  return
+ }
  if(e.ctrlKey||e.metaKey||e.altKey)return;
  if(mode==='stars'&&(onGlobe()?/^e$/:/^[0-8e+=-]$/).test(e.key))return;
  if(/^[1-8]$/.test(e.key)){e.preventDefault();goLevel(+e.key-1);return}

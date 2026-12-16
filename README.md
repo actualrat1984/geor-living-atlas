@@ -6,9 +6,9 @@ Open **Geor-Atlas-9.0.html** in a desktop browser with JavaScript enabled. The d
 
 ## Find places and saved work
 
-Press `/` and choose **Places**, **World areas**, **Articles** or **Saved items** to narrow the results. Try **WD12** for **WD-012**. The world register shows the full list when more than 35 areas match. Saved items include views, routes, travel plans and starred articles. Use the arrow keys and Enter to open a result, or Escape to close search.
+Press `/` and choose **Places**, **World areas**, **Articles** or **Saved items** to narrow the results. Try **WD12** for **WD-012**. The world register shows the full list when more than 35 areas match. Saved items include views (with kind and year summaries), routes, travel plans and starred articles. In **Saved views**, filter by name, view or year and rename views inline. Use the arrow keys and Enter to open a result, or Escape to close search.
 
-In **Backup & restore**, check the matching local entries before choosing **Add missing only** or **Replace matching records**. Both keep the local version of an existing saved route or view. A file with duplicate route or view IDs, unrecognized nation fields or oversized nation notes is rejected as a whole. Keep the original file for review.
+In **Backup & restore**, check the matching local entries before choosing **Add missing only** or **Replace matching records**. Both keep the local version of an existing saved route or view. Merges are staged before writing to browser storage and rolled back if a write fails, with **Load for this session** available as a fallback. A file with duplicate route or view IDs, unrecognized nation fields or oversized nation notes is rejected as a whole. Keep the original file for review. In the **Map editor**, use `Ctrl`/`⌘`+`Z` to undo a sketch point and `Shift`+`Z` or `Y` to redo it.
 
 ## World-map owners
 
