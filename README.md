@@ -1,8 +1,46 @@
 # Ge’or • Living Atlas
 
-Private offline edition · 9.0 · 597 AGD
+Private offline edition · 10.0 · 597 AGD
 
-Open **Geor-Atlas-9.0.html** in a desktop browser with JavaScript enabled. The downloaded HTML includes the book and the map. The first load can take several seconds. No server is required. This edition contains the private World text, including future events. Keep it private.
+Open **Geor-Atlas-10.0.html** in a desktop browser with JavaScript enabled. The downloaded HTML includes the book and the map. The first load can take several seconds. No server is required. This edition contains the private World text, including future events. Keep it private.
+
+## Character journeys in 10.0
+
+**Explore → Character journeys** opens Julian’s story on the first visit. Select **Play** or use the arrows and slider to move between stops. Turn on **Follow marker** to center the map on the traveler. Choose **Fit journey** to return to the full route. The speed button cycles through 1×, 2×, 4× and 0.5×.
+
+The five book journeys follow Julian, Tino, Diana and her companions, Nethra, and Agartha. Select a stop to see its description, linked article and companions. The map uses modern regional references. The route between stops is schematic. Playback gives equal time to each leg. Distance, speed, historic border crossings and intermediate positions remain unverified. **Inspect crossings** copies the geometry to the 597 AGD tracer.
+
+### Find characters by year
+
+1. Choose **Who was where** and enter −528. The Lyrical Forest and Dragonreach entries show Julian's travels and the companions at Dragonreach.
+2. Select a profile to narrow the results. Enter 170 for Tino’s crossing or 597 for Emrys in Grimmel. A year can have more than one entry. A missing record leaves the location unknown.
+3. Uncheck **Include private journeys and event pins** to hide personal evidence. Choose **Historical atlas** to compare dates. Following the profile there includes its dated stops and links back to journeys.
+
+All 84 people and family profiles are available. A profile may have only a biography, a dated reference or private pins. A book mention alone never supplies a location. Affiliations record a relationship with a place and are excluded from the location lookup.
+
+### Author a journey
+
+Choose a profile, then **New journey**. Start with an empty list, personal event pins or a saved route. **Make a copy** opens an editable version of the current sequence. Saved routes supply undated points. Personal event pins retain their dates. Editing the copy leaves the originals untouched.
+
+- Name the journey. Choose a hub or click the map. Name the stop and choose birth, residence, education, travel, encounter, affiliation or historical event.
+- Choose any companions under **Also present**. Each selection adds one. Remove a name by selecting its row. Enter both ends for an inclusive range, the first year alone for a single date, or neither for an undated stop.
+- Choose **Add stop**. Select a row to edit it. Use the up arrow to reorder stops. Dated stops must be chronological by first year. Up to 128 stops fit in one journey.
+- **Save journey** writes a private record in this browser. Save before closing the file. **Export journey JSON** is a readable report. To move editable records, use **Backup & restore**. Use **Add missing only** to keep local versions, or **Replace matching records** to update journeys with the same ID.
+
+## Historical atlas in 9.0
+
+Open **Explore → Historical atlas → Compare a turning point**. Choose **Aelefer after the quake**. Drag or zoom either side to inspect the same territory in 443 and 444 AGD. The new hatching marks the change in government. The book supplies no revised border. Select a place to inspect both dates, or open the source below the event description.
+
+- Type any whole year from −15000 to 610. Enter −421 for 421 BGD and 0 for the Great Divergence. **Compare years** adds a fixed left pane. The timeline controls the right pane. **Swap** reverses the comparison. **597 AGD** returns to the present.
+- **Time, layers & playback** controls the camera, speed, visible topics and projection. The rail moves one recorded date per step. Intervals vary. **Collapse** leaves only the date strip.
+- **Browse 34 geographic changes** searches names, years, sources and descriptions. The 13 paired views include the fall of Baoth, the rise of Ethimas, the voyage to Lumina and a future birth. A tilde marks approximate dates.
+- **Follow a profile** links the historical map to 84 people and families. Select Emrys to see the birth reference in Grimmel, or Aelis for Moon Wolf Island. Choose a date on the profile card to inspect a passage. A pink label places a dated event in a region. A blue label shows your own pin. Timeline mentions alone give no position and gaps remain uncharted. Profiles without dated material can receive private events. You can also start from **People & families → Follow on historical atlas**.
+- **Author a map change** opens the editor. A fresh draft starts and ends in the selected year. Adjust the range before saving. Existing sketches retain their settings. Each pane evaluates current draft revisions at its own date.
+- **Save historical view** stores the camera, dates, projection, steps, filters and selected profile or event. **Export evidence JSON** describes the comparison and can include private records. Use a full backup for migration.
+
+The 597 register supplies reference geography. At that date gold marks imperial membership and stripes distinguish inferred ties. Other years use neutral land and selected modern outlines to locate documented changes. The latest recorded event for a subject gives context only. Early coastlines, annual borders, crater dimensions, the vortex and Tino’s course have no survey. Ethimas appears in 421 BGD using the present footprint. **Date evidence** preserves the timeline’s approximate 420 BGD account. Age 12 remains a projection.
+
+For updates from 9.0, download a full backup in the previous file. In 10.0 choose **Explore → Backup & restore → Choose full backup → Add missing only**. Download a fresh backup after checking your work. Leave both copies private.
 
 ## World-map owners
 
@@ -16,7 +54,7 @@ Select a point, then **Open on map** for the detailed atlas. The eight scale but
 
 The Silver Bride appears from Year 0. Maenar and Keg orbit Ge’or and Amelia orbits Maenar. Select a moon to read its article. Zoom out to identify distant planets in view. The clock, seasons and lunar periods are shared with the other sky tabs. Display sizes and distances are compressed. Phases, inclinations, star positions and shadows are illustrative.
 
-Rebuild from the repository root with `python3 app/pack.py Geor-Atlas-9.0.html`. Run `node tests/globe.cjs` with Playwright and Chromium for the offline interaction tests.
+Rebuild from the repository root with `python3 app/pack.py Geor-Atlas-10.0.html`. Run `node tests/globe.cjs` with Playwright and Chromium for the offline interaction tests.
 
 ## Trade & transport in 8.0
 
@@ -39,7 +77,7 @@ Choose **Explore → Trade & transport**. The desk combines 33 endpoints, 23 lin
 
 ### Save and compare
 
-Calculate a plan and choose **Save copy**. Calculate a second plan, open **Compare saved plans**, then choose **Compare** beside the first plan. **Export JSON** downloads a readable scenario report. To transfer all saved inputs, use **Explore → Backup & restore → Download full backup** and import that backup in 8.0. Browser storage may differ between downloaded files. Keep the 7.0 file and its backup for rollback.
+Calculate a plan and choose **Save copy**. Calculate a second plan, open **Compare saved plans**, then choose **Compare** beside the first plan. **Export JSON** downloads a readable scenario report. To transfer all saved inputs, use **Explore → Backup & restore → Download full backup** and import that backup in 10.0. Browser storage may differ between downloaded files. Keep the previous file and its backup for rollback.
 
 ## Explore Grimmel in 7.0
 
@@ -163,11 +201,11 @@ Use **Explore → Saved views** to return to a position, zoom, year, elevation a
 
 ## Keep your work
 
-To move from 4.1, 4.2, 4.3, 4.4, 5.0, 6.0 or 7.0, download the full backup in the old atlas. Open **Explore → Backup & restore → Choose full backup** in 8.0. Choose **Add missing only** to preserve matching local records.
+To move from 4.1, 4.2, 4.3, 4.4, 5.0, 6.0, 7.0, 8.0 or 9.0, download the full backup in the old atlas. Open **Explore → Backup & restore → Choose full backup** in 10.0. Choose **Add missing only** to preserve matching local records.
 
-Before moving from 4.0, export nation records from the old book icon and the draft journal from the old Map editor. Import each with the same control in 8.0. There is no automatic migration across filenames.
+Before moving from 4.0, export nation records from the old book icon and the draft journal from the old Map editor. Import each with the same control in 10.0. There is no automatic migration across filenames.
 
-In 8.0 use **Explore → Backup & restore → Download full backup**. One JSON file covers regional records, draft revisions, world cards, saved views, saved routes, personal events, saved articles, local link choices, review notes, travel deadlines, local Grimmel records and saved travel plans. Keep the atlas HTML separately. Choose a backup to check its contents, then add missing entries or replace matching nation records, world cards, personal events, link choices, review notes, deadlines, local Grimmel records and travel plans. Both options append missing revisions, views and routes. A different local file may not see the previous browser storage. Copying the HTML alone does not transfer edits. A new operation after Undo discards the redo branch. Export the journal before rewinding. The editor never writes the Wonderdraft sources or the vault.
+In 10.0 use **Explore → Backup & restore → Download full backup**. One JSON file covers regional records, draft revisions, world cards, saved views, saved routes, personal events, saved articles, local link choices, review notes, travel deadlines, local Grimmel records, saved travel plans and character journeys. Keep the atlas HTML separately. Choose a backup to check its contents, then add missing entries or replace matching nation records, world cards, personal events, link choices, review notes, deadlines, local Grimmel records and travel plans. Both options append missing revisions, views and routes. A different local file may not see the previous browser storage. Copying the HTML alone does not transfer edits. A new operation after Undo discards the redo branch. Export the journal before rewinding. The editor never writes the Wonderdraft sources or the vault.
 
 ## How to read the evidence
 

@@ -67,6 +67,10 @@ const atlasHistory9={land:true,rule:true,exchange:true,people:true,local:true,ou
 let pastCompare=null,pastLayer='combined',pastPick='',pastPoint=null,pastFold=false,pastRun=0,pastSpeed=1800,pastTrack='changes',pastScope='all';
 const activeCases9=t=>lastChanges9(t).filter(e=>atlasHistory9[e.kind]&&e.at&&(e.kind!=='people'||e.t===t)&&(e.id!=='tino'||t===170));
 function historicalSteps9(){
+ if(pastTrack==='profile'){
+  const years=profileDates9();
+  if(years.length)return years
+ }
  if(pastTrack==='ages')return [...ageStarts,597,610];
  if(pastTrack==='all')return eventYears9();
  return [...new Set([...earthCases.map(e=>e.t),...currentDrafts().flatMap(d=>[d.start,d.end+1]),...memories.flatMap(e=>[e.start,e.end+1])].filter(inCalendar))].sort((a,b)=>a-b)
@@ -78,7 +82,7 @@ function state9(t){
 }
 function report9(t){
  const s=state9(t);
- return {...s,latest:lastChanges9(t).map(e=>({year:e.t,title:e.title,approximate:e.approx,source:docs[docId(e.source)]?.path,referencePoint:e.at,notes:e.detail})),
+ return {...s,following:lifeReport9(t),latest:lastChanges9(t).map(e=>({year:e.t,title:e.title,approximate:e.approx,source:docs[docId(e.source)]?.path,referencePoint:e.at,notes:e.detail})),
   timeline:entriesAt(t).map(e=>({title:e.title,start:e.start,end:e.end,private:!!e.id})),
   drafts:periodDrafts9(t).map(d=>({id:d.id,title:d.name,type:d.type,layer:d.layer,start:d.start,end:d.end}))}
 }

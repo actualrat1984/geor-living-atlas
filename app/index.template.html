@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<title>Ge’or · Living Atlas 9.0</title>
+<title>Ge’or · Living Atlas 10.0</title>
 <link rel="icon" href="data:,">
 <style>/*STYLE*/</style>
 </head>
@@ -43,6 +43,7 @@
  <div id="stage">
   <canvas id="terrain" aria-label="Map"></canvas>
   <canvas id="ink" tabindex="0" aria-label="Interactive atlas. Use the eight scales, arrow keys to pan, plus and minus to zoom or search to select a place."></canvas>
+  <section id="pathRail10" aria-label="Journey playback" hidden></section>
   <section id="pastRail" aria-label="Historical timeline" hidden></section>
   <div id="dock" aria-label="Atlas tools">
 <button data-act="home" title="Atlas desk" aria-label="Atlas desk"><svg><use href="#layers"/></svg>Explore</button>
@@ -79,7 +80,14 @@
 <div class="filterbar"><div class="caption" id="hits"></div><button id="filter" aria-pressed="false">For review</button></div><div id="choices"></div></dialog>
 <dialog id="info"><div class="dialogtop"><h2>Atlas guide</h2><button data-dismiss aria-label="Close guide"><svg><use href="#close-icon"/></svg></button></div>
 <div class="guidebody">
-<h3>Living Atlas · Private edition</h3><p>Explore opens the encyclopedia, map modes, survey, editor, journeys and celestial chart. The World register covers 291 areas beyond the detailed regions. Saved views and Backup &amp; restore keep your views and edits portable. Combined shows the original political projection. Switch to Surface or Sky for independent selection. Dates show historical evidence on present geography. Drafts have a separate JSON export in the editor.</p><h3>Trade &amp; transport · 8.0</h3>
+<h3>Living Atlas · Private edition</h3><p>Explore opens the encyclopedia, map modes, survey, editor, journeys and celestial chart. The World register covers 291 areas beyond the detailed regions. Saved views and Backup &amp; restore keep your views and edits portable. Combined shows the original political projection. Switch to Surface or Sky for independent selection. Dates show historical evidence on present geography. Drafts have a separate JSON export in the editor.</p><h3>Character journeys · 10.0</h3>
+<p>Choose Explore → Character journeys. Select a profile and play a story or step through its stops. The map joins regional references in narrative order. The marker illustrates progress and does not establish exact coordinates or travel time.</p>
+<p>Use Who was where to inspect a year. Choose New journey to add private dates, locations and encounters. You can start with a saved route or a profile’s event pins. Use Backup &amp; restore to transfer your journeys.</p>
+<h3>Historical atlas · 9.0</h3>
+<p>Choose Explore → Historical atlas. Compare a turning point or enter years directly. Use −422 for 422 BGD, 0 for the Great Divergence and 597 for the present. Drag either map to move both. Select a location to inspect it in both years.</p>
+<p>Open Time, layers &amp; playback to change the projection, step through ages or hide private work. The timeline advances by recorded date. Hatching outside 597 locates events on modern outlines. The book gives conflicting dates for Baoth. Open Date evidence under its fall to compare accounts.</p>
+<p>Follow a profile steps through its dated references. Pink labels show a regional event, blue labels show private pins, and a mention alone gives no location. Select All people and families to resume the geographic timeline.</p>
+<p>Save historical view keeps the camera, years and filters. Use Backup &amp; restore to transfer your work.</p><h3>Trade &amp; transport · 8.0</h3>
 <p>Choose Explore → Trade &amp; transport. Select a network to see its links, or choose a map hub to set an endpoint. Dashed lines show sea links. Select a link to check conditions, plan either direction or close it in your own scenario. Coincident lines do not connect unless they share a named hub.</p>
 <p>Plan a passage compares registered links by time or distance. Choose a traveler, a service window and cargo. Expand the controls below Calculate to edit daily speeds, supply intervals, border restrictions and costs. An unavailable passage has no travel estimate. Check indirect services only models relays through separate links.</p>
 <p>Drag the report slider through each leg. The marker shows relative progress along an illustration. Sea calls are estimates. Copy sketch sends geometry to the ruler, whose measurement can differ from the source distance. Economy opens goods, currencies, guilds, infrastructure and ships. Save a plan to compare it with another. Report JSON is for reading. Use a full backup for restore.</p>

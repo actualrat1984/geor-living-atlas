@@ -231,3 +231,29 @@ body:not(.orbital) #globePanel,.orbital .globeHidden{display:none}
 .orbital nav button{cursor:zoom-in}
 #globePoint{color:#ffe2a3;display:block;margin:12px 0 6px}
 @media(max-width:520px){#globeButton svg{display:none}.orbital #controls button{height:32px;width:32px}}
+
+/* Character journeys */
+.traveling10 #ribbon,.traveling10 #markers,.traveling10 #dock,.traveling10 #worldTools,.traveling10 #survey,.traveling10 #locator{display:none!important}
+#pathRail10{position:absolute;z-index:5;left:20px;right:78px;bottom:18px;max-width:610px;margin:auto;background:#10252afa;border:1px solid #e8c58c80;border-radius:9px;box-shadow:0 8px 28px #1119;padding:12px 16px}
+#pathRail10 button,.editRow10>button{background:#e8ce970b;border:1px solid var(--rule);padding:6px 10px;border-radius:5px}
+#pathRail10 #play10{background:#215750;color:#c2ffe8;min-width:62px}
+#pathRail10 input{accent-color:#ebc782}
+#pathRail10 strong{overflow:hidden;text-overflow:ellipsis}
+#count10{white-space:nowrap}
+.meta10{font-size:12px;color:#9bdac9;margin-top:14px}
+#panel .stop10{display:grid;grid-template-columns:24px 1fr auto;gap:8px;width:100%;text-align:left;align-items:center;border-radius:0;padding:9px 5px;border-bottom:1px solid var(--rule)}
+.stop10 span{border:1px solid var(--rule);border-radius:50%;text-align:center;line-height:22px;color:#edcf9d}
+.stop10 b{font:15px var(--serif);overflow-wrap:anywhere}
+.stop10 small{color:#acbebb;font-size:11px}
+#panel .stop10[aria-current=true]{background:#1c4a48;color:#c6ffec}
+.editRow10{display:flex;gap:4px;align-items:center;margin-bottom:4px}
+.editRow10 .wide{flex:1;min-width:0;overflow-wrap:anywhere}
+#stops10{max-height:220px;overflow:auto}
+#panel #detail10{margin-top:8px}
+@media(max-width:760px){
+ #pathRail10{left:6px;right:55px;bottom:5px;padding:6px}
+ #pathRail10 button{padding:5px 7px;font-size:12px}
+ #pathRail10 #play10{min-width:46px}
+ #pathRail10 strong{font-size:14px}
+ #pathRail10 .railRow9{gap:3px}
+}

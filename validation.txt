@@ -1,36 +1,34 @@
-Ge’or Living Atlas 8.0 | 2026-12-15
+Ge’or Living Atlas 10.0 | 2026-12-15
 
-The extracted 7.0 archive passed all SHA-256 checks before changes.
-All 92 compiled files match 7.0, including 1,676 articles and the
-separately regenerated living register. The native geographic and vault
-compilers were not rerun. Repacking the snapshot produced identical HTML.
+Base archive Geor-Atlas-9.0-Source.zip
+34491cf883afa77282ca8ed74c465dae31eefa5d31424939cf650343b83f804e
+The 9.0 SHA-256 manifest passed before development. All 95 compiled files
+including 1,676 articles and the regenerated living register match 9.0.
+The native geography and vault compilers were not rerun. Repacking from
+the compiled snapshot produced an identical standalone HTML file.
 
-npm test covered geometry, native canvas, a simulated DOM and simulated
-downloads. The transport tests include a symmetry check over 1,089 pairs
-of endpoint choices under the default policy, unavailable and same-point
-requests included. Separate scenarios exercise access windows, alternate
-routes, tolls, unknown elevator timing, site ownership, traveler classes,
-supply requirements, time interpolation, restore and malformed inputs.
+npm test passed, including native canvas, simulated DOM, storage and
+download checks. Ten separate Playwright suites passed in offline
+Chromium with disposable data. Phone tests use narrow viewports and
+simulated input. No physical phone or other browser engine was tested.
+The animated test exercises camera follow, endpoint arrival, independent
+copies and navigation between the chronology and the journey editor.
 
-Five Playwright scripts ran offline with disposable profiles and synthetic
-edits in Chromium 153. They covered real downloads, reload, import, merge
-policies, desktop and phone-size viewports, zoom and movement. Physical
-touchscreens and other browser engines remain untested. Inspected network,
-bay, goods, report, relay and phone views in build/transport*.jpg.
+The five curated sequences are selective. The lines show stop order on
+the 597 reference map. Intermediate positions are illustrative. Presence
+between recorded dates remains unknown. No owner backup was modified.
+Earlier review findings and the Baoth dating conflict remain open.
 
-These checks cover implementation consistency. Route drawing is schematic.
-Elapsed time, costs and market viability are estimates. The test profiles
-include a synthetic travel deadline in the review queue.
-ac30ddf3a9c39ae2e732a03e52ce0bc3a6c19ef5967e2be15215727650eb0695  Geor-Atlas-8.0.html
+d88c2d29b2f266ba2e190c902ed86065365a3c738c21486ee97c909179a7e98b  Geor-Atlas-10.0.html
 
-> geor-living-atlas@8.0.0 test
-> npm run pack:html && python3 tests/geometry.py && python3 tests/world.py && python3 tests/timeline.py && node tests/render.cjs && node tests/living.cjs && python3 tests/release.py Geor-Atlas-8.0.html
+> geor-living-atlas@10.0.0 test
+> npm run pack:html && python3 tests/geometry.py && python3 tests/world.py && python3 tests/timeline.py && node tests/render.cjs && node tests/living.cjs && python3 tests/release.py Geor-Atlas-10.0.html
 
 
-> geor-living-atlas@8.0.0 pack:html
-> python3 app/pack.py Geor-Atlas-8.0.html
+> geor-living-atlas@10.0.0 pack:html
+> python3 app/pack.py Geor-Atlas-10.0.html
 
-Geor-Atlas-8.0.html 27620674
+Geor-Atlas-10.0.html 26637968
 276 unique places / 270 shared records including landmark
 Common cells 5823290 including coast and sea. Mismatches 0.
 c 252 places, 251 on-land label centres, 31952018 cells reproduced by pointer data.
@@ -87,7 +85,12 @@ Daylight, polar seasons, inverse projection, globe interaction, adjustable perio
 6.0 checks passed. Revision chains and conflicts, point history, layers, self-intersections, seams, shared edges, enclosure, duplicate pins, parent mismatch, dates, 1,078 baseline findings, review merge and unchanged lore.
 7.0 checks passed. Georeferenced sites, unique addresses, Pinc exclusion, household distance, journey and walk agreement, interior, bookmark, search, backup validation and unchanged book.
 8.0 checks passed. 33 × 33 pairs, 23 links, 7 direct closures, 20 goods, storms and seasons, modes, exclusions, route priorities, supply delays, tolls, margins, animation samples, backward compatibility and malformed plans.
+Profile maps passed. Timeline mentions across 84 profiles, birth references in Grimmel and Moonfang, private pins and date filters.
+9.0 checks passed. 34 source links, 12 age starts, 13 paired maps, Year 0, Ethimas projections, date intervals, shared borders, historical view validation and unchanged book.
+10.0 checks passed. Five book journeys, no inferred stays, all companions, seam crossing, affiliation exclusion, date bounds, chronological order, copy isolation, both merge policies, malformed imports and history filters.
 Verified eight controls, unique static IDs, embedded scripts, hit grid, records and all 83 WebP payloads.
+
+Offline Chromium | browser
 [
   [ 'Grimmel Republic', 43.55779631324394 ],
   [ 'Pinc Republic', 135.86637722822155 ],
@@ -96,6 +99,8 @@ Verified eight controls, unique static IDs, embedded scripts, hit grid, records 
 Timeline passed. Reference maps, comparison, archive, broad dates, pin placement, editing, deletion, reload and backup restore on desktop, mobile layout and new event.
 People, alias match, connection search, map pins, profile event and family tree passed.
 Offline browser 153.0.8010.12 passed. Desktop and phone viewports, Pinc, article navigation, day steps, map clicks, drag, editor round trip, local reload and downloaded JSON reimport.
+
+Offline Chromium | workshop
 Source checks and one saved route {
   Travel: 1,
   Borders: 242,
@@ -106,6 +111,8 @@ Source checks and one saved route {
   Links: 791
 }
 Offline Chromium 153.0.8010.12 passed v6 revision editing, map clicks, preview, undo and redo, review notes, route limits, downloads, reload, phone layout and reimport.
+
+Offline Chromium | grimmel
 Grimmel geometry {
   sites: 266,
   buildings: 260,
@@ -117,20 +124,26 @@ Grimmel geometry {
   errors: []
 }
 Offline Chromium 153.0.8010.12 passed Grimmel selection, room hit testing, search, event placement, filters, walks, playback, tracer, JSON download, reload, merge policies, older backup and phone layout.
+
+Offline Chromium | walk-motion
 Chromium motion enabled. Zoom to Eisenheart, follow walker, arrive at Mortvagn and enter interior passed.
+
+Offline Chromium | transport
 Register [ 23, 33, 20, [] ]
 Offline Chromium 153.0.8010.12 passed v8 map selection, cargo links, ledger, network filters, tolls, relay, closed service, saved routes, report download, reload, backup conflict policies, desktop and phone layout.
 
-9.0 globe candidate
-Passed geometry, world and timeline checks. Offline release verification checked all 83 image payloads and the embedded globe script. Regenerated the living register in memory from compiled records and verified identical bytes.
-Offline Chromium 149 passed tests/globe.cjs, browser.cjs and workshop.cjs. Temporary screenshot paths were redirected to scratch on Windows. Browser automation covered desktop and simulated phone layout, synthetic two-finger pinch, rotation, zoom, seam inversion, moon links, Year 0, playback, map return, saved views, record export and import, combined backup and editor checks.
-npm test reached tests/render.cjs and stopped because @napi-rs/canvas was unavailable offline. The Node canvas and jsdom suites were not completed for this candidate.
+Offline Chromium | globe
+Offline globe passed: moons, drag, picking, zoom, clock, ring, saved view, map return, JSON, phone and pinch.
 
-World-owner fix
-src/world_owners.py: 262 areas assigned (241 by verified colour group, 21 unconfirmed lettering names), 6 unnamed. npm test passed in full.
-Offline Chromium (system chromium, playwright-core) passed tests/owners.cjs: WD-169, WD-012, WD-085, WD-086 and WD-104 tooltips, 22-piece Venner family, homeland fill, article links, Venner overseas holdings list and owner search.
+Offline Chromium | owners
+World owners passed: tooltips, family highlight, homeland fill, article links, overseas holdings and search.
 
-Titles fix
-src/world_owners.py: 272 of 272 non-empty areas named (250 colour, 6 ruling, 16 printed). src/relabel.py moved 12 titles; erased regions inspected at 1:1 for ghosts.
-Offline Chromium passed tests/owners.cjs: rulings, multi-label names, no 'Area WD' names, Aladin loaded, 12 moved titles, screenshots of the north, Mercur and Meble.
-Title layout: 174 world titles and 12 moved regional titles placed by src/title_layout.py. tests/owners.cjs passed with screenshots of the north, Meble, Lumina/Tuba and Luzia.
+Offline Chromium | history
+Chronology [ 34, [], 12, 31 ]
+Offline Chromium 153.0.8010.12 passed profile selection, saved biography, historical atlas date comparison, collapse, playback, journal drawing, point inspection, bookmark restore, JSON report and full backup, phone viewport and exit.
+
+Offline Chromium | character
+Offline Chromium 153.0.8010.12 passed stop selection, playback, year lookup, private editing, date guards, companionship, export, restore, trace, phone layout and exit.
+
+Offline Chromium | motion
+Animated follow camera and arrival, detached route, event and multi-companion copies, Year 0 and historical link passed.

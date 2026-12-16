@@ -104,3 +104,18 @@
 - **Problem.** Mikhail: world titles were off-centre and screen-sized, unlike the painted Central Erisdar lettering, which sits in the middle of each territory and grows with it.
 - **Layout.** `src/title_layout.py` computes every world-area title and the twelve moved regional titles at build time. For each title it finds the point inside the visible territory where the text fits at the largest size, tries one, two and three lines, and keeps 74% of that size. Sizes are in map units, so titles scale with zoom like the painted ones. Titles under 5.5 px on screen are hidden, as small painted lettering becomes unreadable when zoomed out. One title per name per region (600 world units).
 - **Names.** Lettered areas use the article title's spelling (Lumina Kingdom, South Sun Empire).
+
+## 9.0 historical atlas and profile maps · 15 December 2026
+
+- The release integrates the workspace globe, owner rulings, title layout and revised tiles with the historical atlas. The book and living register match the 8.0 archive.
+- Use 597 AGD for the present. Use 421 BGD for the fall of Baoth and rise of Ethimas following the place articles. The historical desk also links the timeline account around 420 BGD. The apparent second date records disagreement about one event.
+- Use neutral land outside the reference year. Hatching uses later shapes to locate political changes. The latest entry for a subject can outlast its documented year as a reading aid. Future material is marked separately. Age 12 remains projected.
+- Apply both cameras to the same location and scale. Evaluate dated edits on each side using the same frozen geometry. Keep the world book read-only and store optional historical state with the existing view records.
+- Begin character geography with profile-linked calendar steps and event evidence. Limit biography markers to reviewed regional references. Preserve private pins separately. Leave undocumented positions and routes empty.
+
+## 10.0 character geography and journeys · 15 December 2026
+
+- Started from the verified private 9.0 archive. Preserve the reference map, profile UIDs, book, imperial status, globe, titles and colony groupings.
+- Five reviewed journeys use regional markers. Key places in Shuttil, Venner and Lumina have no precise coordinates. Julian’s two stops on the island share an anchor. The Nethra sequence retains the date conflict in its notes and assigns neither year.
+- Playback illustrates order. The date lookup never interpolates a location. An undated stop, an article mention or an affiliation alone cannot place a character in a region. Users may record several locations in a year.
+- Treat additions as private snapshots. Copying from routes, event pins and book sequences keeps their original data independent. Backups validate journey IDs and profile links before merge. A separate JSON report includes the evidence and any personal notes.

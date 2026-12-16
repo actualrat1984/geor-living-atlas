@@ -22,6 +22,16 @@ Read README.md first. It covers the current private edition. The v3 material bel
 | app/exchange.js | Network drawing, travel desk, goods directory, costs and saved plan comparisons |
 | tests/transport.cjs | Offline end-to-end browser checks for 8.0 |
 | app/journeys.js | Route graph, blocked lanes, reference distances and ruler |
+| app/itineraries.js | Reviewed book journeys, validation, storage, year queries and reports |
+| app/traveler.js | Playhead, moving marker, date lookup, itinerary and profile controls |
+| app/journeyeditor.js | Private stop editor, companions, copies and ordering |
+| tests/character.cjs | Journey creation, corrections, backup, trace and phone checks |
+| tests/character-motion.cjs | Animated camera, seam route, event copies and historical return |
+| app/eras.js | Age boundaries, evidence index, comparison ranges and reports |
+| app/pastmap.js | Paired map rendering and date-specific point inspection |
+| app/historydesk.js | Historical atlas controls, playback, filters and bookmark validation |
+| app/lifeatlas.js | Dated profile references, regional event markers and private pins |
+| tests/history.cjs | Offline historical atlas flows including restoration |
 | app/chronicle.js | Timeline, personal events and event markers |
 | app/people.js | Profile index, household charts, biographical passages, map links and relationship paths |
 | app/shelf.js | Source-specific link review and local reading list |
@@ -32,6 +42,32 @@ Read README.md first. It covers the current private edition. The v3 material bel
 | tests/living.cjs | DOM and canvas integration tests on the packed HTML |
 
 The base dataset has 276 places including Baoth. The living register adds elevation, rank, article ID and neighbors. The packed copy contains 1,676 private articles. The 372 original label coordinates are in compiled/labels.json. Of these 234 have candidate single-title matches outside the mapped place records. Two additional regional approximations were considered at runtime. Complete Timeline supplies 75 dated rows and 14 entries with other date labels.
+
+## 10.0 character geography
+
+The five curated sequences preserve narrative order. Review each source passage and regional anchor after a book refresh. Labels for Lyrical Forest, Dragonreach and Northaxeland are approximate. Shuttil uses its later region, and Baoth its island landmark. Tino's endpoints locate the regions at either end of the crossing. Nethra's dates remain open. Her two stops are narrative evidence only.
+
+A marker follows a succession of straight segments on the wrapped 597 reference map. The fractional playhead gives every leg 4.2 seconds at normal speed. Interpolation takes the short way across the longitude seam. The clock does not advance between stops. Entering or leaving the desk stops playback. Camera follow is optional. A shared map point may represent several stops, which remain individually accessible in the stop list.
+
+The location query accepts an integer year between −15000 and 610. It returns dated regional facts, dated stops, explicitly named companions and optionally private pins. Date intervals include both ends. Neither an affiliation nor an undated reference asserts presence. A year can include several locations. A marker identifies a region or user pin for an event. No position persists through gaps by default.
+
+Full backups accept an optional itineraries array. Missing arrays default to empty for older files. The storage key is geor.atlas.itineraries.1. Every journey has a unique ID, stable article UID, title and one to 128 stops. Both dates are null for undated stops. Companions use distinct profile UIDs. Check for invalid links, date order, coordinate bounds and unknown fields before merging. Private paths use detached copies and support both merge policies. The geor-character-journey-1 export describes one sequence for reading. Transfer editable journeys through a full backup.
+
+Run npm test and the Playwright scripts tests/character.cjs and tests/character-motion.cjs. Exercise Julian's return to Baoth, companion changes, personal pins across Year 0, the longitude seam, history filters, backup round trips and phone-sized layouts. Also run the eight earlier browser scripts. A single-file repack requires only Python and the included snapshot.
+
+## 9.0 historical atlas
+
+The flat historical atlas and the globe share the clock. The globe remains a reference globe. Only the historical atlas evaluates a second year. The legacy timeline and point history use the existing reference map.
+
+Each historical pane clips a common camera and translates the world by one quarter of the viewport in comparison mode. Apply the inverse offset to clicks and zoom anchors. Construct vertex corrections against the frozen survey for each date. Leave the original survey, source book and base affiliations intact. Journal ranges include both ends and use current revisions. The change list covers the interval after the earlier endpoint through the later endpoint. Reverse the list for reverse comparisons.
+
+Review all 34 source names and the 12 age starts on a book refresh. The new age takes effect on a shared year. Negatives represent BGD. The conflict between 421 BGD and approximately 420 BGD is intentional. Before the uplift the island footprint is ground in Orion. The sky layer has no Ethimas territory then. Later sky outlines indicate the contemporary footprint only. Unlike Ethimas, Azurian has no verified surface assignment.
+
+**Profile maps.** Follow a profile uses existing reviewed dated facts and personal entries. The regional locator table deliberately limits places. A reference to a person in a timeline entry creates a date but supplies no coordinate for that person. The territory is a locator even when the source describes an event in it. Use a separate private pin for a precise proposal. The map draws no interpolated journeys. Profile steps use the distinct start and end years of enabled entries. Hiding private entries removes their pins and dates from this sequence.
+
+**Storage.** Saved views may carry a past object with a nullable left year, selected event key, optional stable profile UID, projection, filters, playback steps and rail state. The main bookmark holds the right year and camera. Restore starts paused. Legacy views can omit this object. The geor-history-1 report is a readable snapshot. Only the full backup transfers saved views. No native map or vault rebuild is required for an offline repack.
+
+Run `npm test` and then `node tests/history.cjs` with Playwright and Chromium. Also run the browser, workshop, grimmel, walk-motion, transport, globe and owners scripts in tests. Check the two panes on a narrow viewport and verify **Save historical view** through a fresh backup import.
 
 ## 8.0 transportation and trade
 
@@ -164,7 +200,7 @@ Give a new agent the complete handoff ZIP. Extract it into its own directory. Ke
 
 **First five minutes**
 
-1. Read `AGENTS.md`, then open `Geor-Atlas-8.0.html` in a desktop browser. The atlas works offline. Use the downloaded file if a preview viewer disables scripts.
+1. Read `AGENTS.md`, then open `Geor-Atlas-10.0.html` in a desktop browser. The atlas works offline. Use the downloaded file if a preview viewer disables scripts.
 2. Press **0**, then **2**. Central Erisdar and Grimmel should appear together. Pan south across the imperial frontier without changing screens.
 3. Choose Combined, find Orion and check all six projected states. On Surface, the same footprint belongs to Orion. On Sky each nation remains independently selectable.
 4. Press **E** to inspect the empire. Compare Kennberg with neighbouring nonmembers. Toggle E again. Search for **Ruins of Baoth** and click the island. No nation panel should appear.
@@ -384,7 +420,7 @@ Only Python 3 is needed for packaging. Run from the extracted directory.
 python3 app/pack.py candidate.html
 ```
 
-On Linux, compare the repack with the supplied candidate using `cmp Geor-Atlas-8.0.html candidate.html`. See SHA256SUMS for the release hashes.
+On Linux, compare the repack with the supplied candidate using `cmp Geor-Atlas-10.0.html candidate.html`. See SHA256SUMS for the release hashes.
 
 ### Prepare a development copy
 
@@ -540,7 +576,7 @@ Files delivered and rollback reference
 
 > Continue the Ge’or atlas from the supplied project. Read AGENTS.md, Geor-Atlas-Handbook.md and DECISIONS.md, then inspect the current source and tests. Preserve the continuous world camera, Grimmel’s canonical overlap, every separate holding and the stable nation keys. Check both artwork and ownership before changing a border. Keep the ruins of Baoth nonpolitical. Distinguish confirmed lore from provisional geography and inferred imperial membership. Work on a copy. Run the relevant checks, inspect the affected places at several zoom levels, and deliver the updated offline atlas with source, results and a record of any remaining uncertainty. The owner’s current request follows.
 
-## 9.0 globe candidate
+## 9.0 globe
 
 Use Globe beside Explore or add `#map=globe` to the offline file URL. Select a point to see its reference name and coordinates. Open on map takes the observer to the detailed map. Flat map returns to the old camera. Drag to turn, pinch or scroll to zoom, and press 0 to fit. Hide panel expands the scene. Zoom in for optional original lettering and out for planet names. A moon opens its book article. The clock supports signed playback, seasons and the Year 0 transition.
 
@@ -548,4 +584,4 @@ The globe samples the combined political plate. Detailed tiles, edits, elevation
 
 Lighting uses the solar model from Daylight. The equatorial ring casts an approximate shadow. The scene uses compressed distances, illustrative orbital planes and phases, procedural moon surfaces and a synthetic star field. Distant worlds use the circular A256 orbits. These positions are for exploration and do not predict eclipses.
 
-Repack with `python3 app/pack.py Geor-Atlas-9.0.html` and run `node tests/globe.cjs` with Playwright and Chromium. Use ATLAS_BROWSER to select a browser executable.
+Repack with `python3 app/pack.py Geor-Atlas-10.0.html` and run `node tests/globe.cjs` with Playwright and Chromium. Use ATLAS_BROWSER to select a browser executable.

@@ -390,6 +390,7 @@ function paint(){
  resetContext(over);
  const age=performance.now()-flash,boost=reduced||age>560?0:Math.sin(age*Math.PI/560)**2;
  if(mode==='stars')return;
+ if(active10()){drawTraveler10();return}
  if(areaOpen&&view!=='w')worldOutline(areaOpen,false,boost);
  if(areaHot)worldOutline(areaHot,true,boost);
  if(selected&&view!=='w')drawFocus(over,selected,false,boost),colonyOutline(selected,false,boost);
