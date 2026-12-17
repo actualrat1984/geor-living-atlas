@@ -47,8 +47,19 @@ function art(c,a,Z){
  }
  c.restore()
 }
-function road(c,a,Z=z){infraPath12(c,a,Z)}
-function drawScene12(c,t,plane,X,Y,Z,w,h,texture){
+function road(c,a){
+ const points=unroll(a.points);
+ c.beginPath();c.moveTo(...points[0]);
+ for(let i=1;i<points.length;i++){
+  const p=points[i-1],q=points[i],b=points[i-2]||p,d=points[i+1]||q;
+  c.bezierCurveTo(p[0]+(q[0]-b[0])/6,p[1]+(q[1]-b[1])/6,q[0]-(d[0]-p[0])/6,q[1]-(d[1]-p[1])/6,...q)
+ }
+ c.lineCap='round';c.lineWidth=a.size*1.55;c.strokeStyle='#f2deb3';c.stroke();
+ if(a.name==='Road')c.setLineDash([a.size*3,a.size*2]);
+ c.strokeStyle=a.fill;c.lineWidth=a.size;c.stroke();c.setLineDash([])
+}
+function draw(c,t,plane,X=x,Y=y,Z=z,w=W,h=H,texture=false){
+ if(c===base)hitTitles12=[];
  if(!items.size&&opts.showOriginal)return;
  const rows=activeRows(t,plane),stack=layers();
  let masks;
@@ -77,56 +88,24 @@ function drawScene12(c,t,plane,X,Y,Z,w,h,texture){
     for(const {n,poly} of revised)if(overlaps(bounds(poly),box))tint12(c,poly,n.fill,Z)
    }
    for(const a of rows){
-    if(a.type==='division'||a.type==='settlement'||a.type==='claim'&&ids.has(a.owner))continue;
+    if(a.type==='claim'&&ids.has(a.owner))continue;
     if(a.layer!==l.id)continue;
     c.globalAlpha=l.opacity;
     if(a.poly){
-     if(a.type==='land'){
-      c.globalAlpha*=a.alpha??1;
-      if(a.kind==='forest')forest12(c,a.poly,a.fill,a.density,Z);
-      else if(a.kind==='coast'||a.kind==='water'||a.coast)coastline12(c,a.poly,a.fill,!!a.water,Z);
-      else fill(a.poly,a.fill,'biome')
-     }else{
-      const shape=a.type==='claim'&&masks?masks.get(a.id):a.poly;
-      if(shape)fill(shape,nation(a.owner)?.fill||a.fill,'claim')
-     }
-    }else if(a.points)infraPath12(c,a,Z);
+     if(a.type==='land')c.globalAlpha*=a.alpha??1;
+     const shape=a.type==='claim'&&masks?masks.get(a.id):a.poly;
+     if(shape)fill(shape,nation(a.owner)?.fill||a.fill,a.type==='claim'?'claim':a.coast?'coast':'biome')
+    }else if(a.points)road(c,a);
     else if(!texture&&Z/fit>=a.min&&Z/fit<=a.max)art(c,a,Z)
    }
   }
   c.restore();
-  divisions12(c,t,plane,L,Y,Z,w,h,box,texture);
-  if(!texture&&opts.hierarchy)hierarchy12(c,t,plane,L,Y,Z,w,h,box);
   if(!texture&&revised.length){
    c.save();c.translate(L,Y);c.scale(Z,Z);
    for(const {n,poly} of revised)if(n.capitalPin&&get('layer-3').visible&&has(poly,n.capitalPin))art(c,{name:'Capital',pin:n.capitalPin,rotation:0,fill:'#693c2e',size:18/Z,alpha:1},Z);
    c.restore();titles12(c,t,plane,L,Y,Z,w,h)
   }
-  if(!texture)settlements12(c,t,plane,L,Y,Z,w,h)
  }
-}
-const compareCache13=new Map();
-let compareKey13='';
-function draw(c,t,plane,X=x,Y=y,Z=z,w=W,h=H,texture=false){
- if(c===base){hitTitles12=[];hitSettlements12=[]}
- if(opts.compareAt!==null&&!texture&&c===base){
-  const sx=Math.round(w*lim(opts.compareSplit,.05,.95));
-  c.save();c.beginPath();c.rect(sx,0,w-sx,h);c.clip();
-  drawScene12(c,t,plane,X,Y,Z,w,h,false);
-  c.restore();
-  const key=opts.compareAt+':'+edition;
-  if(compareKey13!==key){compareCache13.clear();compareKey13=key}
-  const savedItems=items,savedCache=cache,savedSpatial=spatial;
-  try{
-   items=itemsAt(opts.compareAt);cache=compareCache13;spatial=null;
-   c.save();c.beginPath();c.rect(0,0,sx,h);c.clip();
-   drawScene12(c,t,plane,X,Y,Z,w,h,false);
-   c.restore()
-  }finally{items=savedItems;cache=savedCache;spatial=savedSpatial}
-  compareCurtain13(c,w,h);
-  return
- }
- drawScene12(c,t,plane,X,Y,Z,w,h,texture)
 }
 const nodes=['Vertex','Insert','Delete','Smooth','Roughen'],brushes=['Paint','Erase','Annex','Raise','Lower','Biome','Elevation'];
 function preview(){
@@ -168,7 +147,6 @@ function globeArt(c,u,v,r){
  const scale=tauSky*r/PW,rows=activeRows(year,'combined');
  c.save();c.beginPath();c.arc(u,v,r,0,tauSky);c.clip();
  if(globeNames)titles12(c,year,'combined',u,v,scale,W,H,r);
- settlements12(c,year,'combined',u,v,scale,W,H,r);
  for(const layer of layers()){
   if(!layer.visible)continue;
   for(const a of rows){
