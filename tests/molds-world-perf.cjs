@@ -4,8 +4,12 @@ const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright');
 
+const fs = require('node:fs');
+const gpuArgs = process.env.ATLAS_GPU === '1'
+ ? [process.platform === 'win32' ? '--use-angle=d3d11' : '--use-angle=gl-egl', '--enable-gpu', '--ignore-gpu-blocklist', '--enable-gpu-rasterization']
+ : [];
 (async () => {
- const browser = await chromium.launch({ executablePath: process.env.ATLAS_BROWSER });
+ const browser = await chromium.launch({ executablePath: process.env.ATLAS_BROWSER, args: gpuArgs });
  const context = await browser.newContext({ viewport: { width: 1430, height: 885 }, reducedMotion: 'reduce', offline: true });
  const page = await context.newPage();
  const errors = [];
@@ -40,7 +44,10 @@ const { chromium } = require('playwright');
   misplaced: pack.states.filter(s=>s.i&&!s.removed&&pack.cells.state[FMG.Pack.findCell(...s.pole)]!==s.i).map(s=>s.name),
   smallest: Math.min(...pack.states.filter(s=>s.i&&!s.removed).map(s=>s.cells)),
   stateHalos: options.app.performance.stateHalos,
-  landSubdivision: options.map.graph.landSubdivision
+  landSubdivision: options.map.graph.landSubdivision,
+  zoomMax: options.app.zoomExtent.max,
+  glActive: globalThis.georMapGL?.active ?? false,
+  glZones: globalThis.georMapGL?.stats?.zones ?? 0
  }));
  console.log('Whole-world mold generated in', genMs, 'ms:', JSON.stringify(worldStats));
  assert.equal(worldStats.stateHalos, false, 'stateHalos should be disabled on large molds');
@@ -49,6 +56,8 @@ const { chromium } = require('playwright');
  assert.equal(worldStats.icebergs,0);
  assert.deepEqual(worldStats.misplaced,[]);
  assert(worldStats.smallest>=9,'each country has room for edits');
+ assert(worldStats.zoomMax >= 400, `expected zoomMax >= 400, got ${worldStats.zoomMax}`);
+ if (worldStats.glActive) assert.equal(worldStats.glZones, 2048, 'expected 2048 WebGL2 camera zones');
  for(const scale of [12,60]){
   const title=await popup.evaluate(scale=>{
    const s=pack.states.find(s=>s.name==='Pinc Republic');
@@ -77,6 +86,67 @@ const { chromium } = require('playwright');
  await popup.evaluate(() => FMG.zoomTo(options.map.graph.width * 0.59, options.map.graph.height * 0.38, 12, 0));
  await popup.waitForTimeout(600);
  await popup.screenshot({ path: path.join(process.env.ATLAS_SHOTS || 'build', 'world-mold-zoomed.png') });
+
+ // 3b. Deep zoom (60x & 300x = 5x deeper) + zone culling + CDP TaskDuration + Add detail at 300x
+ const client = await context.newCDPSession(popup);
+ await client.send('Performance.enable');
+ const taskDur = async () => (await client.send('Performance.getMetrics')).metrics.find(m => m.name === 'TaskDuration').value;
+ const shotDir = process.env.ATLAS_SHOTS || 'build';
+ await popup.evaluate(() => {
+  const s = pack.states.find(st => st.name === 'Auris') || pack.states.find(st => st.name === 'Pinc Republic');
+  FMG.zoomTo(...s.pole, 60, 0);
+ });
+ await popup.waitForTimeout(500);
+ await popup.screenshot({ path: path.join(shotDir, 'geor-zoom-60.png') });
+ let tDeep = await taskDur();
+ const deep300 = await popup.evaluate(async () => {
+  const s = pack.states.find(st => st.name === 'Auris') || pack.states.find(st => st.name === 'Pinc Republic');
+  FMG.zoomTo(...s.pole, 300, 0);
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  const el = document.getElementById('stateLabel' + s.i);
+  return {
+   scale: Math.round(viewport?.scale ?? 300),
+   visibleZones: globalThis.georMapGL?.stats?.visibleZones ?? 0,
+   zones: globalThis.georMapGL?.stats?.zones ?? 0,
+   title: el?.textContent,
+   titleBox: el ? el.getBoundingClientRect().height : 0,
+   pole: s.pole
+  };
+ });
+ await popup.waitForTimeout(500);
+ const zoom300Ms = Math.round(1000 * ((await taskDur()) - tDeep));
+ await popup.screenshot({ path: path.join(shotDir, 'geor-zoom-300.png') });
+ if (worldStats.glActive) assert(deep300.visibleZones > 0 && deep300.visibleZones < 40, `expected <40 visible zones at 300x, got ${deep300.visibleZones}`);
+ tDeep = await taskDur();
+ await popup.mouse.move(715, 442);
+ await popup.mouse.down();
+ await popup.mouse.move(920, 520, { steps: 40 });
+ await popup.mouse.up();
+ await popup.waitForTimeout(450);
+ const pan300Ms = Math.round(1000 * ((await taskDur()) - tDeep));
+ // Add detail on current 300x viewport via #addDetailButton -> "Refine current view"
+ const beforeRefine = await popup.evaluate(async () => {
+  const s = pack.states.find(st => st.name === 'Auris') || pack.states.find(st => st.name === 'Pinc Republic');
+  FMG.zoomTo(...s.pole, 300, 0);
+  await new Promise(r => requestAnimationFrame(r));
+  return pack.cells.i.length;
+ });
+ await popup.evaluate(() => document.getElementById('addDetailButton').click());
+ await popup.locator('#georDetailView').click();
+ await popup.selectOption('#georDetailSide', '32');
+ await popup.locator('.dialog-window .dialog-buttonset > button', { hasText: 'Add detail' }).click();
+ await popup.waitForFunction(prev => pack.cells.i.length > prev, beforeRefine, { timeout: 60000 });
+ const refined = await popup.evaluate(async before => {
+  const s = pack.states.find(st => st.name === 'Auris') || pack.states.find(st => st.name === 'Pinc Republic');
+  FMG.zoomTo(...s.pole, 300, 0);
+  await new Promise(r => requestAnimationFrame(r));
+  return { before, after: pack.cells.i.length, originLen: options.map.geor?.origin?.length };
+ }, beforeRefine);
+ await popup.waitForTimeout(500);
+ await popup.screenshot({ path: path.join(shotDir, 'geor-zoom-300-refined.png') });
+ console.log('Deep zoom 300x:', JSON.stringify({ deep300, zoom300Ms, pan300Ms, refined }));
+ assert(refined.after > refined.before, 'expected refine at 300x to add cells');
+ assert.equal(refined.originLen, refined.after, 'expected origin remapped to match refined cells');
 
  // 4. Carve a nation on the 300k-cell whole planet, time edit + redraw, & Apply to worldmap
  const carved = await popup.evaluate(() => {

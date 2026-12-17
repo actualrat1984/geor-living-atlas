@@ -7,7 +7,7 @@ unchanged.
 
 tests/molds.cjs checks that no editing entry point remains, molds of Grimmel
 Republic (regional sheet) and a world area outside it, and the hand-off to
-Geor-Mold-Editor.html in a second tab: the mold arrives with no states or towns,
+Geor-Mold-Editor.html in a second tab: the mold arrives with its atlas owners,
 the same land share within 0.1 percent, and its scale in kilometres. The
 studio, recovery, workshop, browser and history tests open the hidden editors
 directly to keep older data paths covered. All checks used Chromium, not Brave.
@@ -21,6 +21,18 @@ the original map. Claims follow the editor's cells, so their edges are angular
 up close. A mold of Western Erisdar keeps its unclaimed land (17 percent of the
 frame) and has no river channels across it.
 
+18 December 2026 | Offline Chromium 149 (Real GPU + SVG fallback)
+The planet mold carried 566 owners at 8000 x 4000. All 566 became states with
+3x3 land subdivision (854,667 cells, smallest 18, 0 icebergs, every state pole
+inside its own state). Max zoom is 400x across 2,048 (64 x 32) GPU camera
+zones; at 300x zoom on Auris only 1/2,048 zone is drawn (59 ms zoom, 37.2 ms
+pan avg, 275 ms 40-step pan). Refine current view at 300x (~2 km / 32x32) added
++5,141 fine cells (859,808 total) with remapped mold origin, followed by a
+385 ms carve round trip and 676 ms post-edit worldMold().
+node tests/run.cjs all, tests/molds.cjs, tests/molds-gestures.cjs (webGL: true,
+Pinc Republic reload verified), and tests/molds-world-perf.cjs all passed.
+
+Historical measurements from the previous build follow.
 Scale Engine & whole-world mold verification: node tests/run.cjs all,
 tests/molds.cjs and tests/molds-world-perf.cjs pass in offline Chromium (2400x1200
 whole-world mold, 283k+ land-subdivided pack cells, 541 states, ~12 s end-to-end,
