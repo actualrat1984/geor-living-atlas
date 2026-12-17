@@ -206,8 +206,20 @@ function moldOf(name,frame,side=MOLD_SIDE,points){
 function regionalBox(k){const s=earth.shapes[k].box;return [ox+s[0]*ux,oy+s[1]*uy,ox+s[2]*ux,oy+s[3]*uy]}
 const areaMold=n=>moldOf(areaName(n),moldFrame(areas[n].box));
 const regionMold=k=>moldOf(parts[k].name,moldFrame(regionalBox(k)));
-// The whole planet: native planet ownership resolution, with a separate simulation grid
-const worldMold=()=>moldOf('Ge’or',[0,0,PW,PH],PW,300000);
+// The whole planet: native planet ownership resolution, with Central Erisdar & Grimmel pre-refined for town-scale detail
+const worldMold=()=>{
+ const m=moldOf('Ge’or',[0,0,PW,PH],PW,300000);
+ const box=(l,t,r,b,s)=>[Math.max(0,l)/PW,Math.max(0,t)/PH,Math.min(PW,r)/PW,Math.min(PH,b)/PH,s];
+ const er=[ox+3200*ux,oy+2240*uy,ox+11194*ux,oy+6237*uy];
+ const gr=[ox+7382*ux,oy+4652*uy,ox+11056*ux,oy+9422*uy];
+ m.refine=[
+  box(er[0]-25,er[1]-25,er[2]+25,er[3]+25,6),
+  box(gr[0]-25,gr[1]-25,gr[2]+25,gr[3]+25,6),
+  box(er[0],er[1],er[2],er[3],12),
+  box(gr[0],gr[1],gr[2],gr[3],12)
+ ];
+ return m;
+};
 function selectedMold(){
  if(page==='area'&&areaOpen)return areaMold(areaOpen);
  if(selected&&earth.shapes[selected])return regionMold(selected);

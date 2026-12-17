@@ -23,18 +23,21 @@ frame) and has no river channels across it.
 
 18 December 2026 | Offline Chromium 149 (Real GTX 1050 Ti GPU + SVG fallback)
 The planet mold carried 417 canonical nations (multi-piece nations merged by key)
-at 8000 x 4000 with 2x2 land subdivision (491,147 cells, smallest 41, 0 icebergs,
-every state pole inside its own state, ~13.1-13.9 s generation). Max zoom is 400x
-across 2,048 (64 x 32) GPU camera zones (lakes, coastlines, rivers, borders and
-fused terrain/biomes/states on WebGL2). Real-input CDP TaskDuration: 6-step wheel
-zoom 349-379 ms (51-55 ms at 300x), 40-step drag pan 168-181 ms (19.9 ms/frame avg),
-vs 509-511 ms zoom / 272-321 ms pan on 996a2d47. Refine current view at 300x (~2 km
-/ 32x32) added +5,139 fine cells (496,286 total) with remapped mold origin and
-verified Undo last detail, followed by a 272-279 ms Crab Union carve round trip and
-737-902 ms post-edit worldMold(). Editor checks: tsc --noEmit (0 errors), biome lint
-(0 errors), vitest run (236/236 files, 2,707 tests passed). Atlas checks:
-node tests/run.cjs all, tests/molds.cjs, tests/molds-gestures.cjs (Pinc Republic
-reload verified), and tests/molds-world-perf.cjs all passed.
+at 8000 x 4000 with 2x2 land subdivision + 12x12 pre-refined Central Erisdar and
+Grimmel Peninsula (802,739 cells, Auris 805, Pinc Republic 583, Azura 234,
+smallest 41, 0 icebergs, every state pole inside its own state, ~20.6 s
+generation). Max zoom is 2000x across 8,192 (128 x 64) GPU camera zones (lakes,
+coastlines, rivers, borders and fused terrain/biomes/states on WebGL2 with
+float64 camera origin and 50 m scale ticks). Real-input CDP TaskDuration:
+6-step wheel zoom 340-375 ms (46-47 ms at 300x), 40-step drag pan 155-162 ms
+(150-154 ms at 300x), vs 509-511 ms zoom / 272-321 ms pan on 996a2d47. Refine
+current view at 1500x (160x160) added +121,314 fine cells (924,053 total) with
+remapped mold origin and verified Undo last detail, followed by a 371-459 ms
+Crab Union carve round trip and 767-785 ms post-edit worldMold(). Editor checks:
+tsc --noEmit (0 errors), biome lint (0 errors), vitest run (236/236 files,
+2,708 tests passed). Atlas checks: node tests/run.cjs all, tests/molds.cjs,
+tests/molds-gestures.cjs (Pinc Republic reload verified), and
+tests/molds-world-perf.cjs (x2 real GPU) all passed.
 
 Historical measurements from the previous build follow.
 Scale Engine & whole-world mold verification: node tests/run.cjs all,

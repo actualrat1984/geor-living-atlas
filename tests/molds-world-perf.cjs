@@ -57,8 +57,17 @@ const gpuArgs = process.env.ATLAS_GPU === '1'
  assert.equal(worldStats.icebergs,0);
  assert.deepEqual(worldStats.misplaced,[]);
  assert(worldStats.smallest>=9,'each country has room for edits');
- assert(worldStats.zoomMax >= 400, `expected zoomMax >= 400, got ${worldStats.zoomMax}`);
- if (worldStats.glActive) assert.equal(worldStats.glZones, 2048, 'expected 2048 WebGL2 camera zones');
+ assert(worldStats.zoomMax >= 2000, `expected zoomMax >= 2000, got ${worldStats.zoomMax}`);
+ if (worldStats.glActive) assert.equal(worldStats.glZones, 8192, 'expected 8192 WebGL2 camera zones');
+
+ const erisdarDensity = await popup.evaluate(() => {
+  const get = name => pack.states.find(s => s.i && !s.removed && s.name === name)?.cells ?? 0;
+  return { Auris: get('Auris'), PincRepublic: get('Pinc Republic'), Azura: get('Azura') };
+ });
+ console.log('Central Erisdar pre-refined cells:', JSON.stringify(erisdarDensity));
+ assert(erisdarDensity.Auris > 400, `expected Auris > 400 cells, got ${erisdarDensity.Auris}`);
+ assert(erisdarDensity.PincRepublic > 500, `expected Pinc Republic > 500 cells, got ${erisdarDensity.PincRepublic}`);
+ assert(erisdarDensity.Azura > 30, `expected Azura > 30 cells, got ${erisdarDensity.Azura}`);
 
  const mergedCounts = await popup.evaluate(() => {
   const names = [
@@ -168,28 +177,49 @@ const gpuArgs = process.env.ATLAS_GPU === '1'
  await popup.mouse.up();
  await popup.waitForTimeout(450);
  const pan300Ms = Math.round(1000 * ((await taskDur()) - tDeep));
- // Add detail on current 300x viewport via #addDetailButton -> "Refine current view"
- const beforeRefine = await popup.evaluate(async () => {
+ // Add detail on 1500x (5x deeper than 300x) viewport via #addDetailButton -> "Refine current view"
+ const deep1500 = await popup.evaluate(async () => {
   const s = pack.states.find(st => st.name === 'Auris') || pack.states.find(st => st.name === 'Pinc Republic');
-  FMG.zoomTo(...s.pole, 300, 0);
-  await new Promise(r => requestAnimationFrame(r));
-  return pack.cells.i.length;
+  FMG.zoomTo(...s.pole, 1500, 0);
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  const el = document.getElementById('stateLabel' + s.i);
+  const tr = document.getElementById('viewbox')?.getAttribute('transform') || '';
+  const sc = Number(tr.match(/scale\(([^)]+)\)/)?.[1] ?? 0);
+  return {
+   scale: Math.round(sc),
+   visibleZones: globalThis.georMapGL?.stats?.visibleZones ?? 0,
+   zones: globalThis.georMapGL?.stats?.zones ?? 0,
+   title: el?.textContent,
+   titleBox: el ? el.getBoundingClientRect().height : 0
+  };
  });
+ assert(deep1500.scale >= 1490, `expected 1500x zoom, got ${deep1500.scale}`);
+ if (worldStats.glActive) assert(deep1500.visibleZones > 0 && deep1500.visibleZones < 12, `expected <12 visible zones at 1500x, got ${deep1500.visibleZones}`);
+ await popup.waitForTimeout(400);
+ await popup.screenshot({ path: path.join(shotDir, 'geor-zoom-1500.png') });
+
+ const beforeRefine = await popup.evaluate(() => pack.cells.i.length);
  await popup.evaluate(() => document.getElementById('addDetailButton').click());
  await popup.locator('#georDetailView').click();
- await popup.selectOption('#georDetailSide', '32');
+ const finestSide = await popup.evaluate(() => {
+  const opts = [...document.querySelectorAll('#georDetailSide option')].filter(o => !o.disabled).map(o => Number(o.value));
+  const best = Math.max(...opts);
+  document.getElementById('georDetailSide').value = String(best);
+  return best;
+ });
+ assert(finestSide >= 64, `expected finest Add detail side >= 64, got ${finestSide}`);
  await popup.locator('.dialog-window .dialog-buttonset > button', { hasText: 'Add detail' }).click();
  await popup.waitForFunction(prev => pack.cells.i.length > prev, beforeRefine, { timeout: 60000 });
  const refined = await popup.evaluate(async before => {
   const s = pack.states.find(st => st.name === 'Auris') || pack.states.find(st => st.name === 'Pinc Republic');
-  FMG.zoomTo(...s.pole, 300, 0);
+  FMG.zoomTo(...s.pole, 1500, 0);
   await new Promise(r => requestAnimationFrame(r));
   return { before, after: pack.cells.i.length, originLen: options.map.geor?.origin?.length };
  }, beforeRefine);
  await popup.waitForTimeout(500);
- await popup.screenshot({ path: path.join(shotDir, 'geor-zoom-300-refined.png') });
- console.log('Deep zoom 300x:', JSON.stringify({ deep300, zoom300Ms, pan300Ms, refined }));
- assert(refined.after > refined.before, 'expected refine at 300x to add cells');
+ await popup.screenshot({ path: path.join(shotDir, 'geor-zoom-1500-refined.png') });
+ console.log('Deep zoom 300x & 1500x:', JSON.stringify({ deep300, deep1500, zoom300Ms, pan300Ms, finestSide, refined }));
+ assert(refined.after > refined.before, 'expected refine at 1500x to add cells');
  assert.equal(refined.originLen, refined.after, 'expected origin remapped to match refined cells');
 
  // Verify Undo last detail restores previous cell count & origin length
