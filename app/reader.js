@@ -97,7 +97,9 @@ views.library=()=>['Encyclopedia','<input type="search" placeholder="Title, alia
   const found=lookup(libraryQuery,libraryFilter).filter(i=>{
    const d=docs[i];return readScope==='all'||readScope==='title'&&(findIndex[i].name.includes(q)||d.alias.some(v=>normal(v).includes(q)))||readScope==='placed'&&(d.places||placed.has(i))||readScope==='star'&&shelf.stars.includes(d.uid)||readScope==='cases'&&Object.keys(d.links).some(key=>d.links[key]<0&&privateTarget({source:d.uid,key})<0)
   });
-  $('libList').innerHTML=note(found.length+' articles')+found.slice(0,count).map(i=>shelfHit(i,q)).join('')+(found.length>count?'<button class="wide" id="more">Load more</button>':'');
+  const local=!libraryFilter&&['all','placed','title'].includes(readScope)?Studio.entries12(q,readScope):[];
+  const additions=local.length?cap('Local atlas · '+local.length)+local.map(a=>btn('sRecord',a.name,a.id,'Nation')).join(''):'';
+  $('libList').innerHTML=additions+note(found.length+' articles')+found.slice(0,count).map(i=>shelfHit(i,q)).join('')+(found.length>count?'<button class="wide" id="more">Load more</button>':'');
   if($('more'))$('more').onclick=()=>{count+=50;show()}
  }
  $('libSearch').oninput=e=>{libraryQuery=e.target.value;count=50;show()};

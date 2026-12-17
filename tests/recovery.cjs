@@ -12,7 +12,7 @@ const {resolve}=require('node:path'),{pathToFileURL}=require('node:url');
   const click=id=>at('#panel [data-act="'+id+'"]').first().click();
   const upload=(id,object)=>at('#'+id).setInputFiles({name:'fixture.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(object))});
   const ready=()=>page.waitForFunction('typeof ready!=="undefined"&&ready');
-  await page.goto(pathToFileURL(resolve('Geor-Atlas-11.6.html')).href);await ready();
+  await page.goto(pathToFileURL(resolve('Geor-Atlas-12.4.html')).href);await ready();
 
   // Save a point in a comparison, change it and restore after a reload.
   await page.click('#dock [data-act=home]');await click('past');
