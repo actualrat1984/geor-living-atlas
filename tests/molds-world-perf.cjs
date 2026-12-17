@@ -29,19 +29,22 @@ const { chromium } = require('playwright');
  const popupErrors = [];
  popup.on('pageerror', e => { console.error('POPUP PAGEERROR:', e.message); popupErrors.push(e.message); });
 
- await popup.waitForFunction(() => globalThis.options?.map?.lore?.name === 'Ge’or' && globalThis.grid?.cells?.i?.length > 200000 && globalThis.pack?.cells?.i?.length > 80000, null, { timeout: 120000 });
+ await popup.waitForFunction(() => globalThis.options?.map?.lore?.name === 'Ge’or' && globalThis.grid?.cells?.i?.length > 200000 && globalThis.pack?.cells?.i?.length > 180000, null, { timeout: 120000 });
  const genMs = Date.now() - tStart;
  const worldStats = await popup.evaluate(() => ({
   gridCells: grid.cells.i.length,
   cells: pack.cells.i.length,
   states: pack.states.filter(s => s.i && !s.removed).length,
   rivers: pack.rivers.length,
-  stateHalos: options.app.performance.stateHalos
+  stateHalos: options.app.performance.stateHalos,
+  landSubdivision: options.map.graph.landSubdivision
  }));
  console.log('Whole-world mold generated in', genMs, 'ms:', JSON.stringify(worldStats));
  assert.equal(worldStats.stateHalos, false, 'stateHalos should be disabled on large molds');
+ assert(worldStats.cells > 180000, `expected denser land pack cells > 180000, got ${worldStats.cells}`);
+ assert(worldStats.states >= 535, `expected >= 535 surviving nations, got ${worldStats.states}`);
 
- // 3. Benchmark pan/zoom & drawBorders on 300k cells
+ // 3. Benchmark pan/zoom & drawBorders on 300k grid + denser land cells
  const panPerf = await popup.evaluate(async () => {
   const times = [];
   for (let i = 0; i < 6; i++) {
@@ -53,9 +56,15 @@ const { chromium } = require('playwright');
   return { avgMs: Math.round(times.reduce((a, b) => a + b, 0) / times.length * 10) / 10, maxMs: Math.round(Math.max(...times) * 10) / 10 };
  });
  console.log('300k-cell pan frame times:', JSON.stringify(panPerf));
+ await popup.evaluate(() => document.querySelectorAll('.dialog').forEach(d => d.style.display = 'none'));
+ await popup.evaluate(() => FMG.resetZoom(0));
+ await popup.waitForTimeout(500);
  await popup.screenshot({ path: path.join(process.env.ATLAS_SHOTS || 'build', 'world-mold-editor.png') });
+ await popup.evaluate(() => FMG.zoomTo(options.map.graph.width * 0.59, options.map.graph.height * 0.38, 12, 0));
+ await popup.waitForTimeout(600);
+ await popup.screenshot({ path: path.join(process.env.ATLAS_SHOTS || 'build', 'world-mold-zoomed.png') });
 
- // 4. Carve a nation on the 300k-cell whole planet & Apply to worldmap
+ // 4. Carve a nation on the 300k-cell whole planet, time edit + redraw, & Apply to worldmap
  const carved = await popup.evaluate(() => {
   const { cells, states } = pack;
   const targetState = states.find(s => s.i && !s.removed && (s.cells || 0) > 80);
@@ -69,11 +78,15 @@ const { chromium } = require('playwright');
     }
    }
   }
+  const tEdit0 = performance.now();
   const id = FMG.States.add(...cells.p[seed]);
-  FMG.States.setCells(id, chunk);
+  const batch = new Map(chunk.map(c => [c, id]));
+  FMG.States.setCellsBatch(batch);
   FMG.States.rename(id, 'World Perf Mark');
+  FMG.Layers.draw('states', 'borders');
+  const editMs = Math.round(performance.now() - tEdit0);
   document.getElementById('applyMoldButton').click();
-  return { cells: chunk.length, stateId: id };
+  return { cells: chunk.length, stateId: id, editMs };
  });
  await page.waitForFunction('Studio.backup().ops.length===1');
  console.log('Applied 300k-cell carve to atlas:', JSON.stringify(carved));
