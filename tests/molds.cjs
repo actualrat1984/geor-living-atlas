@@ -47,7 +47,11 @@ const editor=path.join(path.dirname(atlas),'Geor-Mold-Editor.html');
   // Land no nation owns is still land: Western Erisdar's unclaimed interior and painted rivers must not become sea
   const west=await state('(()=>{const m=moldOf("Western Erisdar",[3100,900,4000,1560]);let land=0,unowned=0;for(let i=0;i<m.land.length;i++){land+=m.land[i];if(m.land[i]&&!m.owners[i])unowned++}return {land:land/m.land.length,unowned:unowned/m.land.length}})()');
   assert(west.land>.5&&west.unowned>.1,'Western Erisdar land '+JSON.stringify(west));
-  console.log('Molds',JSON.stringify({grimmel,world,west}));
+  // The whole planet: the world button molds every sheet at twice the usual size, with a denser editor grid
+  assert.equal(await page.locator('#moldWorld').count(),1);
+  const planet=await state('(()=>{const m=worldMold();let land=0;for(const v of m.land)land+=v;return {w:m.width,h:m.height,frame:m.world.frame,density:m.density,nations:m.nations.length,land:land/m.land.length}})()');
+  assert.deepEqual(planet.frame,[0,0,8000,4000]);assert.equal(planet.w,2400);assert.equal(planet.density,9);assert(planet.nations>300&&planet.land>.15);
+  console.log('Molds',JSON.stringify({grimmel,world,west,planet}));
 
   // A blocked editor tab explains itself and offers the image, instead of saving a file unasked
   await state('window.__open=window.open;window.open=()=>null;jump(keys["grimmel-republic"])');
