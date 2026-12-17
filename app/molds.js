@@ -25,12 +25,41 @@ function moldBase(u,v){
  }
  const n=owner(outer,u,v);return n&&areas[n]?'w-'+areas[n].id:''
 }
-// Land is any owned position of the original sheets. Changes applied earlier can move owners, not coasts.
+// The owner at a planet position: the original sheets, overlaid by changes applied earlier ('unowned' where a claim
+// released the land). Changes applied earlier can move owners, not coasts.
 function moldOwner(u,v,edited){
  const base=moldBase(u,v);
  if(!base||!edited)return base;
  const id=Studio.pick([u,v],year,moldPlane(),true);
  return id===null?base:id||'unowned'
+}
+// Land the rasters leave unowned is still land in the artwork: olive, ochre and brown, where sea and its coastal glow
+// are blue, grey or white. The planet plate covers the frame and the finer regional plate its own part of it.
+function moldArt(frame,width,height){
+ const [l,t,r,b]=frame,c=document.createElement('canvas');c.width=width;c.height=height;
+ const g=c.getContext('2d',{willReadFrequently:true});
+ g.drawImage(imgs.planet,l,t,r-l,b-t,0,0,width,height);
+ const A=imgs.atlas,k=A.width/earth.w,il=Math.max(l,ox),it=Math.max(t,oy),ir=Math.min(r,ox+earth.w*ux),ib=Math.min(b,oy+earth.h*uy);
+ if(ir>il&&ib>it)g.drawImage(A,(il-ox)/ux*k,(it-oy)/uy*k,(ir-il)/ux*k,(ib-it)/uy*k,(il-l)/(r-l)*width,(it-t)/(b-t)*height,(ir-il)/(r-l)*width,(ib-it)/(b-t)*height);
+ const d=g.getImageData(0,0,width,height).data,land=new Uint8Array(width*height);
+ for(let i=0;i<land.length;i++)land[i]=d[i*4]-d[i*4+2]>12?1:0;
+ return land
+}
+// Rivers are painted in water colours: water narrower than 2r pixels becomes land (a morphological opening of water).
+function closeRivers(land,width,height,r){
+ const water=land.map(v=>v?0:1),pass=(src,keep)=>{ // keep=0: erode water, keep=1: dilate it
+  const tmp=new Uint8Array(src.length),out=new Uint8Array(src.length);
+  for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+   let v=keep?0:1;for(let d=-r;d<=r&&(keep?!v:v);d++){const q=x+d;const w=q<0||q>=width?1-keep:src[y*width+q];v=keep?v|w:v&w}
+   tmp[y*width+x]=v}
+  for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+   let v=keep?0:1;for(let d=-r;d<=r&&(keep?!v:v);d++){const q=y+d;const w=q<0||q>=height?1-keep:tmp[q*width+x];v=keep?v|w:v&w}
+   out[y*width+x]=v}
+  return out
+ };
+ const opened=pass(pass(water,0),1);
+ for(let i=0;i<land.length;i++)if(!land[i]&&!opened[i])land[i]=1;
+ return land
 }
 // A nation's box in planet units, widened so the mold shows its coasts and neighbours. Frames stay on the sheet.
 function moldFrame([l,t,r,b],pad=Math.max((r-l)*.45,(b-t)*.45,18)){
@@ -41,9 +70,10 @@ function moldOf(name,frame){
  const [l,t,r,b]=frame,scale=MOLD_SIDE/Math.max(r-l,b-t);
  const width=Math.max(2,Math.round((r-l)*scale)),height=Math.max(2,Math.round((b-t)*scale));
  const land=new Uint8Array(width*height),owners=new Uint16Array(width*height),index=new Map(),nations=[];
- const edited=Studio.backup().ops.length>0;
+ const edited=Studio.backup().ops.length>0,art=closeRivers(moldArt(frame,width,height),width,height,Math.max(1,Math.min(6,Math.round(1.5*scale))));
  for(let py=0;py<height;py++)for(let px=0;px<width;px++){
-  const id=moldOwner(l+(px+.5)/scale,t+(py+.5)/scale,edited),cell=py*width+px;
+  const cell=py*width+px,id=moldOwner(l+(px+.5)/scale,t+(py+.5)/scale,edited);
+  if(art[cell])land[cell]=1;
   if(!id)continue;
   land[cell]=1;
   if(id==='unowned')continue;

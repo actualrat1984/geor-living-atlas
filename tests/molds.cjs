@@ -44,7 +44,10 @@ const editor=path.join(path.dirname(atlas),'Geor-Mold-Editor.html');
   assert.equal(await page.locator('#panel [data-act="mold"]').count(),1);
   const world=await summary('areaMold('+n+')');
   assert(world.share>.05&&world.share<.97&&world.edge,'World area land share '+world.share);
-  console.log('Molds',JSON.stringify({grimmel,world}));
+  // Land no nation owns is still land: Western Erisdar's unclaimed interior and painted rivers must not become sea
+  const west=await state('(()=>{const m=moldOf("Western Erisdar",[3100,900,4000,1560]);let land=0,unowned=0;for(let i=0;i<m.land.length;i++){land+=m.land[i];if(m.land[i]&&!m.owners[i])unowned++}return {land:land/m.land.length,unowned:unowned/m.land.length}})()');
+  assert(west.land>.5&&west.unowned>.1,'Western Erisdar land '+JSON.stringify(west));
+  console.log('Molds',JSON.stringify({grimmel,world,west}));
 
   if(!fs.existsSync(editor)){
    console.log('Geor-Mold-Editor.html is not beside the atlas: skipped the editor hand-off');

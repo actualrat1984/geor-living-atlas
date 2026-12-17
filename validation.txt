@@ -18,7 +18,8 @@ carved from Grimmel is applied back as one claim and one new Studio nation, whic
 Studio.pick reports at that position. A rectangle dragged with the region tool
 around the same place opens with the new nation among its states. Undo restores
 the original map. Claims follow the editor's cells, so their edges are angular
-up close.
+up close. A mold of Western Erisdar keeps its unclaimed land (17 percent of the
+frame) and has no river channels across it.
 
 ---
 Ge’or Living Atlas 11.6 | 2026-12-16
