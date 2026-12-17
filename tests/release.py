@@ -41,7 +41,7 @@ assert set(a['worldOwners'])<=area_ids
 assert all(t['id'] in area_ids and t['size']>0 and t['lines'] for t in a['worldTitles'])
 place_ids={p['id'] for p in a['parts'] if p}
 assert all(t['key'] in place_ids and t['size']>0 and t['lines'] for t in a['relabels'])
-for name in ('desk','world','backup','reader','editor','survey','network','journeys','routes','chronicle','people','shelf','council','revise','checks','settlements','properties','promenade','exchange','eras','pastmap','lifeatlas','historydesk','itineraries','traveler','journeyeditor','cosmos','sky','globe','horizon','vendor/poly','studio','geometry11','cartography12','paint11','native12','workspace11'):
+for name in ('desk','world','backup','reader','editor','survey','network','journeys','routes','chronicle','people','shelf','council','revise','checks','settlements','properties','promenade','exchange','eras','pastmap','lifeatlas','historydesk','itineraries','traveler','journeyeditor','cosmos','sky','globe','horizon','vendor/poly','studio','geometry11','paint11','workspace11'):
  assert (root/(name+'.js')).read_text(encoding='utf-8') in text
 assert set(im)=={'planet','atlas','political'}|{f'{col}-{row}' for col in range(10) for row in range(8)}
 for k,uri in im.items():

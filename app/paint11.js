@@ -16,7 +16,7 @@ function trace(c,poly){
 function lettering(c,a){
  const lines=a.name.split('\n'),angle=a.curve*Math.PI/180;
  c.font='100px Aladin, serif';c.textBaseline='middle';c.textAlign='center';
- c.lineJoin='round';c.strokeStyle=a.atlas12?'#f7eacc70':'#f5e9c4';c.lineWidth=6;
+ c.lineJoin='round';c.strokeStyle='#f5e9c4';c.lineWidth=6;
  lines.forEach((line,i)=>{
   const chars=Array.from(line),widths=chars.map(s=>c.measureText(s).width+a.spacing);
   const width=widths.reduce((x,y)=>x+y,0)||1,rad=angle?width/angle:0;
@@ -59,12 +59,10 @@ function road(c,a){
  c.strokeStyle=a.fill;c.lineWidth=a.size;c.stroke();c.setLineDash([])
 }
 function draw(c,t,plane,X=x,Y=y,Z=z,w=W,h=H,texture=false){
- if(c===base)hitTitles12=[];
  if(!items.size&&opts.showOriginal)return;
  const rows=activeRows(t,plane),stack=layers();
  let masks;
  try{masks=painted(t,plane)}catch{status('Showing individual strokes. Review the last border edit.')}
- const revised=affected12(t,plane),ids=new Set(revised.map(r=>r.n.id));
  const list=opts.showOriginal?[...items.values()].filter(a=>a.type==='nation'):nations();
  for(let i=Math.floor(-X/(Z*PW));i<=Math.floor((w-X)/(Z*PW));i++){
   const L=X+i*Z*PW,box=[-L/Z,-Y/Z,(w-L)/Z,(h-Y)/Z];
@@ -76,19 +74,14 @@ function draw(c,t,plane,X=x,Y=y,Z=z,w=W,h=H,texture=false){
    if(kind==='coast'){c.lineWidth=4/Z;c.strokeStyle='#ecdfb794';c.stroke()}
    if(kind!=='biome'){c.lineWidth=.95/Z;c.strokeStyle='#493c30a3';c.stroke()}
   }
-  for(const n of list)if(!ids.has(n.id)&&enabled(n,t,plane))fill(baseShape(n.id),n.fill);
+  for(const n of list)if(enabled(n,t,plane))fill(baseShape(n.id),n.fill);
   for(const l of stack){
    if(!l.visible)continue;
-   if(l.id==='layer-3')for(const a of items.values())if(a.type==='nation'&&(!ids.has(a.id)||texture)&&a.capitalPin&&enabled(a,t,plane)){
+   if(l.id==='layer-3')for(const a of items.values())if(a.type==='nation'&&a.capitalPin&&enabled(a,t,plane)){
     c.globalAlpha=l.opacity;
     art(c,{name:'Capital',pin:a.capitalPin,rotation:0,fill:'#693c2e',size:18/Z,alpha:1},Z)
    }
-   if(l.id==='layer-1'){
-    c.globalAlpha=l.opacity;
-    for(const {n,poly} of revised)if(overlaps(bounds(poly),box))tint12(c,poly,n.fill,Z)
-   }
    for(const a of rows){
-    if(a.type==='claim'&&ids.has(a.owner))continue;
     if(a.layer!==l.id)continue;
     c.globalAlpha=l.opacity;
     if(a.poly){
@@ -99,12 +92,7 @@ function draw(c,t,plane,X=x,Y=y,Z=z,w=W,h=H,texture=false){
     else if(!texture&&Z/fit>=a.min&&Z/fit<=a.max)art(c,a,Z)
    }
   }
-  c.restore();
-  if(!texture&&revised.length){
-   c.save();c.translate(L,Y);c.scale(Z,Z);
-   for(const {n,poly} of revised)if(n.capitalPin&&get('layer-3').visible&&has(poly,n.capitalPin))art(c,{name:'Capital',pin:n.capitalPin,rotation:0,fill:'#693c2e',size:18/Z,alpha:1},Z);
-   c.restore();titles12(c,t,plane,L,Y,Z,w,h)
-  }
+  c.restore()
  }
 }
 const nodes=['Vertex','Insert','Delete','Smooth','Roughen'],brushes=['Paint','Erase','Annex','Raise','Lower','Biome','Elevation'];
@@ -146,7 +134,6 @@ function globeArt(c,u,v,r){
  if(!items.size)return;
  const scale=tauSky*r/PW,rows=activeRows(year,'combined');
  c.save();c.beginPath();c.arc(u,v,r,0,tauSky);c.clip();
- if(globeNames)titles12(c,year,'combined',u,v,scale,W,H,r);
  for(const layer of layers()){
   if(!layer.visible)continue;
   for(const a of rows){

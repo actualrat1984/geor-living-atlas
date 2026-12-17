@@ -2,7 +2,7 @@ const tools={
  Nations:['Select','Pan','Capital'],
  Borders:['Polygon','Freehand','Paint','Erase','Annex','Split','Enclave',...nodes],
  Terrain:['Raise','Lower','Biome','Elevation'],
- Artwork:['Label','Move','River','Road','Ridge','Stamp','Scatter'],
+ Artwork:['Label','Move','River','Road','Stamp','Scatter'],
  Layers:[],Project:[]
 };
 const guide11={
@@ -80,8 +80,8 @@ function artwork(n){
  return (['Stamp','Scatter'].includes(toolName)?selection('stamp','Symbol',Object.keys(symbols),opts.stamp)+
  selection('asset','Custom stamp',[['','Built-in'],...[...items.values()].filter(v=>v.type==='asset').map(v=>[v.id,v.name])],opts.asset)+files('assetFile','Import symbol',raster)+slider('radius','Scatter radius',opts.radius,2,150):'')+
  (['Label','Move'].includes(toolName)?textArea('Text','Aladin lettering',a.name??n?.name??'')+bar(mini('Fit','Fit label to nation')):'')+
- input('Ink','Ink',a.fill||(['River','Road','Ridge'].includes(toolName)?toolName==='River'?'#417f9c':toolName==='Ridge'?'#625340':'#795139':'#392d24'),'color')+
- input('Size','Size at this zoom · px',a.size?+(a.size*z).toFixed(4):['River','Road','Ridge'].includes(toolName)?3:26,'number','min="0.0001" step="any"')+
+ input('Ink','Ink',a.fill||(['River','Road'].includes(toolName)?toolName==='River'?'#417f9c':'#795139':'#392d24'),'color')+
+ input('Size','Size at this zoom · px',a.size?+(a.size*z).toFixed(4):['River','Road'].includes(toolName)?3:26,'number','min="0.0001" step="any"')+
  slider('Rotation','Rotation',a.rotation||0,-180,180)+slider('Curve','Curve',a.curve||0,-180,180)+slider('Spacing','Letter spacing',a.spacing||0,-20,100)+slider('Alpha','Opacity',100*(a.alpha??1),0,100)+
  group(input('Min','Min zoom',a.min??0,'number'),input('Max','Max zoom',a.max??limit,'number'))
 }
@@ -123,16 +123,12 @@ views.studio=()=>{
 };
 views.studioRecord=id=>{
  const a=nation(id);if(!a)return ['Map Studio',note('Nation unavailable')];
- const poly=mesh(id,year,a.plane);
- const stats=enabled(a,year,a.plane)&&poly.length?note(areaText(poly)+' · printed scale · '+poly.length+' land parcels'):'';
- const nearby=liveNeighbors12(a,poly);
  const children=nations().filter(n=>n.parent===id);
- return [a.name,stats+emblem(a,'flag')+emblem(a,'arms')+note(names[a.plane]+' · '+dateName(a.start)+' – '+dateName(a.end))+
+ return [a.name,emblem(a,'flag')+emblem(a,'arms')+note(a.id+' · '+names[a.plane]+' · '+dateName(a.start)+' – '+dateName(a.end))+
  (a.imperial?cap('Erisian Empire'):'')+(a.capital?note('Capital · '+a.capital):'')+(a.government?note(a.government):'')+note(a.notes)+
  (a.parent?btn('sRecord',nation(a.parent).name,a.parent,'Parent'):'')+children.map(n=>btn('sRecord',n.name,n.id,'Holding')).join('')+
  (a.link&&/^https?:\/\//i.test(a.link)?'<a rel="noopener noreferrer" target="_blank" href="'+esc(a.link)+'">Reference ↗</a>':note(a.link))+
- (nearby.length?'<details class="period11"><summary>Neighbors · '+nearby.length+'</summary>'+nearby.map(k=>btn('sRecord',label12(k),k)).join('')+'</details>':'')+
- btn('n12Locate','Edit on map',id)+btn('sEdit','Advanced tools',id)+(region(id)?btn('place','Original record',region(id)):outerId(id)?btn('area','Original area',outerId(id)):'')]
+ btn('sEdit','Edit in Studio',id)+(region(id)?btn('place','Original record',region(id)):outerId(id)?btn('area','Original area',outerId(id)):'')]
 };
 function useTool(t){
  if(t==='Select'&&tab!=='Nations'&&!creating)tab='Nations';
@@ -166,7 +162,7 @@ function patch(){
 }
 function replace(p,session=false){
  opts.showOriginal=true;
- check(p);current=chosen=opts.source=opts.custom=opts.asset='';creating=false;saveVersion++;dirty=false;
+ check(p);current=chosen=opts.source=opts.custom=opts.asset='';creating=false;dirty=false;clearTimeout(saveTimer);
  restore(p);if(!session)persist();else saved('Session only');render()
 }
 function png(world){
@@ -194,9 +190,9 @@ function fitLabel(){
 }
 function finish(){
  if(working)return;
- if(!['River','Road','Ridge','Polygon','Freehand','Enclave','Split'].includes(toolName))return;
+ if(!['River','Road','Polygon','Freehand','Enclave','Split'].includes(toolName))return;
  const pts=unroll(sketch);
- if(['Road','River','Ridge'].includes(toolName)){
+ if(['Road','River'].includes(toolName)){
   if(pts.length<2)throw Error('Add at least two points.');
   commit(toolName,[{...time(),id:uid(),layer:layerFor('path'),type:'path',name:toolName,points:sketch,size:num('Size')/z,fill:val('Ink')}]);return
  }
@@ -288,9 +284,9 @@ function press(p,e){
  if(toolName==='Capital'){const n=nation(current);if(!n||n.locked)throw Error('Select an unlocked nation.');commit('Move capital',[{...n,pin:p,capitalPin:p}]);return}
  if(toolName==='Label'){commit('Place label',[label(p)]);return}
  if(toolName==='Stamp'){commit('Place symbol',[stamp(p,artValues())]);return}
- if(['Polygon','Split','Enclave','River','Road','Ridge'].includes(toolName)){
-  if(sketch.length>2&&Math.hypot(...screen(sketch[0]).map((v,i)=>v-screen(p)[i]))<8&&!['River','Road','Ridge'].includes(toolName))finish();
-  else sketch.push(['River','Road','Ridge'].includes(toolName)?p:snap(p));return
+ if(['Polygon','Split','Enclave','River','Road'].includes(toolName)){
+  if(sketch.length>2&&Math.hypot(...screen(sketch[0]).map((v,i)=>v-screen(p)[i]))<8&&!['River','Road'].includes(toolName))finish();
+  else sketch.push(['River','Road'].includes(toolName)?p:snap(p));return
  }
  const drag={id:e.pointerId,start:p};
  if(nodes.includes(toolName)){
@@ -344,8 +340,8 @@ function key(e){
  e.preventDefault();return true
 }
 function search(q){
- const list=entries12(q);
- if(list.length){if(!choices.querySelector('button'))choices.innerHTML='';choices.insertAdjacentHTML('afterbegin',list.map(a=>btn('sRecord',a.name,a.id,'Studio · '+names[a.plane])).join(''));$('hits').textContent+=' · '+list.length+' Studio'}
+ const list=nations().filter(a=>items.has(a.id)&&normal([a.name,a.id,a.capital,a.government].join(' ')).includes(q));
+ if(list.length){choices.insertAdjacentHTML('afterbegin',list.map(a=>btn('sRecord',a.name,a.id,'Studio · '+names[a.plane])).join(''));$('hits').textContent+=' · '+list.length+' Studio'}
 }
 function click(p){
  const id=pick(p,year,strata,true);if(id===null)return false;
@@ -356,5 +352,5 @@ function hoverAt(a,b){
  clearHover();const el=$('tooltip');el.textContent=nation(id)?.name||'Unclaimed';el.hidden=false;el.style.left=lim(a+12,0,W-el.offsetWidth)+'px';el.style.top=Math.max(0,b-35)+'px';ink.style.cursor='pointer';return true
 }
 function importBackup(p,overwrite,session){if(p?.ops.length&&(overwrite||!project.ops.length))replace(p,session)}
-return {init,draw,entries12,exit12,preview12,globeArt,preview,exit,flush,search,click,hoverAt,check,importBackup,key,pick,mesh,nation,backup:()=>project,original:()=>opts.showOriginal,invalidate}
+return {init,draw,globeArt,preview,exit,flush,search,click,hoverAt,check,importBackup,key,pick,mesh,nation,backup:()=>project,original:()=>opts.showOriginal,invalidate}
 })();

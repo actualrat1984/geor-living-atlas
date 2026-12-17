@@ -200,7 +200,7 @@ Give a new agent the complete handoff ZIP. Extract it into its own directory. Ke
 
 **First five minutes**
 
-1. Read `AGENTS.md`, then open `Geor-Atlas-12.4.html` in a desktop browser. The atlas works offline. Use the downloaded file if a preview viewer disables scripts.
+1. Read `AGENTS.md`, then open `Geor-Atlas-11.6.html` in a desktop browser. The atlas works offline. Use the downloaded file if a preview viewer disables scripts.
 2. Press **0**, then **2**. Central Erisdar and Grimmel should appear together. Pan south across the imperial frontier without changing screens.
 3. Choose Combined, find Orion and check all six projected states. On Surface, the same footprint belongs to Orion. On Sky each nation remains independently selectable.
 4. Press **E** to inspect the empire. Compare Kennberg with neighbouring nonmembers. Toggle E again. Search for **Ruins of Baoth** and click the island. No nation panel should appear.
@@ -420,7 +420,7 @@ Only Python 3 is needed for packaging. Run from the extracted directory.
 python3 app/pack.py candidate.html
 ```
 
-On Linux, compare the repack with the supplied candidate using `cmp Geor-Atlas-12.4.html candidate.html`. See SHA256SUMS for the release hashes.
+On Linux, compare the repack with the supplied candidate using `cmp Geor-Atlas-11.6.html candidate.html`. See SHA256SUMS for the release hashes.
 
 ### Prepare a development copy
 
@@ -588,9 +588,9 @@ The clock at the top uses the atlas reference meridian. Local time depends on lo
 
 Lighting uses the solar model from Daylight. The equatorial ring casts an approximate shadow. The scene uses compressed distances, illustrative orbital planes and phases, procedural moon surfaces and a synthetic star field. Distant worlds use the circular A256 orbits. These positions are for exploration and do not predict eclipses.
 
-Repack with `python3 app/pack.py Geor-Atlas-12.4.html` and run `node tests/globe.cjs` with Playwright and Chromium. Use ATLAS_BROWSER to select a browser executable.
+Repack with `python3 app/pack.py Geor-Atlas-11.6.html` and run `node tests/globe.cjs` with Playwright and Chromium. Use ATLAS_BROWSER to select a browser executable.
 
-## 12.4 • Offline Studio
+## 11.6 • Offline Studio
 
 The release concatenates studio.js, geometry11.js, paint11.js and workspace11.js into a single private Studio scope. The packer also embeds the MIT-licensed polygon-clipping 0.15.7 library and worker source. No network fetch or native rebuild is required. Long brush strokes run their union in a blob worker. Polygon differences, scene composition and PNG generation still run on the main thread.
 
@@ -601,15 +601,3 @@ A claim consists of closed multipolygon rings in wrapped world coordinates, a la
 The compiler installs a validated project seed for the viewer. It preserves the underlying survey, native Wonderdraft files, route distances, historical source evidence, original register and lore. The existing draft editor remains available with its independent review history. A capital point marks a focus and a city symbol. Elevation and biome strokes are illustrative. They do not calculate drainage or alter the physical globe mesh. Existing records are edited as a single dated override. Create separate dated claims for successive boundary changes. Large paths, deep undo histories and many imported pictures can increase memory and storage use. Keep independent .geor backups.
 
 Run npm test and npm run test:browser. The Studio workflows use real offline Chromium contexts, generate disposable records and export into ATLAS_SHOTS. Exercise the compiler on a disposable project and open the output with fresh browser storage before distributing a new edition.
-
-### 12.0–12.4 • Direct political editing
-
-The native12 module owns the temporary gesture, recipient, source and preview. Committing a new nation adds its record and claim in one transaction. The from12 reference identifies the donor. The original 11.6 inspector remains available for layer and project management. Artwork paths include Ridge and River. Frontier placement samples their cubic curves. The connector extends an open line to a closed mask, divides one connected polygon, and retains other land parcels.
-
-The cartography12 module recomputes affected outlines from active claims. Both sides of a changed frontier use the same coordinates. Brush booleans use a local integer grid before converting back to world units. Pin shared corners whenever the neighboring owner changes. The push tool bounds displacement to a fraction of its radius. Use repeated drags to move a frontier farther. Authored claims remain dated overrides. The reference route survey stays fixed.
-
-Local lettering uses the bundled Aladin font and candidate axes through the largest remaining land parcel. Rotated scan lines estimate the interior width across multiple letter heights and exclude holes. Manual anchors, angle, size and curvature override fitting. Small labels are culled at distant zooms. Automatic labels avoid one another and known capital and city markers where space allows. They cannot detect every detail baked into the pixel artwork.
-
-The new political rendering uses tinted fills, ink, edge shading and subtle grain. It redraws changed countries and keeps the original backdrop elsewhere. Local details baked into a changed country's plate can be covered. Source paths, historical records, text and the 95 compiled files are unchanged. Natural displacement is a drawing aid, not recorded topography. The printed area uses the route ruler's scale and is not a geodetic measurement.
-
-Use tests/native12.cjs for outline creation, undo, division, border movement, capital placement, immediate reload, encyclopedia, protection and export. Use tests/native-tools.cjs for paint, direct renaming, style, transfers, unification and ridge-guided division. Test project imports from the prior release and check the compiled seed in a fresh profile.

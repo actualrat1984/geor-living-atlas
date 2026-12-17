@@ -15,7 +15,7 @@ const {resolve}=require('node:path'),{pathToFileURL}=require('node:url');
    await state('panel.scrollTop=0');await draw();
    await page.screenshot({path:resolve(process.env.ATLAS_SHOTS,file+'.png')})
   };
-  await page.goto(pathToFileURL(resolve('Geor-Atlas-12.4.html')).href+'#map=globe');
+  await page.goto(pathToFileURL(resolve('Geor-Atlas-11.6.html')).href+'#map=globe');
   await page.waitForFunction('ready&&onGlobe()');
   await click('horizon');await click('midnight');
   assert.equal(await page.locator('.skyObject').count(),13);
@@ -61,7 +61,7 @@ const {resolve}=require('node:path'),{pathToFileURL}=require('node:url');
   assert(await state('panel.scrollWidth<=panel.clientWidth+1&&document.body.scrollWidth<=390'));
   await page.click('[data-level="3"]');await draw();
   assert(await state('mode==="political"&&Math.hypot(...centre().map((v,i)=>v-observer[i]))<1'));
-  await page.goto(pathToFileURL(resolve('Geor-Atlas-12.4.html')).href+'#map=horizon&place=pinc-republic');
+  await page.goto(pathToFileURL(resolve('Geor-Atlas-11.6.html')).href+'#map=horizon&place=pinc-republic');
   await page.reload();await page.waitForFunction('ready&&page==="horizon"&&!queued');
   assert.deepEqual(await state('observer'),await state('mark(keys["pinc-republic"])'));
   assert.equal(await page.locator('nav [aria-pressed=true]').count(),0);

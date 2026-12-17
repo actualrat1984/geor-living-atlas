@@ -89,10 +89,6 @@ function clipWorld(poly){
  return out
 }
 function brushPolys(pts,r,rough){
- // Work in a local grid to avoid near-collinear joins at extreme zoom.
- const [dx,dy]=pts[0],unit=r/65536;
- pts=pts.map(([x,y])=>[Math.round((x-dx)/unit),Math.round((y-dy)/unit)]);
- r=65536;
  const disks=[],steps=rough?48:16;
  // Four repeatable octaves keep a coast stable when the project is reopened.
  function noise(a,i){
@@ -104,16 +100,15 @@ function brushPolys(pts,r,rough){
   const [u,v]=pts[i],ring=[];
   for(let j=0;j<steps;j++){
    const a=2*Math.PI*j/steps,R=r*(1+rough*noise(a,i));
-   ring.push([Math.round(u+Math.cos(a)*R),Math.round(v+Math.sin(a)*R)])
+   ring.push([u+Math.cos(a)*R,v+Math.sin(a)*R])
   }
   ring.push(ring[0]);disks.push([ring]);
-  if(i){const [x0,y0]=pts[i-1],a=Math.atan2(v-y0,u-x0),h=Math.round(Math.sin(a)*r*.89),k=Math.round(Math.cos(a)*r*.89);
+  if(i){const [x0,y0]=pts[i-1],a=Math.atan2(v-y0,u-x0),h=Math.sin(a)*r*.95,k=Math.cos(a)*r*.95;
    disks.push([[[x0+h,y0-k],[u+h,v-k],[u-h,v+k],[x0-h,y0+k],[x0+h,y0-k]]])
   }
  }
  while(disks.length>1)disks.push(pc.union(...disks.splice(0,Math.min(32,disks.length))));
- const poly=disks[0]?typeof disks[0][0][0][0]==='number'?[disks[0]]:disks[0]:[];
- return poly.map(g=>g.map(loop=>loop.map(([x,y])=>[dx+x*unit,dy+y*unit])))
+ return disks[0]?[].concat(disks[0].length&&typeof disks[0][0][0][0]==='number'?[disks[0]]:disks[0]):[]
 }
 function brush(pts,r,rough){
  if(pts.length<8||!globalThis.Worker||!globalThis.studioPolySource)return Promise.resolve(brushPolys(pts,r,rough));

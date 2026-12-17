@@ -5,7 +5,7 @@ const initial=()=>({format:fmt,name:'My Ge’or',ops:[],cursor:0,marks:[]});
 const library=new Map(),defaults=['Terrain','Borders','Roads & water','Symbols','Names'];
 const layers0=defaults.map((name,i)=>({id:'layer-'+i,type:'layer',name,visible:true,locked:false,opacity:1,order:i}));
 const fillColors=['#ab7256','#a59a54','#738c59','#608d84','#6986a4','#907599','#c38780','#c8b48f'];
-let project=initial(),items=new Map(),db=null,dirty=false,saveText='Ready',edition=0,saveVersion=0;
+let project=initial(),items=new Map(),db=null,dirty=false,saveText='Ready',edition=0,saveTimer=0;
 let current='',chosen='',tab='Nations',toolName='Select',sketch=[],pointer=null,cursor=null,hint='',working=false,fold=false;
 const opts={start:597,end:610,plane:'surface',radius:24,hard:80,strength:90,rough:12,landOnly:true,source:'',snap:true,pin:true,custom:'',color:'#789361',stamp:'Town',biome:'Grass',size:20,style:'River',asset:'',showOriginal:true};
 const time=()=>({start:opts.start,end:opts.end,plane:opts.plane});
@@ -25,8 +25,7 @@ function valid(a){
  if(!['land','claim'].includes(a.type)&&a.poly!==undefined||a.type!=='path'&&a.points!==undefined)return false;
  if(a.type==='asset')return !a.layer&&typeof a.src==='string'&&/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(a.src);
  if(!inCalendar(a.start)||!inCalendar(a.end)||a.start>a.end||!['sky','surface','below'].includes(a.plane))return false;
- if(a.from12!==undefined&&!okid(a.from12))return false;
- if(a.type==='nation')return (!a.titlePin||xy(a.titlePin))&&(a.titleCurve===undefined||range(a.titleCurve,-90,90))&&(a.titleScale===undefined||range(a.titleScale,.4,2.2))&&(a.titleAngle===undefined||range(a.titleAngle,-90,90))&&!a.layer&&a.name.trim()&&color(a.fill)&&(!a.pin||xy(a.pin))&&(!a.capitalPin||xy(a.capitalPin))&&(!a.parent||okid(a.parent))&&(!a.flag||okid(a.flag))&&(!a.arms||okid(a.arms));
+ if(a.type==='nation')return !a.layer&&a.name.trim()&&color(a.fill)&&(!a.pin||xy(a.pin))&&(!a.capitalPin||xy(a.capitalPin))&&(!a.parent||okid(a.parent))&&(!a.flag||okid(a.flag))&&(!a.arms||okid(a.arms));
  if(a.type==='path'&&a.pin!==undefined)return false;
  if(!okid(a.layer)||a.alpha!==undefined&&!range(a.alpha,0,1))return false;
  if(a.type!=='claim'&&a.owner!==undefined)return false;
@@ -47,7 +46,7 @@ function check(p){
    known.set(a.id,a)
   }
   for(const a of row.put){
-   if(a.from12&&known.get(a.from12)?.type!=='nation'||a.layer&&known.get(a.layer)?.type!=='layer'||a.owner&&known.get(a.owner)?.type!=='nation')throw Error('Missing layer or nation');
+   if(a.layer&&known.get(a.layer)?.type!=='layer'||a.owner&&known.get(a.owner)?.type!=='nation')throw Error('Missing layer or nation');
    for(const id of [a.flag,a.arms,a.asset])if(id&&known.get(id)?.type!=='asset')throw Error('Unknown image');
    if(a.type==='nation'){
     let link=a.parent;const seen=new Set([a.id]);
@@ -72,21 +71,16 @@ function status(msg){
 }
 function saved(msg){saveText=msg;if($('sSaved'))$('sSaved').textContent=msg}
 function persist(){
- saveVersion++;dirty=true;saved('Saving…');flush()
+ dirty=true;saved('Saving…');clearTimeout(saveTimer);saveTimer=setTimeout(flush,150)
 }
-function flush(event){
- if(!dirty)return;
- const v=saveVersion;const fallback=()=>{try{localStorage.setItem(storage,JSON.stringify(project));dirty=false;saved('Saved locally')}catch{saved('Session only · export project')}};
- if(event?.type==='pagehide'){
-  // A browser may discard new async transactions when the document closes.
-  try{localStorage.setItem(storage,JSON.stringify(project))}catch{}
-  return
- }
+function flush(){
+ clearTimeout(saveTimer);if(!dirty)return;
+ const v=edition;const fallback=()=>{try{localStorage.setItem(storage,JSON.stringify(project));dirty=false;saved('Saved locally')}catch{saved('Session only · export project')}};
  if(!db){fallback();return}
  try{
   const tx=db.transaction('projects','readwrite');tx.objectStore('projects').put(project,'active');
-  tx.oncomplete=()=>{if(v===saveVersion){dirty=false;try{localStorage.removeItem(storage)}catch{}saved('Saved locally')}};
-  tx.onabort=()=>{if(v===saveVersion)fallback()}
+  tx.oncomplete=()=>{if(v===edition){dirty=false;try{localStorage.removeItem(storage)}catch{}saved('Saved locally')}};
+  tx.onabort=()=>{if(v===edition)fallback()}
  }catch{fallback()}
 }
 function init(){
