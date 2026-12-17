@@ -49,6 +49,14 @@ const editor=path.join(path.dirname(atlas),'Geor-Mold-Editor.html');
   assert(west.land>.5&&west.unowned>.1,'Western Erisdar land '+JSON.stringify(west));
   console.log('Molds',JSON.stringify({grimmel,world,west}));
 
+  // A blocked editor tab explains itself and offers the image, instead of saving a file unasked
+  await state('window.__open=window.open;window.open=()=>null;jump(keys["grimmel-republic"])');
+  let downloads=0;page.on('download',()=>downloads++);
+  await page.locator('#moldGen').click();await page.waitForTimeout(400);
+  assert.match(await page.locator('#moldStatus').innerText(),/blocked the Mold Editor tab/);
+  assert.equal(await page.locator('#moldStatus button').count(),1);assert.equal(downloads,0);
+  await state('window.open=window.__open');
+
   if(!fs.existsSync(editor)){
    console.log('Geor-Mold-Editor.html is not beside the atlas: skipped the editor hand-off');
   }else{

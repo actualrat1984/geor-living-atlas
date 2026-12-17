@@ -17,7 +17,7 @@ The editor opens in a new tab with the region at its real latitude and its scale
 
 If the atlas was closed, the editor saves the changes as a *worldmap patch* file instead. Open **Explore → Backup & restore → Apply mold file** to add it. **Undo last applied mold** removes the latest one. The full backup carries applied molds like every other local change.
 
-A mold also includes borders applied earlier, so a region can be refined in several passes. Coastlines come from the original map and cannot be moved from a mold. If the editor is not beside the atlas or the browser blocks the new tab, the atlas downloads the region as a mold image instead. Open it with **Import mold** in the editor. An image mold has no world coordinates and cannot be applied back.
+A mold also includes borders applied earlier, so a region can be refined in several passes. Coastlines come from the original map and cannot be moved from a mold. If the browser blocks the editor tab, the atlas says so: allow pop-ups for the atlas file and try again, or choose **Save as image instead** and open the image with **Import mold** in the editor. An image mold has no world coordinates and cannot be applied back.
 
 12.0–13.0 and the 11.6 Map Studio are no longer reachable from the interface. Their code remains, so older backups, projects and draft journals still load and still render. Applied molds use the Studio journal, so `src/apply_studio.py` can bake them into an edition.
 

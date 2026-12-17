@@ -5,13 +5,16 @@
 // whose owner changed, as Studio claims in planet units. Those apply through the Studio journal, so they render,
 // save, back up and undo like any local change and can be baked with src/apply_studio.py.
 const MOLD_EDITOR='Geor-Mold-Editor.html',MOLD_SIDE=1200,MOLD_KM=6.172; // km per planet unit, as in survey.js
-let moldWindow=null,moldPending=null,moldTimer=0;
-function moldNote(text){
+let moldWindow=null,moldPending=null,moldReady=false,moldTimer=0;
+// A status line at the foot of the map, with an optional button
+function moldNote(text,button,act){
  let el=document.getElementById('moldStatus');
  if(!el){el=document.createElement('div');el.id='moldStatus';el.setAttribute('role','status');
   el.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;max-width:min(560px,90vw);padding:10px 16px;border-radius:8px;background:rgba(20,26,30,.92);color:#f4ead2;font:14px/1.4 system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.35)';
   document.body.append(el)}
- el.textContent=text;el.hidden=false;clearTimeout(moldTimer);moldTimer=setTimeout(()=>{el.hidden=true},6000)
+ el.textContent=text;el.hidden=false;clearTimeout(moldTimer);
+ if(button){const b=document.createElement('button');b.textContent=button;b.style.cssText='margin-left:12px;padding:4px 10px;border-radius:5px;border:1px solid #f4d58d88;background:#f4d58d22;color:#f4ead2;cursor:pointer';b.onclick=()=>{el.hidden=true;act()};el.append(b)}
+ moldTimer=setTimeout(()=>{el.hidden=true},button?15000:6000)
 }
 function moldPrepare(){prepare(earth);prepare(outer);prepare(margin)}
 const moldPlane=()=>strata==='combined'?'surface':strata;
@@ -70,9 +73,10 @@ function moldOf(name,frame){
  const [l,t,r,b]=frame,scale=MOLD_SIDE/Math.max(r-l,b-t);
  const width=Math.max(2,Math.round((r-l)*scale)),height=Math.max(2,Math.round((b-t)*scale));
  const land=new Uint8Array(width*height),owners=new Uint16Array(width*height),index=new Map(),nations=[];
- const edited=Studio.backup().ops.length>0,art=closeRivers(moldArt(frame,width,height),width,height,Math.max(1,Math.min(6,Math.round(1.5*scale))));
+ const box=Studio.editedBounds(),art=closeRivers(moldArt(frame,width,height),width,height,Math.max(1,Math.min(6,Math.round(1.5*scale))));
  for(let py=0;py<height;py++)for(let px=0;px<width;px++){
-  const cell=py*width+px,id=moldOwner(l+(px+.5)/scale,t+(py+.5)/scale,edited);
+  const u=l+(px+.5)/scale,v=t+(py+.5)/scale,cell=py*width+px;
+  const id=moldOwner(u,v,!!box&&u>=box[0]&&u<=box[2]&&v>=box[1]&&v<=box[3]);
   if(art[cell])land[cell]=1;
   if(!id)continue;
   land[cell]=1;
@@ -97,19 +101,26 @@ function selectedMold(){
  if(selected&&earth.shapes[selected])return regionMold(selected);
  return null
 }
-// Open the editor (or reuse it) and send the mold once it says it is ready.
-function generateMold(mold){
- if(!mold)return;
- if(!mold.land.includes(1)){moldNote('This region has no land to mold');return}
- moldPending=mold;
+// Open the editor tab first, while the click still counts as one (browsers block tabs opened later), then build
+// the mold and send it: at once to an editor that is ready, or when a new one says it is.
+function generateMold(make){
  const reuse=moldWindow&&!moldWindow.closed;
- const w=window.open(MOLD_EDITOR+'#atlas','geor-mold-editor');
- if(!w){moldPending=null;downloadMold(mold);return}
- moldWindow=w;
- if(reuse){w.postMessage({type:'geor-mold',mold},'*');moldPending=null} // an open editor takes it now; a new one asks first
- moldNote('Opening '+mold.name+' in the Mold Editor…')
+ const w=reuse?moldWindow:window.open(MOLD_EDITOR+'#atlas','geor-mold-editor');
+ if(!w){
+  moldNote('The browser blocked the Mold Editor tab. Allow pop-ups for this file (the icon at the end of the address bar), then try again.','Save as image instead',()=>downloadMold(make()));
+  return
+ }
+ if(!reuse){moldWindow=w;moldReady=false}else w.focus?.();
+ moldPending=null;moldNote('Preparing the mold…');
+ setTimeout(()=>{ // let the note paint before the work
+  let mold;
+  try{mold=make()}catch(err){moldNote('The mold could not be made: '+err.message);return}
+  if(!mold?.land.includes(1)){moldNote('This region has no land to mold');if(!reuse)w.close();return}
+  if(reuse||moldReady)w.postMessage({type:'geor-mold',mold},'*');else moldPending=mold;
+  moldNote('Opening '+mold.name+' in the Mold Editor…')
+ },30)
 }
-// Without the editor beside the atlas (or with pop-ups blocked), save the mold as an image for Import mold.
+// With the editor tab blocked, the mold can be saved as an image for Import mold (without world coordinates).
 function downloadMold(mold){
  const c=document.createElement('canvas');c.width=mold.width;c.height=mold.height;
  const g=c.getContext('2d'),img=g.createImageData(mold.width,mold.height);
@@ -130,7 +141,7 @@ function applyMoldPatch(p){
 window.addEventListener('message',e=>{
  const type=e.data?.type;
  if(!moldWindow||e.source!==moldWindow)return;
- if(type==='geor-mold-ready'&&moldPending){moldWindow.postMessage({type:'geor-mold',mold:moldPending},'*');moldPending=null}
+ if(type==='geor-mold-ready'){moldReady=true;if(moldPending){moldWindow.postMessage({type:'geor-mold',mold:moldPending},'*');moldPending=null}}
  else if(type==='geor-mold-request'){const m=selectedMold();if(m)moldWindow.postMessage({type:'geor-mold',mold:m},'*');else moldNote('Select a nation in the atlas first')}
  else if(type==='geor-apply'){
   try{moldWindow.postMessage({type:'geor-applied',claims:applyMoldPatch(e.data)},'*')}
@@ -178,12 +189,12 @@ stage.addEventListener('pointerup',e=>{
  if(q[0]>PW){p[0]-=Math.max(0,q[0]-PW);q[0]=PW} // frames stay on the sheet
  const frame=moldFrame([Math.max(0,p[0]),p[1],q[0],q[1]],0);
  const lat=v=>Math.abs(90-v/PH*180).toFixed(0)+'°'+(v<PH/2?'N':'S'),lon=u=>Math.abs(u/PW*360-180).toFixed(0)+'°'+(u<PW/2?'W':'E');
- generateMold(moldOf('Region '+lat((frame[1]+frame[3])/2)+' '+lon((frame[0]+frame[2])/2),frame))
+ generateMold(()=>moldOf('Region '+lat((frame[1]+frame[3])/2)+' '+lon((frame[0]+frame[2])/2),frame))
 },true);
 ['click','dblclick'].forEach(t=>stage.addEventListener(t,e=>{if(moldSelecting){e.stopImmediatePropagation();e.preventDefault()}},true));
 window.addEventListener('keydown',e=>{if(moldSelecting&&e.key==='Escape')setMoldSelecting(false)});
 $('moldRegion')?.addEventListener('click',()=>setMoldSelecting(!moldSelecting));
-actions.mold=v=>generateMold(v[0]==='w'?areaMold(+v.slice(1)):regionMold(+v));
+actions.mold=v=>generateMold(()=>v[0]==='w'?areaMold(+v.slice(1)):regionMold(+v));
 actions.moldFile=()=>$('moldFile').click();
 actions.moldUndo=()=>{const title=Studio.undoMold();moldNote(title?'Undid '+title.replace('Mold · ','')+'.':'The latest change is not an applied mold.');requestPaint()};
 $('moldFile').onchange=e=>{const f=e.target.files[0];if(f)applyMoldFile(f);e.target.value=''};

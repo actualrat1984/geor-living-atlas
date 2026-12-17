@@ -361,5 +361,11 @@ function applyPatch(title,put){
 }
 // Undo the latest operation when it came from a mold; false otherwise
 function undoMold(){const op=project.ops[project.cursor-1];if(!op?.title.startsWith('Mold · '))return false;seek(project.cursor-1);return op.title}
-return {init,draw,globeArt,preview,exit,flush,search,click,hoverAt,check,importBackup,applyPatch,undoMold,key,pick,mesh,nation,backup:()=>project,original:()=>opts.showOriginal,invalidate}
+// The box around every edited territory, or null: lookups elsewhere can skip the journal
+function editedBounds(){
+ let box=null;
+ for(const a of items.values()){if(!a.poly)continue;const [l,t,r,b]=bounds(a.poly);box=box?[Math.min(box[0],l),Math.min(box[1],t),Math.max(box[2],r),Math.max(box[3],b)]:[l,t,r,b]}
+ return box
+}
+return {init,draw,globeArt,preview,exit,flush,search,click,hoverAt,check,importBackup,applyPatch,undoMold,editedBounds,key,pick,mesh,nation,backup:()=>project,original:()=>opts.showOriginal,invalidate}
 })();
