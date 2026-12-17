@@ -92,6 +92,7 @@ function projectUI(){
  return input('Project','Project name',project.name)+bar(mini('Export','Save .geor','',true),mini('Patch','Patch JSON'),mini('Png','View PNG'),mini('World','World PNG'))+
  files('Open','Open project or patch','.geor,.json')+bar(mini('Reset','New project'),mini('Checkpoint','Save checkpoint'))+
  note('Autosave belongs to this browser. Download a project before moving the HTML. Opening a project replaces this session.')+
+ btn('n12Shelf','Projects, timelines & standalone HTML')+
  btn('backup','Full backup & restore')+cap('Checkpoints')+project.marks.map(m=>btn('sSeek',m.name,m.at)).join('')+
  cap('History · '+project.cursor+' / '+project.ops.length)+project.ops.map((op,i)=>btn('sSeek',op.title,i+1,project.cursor===i+1?'Current':String(i+1))).reverse().join('')+btn('sSeek','Original atlas',0)
 }
@@ -132,7 +133,9 @@ views.studioRecord=id=>{
  const stats=enabled(a,year,a.plane)&&poly.length?note(areaText(poly)+' · printed scale · '+poly.length+' land parcels'):'';
  const nearby=liveNeighbors12(a,poly);
  const children=nations().filter(n=>n.parent===id);
- const subs=subdivisionsOf(id,year,a.plane);
+ const divs=divisions(id,year,a.plane);
+ const places=settlements(id,year,a.plane);
+ const evs=historyEvents12(id);
  const badges=[a.rank,a.sovereignty||(a.parent?'Subject':''),a.imperial?'Erisian Empire'+(a.imperialRank?' · '+a.imperialRank:''):''].filter(Boolean);
  const badgeRow=badges.length?'<div>'+badges.map(b=>'<span class="badge12">'+esc(b)+'</span>').join('')+'</div>':'';
  const identity=metaList12([['Also known as',a.aliases],['Demonym',a.demonym]]);
@@ -141,19 +144,20 @@ views.studioRecord=id=>{
  const preds=(a.predecessors||[]).filter(k=>nation(k)),succs=(a.successors||[]).filter(k=>nation(k));
  const hist=metaList12([['Founded',Number.isInteger(a.founded)?dateName(a.founded):''],['Dissolved',Number.isInteger(a.dissolved)?dateName(a.dissolved):'']])+(a.historyNotes?note(a.historyNotes):'')+
   preds.map(k=>btn('sRecord',nation(k).name,k,'Predecessor')).join('')+
-  succs.map(k=>btn('sRecord',nation(k).name,k,'Successor')).join('');
+  succs.map(k=>btn('sRecord',nation(k).name,k,'Successor')).join('')+
+  evs.map(e=>btn('h12Jump',dateName(e.year)+' · '+e.name,e.year,e.kind)).join('');
  const liegeBtn=a.parent&&nation(a.parent)?btn('sRecord',nation(a.parent).name,a.parent,a.sovereignty?'Liege · '+a.sovereignty:'Liege'):'';
  const childBtns=children.length?cap('Subjects & holdings · '+children.length)+children.map(n=>btn('sRecord',n.name,n.id,n.sovereignty||'Holding')).join(''):'';
- const subBtns=subs.length?cap('Administrative divisions · '+subs.length)+subs.map(s=>btn('n12SubInspect',s.name,s.id,s.tier+(s.parentSub&&get(s.parentSub)?' · '+get(s.parentSub).name:''))).join(''):'';
+ const divBtns=divs.length?cap('Subdivisions · '+divs.length)+divs.map(d=>btn('n12DivCard',d.name,d.id,d.tier)).join(''):'';
+ const placeBtns=places.length?cap('Settlements · '+places.length)+places.map(s=>btn('n12PlaceCard',s.name,s.id,s.kind)).join(''):'';
  return [a.name,'<div class="pol12">'+badgeRow+stats+emblem(a,'flag')+emblem(a,'arms')+note(names[a.plane]+' · '+dateName(a.start)+' – '+dateName(a.end))+
-  identity+gov+liegeBtn+childBtns+subBtns+
+  identity+gov+liegeBtn+childBtns+divBtns+placeBtns+
   (society?cap('Society & economy')+society:'')+
   (hist?cap('History')+hist:'')+
   (a.notes?note(a.notes):'')+
   (a.link&&/^https?:\/\//i.test(a.link)?'<a rel="noopener noreferrer" target="_blank" href="'+esc(a.link)+'">Reference ↗</a>':a.link?note(a.link):'')+
   (nearby.length?'<details class="period11"><summary>Neighbors · '+nearby.length+'</summary>'+nearby.map(k=>btn('sRecord',label12(k),k)).join('')+'</details>':'')+
-  btn('n12Record','Edit political record',id)+btn('n12SubFromNation','Subdivide territory',id)+btn('n12Locate','Edit on map',id)+
-  btn('n12Subs',opts.showSubs?'Hide divisions overlay':'Show divisions overlay')+
+  btn('n12Record','Edit political record',id)+btn('n12Locate','Edit on map',id)+
   btn('n12Hierarchy',opts.hierarchy?'Hide sovereignty overlay':'Show sovereignty overlay')+
   btn('sEdit','Advanced tools',id)+(region(id)?btn('place','Original record',region(id)):outerId(id)?btn('area','Original area',outerId(id)):'')+'</div>']
 };
@@ -188,7 +192,7 @@ function patch(){
  return {...project,marks:[],cursor:items.size?1:0,ops:items.size?[{title:'Map patch',put:[...items.values()]}]:[]}
 }
 function replace(p,session=false){
- opts.showOriginal=true;
+ opts.showOriginal=true;opts.compareAt=null;
  check(p);current=chosen=opts.source=opts.custom=opts.asset='';creating=false;saveVersion++;dirty=false;
  restore(p);if(!session)persist();else saved('Session only');render()
 }
@@ -367,33 +371,39 @@ function key(e){
  e.preventDefault();return true
 }
 function search(q){
- const list=entries12(q),subs=subEntries12(q);
- if(list.length||subs.length){
+ const list=entries12(q);
+ const divHits=divisions('',year,strata).filter(d=>normal([d.name,d.tier,d.capital,d.ruler,d.notes].filter(Boolean).join(' ')).includes(q));
+ const placeHits=settlements('',year,strata).filter(s=>normal([s.name,s.kind,s.notes].filter(Boolean).join(' ')).includes(q));
+ const total=list.length+divHits.length+placeHits.length;
+ if(total){
   if(!choices.querySelector('button'))choices.innerHTML='';
-  if(subs.length)choices.insertAdjacentHTML('afterbegin',subs.map(s=>btn('n12SubInspect',s.name,s.id,s.tier+' · '+label12(s.owner))).join(''));
-  if(list.length)choices.insertAdjacentHTML('afterbegin',list.map(a=>{
-   const tag=a.parent&&nation(a.parent)?(a.sovereignty||'Vassal')+' · '+nation(a.parent).name:[a.rank,names[a.plane]].filter(Boolean).join(' · ');
-   return btn('sRecord',a.name,a.id,tag||'Studio')
-  }).join(''));
-  $('hits').textContent+=' · '+(list.length+subs.length)+' Studio'
+  const html=
+   list.map(a=>{
+    const tag=a.parent&&nation(a.parent)?(a.sovereignty||'Vassal')+' · '+nation(a.parent).name:[a.rank,names[a.plane]].filter(Boolean).join(' · ');
+    return btn('sRecord',a.name,a.id,tag||'Studio')
+   }).join('')+
+   divHits.map(d=>btn('n12DivCard',d.name,d.id,d.tier+' · '+label12(d.owner))).join('')+
+   placeHits.map(s=>btn('n12PlaceCard',s.name,s.id,s.kind+(s.owner?' · '+label12(s.owner):''))).join('');
+  choices.insertAdjacentHTML('afterbegin',html);
+  $('hits').textContent+=' · '+total+' Studio'
  }
 }
 function click(p){
- if(opts.showSubs){
-  const sub=subAt(p,year,strata,visibleSubTiers12(z));
-  if(sub){openView('subRecord12',sub.id);return true}
- }
+ const place=pickSettlement(p,year,strata,14);
+ if(place){openView('settlement12',place.id);return true}
  const id=pick(p,year,strata,true);if(id===null)return false;
  if(id)openView('studioRecord',id);else closePanel();return true
 }
 function hoverAt(a,b){
- const p=coordinates(a,b),sub=subAt(p,year,strata,visibleSubTiers12(z));
- const id=pick(p,year,strata,true);
- if(id===null&&!sub)return false;
- clearHover();const el=$('tooltip');
- el.textContent=sub?sub.name+' ('+sub.tier+' of '+label12(sub.owner)+')':nation(id)?.name||'Unclaimed';
- el.hidden=false;el.style.left=lim(a+12,0,W-el.offsetWidth)+'px';el.style.top=Math.max(0,b-35)+'px';ink.style.cursor='pointer';return true
+ const p=coordinates(a,b);
+ const place=pickSettlement(p,year,strata,14);
+ if(place){
+  clearHover();const el=$('tooltip');el.textContent=place.name+' · '+place.kind;el.hidden=false;
+  el.style.left=lim(a+12,0,W-el.offsetWidth)+'px';el.style.top=Math.max(0,b-35)+'px';ink.style.cursor='pointer';return true
+ }
+ const id=pick(p,year,strata,true);if(id===null)return false;
+ clearHover();const el=$('tooltip');el.textContent=nation(id)?.name||'Unclaimed';el.hidden=false;el.style.left=lim(a+12,0,W-el.offsetWidth)+'px';el.style.top=Math.max(0,b-35)+'px';ink.style.cursor='pointer';return true
 }
 function importBackup(p,overwrite,session){if(p?.ops.length&&(overwrite||!project.ops.length))replace(p,session)}
-return {init,draw,entries12,exit12,preview12,globeArt,preview,exit,flush,search,click,hoverAt,check,importBackup,key,pick,mesh,subMesh,subdivisionsOf,nation,backup:()=>project,original:()=>opts.showOriginal,invalidate,hierarchy:()=>opts.hierarchy,showSubs:()=>opts.showSubs}
+return {init,draw,entries12,exit12,preview12,globeArt,preview,exit,flush,search,click,hoverAt,check,importBackup,key,pick,mesh,nation,divisions,divisionMesh,settlements,history:historyEvents12,backup:()=>project,original:()=>opts.showOriginal,invalidate,hierarchy:()=>opts.hierarchy,compare:()=>opts.compareAt,exportHtml13:buildStandaloneHtml13}
 })();
