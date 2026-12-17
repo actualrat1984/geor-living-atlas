@@ -1,12 +1,30 @@
 # Ge’or • Living Atlas
 
-Private offline edition · 11.6 · 597 AGD
+Private offline edition · 12.4 · 597 AGD
 
-Open **Geor-Atlas-11.6.html** in a desktop browser with JavaScript enabled. The downloaded HTML includes the book and the map. The first load can take several seconds. No server is required. This edition contains the private World text, including future events. Keep it private.
+Open **Geor-Atlas-12.4.html** in a desktop browser with JavaScript enabled. The downloaded HTML includes the book and the map. The first load can take several seconds. No server is required. This edition contains the private World text, including future events. Keep it private.
 
-## Map Studio in 11.6
+## Edit the political map in 12.4
 
-Choose **Edit map** in the toolbar or **Explore → Map Studio**. The inspector stays beside the atlas. Use the left palette to choose a tool. Scroll to zoom and hold Alt or Space while dragging to pan. Select **Done** to browse your edited map.
+Right-click a country on the political map and choose **Create nation here**. On touchscreens choose **Edit map → Create nation**, then tap land. Enter a name. The editor suggests a color, which you can change before drawing.
+
+- **Paint territory** with a drag, then preview the land clipped to its original owner. Enter in the name field starts this tool.
+- **Trace outline** by clicking corners and pressing Enter, or drag an outline. Backspace removes a point. Enclosed territory becomes an enclave.
+- **Divide with one line** across the country. The line continues to the exterior. Check the preview and use **Other side** to reverse the choice.
+- **Follow river or ridge** uses a path drawn under **More tools → Artwork**. Click the line near your proposed frontier. The original illustration contains painted mountains and rivers without machine-readable centerlines. Trace them once to use them as guides.
+
+Switch **Natural** to **Exact** for geometric borders. Check the printed area and source in the preview. **Create nation** writes the new record, ownership and automatic name together. Esc cancels a proposal. Ctrl+Z undoes an accepted edit. Look up local records in the encyclopedia or with /.
+
+### Change an existing nation
+
+Select land and drag a shared border, or select **Push border** to adjust the brush size first. Drag an automatic name to move it within the territory. Double-click land to rename and recolor. Right-click for capital placement, lettering, locking, holdings, unification or transfer of a disconnected island. **Expand** selects the recipient first. Click a donor and paint the land to transfer. **Unite** selects the donor first. Click the recipient and confirm the transfer. Both records remain available.
+
+Press Space while dragging to pan, or scroll to zoom. The active plane and year appear above the map. Edits begin at that year and run through 610. Use the atlas depth and year controls before entering edit mode. Save a .geor file before moving the HTML to a new location. **Done** returns to normal navigation.
+
+## Advanced tools
+
+Choose **Edit map → More tools** or **Explore → Advanced map tools**. The earlier inspector still supports custom artwork, detailed journal editing, layers, project import and export. Existing 11.6 projects use the same file format.
+
 
 1. In **Nations**, select a territory or choose **New nation**. Give it a name and color. Save the record before placing the capital or importing a flag or arms. **Clone** copies the descriptive fields and assigns a new ID. It leaves the new territory empty.
 2. In **Borders**, choose the recipient above the date control. Outline a region with **Polygon** and press Enter or **Finish**. Backspace removes a corner and Escape cancels. **Freehand** closes on release. **Paint** adds land and **Erase** releases ownership. Mapped land is the default constraint. Turn that off for an unrestricted drawing.
@@ -90,7 +108,7 @@ For the view from a particular place, choose **Local sky** in a territory or wor
 
 The Silver Bride appears from Year 0. Maenar and Keg orbit Ge’or and Amelia orbits Maenar. Select a moon to read its article. Zoom out to identify distant planets in view. The clock, seasons and lunar periods are shared with the other sky tabs. Display sizes and distances are compressed. Phases, inclinations, star positions and shadows are illustrative.
 
-Rebuild from the repository root with `python3 app/pack.py Geor-Atlas-11.6.html`. Run `node tests/globe.cjs` with Playwright and Chromium for the offline interaction tests.
+Rebuild from the repository root with `python3 app/pack.py Geor-Atlas-12.4.html`. Run `node tests/globe.cjs` with Playwright and Chromium for the offline interaction tests.
 
 ## Trade & transport in 8.0
 

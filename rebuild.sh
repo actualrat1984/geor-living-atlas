@@ -32,7 +32,7 @@ python3 src/library.py "${VAULT:-$HOME/Documents/Lore/Lore}"
 python3 src/world_owners.py
 python3 src/title_layout.py
 node tests/render.cjs
-python3 app/pack.py Geor-Atlas-11.6.html
-python3 tests/release.py Geor-Atlas-11.6.html
+python3 app/pack.py Geor-Atlas-12.4.html
+python3 tests/release.py Geor-Atlas-12.4.html
 node tests/living.cjs
 cp build/Erisdar.webp Erisdar-Refined.webp
