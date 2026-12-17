@@ -1,7 +1,8 @@
 // World coordinates remain canonical. Slice a seam-crossing stroke into periodic copies.
 const pc=globalThis.polygonClipping;
 let spatial=null;
-const cache=new Map(),bboxes=new WeakMap();
+let cache=new Map();
+const bboxes=new WeakMap();
 function bounds(poly){
  if(bboxes.has(poly))return bboxes.get(poly);
  let a=Infinity,b=a,c=-a,d=c;
@@ -10,7 +11,7 @@ function bounds(poly){
 }
 const overlaps=(a,b)=>a[0]<=b[2]&&b[0]<=a[2]&&a[1]<=b[3]&&b[1]<=a[3];
 function has(poly,p){
- if(!onChart(bounds(poly),...p))return false;
+ if(!poly.length||!onChart(bounds(poly),...p))return false;
  return poly.some(group=>contains({box:bounds(poly),loops:group},...p))
 }
 function ringArea(r){let s=0;for(let i=1;i<r.length;i++)s+=r[i-1][0]*r[i][1]-r[i][0]*r[i-1][1];return Math.abs(s)/2}
@@ -32,12 +33,64 @@ function baseShape(id){
 const shapeRows=(t,plane)=>activeRows(t,plane).filter(a=>a.type==='claim'||a.type==='land'&&a.water);
 function mesh(id,t=year,plane=opts.plane){
  const key=id+'@'+t+plane;if(cache.has(key))return cache.get(key);
+ const n=nation(id);if(n&&!enabled(n,t,plane)){cache.set(key,[]);return []}
  let m=baseShape(id);
  for(const op of shapeRows(t,plane)){
   if(op.owner===id)m=m.length?pc.union(m,op.poly):op.poly;
   else if(m.length&&overlaps(bounds(m),bounds(op.poly)))m=pc.difference(m,op.poly)
  }
  cache.set(key,m);return m
+}
+// 12.6 Administrative subdivisions clipped dynamically inside their parent nation (and parent division).
+function divisions(ownerId='',t=year,plane=opts.plane){
+ return [...items.values()].filter(a=>a.type==='division'&&(!ownerId||a.owner===ownerId)&&enabled(a,t,plane)&&nation(a.owner)&&enabled(nation(a.owner),t,plane)).sort((a,b)=>divTiers.indexOf(a.tier)-divTiers.indexOf(b.tier)||a.name.localeCompare(b.name))
+}
+function divisionMesh(id,t=year,plane=opts.plane){
+ const key='div:'+id+'@'+t+plane;if(cache.has(key))return cache.get(key);
+ const d=get(id);if(!d||d.type!=='division'||!enabled(d,t,plane)){cache.set(key,[]);return []}
+ const ownerPoly=mesh(d.owner,t,plane==='combined'?d.plane:plane);
+ if(!ownerPoly.length){cache.set(key,[]);return []}
+ let m=pc.intersection(d.poly,ownerPoly);
+ if(d.parentDiv&&m.length){
+  const pPoly=divisionMesh(d.parentDiv,t,plane);
+  m=pPoly.length?pc.intersection(m,pPoly):[]
+ }
+ cache.set(key,m);return m
+}
+function pickDivision(p,t=year,plane=opts.plane){
+ const list=divisions('',t,plane).slice().reverse();
+ for(const d of list){
+  const m=divisionMesh(d.id,t,plane);
+  if(m.length&&has(m,p))return d.id
+ }
+ return ''
+}
+// 12.9 Named, dated settlements & snapping helpers.
+function settlements(ownerId='',t=year,plane=opts.plane){
+ return [...items.values()].filter(a=>a.type==='settlement'&&(!ownerId||a.owner===ownerId)&&enabled(a,t,plane)).sort((a,b)=>a.name.localeCompare(b.name))
+}
+function pickSettlement(p,t=year,plane=opts.plane,maxPx=14){
+ const layer=get('layer-3');if(layer&&!layer.visible)return null;
+ let best=null,dist=maxPx/z;
+ for(const s of settlements('',t,plane)){
+  if(ZCheck12(s,z))continue;
+  const d=Math.hypot(near(s.pin[0],p[0])-p[0],s.pin[1]-p[1]);
+  if(d<dist){dist=d;best=s}
+ }
+ return best
+}
+function ZCheck12(s,Z){return Z/fit<s.min||Z/fit>s.max}
+function snapSettlement(p,maxPx=16){
+ let best=p,dist=maxPx/z;
+ for(const s of settlements('',year,opts.plane)){
+  const q=[near(s.pin[0],p[0]),s.pin[1]],d=Math.hypot(q[0]-p[0],q[1]-p[1]);
+  if(d<dist){dist=d;best=s.pin.slice()}
+ }
+ for(const n of items.values())if(n.type==='nation'&&n.capitalPin&&enabled(n,year,opts.plane)){
+  const q=[near(n.capitalPin[0],p[0]),n.capitalPin[1]],d=Math.hypot(q[0]-p[0],q[1]-p[1]);
+  if(d<dist){dist=d;best=n.capitalPin.slice()}
+ }
+ return best
 }
 function nativeId(p,plane,t){
  const [u,v]=p,i=(u-ox)/ux,j=(v-oy)/uy;
@@ -69,12 +122,16 @@ function pick(p,t=year,plane=strata,editedOnly=false){
   if(high?.owner)return high.owner;
   if(!high){
    const original=nativeId(p,'sky',t);
-   if(original)return !editedOnly||items.has(original)?original:null
+   if(original){
+    if(items.has(original)&&!enabled(get(original),t,plane))return '';
+    return !editedOnly||items.has(original)?original:null
+   }
   }
  }
  const hit=rows.findLast(a=>(plane!=='combined'||a.plane!=='sky')&&has(a.poly,p));
  if(hit)return hit.owner||'';
  const id=nativeId(p,plane==='combined'?'surface':plane,t);
+ if(id&&items.has(id)&&!enabled(get(id),t,plane))return '';
  return editedOnly&&(!items.has(id)||!enabled(get(id),t,plane))?null:id
 }
 const unroll=pts=>{const a=[];for(const [u,v] of pts)a.push([a.length?near(u,a.at(-1)[0]):u,v]);return a};
