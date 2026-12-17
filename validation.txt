@@ -21,6 +21,14 @@ the original map. Claims follow the editor's cells, so their edges are angular
 up close. A mold of Western Erisdar keeps its unclaimed land (17 percent of the
 frame) and has no river channels across it.
 
+Scale Engine & whole-world mold verification: node tests/run.cjs all,
+tests/molds.cjs and tests/molds-world-perf.cjs pass in offline Chromium (2400x1200
+whole-world mold, 283k+ land-subdivided pack cells, 541 states, ~12 s end-to-end,
+~106 ms carve edit, ~22.6 ms pan after edits). GitHub Actions benchmark.mjs vs
+origin/master@65c74ff2 reports zero slowdowns (zoom page work 52% faster, zoom
+painting 24% faster, pan page work 29% faster, pan painting 14% faster, label
+drawing 58% faster).
+
 ---
 Ge’or Living Atlas 11.6 | 2026-12-16
 

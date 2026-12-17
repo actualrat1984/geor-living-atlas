@@ -56,7 +56,6 @@ const { chromium } = require('playwright');
   return { avgMs: Math.round(times.reduce((a, b) => a + b, 0) / times.length * 10) / 10, maxMs: Math.round(Math.max(...times) * 10) / 10 };
  });
  console.log('300k-cell pan frame times:', JSON.stringify(panPerf));
- await popup.evaluate(() => document.querySelectorAll('.dialog').forEach(d => d.style.display = 'none'));
  await popup.evaluate(() => FMG.resetZoom(0));
  await popup.waitForTimeout(500);
  await popup.screenshot({ path: path.join(process.env.ATLAS_SHOTS || 'build', 'world-mold-editor.png') });
