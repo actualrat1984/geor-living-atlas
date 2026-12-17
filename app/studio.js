@@ -1,16 +1,19 @@
 // The Studio modules share a private scope inside the offline build.
 const Studio=(()=>{
 const fmt='geor-studio-1',storage='geor.atlas.studio.1'+(globalThis.studioSeed?.edition||''),uid=()=> 's-'+(crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2));
-const initial=()=>({format:fmt,name:'My Ge’or',ops:[],cursor:0,marks:[]});
+const initial=(name='My Ge’or')=>({format:fmt,name,ops:[],cursor:0,marks:[]});
 const library=new Map(),defaults=['Terrain','Borders','Roads & water','Symbols','Names'];
 const layers0=defaults.map((name,i)=>({id:'layer-'+i,type:'layer',name,visible:true,locked:false,opacity:1,order:i}));
 const fillColors=['#ab7256','#a59a54','#738c59','#608d84','#6986a4','#907599','#c38780','#c8b48f'];
 const sovereignties=['Independent','Vassal','Tributary','Protectorate','Colony','Constituent'];
 const ranks=['Empire','Kingdom','Republic','Grand Duchy','Duchy','Principality','County','City-State','Free City','Territory'];
-const subTiers=['Province','Duchy','County','District'];
+const divTiers=['Province','Duchy','County','District'];
+const histKinds=['Independence','Conquest','Annexation','Partition','Unification','Dissolution','Sovereignty','Capital','Dynasty','Government','Imperial'];
+const settleKinds=['Capital','City','Town','Village','Fortress','Port','Ruin','Temple','Landmark','Magical Site'];
+const pathStyles=['River','Road','Ridge','Highway','Trail','Sea Route','Bridge','Mountain'];
 let project=initial(),items=new Map(),db=null,dirty=false,saveText='Ready',edition=0,saveVersion=0;
 let current='',chosen='',tab='Nations',toolName='Select',sketch=[],pointer=null,cursor=null,hint='',working=false,fold=false;
-const opts={start:597,end:610,plane:'surface',radius:24,hard:80,strength:90,rough:12,landOnly:true,source:'',snap:true,pin:true,custom:'',color:'#789361',stamp:'Town',biome:'Grass',size:20,style:'River',asset:'',showOriginal:true,hierarchy:false,showSubs:false};
+const opts={start:597,end:610,plane:'surface',radius:24,hard:80,strength:90,rough:12,landOnly:true,source:'',snap:true,pin:true,custom:'',color:'#789361',stamp:'Town',biome:'Grass',size:20,style:'River',asset:'',showOriginal:true,hierarchy:false,subdivisions:'auto',compareAt:null,compareSplit:.5};
 const time=()=>({start:opts.start,end:opts.end,plane:opts.plane});
 const anyDate={start:-15000,end:610,plane:'surface'};
 const get=id=>items.get(id)||library.get(id)||layers0.find(a=>a.id===id);
@@ -29,8 +32,8 @@ const validPoly=poly=>Array.isArray(poly)&&poly.length&&poly.every(p=>Array.isAr
 function valid(a){
  if(!a||!okid(a.id)||typeof a.name!=='string'||a.name.length>180||a.remove!==undefined||a.type!=='asset'&&a.src!==undefined)return false;
  if(a.type==='layer')return !a.layer&&range(a.opacity,0,1)&&range(a.order,-1e6,1e6)&&typeof a.visible==='boolean'&&typeof a.locked==='boolean';
- if(!['nation','subdivision'].includes(a.type)&&a.capitalPin!==undefined)return false;
- if(!['land','claim','subdivision'].includes(a.type)&&a.poly!==undefined||a.type!=='path'&&a.points!==undefined)return false;
+ if(!['nation','division'].includes(a.type)&&a.capitalPin!==undefined)return false;
+ if(!['land','claim','division'].includes(a.type)&&a.poly!==undefined||a.type!=='path'&&a.points!==undefined)return false;
  if(a.type==='asset')return !a.layer&&typeof a.src==='string'&&/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(a.src);
  if(!inCalendar(a.start)||!inCalendar(a.end)||a.start>a.end||!['sky','surface','below'].includes(a.plane))return false;
  if(a.from12!==undefined&&!okid(a.from12))return false;
@@ -43,14 +46,32 @@ function valid(a){
   if(!idList(a.predecessors)||!idList(a.successors))return false;
   return shortText(a.aliases,300)&&shortText(a.demonym,120)&&shortText(a.ruler,160)&&shortText(a.dynasty,160)&&shortText(a.succession,160)&&shortText(a.imperialRank,120)&&shortText(a.population,120)&&shortText(a.cultures,240)&&shortText(a.languages,240)&&shortText(a.religions,240)&&shortText(a.currency,120)&&shortText(a.resources,240)&&shortText(a.industries,240)&&longText(a.tradeNotes,1200)&&longText(a.historyNotes,2400)&&shortText(a.capital,240)&&shortText(a.government,240)&&shortText(a.link,400)&&longText(a.notes,4000)
  }
+ if(a.type==='history'){
+  return !a.layer&&a.name.trim()&&histKinds.includes(a.kind)&&inCalendar(a.year)&&okid(a.subject)&&(!a.other||okid(a.other))&&longText(a.notes,2400)
+ }
  if(a.type==='path'&&a.pin!==undefined)return false;
  if(!okid(a.layer)||a.alpha!==undefined&&!range(a.alpha,0,1))return false;
- if(a.type==='subdivision'){
-  return a.name.trim()&&okid(a.owner)&&subTiers.includes(a.tier)&&color(a.fill)&&validPoly(a.poly)&&(!a.parentSub||okid(a.parentSub))&&(!a.pin||xy(a.pin))&&(!a.capitalPin||xy(a.capitalPin))&&shortText(a.capital,240)&&shortText(a.ruler,160)&&longText(a.notes,4000)
+ if(a.type==='division'){
+  return a.name.trim()&&divTiers.includes(a.tier)&&okid(a.owner)&&(!a.parentDiv||okid(a.parentDiv))&&color(a.fill)&&validPoly(a.poly)&&(!a.pin||xy(a.pin))&&(!a.capitalPin||xy(a.capitalPin))&&(!a.titlePin||xy(a.titlePin))&&(a.titleCurve===undefined||range(a.titleCurve,-90,90))&&(a.titleScale===undefined||range(a.titleScale,.4,2.2))&&(a.titleAngle===undefined||range(a.titleAngle,-90,90))&&shortText(a.capital,160)&&shortText(a.ruler,160)&&shortText(a.population,120)&&longText(a.notes,2400)
+ }
+ if(a.type==='settlement'){
+  if(!a.name.trim()||!settleKinds.includes(a.kind)||!xy(a.pin)||!color(a.fill)||!range(a.size,.000001,3000))return false;
+  if(!range(a.min,0,2e6)||!range(a.max,a.min,2e6)||(a.owner&&!okid(a.owner))||(a.asset&&!okid(a.asset)))return false;
+  if(!optYear(a.founded)||!optYear(a.dissolved))return false;
+  if(Number.isInteger(a.founded)&&Number.isInteger(a.dissolved)&&a.founded>a.dissolved)return false;
+  return shortText(a.population,120)&&longText(a.notes,2400)
  }
  if(a.type!=='claim'&&a.owner!==undefined)return false;
- if(a.type==='claim'||a.type==='land')return (!a.owner||okid(a.owner))&&color(a.fill)&&validPoly(a.poly);
- if(a.type==='path')return Array.isArray(a.points)&&a.points.length>=2&&a.points.every(xy)&&range(a.size,.000001,1000)&&color(a.fill);
+ if(a.type==='claim'||a.type==='land'){
+  if(a.type==='land'&&a.kind!==undefined&&!['coast','water','forest','biome','elevation'].includes(a.kind))return false;
+  if(a.type==='land'&&a.density!==undefined&&!range(a.density,.1,3))return false;
+  return (!a.owner||okid(a.owner))&&color(a.fill)&&validPoly(a.poly)
+ }
+ if(a.type==='path'){
+  if(a.style!==undefined&&!pathStyles.includes(a.style))return false;
+  if(a.density!==undefined&&!range(a.density,.1,3))return false;
+  return Array.isArray(a.points)&&a.points.length>=2&&a.points.every(xy)&&range(a.size,.000001,1000)&&color(a.fill)&&shortText(a.title,180)&&longText(a.notes,2400)
+ }
  return ['label','stamp'].includes(a.type)&&xy(a.pin)&&range(a.size,.000001,3000)&&color(a.fill)&&range(a.rotation,-360,360)&&range(a.curve,-180,180)&&range(a.spacing,-20,100)&&range(a.alpha,0,1)&&range(a.min,0,2e6)&&range(a.max,a.min,2e6)&&(!a.asset||okid(a.asset))
 }
 function check(p){
@@ -76,21 +97,29 @@ function check(p){
      for(const id of rel)if(id===a.id||known.get(id)?.type!=='nation')throw Error('Invalid lineage reference')
     }
    }
-   if(a.type==='subdivision'){
-    let link=a.parentSub;const seen=new Set([a.id]);
+   if(a.type==='division'){
+    let link=a.parentDiv;const seen=new Set([a.id]);
     while(link){
-     const pSub=known.get(link);
-     if(seen.has(link)||pSub?.type!=='subdivision'||pSub.owner!==a.owner)throw Error('Invalid subdivision parent');
-     seen.add(link);link=pSub.parentSub
+     const parent=known.get(link);
+     if(seen.has(link)||parent?.type!=='division'||parent.owner!==a.owner)throw Error('Invalid subdivision hierarchy');
+     seen.add(link);link=parent.parentDiv
     }
+   }
+   if(a.type==='history'){
+    if(known.get(a.subject)?.type!=='nation'||a.other&&known.get(a.other)?.type!=='nation')throw Error('Missing nation in history event')
    }
   }
  }
  return p
 }
+function itemsAt(at){
+ const map=new Map();
+ for(const op of project.ops.slice(0,lim(at,0,project.ops.length)))for(const a of op.put)if(a.remove===true)map.delete(a.id);else map.set(a.id,a);
+ return map
+}
 function restore(p){
- project=p;items=new Map();
- for(const op of p.ops.slice(0,p.cursor))for(const a of op.put)if(a.remove===true)items.delete(a.id);else items.set(a.id,a);
+ project=p;items=itemsAt(p.cursor);
+ if(opts.compareAt!==null&&opts.compareAt>p.ops.length)opts.compareAt=null;
  if(!nation(current))current='';if(!items.has(chosen))chosen='';
  if(!get(opts.source))opts.source='';if(!items.has(opts.custom))opts.custom='';if(!items.has(opts.asset))opts.asset='';
  invalidate()
@@ -151,7 +180,7 @@ function download(name,data){
  const a=document.createElement('a');a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([JSON.stringify(data)],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
 function layerFor(type){
- const id=opts.custom||'layer-'+({land:0,claim:1,subdivision:1,path:2,stamp:3,label:4}[type]);
+ const id=opts.custom||'layer-'+({land:0,claim:1,division:1,path:2,stamp:3,settlement:3,label:4}[type]??1);
  const layer=get(id)||layers0.find(l=>l.id===id);
  if(layer?.locked||!layer?.visible)throw Error('Unlock and show this layer first.');
  return id
