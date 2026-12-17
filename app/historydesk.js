@@ -177,7 +177,7 @@ views.past=()=>{
  combo('profile9','Follow a profile',[[-1,'All people and families'],...people.map(i=>[i,profileName(i)])],followed9)+
  '<div id="results9"></div>'+
  cap('Evidence key')+'<p class="muted" id="legend9"></p>'+note('Terrain effects are symbolic. A dated event does not establish continuous ownership. Select a location for a comparison.')+
- btn('lookupYear10','Who was where','',dateName(year))+cap('Your history')+bar(btn('draft9','Author a map change'),btn('newMemory','Add event'))+btn('pastSave9','Save historical view')+btn('export9','Export evidence JSON')+
+ btn('lookupYear10','Who was where','',dateName(year))+cap('Your history')+btn('newMemory','Add event')+btn('pastSave9','Save historical view')+btn('export9','Export evidence JSON')+
  bar(btn('epochs','Timeline'),btn('archive','Search events'))+readBtn("Ages of Ge'or")+btn('present','Return to present map'),bindPast9]
 };
 const validHistoryPoint=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&p[0]>=0&&p[0]<PW&&p[1]>=0&&p[1]<=PH;

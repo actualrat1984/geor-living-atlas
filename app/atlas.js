@@ -367,7 +367,7 @@ function measure(){
  const coord=(v,pos,neg)=>Math.abs(v).toFixed(digits)+'° '+(v<0?neg:pos);
  $('location').textContent=coord(90-cy*.045,'N','S')+'   ·   '+coord(wrap(cx)*.045-180,'E','W');
  $('accuracy').textContent=(k?parts[k].name:worldAt(cx,cy)?areaName(worldAt(cx,cy)):'World reference')+'  ·  '+(n>=4?'Local survey pending':'Grid ≈ '+distance(step*km));
- if(!grid||page==='native12')return;
+ if(!grid)return;
  const dx=wrap(x+PW*z/2,step),dy=wrap(y+PH*z/2,step);
  base.save();base.strokeStyle='rgba(26,42,46,.23)';base.lineWidth=.8;
  base.beginPath();
@@ -385,11 +385,10 @@ function paint(){
   if(page==='past'){measure();drawPast()}else{
    if(mode!=='stars'){copies(terrain);pump();evict();measure();layoutPins()}
    drawDesk();
-   if(mode!=='stars'&&mode!=='political')Studio.draw(base,year,strata)
+   if(mode!=='stars')Studio.draw(base,year,strata)
   }
  }
  resetContext(over);
- if(page==='native12'){Studio.preview12();return}
  if(page==='studio'){Studio.preview();return}
  const age=performance.now()-flash,boost=reduced||age>560?0:Math.sin(age*Math.PI/560)**2;
  if(mode==='stars')return;
@@ -493,7 +492,6 @@ function goLevel(n){
   const point=(onGlobe()?lookAt:observer).slice();actions.earthView();
   return glide(...point,fit*presets[n])
  }
- if(page==='native12')return n===0?glide(PW/2,PH/2,fit):glide(...centre(),fit*presets[n]);
  if(page==='past')return n===0?glide(PW/2,PH/2,fit):glide(...centre(),fit*presets[n]);
  if(n===0)return fly('w');
  if(view==='w'&&Math.abs(centre()[0]-4000)<1&&z/fit<1.02){
@@ -627,7 +625,7 @@ function select(k,auto=false,where=null){
  panel.innerHTML='<div class="paneltop"><span>'+heading+'</span><button id="close" aria-label="Close record">'+icon('close-icon')+'</button></div><div class="entry">'+
  '<h2>'+esc(p.name)+'</h2>'+(p.id!==p.nation?'<div class="under">'+esc(parent.name)+'</div>':p.parent&&!p.empire?'<div class="under">'+esc(p.parent)+'</div>':'')+
  (p.empire?'<button class="allegiance" id="realm" title="Toggle the imperial layer">'+icon('crown')+'Erisian Empire'+(p.empire==='inferred'?' · inferred':p.empire==='draft'?' · draft':'')+'</button>':'')+
- svg+button('focus','Locate on map')+placeCard(k)+
+ svg+button('focus','Locate on map')+button('moldGen','Generate mold')+placeCard(k)+
  (pieces.length?'<div class="block"><h3>Separate areas</h3><div class="row">'+pieces.map((r,i)=>'<button data-piece="'+i+'">'+(i===0?'Largest':'Area '+(i+1))+'</button>').join('')+'</div></div>':'')+
  (members.length>1?'<div class="block"><h3>Linked holdings</h3>'+members.filter(i=>i!==k).map(i=>button('part'+i,parts[i].name)).join('')+'</div>':'')+
  overseasBlock(p.nation)+
@@ -647,6 +645,7 @@ function select(k,auto=false,where=null){
  if(p.empire)$('realm').onclick=()=>changeEmpire(!imperial);
  if(p.review||!p.vault)$('reviewBack').onclick=()=>openFinder(true);
  $('focus').onclick=()=>focusPlace(k);
+ $('moldGen').onclick=()=>actions.mold(String(k));
 
  for(const j of members)if(j!==k)$('part'+j).onclick=()=>jump(j);
  panel.querySelectorAll('[data-piece]').forEach(el=>el.onclick=()=>focusPlace(k,pieces[Number(el.dataset.piece)].box));
@@ -694,7 +693,7 @@ function results(){
  if(scope==='saved'){savedResults(q);return focusFirstResult()}
  if(scope==='world'||scope==='book'){
   choices.innerHTML=note('No matches. Try another name or ID.');$('hits').textContent='0 matches';
-  if(scope==='world')worldSearch(q,true);else{bookResults(q,true);Studio.search(q)}
+  if(scope==='world')worldSearch(q,true);else bookResults(q,true);
   return focusFirstResult()
  }
  const match=index.filter(r=>(!extended||parts[r.i].extension)&&(!reviewing||parts[r.i].review||!parts[r.i].vault)&&(!q||r.alt.includes(q)||r.s.includes(q)));

@@ -332,9 +332,6 @@ views.whereabouts=arg=>{
   btn('journeys10','Character journeys',i)+bar(btn('lifeAdd','+ Add event',i),btn('epochs','Timeline', '',dateName(year)))+
   '<div id="pointList"></div>'+
   (n!==undefined?btn('study','Visit household study','h'+n,'Illustrative'):'')+
-  (pts.length>1?cap('Route sketch')+note('Copy all personal pins in order of start year. The sketch uses 597 AGD surface geography. No journey is assumed or saved.')+
-    (overlap?note('Some date ranges overlap. Check the order before saving.'):'')+
-    (pts.length<=128?btn('sketchLife','Trace personal pins',i,pts.length+' stops'):note('The route editor supports 128 stops.')):'')+
   btn('people','All profiles'),()=>{
    setMode('political');setStrata('combined',false);
    $('lifeScope').onchange=e=>{lifeScope=e.target.value;loadLifePoints(i)};

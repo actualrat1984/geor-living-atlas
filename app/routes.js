@@ -181,7 +181,6 @@ function courseUI(){
  bar(btn('keepRoute','Save a copy'),btn('resetRoute','New path'))+
  (r.km?cap('Crossings in order')+note('597 AGD surface · select a stretch to locate it. Reference borders exclude draft edits. Grey gaps can include sea or land without a mapped owner.')+
  '<div class="routeList">'+r.runs.map(stretchRow).join('')+'</div>':'')+
- (r.km?cap('Copy to map editor')+bar(btn('courseDraft','Road','Road'),btn('courseDraft','Shipping lane','Shipping lane'))+note('Opens a draft for review. Save revision in the editor to keep it.'):'')+
  (course.length?cap('Waypoints'):'')+course.map((p,i)=>'<div class="pointRow">'+btn('routePoint',String(i+1)+' · '+p.map(n=>n.toFixed(3)).join(', '),i)+btn('moveRoute','Move',i)+btn('removeRoute','Remove',i)+'</div>').join('')+
  cap('Examples')+btn('pincRoute','Through the Pinc enclave','','Grimmel')+btn('roadRoute','Household road study','','Draft')+
  cap('Saved routes · '+routes.length)+(routes.length?btn('deadlines','Check travel times')+inp('routeFilter','Filter saved routes','','search'):'')+'<div id="savedRoutesList"></div>'+

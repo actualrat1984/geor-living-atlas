@@ -1,21 +1,49 @@
-Ge’or Living Atlas 12.4 | 2026-12-16
+Ge’or Living Atlas 14.0 | 2026-12-17
 
-The native editor is based on the verified 11.6 merge tree. The 95 reference
-files are untouched. Regenerating the living register from the existing book
-and register reproduced its bytes. A second clean HTML build was identical.
+The atlas tree equals 11.6 apart from app/molds.js, the Generate mold buttons,
+the removed editing entry points, the 14.0 file name and tests/molds.cjs. PRs
+#4 (12.4) and #6 (12.5–13.0) are reverted. The 95 compiled source files are
+unchanged.
 
-npm test passed release integrity, geography, world, timeline, native canvas
-and simulated DOM tests. npm run test:browser passed all 17 offline Chromium
-scripts. The native workflows covered Orion and Grimmel, preview, creation,
-one-line division, moving a shared border, transferring ownership, brush,
-capital placement, rename, labels, locking, undo/redo, encyclopedia lookup,
-immediate reload, export, a hand-drawn ridge and a phone-sized layout.
-The offline compiler loaded new and 11.6 projects with four and seven edits.
-Their records resolved correctly in separate fresh globe sessions.
+tests/molds.cjs checks that no editing entry point remains, molds of Grimmel
+Republic (regional sheet) and a world area outside it, and the hand-off to
+Geor-Mold-Editor.html in a second tab: the mold arrives with its atlas owners,
+the same land share within 0.1 percent, and its scale in kilometres. The
+studio, recovery, workshop, browser and history tests open the hidden editors
+directly to keep older data paths covered. All checks used Chromium, not Brave.
 
-The browser checks used Chromium, not Brave. This is a political overlay.
-The original geographic survey, physical illustration, book and distance
-reference are independent. See the handbook for limitations.
+The round trip in tests/molds.cjs: Grimmel Republic opens in the editor with its
+59 atlas nations as states (one tagged geor.r-grimmel-republic). A 150-cell nation
+carved from Grimmel is applied back as one claim and one new Studio nation, which
+Studio.pick reports at that position. A rectangle dragged with the region tool
+around the same place opens with the new nation among its states. Undo restores
+the original map. Claims follow the editor's cells, so their edges are angular
+up close. A mold of Western Erisdar keeps its unclaimed land (17 percent of the
+frame) and has no river channels across it.
+
+18 December 2026 | Offline Chromium 149 (Real GTX 1050 Ti GPU + SVG fallback)
+The planet mold carried 417 canonical nations (multi-piece nations merged by key)
+at 8000 x 4000 with 2x2 land subdivision (491,147 cells, smallest 41, 0 icebergs,
+every state pole inside its own state, ~13.1-13.9 s generation). Max zoom is 400x
+across 2,048 (64 x 32) GPU camera zones (lakes, coastlines, rivers, borders and
+fused terrain/biomes/states on WebGL2). Real-input CDP TaskDuration: 6-step wheel
+zoom 349-379 ms (51-55 ms at 300x), 40-step drag pan 168-181 ms (19.9 ms/frame avg),
+vs 509-511 ms zoom / 272-321 ms pan on 996a2d47. Refine current view at 300x (~2 km
+/ 32x32) added +5,139 fine cells (496,286 total) with remapped mold origin and
+verified Undo last detail, followed by a 272-279 ms Crab Union carve round trip and
+737-902 ms post-edit worldMold(). Editor checks: tsc --noEmit (0 errors), biome lint
+(0 errors), vitest run (236/236 files, 2,707 tests passed). Atlas checks:
+node tests/run.cjs all, tests/molds.cjs, tests/molds-gestures.cjs (Pinc Republic
+reload verified), and tests/molds-world-perf.cjs all passed.
+
+Historical measurements from the previous build follow.
+Scale Engine & whole-world mold verification: node tests/run.cjs all,
+tests/molds.cjs and tests/molds-world-perf.cjs pass in offline Chromium (2400x1200
+whole-world mold, 283k+ land-subdivided pack cells, 541 states, ~12 s end-to-end,
+~106 ms carve edit, ~22.6 ms pan after edits). GitHub Actions benchmark.mjs vs
+origin/master@65c74ff2 reports zero slowdowns (zoom page work 52% faster, zoom
+painting 24% faster, pan page work 29% faster, pan painting 14% faster, label
+drawing 58% faster).
 
 ---
 Ge’or Living Atlas 11.6 | 2026-12-16

@@ -7,6 +7,31 @@ function asset(id){
  }
  const im=assets.get(a);return im.naturalWidth?im:null
 }
+const pathCache=new WeakMap();
+function path2d(poly){
+ let p=pathCache.get(poly);if(p)return p;
+ p=new Path2D();
+ for(const group of poly)for(const r of group){
+  p.moveTo(...r[0]);for(let i=1;i<r.length;i++)p.lineTo(...r[i]);p.closePath()
+ }
+ pathCache.set(poly,p);return p
+}
+let grainPat=null;
+function ensureGrain11(c){
+ if(grainPat!==null||typeof document==='undefined')return grainPat;
+ try{
+  const tile=document.createElement('canvas');tile.width=tile.height=128;
+  const g=tile.getContext('2d'),im=g.createImageData(128,128),d=im.data;
+  for(let j=0;j<128;j++)for(let i=0;i<128;i++){
+   let a=(Math.imul(i,73856093)^Math.imul(j,19349663))>>>0;
+   a=Math.imul(a^(a>>>16),0x7feb352d)>>>0;a=Math.imul(a^(a>>>15),0x846ca68b)>>>0;
+   const v=116+(((a^(a>>>16))>>>0)&31),p=(j*128+i)*4;
+   d[p]=v;d[p+1]=v;d[p+2]=v-3;d[p+3]=40
+  }
+  g.putImageData(im,0,0);grainPat=c.createPattern(tile,'repeat')||false
+ }catch{grainPat=false}
+ return grainPat
+}
 function trace(c,poly){
  c.beginPath();
  for(const group of poly)for(const r of group){
@@ -16,7 +41,7 @@ function trace(c,poly){
 function lettering(c,a){
  const lines=a.name.split('\n'),angle=a.curve*Math.PI/180;
  c.font='100px Aladin, serif';c.textBaseline='middle';c.textAlign='center';
- c.lineJoin='round';c.strokeStyle=a.atlas12?'#f7eacc70':'#f5e9c4';c.lineWidth=6;
+ c.lineJoin='round';c.strokeStyle='#f5e9c4';c.lineWidth=6;
  lines.forEach((line,i)=>{
   const chars=Array.from(line),widths=chars.map(s=>c.measureText(s).width+a.spacing);
   const width=widths.reduce((x,y)=>x+y,0)||1,rad=angle?width/angle:0;
@@ -47,13 +72,22 @@ function art(c,a,Z){
  }
  c.restore()
 }
-function road(c,a,Z=z){infraPath12(c,a,Z)}
-function drawScene12(c,t,plane,X,Y,Z,w,h,texture){
+function road(c,a){
+ const points=unroll(a.points);
+ c.beginPath();c.moveTo(...points[0]);
+ for(let i=1;i<points.length;i++){
+  const p=points[i-1],q=points[i],b=points[i-2]||p,d=points[i+1]||q;
+  c.bezierCurveTo(p[0]+(q[0]-b[0])/6,p[1]+(q[1]-b[1])/6,q[0]-(d[0]-p[0])/6,q[1]-(d[1]-p[1])/6,...q)
+ }
+ c.lineCap='round';c.lineWidth=a.size*1.55;c.strokeStyle='#f2deb3';c.stroke();
+ if(a.name==='Road')c.setLineDash([a.size*3,a.size*2]);
+ c.strokeStyle=a.fill;c.lineWidth=a.size;c.stroke();c.setLineDash([])
+}
+function draw(c,t,plane,X=x,Y=y,Z=z,w=W,h=H,texture=false){
  if(!items.size&&opts.showOriginal)return;
  const rows=activeRows(t,plane),stack=layers();
  let masks;
  try{masks=painted(t,plane)}catch{status('Showing individual strokes. Review the last border edit.')}
- const revised=affected12(t,plane),ids=new Set(revised.map(r=>r.n.id));
  const list=opts.showOriginal?[...items.values()].filter(a=>a.type==='nation'):nations();
  for(let i=Math.floor(-X/(Z*PW));i<=Math.floor((w-X)/(Z*PW));i++){
   const L=X+i*Z*PW,box=[-L/Z,-Y/Z,(w-L)/Z,(h-Y)/Z];
@@ -61,72 +95,35 @@ function drawScene12(c,t,plane,X,Y,Z,w,h,texture){
   if(!opts.showOriginal){c.fillStyle='#7fa3ac';c.fillRect(0,0,PW,PH)}
   function fill(poly,col,kind){
    if(!poly.length||!overlaps(bounds(poly),box))return;
-   trace(c,poly);c.fillStyle=col;c.fill('evenodd');c.lineJoin='round';
-   if(kind==='coast'){c.lineWidth=4/Z;c.strokeStyle='#ecdfb794';c.stroke()}
-   if(kind!=='biome'){c.lineWidth=.95/Z;c.strokeStyle='#493c30a3';c.stroke()}
+   const p=path2d(poly);
+   c.fillStyle=col;c.fill(p,'evenodd');c.lineJoin='round';
+   if(kind==='claim'&&!texture){
+    const pat=ensureGrain11(c);
+    if(pat){c.save();c.globalAlpha*=.24;c.fillStyle=pat;c.fill(p,'evenodd');c.restore()}
+   }
+   if(kind==='coast'){c.lineWidth=4/Z;c.strokeStyle='#ecdfb794';c.stroke(p)}
+   if(kind!=='biome'){c.lineWidth=(kind==='claim'?1.1:.95)/Z;c.strokeStyle='#392f24d9';c.stroke(p)}
   }
-  for(const n of list)if(!ids.has(n.id)&&enabled(n,t,plane))fill(baseShape(n.id),n.fill);
+  for(const n of list)if(enabled(n,t,plane))fill(baseShape(n.id),n.fill);
   for(const l of stack){
    if(!l.visible)continue;
-   if(l.id==='layer-3')for(const a of items.values())if(a.type==='nation'&&(!ids.has(a.id)||texture)&&a.capitalPin&&enabled(a,t,plane)){
+   if(l.id==='layer-3')for(const a of items.values())if(a.type==='nation'&&a.capitalPin&&enabled(a,t,plane)){
     c.globalAlpha=l.opacity;
     art(c,{name:'Capital',pin:a.capitalPin,rotation:0,fill:'#693c2e',size:18/Z,alpha:1},Z)
    }
-   if(l.id==='layer-1'){
-    c.globalAlpha=l.opacity;
-    for(const {n,poly} of revised)if(overlaps(bounds(poly),box))tint12(c,poly,n.fill,Z)
-   }
    for(const a of rows){
-    if(a.type==='division'||a.type==='settlement'||a.type==='claim'&&ids.has(a.owner))continue;
     if(a.layer!==l.id)continue;
     c.globalAlpha=l.opacity;
     if(a.poly){
-     if(a.type==='land'){
-      c.globalAlpha*=a.alpha??1;
-      if(a.kind==='forest')forest12(c,a.poly,a.fill,a.density,Z);
-      else if(a.kind==='coast'||a.kind==='water'||a.coast)coastline12(c,a.poly,a.fill,!!a.water,Z);
-      else fill(a.poly,a.fill,'biome')
-     }else{
-      const shape=a.type==='claim'&&masks?masks.get(a.id):a.poly;
-      if(shape)fill(shape,nation(a.owner)?.fill||a.fill,'claim')
-     }
-    }else if(a.points)infraPath12(c,a,Z);
+     if(a.type==='land')c.globalAlpha*=a.alpha??1;
+     const shape=a.type==='claim'&&masks?masks.get(a.id):a.poly;
+     if(shape)fill(shape,nation(a.owner)?.fill||a.fill,a.type==='claim'?'claim':a.coast?'coast':'biome')
+    }else if(a.points)road(c,a);
     else if(!texture&&Z/fit>=a.min&&Z/fit<=a.max)art(c,a,Z)
    }
   }
-  c.restore();
-  divisions12(c,t,plane,L,Y,Z,w,h,box,texture);
-  if(!texture&&opts.hierarchy)hierarchy12(c,t,plane,L,Y,Z,w,h,box);
-  if(!texture&&revised.length){
-   c.save();c.translate(L,Y);c.scale(Z,Z);
-   for(const {n,poly} of revised)if(n.capitalPin&&get('layer-3').visible&&has(poly,n.capitalPin))art(c,{name:'Capital',pin:n.capitalPin,rotation:0,fill:'#693c2e',size:18/Z,alpha:1},Z);
-   c.restore();titles12(c,t,plane,L,Y,Z,w,h)
-  }
-  if(!texture)settlements12(c,t,plane,L,Y,Z,w,h)
+  c.restore()
  }
-}
-const compareCache13=new Map();
-let compareKey13='';
-function draw(c,t,plane,X=x,Y=y,Z=z,w=W,h=H,texture=false){
- if(c===base){hitTitles12=[];hitSettlements12=[]}
- if(opts.compareAt!==null&&!texture&&c===base){
-  const sx=Math.round(w*lim(opts.compareSplit,.05,.95));
-  c.save();c.beginPath();c.rect(sx,0,w-sx,h);c.clip();
-  drawScene12(c,t,plane,X,Y,Z,w,h,false);
-  c.restore();
-  const key=opts.compareAt+':'+edition;
-  if(compareKey13!==key){compareCache13.clear();compareKey13=key}
-  const savedItems=items,savedCache=cache,savedSpatial=spatial;
-  try{
-   items=itemsAt(opts.compareAt);cache=compareCache13;spatial=null;
-   c.save();c.beginPath();c.rect(0,0,sx,h);c.clip();
-   drawScene12(c,t,plane,X,Y,Z,w,h,false);
-   c.restore()
-  }finally{items=savedItems;cache=savedCache;spatial=savedSpatial}
-  compareCurtain13(c,w,h);
-  return
- }
- drawScene12(c,t,plane,X,Y,Z,w,h,texture)
 }
 const nodes=['Vertex','Insert','Delete','Smooth','Roughen'],brushes=['Paint','Erase','Annex','Raise','Lower','Biome','Elevation'];
 function preview(){
@@ -167,8 +164,6 @@ function globeArt(c,u,v,r){
  if(!items.size)return;
  const scale=tauSky*r/PW,rows=activeRows(year,'combined');
  c.save();c.beginPath();c.arc(u,v,r,0,tauSky);c.clip();
- if(globeNames)titles12(c,year,'combined',u,v,scale,W,H,r);
- settlements12(c,year,'combined',u,v,scale,W,H,r);
  for(const layer of layers()){
   if(!layer.visible)continue;
   for(const a of rows){

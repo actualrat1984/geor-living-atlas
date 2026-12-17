@@ -2,7 +2,7 @@
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
-const url=require('node:url').pathToFileURL(require('node:path').resolve('Geor-Atlas-12.4.html')).href;
+const url=require('node:url').pathToFileURL(require('node:path').resolve('Geor-Atlas-14.0.html')).href;
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.ATLAS_BROWSER});
  try{

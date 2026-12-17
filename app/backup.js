@@ -172,8 +172,10 @@ views.backup=()=>['Backup & restore',note('A single JSON file holds your changes
  (incoming?cap('File contents')+note(bundleStats(incoming))+note(replacementSummary(incoming))+note('Both choices add missing items. Replace updates matching records. Replace also replaces a matching Studio project. Existing saved routes and views keep their original versions.')+
  btn('merge','Add missing only','add')+btn('merge','Replace matching records','replace')+
  (failedPolicy?btn('sessionMerge','Load for this session',failedPolicy,failedPolicy==='replace'?'Replace matches':'Add missing only'):'')+btn('discard','Cancel'):'')+
- cap('Previous editions')+note('Use the book for earlier nation exports. Import an older edit journal in the Map editor.')+
- bar(btn('guidebook','Book'),btn('editor','Editor')),()=>{
+ cap('Molds')+note('Borders applied from the Mold Editor are local changes: they are included in the full backup above.')+
+ btn('moldFile','Apply mold file','','Saved by the Mold Editor')+btn('moldUndo','Undo last applied mold')+
+ cap('Previous editions')+note('Use the book for earlier nation exports.')+
+ bar(btn('guidebook','Book')),()=>{
  $('bundleFile').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
   const read=++backupRead;

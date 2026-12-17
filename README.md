@@ -1,50 +1,26 @@
 # Ge’or • Living Atlas
 
-Private offline edition · 12.4 · 597 AGD
+Private offline edition · 14.0 · 597 AGD
 
-Open **Geor-Atlas-12.4.html** in a desktop browser with JavaScript enabled. The downloaded HTML includes the book and the map. The first load can take several seconds. No server is required. This edition contains the private World text, including future events. Keep it private.
+Open **Geor-Atlas-14.0.html** in a desktop browser with JavaScript enabled. The downloaded HTML includes the book and the map. The first load can take several seconds. No server is required. This edition contains the private World text, including future events. Keep it private.
 
-## Edit the political map in 12.4
+## Molds in 14.0
 
-Right-click a country on the political map and choose **Create nation here**. On touchscreens choose **Edit map → Create nation**, then tap land. Enter a name. The editor suggests a color, which you can change before drawing.
+The atlas is a viewer. Nations are created in the **Ge’or Mold Editor**, a private fork of Azgaar’s Fantasy Map Generator kept in the repository actualrat1984/geor-mold-editor. Put **Geor-Mold-Editor.html** in the same folder as this atlas.
 
-- **Paint territory** with a drag, then preview the land clipped to its original owner. Enter in the name field starts this tool.
-- **Trace outline** by clicking corners and pressing Enter, or drag an outline. Backspace removes a point. Enclosed territory becomes an enclave.
-- **Divide with one line** across the country. The line continues to the exterior. Check the preview and use **Other side** to reverse the choice.
-- **Follow river or ridge** uses a path drawn under **More tools → Artwork**. Click the line near your proposed frontier. The original illustration contains painted mountains and rivers without machine-readable centerlines. Trace them once to use them as guides.
+A mold is a zoomed copy of a region with its place on the world map: its coastline, lakes and generated relief, rivers and biomes, and the nations that own it, each with its atlas name, colour and borders. There are two ways to make one:
 
-Switch **Natural** to **Exact** for geometric borders. Check the printed area and source in the preview. **Create nation** writes the new record, ownership and automatic name together. Esc cancels a proposal. Ctrl+Z undoes an accepted edit. Look up local records in the encyclopedia or with /.
+- Select a nation on the map or in the World register and choose **Generate mold**. The mold covers that nation and its neighbours.
+- Choose the dashed square below the zoom buttons and drag a rectangle on the map. The mold covers exactly that rectangle. Esc cancels.
+- Choose the button below it for a whole-world mold. The 8,000 × 4,000 ownership grid merges multi-piece territories by canonical key into 417 nations (`2×2` land subdivision, ~491k cells, ~13 s open). Zoom up to `400×` (with 2,048 GPU camera zones) and use **Add detail** (`Refine current view`, drag a box, or `Undo last detail`) for `~1–2 km` county cells anywhere on the planet. For dedicated regional relief, use the rectangle tool.
 
-### Change an existing nation
+The editor opens in a new tab with the region at its real latitude and its scale in kilometres. Draw or reshape nations there with Azgaar’s States, Provinces and Paint tools, then choose **Apply to worldmap** beside New Map. Only the cells whose owner changed are sent back, as territory claims in world coordinates, together with any new nations. They appear on the map at once and are saved with your other local changes. Applying the same mold again replaces its earlier claims.
 
-Select land and drag a shared border, or select **Push border** to adjust the brush size first. Drag an automatic name to move it within the territory. Double-click land to rename and recolor. Right-click for capital placement, lettering, locking, holdings, unification or transfer of a disconnected island. **Expand** selects the recipient first. Click a donor and paint the land to transfer. **Unite** selects the donor first. Click the recipient and confirm the transfer. Both records remain available.
+If the atlas was closed, the editor saves the changes as a *worldmap patch* file instead. Open **Explore → Backup & restore → Apply mold file** to add it. **Undo last applied mold** removes the latest one. The full backup carries applied molds like every other local change.
 
-Press Space while dragging to pan, or scroll to zoom. The active plane and year appear above the map. Edits begin at that year and run through 610. Use the atlas depth and year controls before entering edit mode. Save a .geor file before moving the HTML to a new location. **Done** returns to normal navigation.
+A mold also includes borders applied earlier, so a region can be refined in several passes. Coastlines come from the original map and cannot be moved from a mold. If the browser blocks the editor tab, the atlas says so: allow pop-ups for the atlas file and try again, or choose **Save as image instead** and open the image with **Import mold** in the editor. An image mold has no world coordinates and cannot be applied back.
 
-## Advanced tools
-
-Choose **Edit map → More tools** or **Explore → Advanced map tools**. The earlier inspector still supports custom artwork, detailed journal editing, layers, project import and export. Existing 11.6 projects use the same file format.
-
-
-1. In **Nations**, select a territory or choose **New nation**. Give it a name and color. Save the record before placing the capital or importing a flag or arms. **Clone** copies the descriptive fields and assigns a new ID. It leaves the new territory empty.
-2. In **Borders**, choose the recipient above the date control. Outline a region with **Polygon** and press Enter or **Finish**. Backspace removes a corner and Escape cancels. **Freehand** closes on release. **Paint** adds land and **Erase** releases ownership. Mapped land is the default constraint. Turn that off for an unrestricted drawing.
-3. To transfer part of another nation, choose it under **Transfer only from**. Use **Annex** for a stroke, **Split** for an outline or **Enclave** for an interior polygon. **Merge** transfers its territory while preserving both records. **Vertex** drags a corner and **Insert** drags from a segment. Select a handle to delete, smooth or roughen that corner. Three-way junctions are pinned by default.
-4. In **Terrain**, raise a new island before painting it, lower land into water, or shade a biome or elevation. In **Artwork**, click to place a label or symbol. Drag with **Move**. Set a label on several lines, adjust curvature and spacing or fit it to the selected territory. Roads and rivers use control points followed by Enter. Imported symbols and emblems are rasterized locally to self-contained PNGs.
-5. Use **Layers** to change stacking, visibility, opacity and locks. Choose **Clean political map** to replace the original illustrated plates with vector fills and your own lettering. Expand the date control to change elevation, preview year or inclusive dates for new edits. The historical comparison uses Studio edits when local changes are enabled.
-6. In **Project**, make a checkpoint or revisit an earlier operation. Creating an edit after rewinding discards the redo branch. **Save .geor** includes undo, redo and checkpoints. **Patch JSON** exports only the current state. **View PNG** captures the visible map and **World PNG** renders the 8,000 × 4,000 overview. **Full backup & restore** also carries the other atlas journals. Add missing keeps an existing Studio journal intact. Replace uses the incoming nonempty project as a unit.
-
-Browser storage can be cleared, blocked or scoped to a particular HTML file. Download a project before moving or updating the atlas. Images, notes and all edited records travel with the project. Separate projects can be kept as separate files. Open one with **Project → Open project or patch**.
-
-### Build a private edition
-
-With Python 3.10+ and Node installed, run the following from the repository root.
-
-~~~sh
-python3 src/apply_studio.py Geor.geor --check
-python3 src/apply_studio.py Geor.geor --output Geor-Atlas-Studio.html
-~~~
-
-Add --install to keep the validated project in app/compiled/studio.json for future builds. Without that switch the compiler restores any previous seed after packing. Each baked edition gets separate browser storage. Keep personal files and generated editions private. The source book, survey and original map plates remain untouched.
+12.0–13.0 and the 11.6 Map Studio are no longer reachable from the interface. Their code remains, so older backups, projects and draft journals still load and still render. Applied molds use the Studio journal, so `src/apply_studio.py` can bake them into an edition.
 
 ## Character journeys in 10.0
 
@@ -90,7 +66,7 @@ Press `/` and choose **Places**, **World areas**, **Articles** or **Saved items*
 
 In **Backup & restore**, check the matching local entries before choosing **Add missing only** or **Replace matching records**. Both keep the local version of an existing saved route or view. Merges are staged before writing to browser storage and rolled back if a write fails, with **Load for this session** available as a fallback. A file with duplicate route or view IDs, unrecognized nation fields or oversized nation notes is rejected as a whole. Keep the original file for review.
 
-In **Map editor** and **Trace a route**, press Ctrl+Z to undo a point and Ctrl+Shift+Z or Ctrl+Y to redo it. On a Mac use Command in place of Ctrl. Filter or rename saved routes in **Trace a route**. Renaming the active route updates its working name unless you have typed a different one.
+In **Trace a route**, press Ctrl+Z to undo a point and Ctrl+Shift+Z or Ctrl+Y to redo it. On a Mac use Command in place of Ctrl. Filter or rename saved routes in **Trace a route**. Renaming the active route updates its working name unless you have typed a different one.
 
 When the map has focus in a sky view or **Historical atlas**, press Space to play or pause. Space still scrolls articles and activates focused controls.
 
@@ -108,7 +84,7 @@ For the view from a particular place, choose **Local sky** in a territory or wor
 
 The Silver Bride appears from Year 0. Maenar and Keg orbit Ge’or and Amelia orbits Maenar. Select a moon to read its article. Zoom out to identify distant planets in view. The clock, seasons and lunar periods are shared with the other sky tabs. Display sizes and distances are compressed. Phases, inclinations, star positions and shadows are illustrative.
 
-Rebuild from the repository root with `python3 app/pack.py Geor-Atlas-12.4.html`. Run `node tests/globe.cjs` with Playwright and Chromium for the offline interaction tests.
+Rebuild from the repository root with `python3 app/pack.py Geor-Atlas-11.6.html`. Run `node tests/globe.cjs` with Playwright and Chromium for the offline interaction tests.
 
 ## Trade & transport in 8.0
 

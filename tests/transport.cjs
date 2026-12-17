@@ -14,7 +14,7 @@ const {pathToFileURL}=require('node:url'),{resolve}=require('node:path');
   const pending=page.waitForEvent('download');await click(action);const file=await pending;
   return JSON.parse(fs.readFileSync(await file.path(),'utf8'))
  };
- await page.goto(pathToFileURL(resolve('Geor-Atlas-12.4.html')).href);
+ await page.goto(pathToFileURL(resolve('Geor-Atlas-14.0.html')).href);
  await page.waitForFunction('typeof ready!=="undefined"&&ready');
  const act=(a,id)=>at('#panel [data-act="'+a+'"][data-arg="'+id+'"]').first().click();
  const tapMap=async p=>at('#ink').click({position:{x:p[0],y:p[1]}});

@@ -16,7 +16,7 @@ const {pathToFileURL}=require('node:url');
    name:'test.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(value))
   });
   const shot=name=>process.env.ATLAS_SHOTS&&page.screenshot({path:path.join(process.env.ATLAS_SHOTS,name+'.png')});
-  await page.goto(pathToFileURL(path.resolve('Geor-Atlas-12.4.html')).href);
+  await page.goto(pathToFileURL(path.resolve('Geor-Atlas-14.0.html')).href);
   await page.waitForFunction('ready');
   // A broad query used to show 35 areas without a way to get the others.
   await page.keyboard.press('/');

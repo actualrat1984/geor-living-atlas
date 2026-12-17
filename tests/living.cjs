@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
 const {JSDOM}=require('jsdom'),{Path2D,createCanvas,loadImage,Image}=require('@napi-rs/canvas');
-const html=fs.readFileSync(process.argv[2]||'Geor-Atlas-12.4.html','utf8');
+const html=fs.readFileSync(process.argv[2]||'Geor-Atlas-14.0.html','utf8');
 const [head,data,code]=html.split('<script>');
 const dom=new JSDOM(head+'</body></html>',{url:'https://example.invalid/',runScripts:'outside-only',pretendToBeVisual:true});
 const w=dom.window,ctx=dom.getInternalVMContext(),$=id=>w.document.getElementById(id);
@@ -267,7 +267,7 @@ const save=name=>{run('requestPaint();paint()');fs.writeFileSync(require('node:p
  $('lifeScope').value='pins';$('lifeScope').dispatchEvent(new w.Event('change'));assert.equal(run('lifePoints.length'),2);
  click('#pointList .personal [data-act=lifeFocus]');assert.equal(run('year'),599);
  assert.match($('pointList').textContent,/<test>/);
- click('#panel [data-act=sketchLife]');assert.equal(run('page'),'route');
+ run('invoke("sketchLife",pageArgs[1])');assert.equal(run('page'),'route');
  assert.equal(run('course.map(p=>p[0]).join()'),'4730,4751');
  run('course[0][0]=10');assert.equal(run('personPins(profileId("Emrys"))[0].point[0]'),4730);
  run('window.newBackup=JSON.stringify(backupObject());memories=[];combineBundle(validBundle(JSON.parse(newBackup)),false)');
