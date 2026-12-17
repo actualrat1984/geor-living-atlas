@@ -50,7 +50,7 @@ const editor=path.join(path.dirname(atlas),'Geor-Mold-Editor.html');
   // The whole planet: the world button molds every sheet at twice the usual size, with a denser editor grid
   assert.equal(await page.locator('#moldWorld').count(),1);
   const planet=await state('(()=>{const m=worldMold();let land=0;for(const v of m.land)land+=v;return {w:m.width,h:m.height,frame:m.world.frame,points:m.points,nations:m.nations.length,land:land/m.land.length}})()');
-  assert.deepEqual(planet.frame,[0,0,8000,4000]);assert.equal(planet.w,2400);assert.equal(planet.points,300000);assert(planet.nations>300&&planet.land>.15);
+  assert.deepEqual(planet.frame,[0,0,8000,4000]);assert.equal(planet.w,8000);assert.equal(planet.points,300000);assert(planet.nations>300&&planet.land>.15);
   console.log('Molds',JSON.stringify({grimmel,world,west,planet}));
 
   // A blocked editor tab explains itself and offers the image, instead of saving a file unasked

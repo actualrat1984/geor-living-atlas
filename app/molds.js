@@ -135,7 +135,11 @@ function moldOf(name,frame,side=MOLD_SIDE,points){
  const [l,t,r,b]=frame,scale=side/Math.max(r-l,b-t);
  const width=Math.max(2,Math.round((r-l)*scale)),height=Math.max(2,Math.round((b-t)*scale));
  const land=new Uint8Array(width*height),owners=new Uint16Array(width*height),index=new Map(),nations=[];
- const art=closeRivers(moldArt(frame,width,height),width,height,Math.max(1,Math.min(6,Math.round(1.5*scale))));
+ // Keep the native ownership grid. Only the unclaimed terrain needs image filtering.
+ const aw=Math.min(width,2400),ah=Math.max(1,Math.round(height*aw/width));
+ const art=closeRivers(moldArt(frame,aw,ah),aw,ah,Math.max(1,Math.min(6,Math.round(1.5*aw/(r-l)))));
+ const outerIds=Object.fromEntries(Object.entries(areas).map(([k,n])=>[k,n?'w-'+n.id:'']));
+ const regionIds=Object.fromEntries(Object.entries(parts).map(([k,n])=>[k,n?'r-'+n.id:'']));
  const claims=rasterizeClaims(frame,width,height,scale);
  const scanEarth=rowScanner(earth),scanMargin=rowScanner(margin),scanOuter=rowScanner(outer);
  const ew=earth.w,eh=earth.h;
@@ -147,16 +151,16 @@ function moldOf(name,frame,side=MOLD_SIDE,points){
    let id='';
    if(inEy&&ex>=0&&ex<ew){
     const k=scanEarth(ex,ey);
-    if(k)id=parts[k]?'r-'+parts[k].id:'';
-    else{const m=scanMargin(ex,ey);id=m&&areas[m]?'w-'+areas[m].id:''}
+    if(k)id=regionIds[k];
+    else{const m=scanMargin(ex,ey);id=m&&outerIds[m]}
    }else{
-    const n=scanOuter(u,v);id=n&&areas[n]?'w-'+areas[n].id:''
+    const n=scanOuter(u,v);id=n&&outerIds[n]
    }
    if(id&&claims){
     const code=claims.grid[cell];
     if(code>0)id=claims.list[code-1].owner||'unowned'
    }
-   if(art[cell])land[cell]=1;
+   if(art[Math.floor((py+.5)*ah/height)*aw+Math.floor((px+.5)*aw/width)])land[cell]=1;
    if(!id)continue;
    land[cell]=1;
    if(id==='unowned')continue;
@@ -178,8 +182,8 @@ function moldOf(name,frame,side=MOLD_SIDE,points){
 function regionalBox(k){const s=earth.shapes[k].box;return [ox+s[0]*ux,oy+s[1]*uy,ox+s[2]*ux,oy+s[3]*uy]}
 const areaMold=n=>moldOf(areaName(n),moldFrame(areas[n].box));
 const regionMold=k=>moldOf(parts[k].name,moldFrame(regionalBox(k)));
-// The whole planet: sampled at twice the usual size, with 300,000 editor cells (region molds have 200,000)
-const worldMold=()=>moldOf('Ge’or',[0,0,PW,PH],2*MOLD_SIDE,300000);
+// The whole planet: native planet ownership resolution, with a separate simulation grid
+const worldMold=()=>moldOf('Ge’or',[0,0,PW,PH],PW,300000);
 function selectedMold(){
  if(page==='area'&&areaOpen)return areaMold(areaOpen);
  if(selected&&earth.shapes[selected])return regionMold(selected);

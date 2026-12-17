@@ -14,7 +14,7 @@ const { chromium } = require('playwright');
  await page.goto(pathToFileURL(path.resolve('Geor-Atlas-14.0.html')).href);
  await page.waitForFunction('typeof ready!=="undefined"&&ready');
 
- // 1. Benchmark worldMold() build time on atlas (2400x1200)
+ // 1. Benchmark worldMold() build time on atlas (8000x4000)
  const tBuild0 = await page.evaluate(() => {
   const t0 = performance.now();
   const m = worldMold();
@@ -23,7 +23,7 @@ const { chromium } = require('playwright');
  console.log('Atlas worldMold() clean:', JSON.stringify(tBuild0));
  assert(tBuild0.ms < 1500, `worldMold() took too long: ${tBuild0.ms}ms`);
 
- // 2. Benchmark whole-world 300k-cell + 563-nation generation in Geor-Mold-Editor.html
+ // 2. Benchmark whole-world 300k-cell + native ownership generation in Geor-Mold-Editor.html
  const tStart = Date.now();
  const [popup] = await Promise.all([context.waitForEvent('page'), page.locator('#moldWorld').click()]);
  const popupErrors = [];
@@ -36,13 +36,28 @@ const { chromium } = require('playwright');
   cells: pack.cells.i.length,
   states: pack.states.filter(s => s.i && !s.removed).length,
   rivers: pack.rivers.length,
+  icebergs: pack.ice.filter(i=>i.type==='iceberg').length,
+  misplaced: pack.states.filter(s=>s.i&&!s.removed&&pack.cells.state[FMG.Pack.findCell(...s.pole)]!==s.i).map(s=>s.name),
+  smallest: Math.min(...pack.states.filter(s=>s.i&&!s.removed).map(s=>s.cells)),
   stateHalos: options.app.performance.stateHalos,
   landSubdivision: options.map.graph.landSubdivision
  }));
  console.log('Whole-world mold generated in', genMs, 'ms:', JSON.stringify(worldStats));
  assert.equal(worldStats.stateHalos, false, 'stateHalos should be disabled on large molds');
  assert(worldStats.cells > 180000, `expected denser land pack cells > 180000, got ${worldStats.cells}`);
- assert(worldStats.states >= 535, `expected >= 535 surviving nations, got ${worldStats.states}`);
+ assert.equal(worldStats.states,tBuild0.nations,'no atlas entries dropped');
+ assert.equal(worldStats.icebergs,0);
+ assert.deepEqual(worldStats.misplaced,[]);
+ assert(worldStats.smallest>=9,'each country has room for edits');
+ for(const scale of [12,60]){
+  const title=await popup.evaluate(scale=>{
+   const s=pack.states.find(s=>s.name==='Pinc Republic');
+   FMG.zoomTo(...s.pole,scale,0);
+   const text=document.getElementById('stateLabel'+s.i);
+   return {cells:s.cells,text:text?.textContent,visible:text&&getComputedStyle(text).visibility==='visible',size:text?.getBoundingClientRect().height};
+  },scale);
+  assert(title.cells>200&&title.visible&&title.text==='Pinc Republic'&&title.size>9&&title.size<45,JSON.stringify(title));
+ }
 
  // 3. Benchmark pan/zoom & drawBorders on 300k grid + denser land cells
  const panPerf = await popup.evaluate(async () => {
