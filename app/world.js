@@ -275,7 +275,7 @@ views.area=id=>{
  const worldLinks=docs.map(d=>[d.uid,d.name+' · '+dir(d)]).sort((a,b)=>a[1].localeCompare(b[1]));
  if(c.article&&!Object.hasOwn(byUid,c.article))worldLinks.unshift([c.article,'Article unavailable · keep link']);
  return [areaName(n),note(p.id.toUpperCase()+' · '+sourceStatus(n))+
- bar(btn('area','Locate',n),btn('horizon','Local sky','w'+n),btn('areas','Register'))+
+ bar(btn('area','Locate',n),btn('horizon','Local sky','w'+n),btn('areas','Register'))+btn('mold','Generate mold','w'+n,'Blank region in the Mold Editor')+
  (o?.owner?cap('Held by '+o.owner)+note(o.note+'.'+(kin(n).length>1?' '+kin(n).length+' world pieces share this owner.':''))+(nation?btn('place',parts[keys[nation]].name,keys[nation],'Homeland'):''):o?note(o.note+'. Confirm the owner before relying on it.'):'')+
  (d>=0?docBtn(d)+peopleAt(d)+timelineLinks(d)+summaryList('Other areas linked to this article',areaKeys.filter(j=>j!==n&&areaDoc(j)===d).map(areaBtn)):note('No unique linked nation.'))+
  (ev.state==='Spelling candidate'?note('The linked title differs from the source. Confirm its identity before treating it as canonical.'):'')+

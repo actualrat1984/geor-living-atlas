@@ -1,3 +1,18 @@
+Ge’or Living Atlas 14.0 | 2026-12-17
+
+The atlas tree equals 11.6 apart from app/molds.js, the Generate mold buttons,
+the removed editing entry points, the 14.0 file name and tests/molds.cjs. PRs
+#4 (12.4) and #6 (12.5–13.0) are reverted. The 95 compiled source files are
+unchanged.
+
+tests/molds.cjs checks that no editing entry point remains, molds of Grimmel
+Republic (regional sheet) and a world area outside it, and the hand-off to
+Geor-Mold-Editor.html in a second tab: the mold arrives with no states or towns,
+the same land share within 0.1 percent, and its scale in kilometres. The
+studio, recovery, workshop, browser and history tests open the hidden editors
+directly to keep older data paths covered. All checks used Chromium, not Brave.
+
+---
 Ge’or Living Atlas 11.6 | 2026-12-16
 
 The integration worktree combines the two open review branches and Map Studio.

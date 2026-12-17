@@ -1,32 +1,18 @@
 # Ge’or • Living Atlas
 
-Private offline edition · 11.6 · 597 AGD
+Private offline edition · 14.0 · 597 AGD
 
-Open **Geor-Atlas-11.6.html** in a desktop browser with JavaScript enabled. The downloaded HTML includes the book and the map. The first load can take several seconds. No server is required. This edition contains the private World text, including future events. Keep it private.
+Open **Geor-Atlas-14.0.html** in a desktop browser with JavaScript enabled. The downloaded HTML includes the book and the map. The first load can take several seconds. No server is required. This edition contains the private World text, including future events. Keep it private.
 
-## Map Studio in 11.6
+## Molds in 14.0
 
-Choose **Edit map** in the toolbar or **Explore → Map Studio**. The inspector stays beside the atlas. Use the left palette to choose a tool. Scroll to zoom and hold Alt or Space while dragging to pan. Select **Done** to browse your edited map.
+The atlas is a viewer. Nations are created in the **Ge’or Mold Editor**, a private fork of Azgaar’s Fantasy Map Generator kept in the repository actualrat1984/geor-mold-editor. Put **Geor-Mold-Editor.html** in the same folder as this atlas.
 
-1. In **Nations**, select a territory or choose **New nation**. Give it a name and color. Save the record before placing the capital or importing a flag or arms. **Clone** copies the descriptive fields and assigns a new ID. It leaves the new territory empty.
-2. In **Borders**, choose the recipient above the date control. Outline a region with **Polygon** and press Enter or **Finish**. Backspace removes a corner and Escape cancels. **Freehand** closes on release. **Paint** adds land and **Erase** releases ownership. Mapped land is the default constraint. Turn that off for an unrestricted drawing.
-3. To transfer part of another nation, choose it under **Transfer only from**. Use **Annex** for a stroke, **Split** for an outline or **Enclave** for an interior polygon. **Merge** transfers its territory while preserving both records. **Vertex** drags a corner and **Insert** drags from a segment. Select a handle to delete, smooth or roughen that corner. Three-way junctions are pinned by default.
-4. In **Terrain**, raise a new island before painting it, lower land into water, or shade a biome or elevation. In **Artwork**, click to place a label or symbol. Drag with **Move**. Set a label on several lines, adjust curvature and spacing or fit it to the selected territory. Roads and rivers use control points followed by Enter. Imported symbols and emblems are rasterized locally to self-contained PNGs.
-5. Use **Layers** to change stacking, visibility, opacity and locks. Choose **Clean political map** to replace the original illustrated plates with vector fills and your own lettering. Expand the date control to change elevation, preview year or inclusive dates for new edits. The historical comparison uses Studio edits when local changes are enabled.
-6. In **Project**, make a checkpoint or revisit an earlier operation. Creating an edit after rewinding discards the redo branch. **Save .geor** includes undo, redo and checkpoints. **Patch JSON** exports only the current state. **View PNG** captures the visible map and **World PNG** renders the 8,000 × 4,000 overview. **Full backup & restore** also carries the other atlas journals. Add missing keeps an existing Studio journal intact. Replace uses the incoming nonempty project as a unit.
+A mold is a blank, zoomed copy of a region: its coastline, lakes and generated relief, rivers and biomes, without nations, cultures or towns. Select a nation on the map or in the World register and choose **Generate mold**. The editor opens in a new tab with that nation’s region, its real latitude and its scale in kilometres. Build nations there with Azgaar’s own States, Provinces and Paint tools, and save the result as a .map file.
 
-Browser storage can be cleared, blocked or scoped to a particular HTML file. Download a project before moving or updating the atlas. Images, notes and all edited records travel with the project. Separate projects can be kept as separate files. Open one with **Project → Open project or patch**.
+If the editor is not beside the atlas, or the browser blocks the new tab, the atlas downloads the region as a mold image instead. Open it with **Import mold** in the editor. **Import mold** also turns any map image whose land is surrounded by water into a mold.
 
-### Build a private edition
-
-With Python 3.10+ and Node installed, run the following from the repository root.
-
-~~~sh
-python3 src/apply_studio.py Geor.geor --check
-python3 src/apply_studio.py Geor.geor --output Geor-Atlas-Studio.html
-~~~
-
-Add --install to keep the validated project in app/compiled/studio.json for future builds. Without that switch the compiler restores any previous seed after packing. Each baked edition gets separate browser storage. Keep personal files and generated editions private. The source book, survey and original map plates remain untouched.
+12.0–13.0 and the 11.6 Map Studio are no longer reachable from the interface. Their code remains, so older backups, projects and draft journals still load and still render.
 
 ## Character journeys in 10.0
 
@@ -72,7 +58,7 @@ Press `/` and choose **Places**, **World areas**, **Articles** or **Saved items*
 
 In **Backup & restore**, check the matching local entries before choosing **Add missing only** or **Replace matching records**. Both keep the local version of an existing saved route or view. Merges are staged before writing to browser storage and rolled back if a write fails, with **Load for this session** available as a fallback. A file with duplicate route or view IDs, unrecognized nation fields or oversized nation notes is rejected as a whole. Keep the original file for review.
 
-In **Map editor** and **Trace a route**, press Ctrl+Z to undo a point and Ctrl+Shift+Z or Ctrl+Y to redo it. On a Mac use Command in place of Ctrl. Filter or rename saved routes in **Trace a route**. Renaming the active route updates its working name unless you have typed a different one.
+In **Trace a route**, press Ctrl+Z to undo a point and Ctrl+Shift+Z or Ctrl+Y to redo it. On a Mac use Command in place of Ctrl. Filter or rename saved routes in **Trace a route**. Renaming the active route updates its working name unless you have typed a different one.
 
 When the map has focus in a sky view or **Historical atlas**, press Space to play or pause. Space still scrolls articles and activates focused controls.
 

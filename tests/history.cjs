@@ -14,7 +14,7 @@ const {pathToFileURL}=require('node:url'),{resolve}=require('node:path');
   const pending=page.waitForEvent('download');await click(action);const file=await pending;
   return JSON.parse(fs.readFileSync(await file.path(),'utf8'))
  };
- await page.goto(pathToFileURL(resolve('Geor-Atlas-11.6.html')).href);
+ await page.goto(pathToFileURL(resolve('Geor-Atlas-14.0.html')).href);
  await page.waitForFunction('typeof ready!=="undefined"&&ready');
  const act=(a,id)=>at('#panel [data-act="'+a+'"][data-arg="'+id+'"]').first().click();
  const past=async()=>{await home();await click('past')};
@@ -53,7 +53,7 @@ const {pathToFileURL}=require('node:url'),{resolve}=require('node:path');
  await home();await click('backup');await at('#bundleFile').setInputFiles({name:'past.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(saved))});await click('merge');
  await home();await click('bookmarks');await click('visit');assert.deepEqual(await state('[year,pastCompare]'),[-421,-422]);
  await at('#ink').click({position:{x:144,y:180}});assert(await state('!!pastPoint'));await click('probe9');assert.equal(await state('page'),'probe');
- await past();await tour('rustred');await click('draft9');assert.equal(await at('#edStart').inputValue(),'442');assert.equal(await at('#edEnd').inputValue(),'442');
+ await past();await tour('rustred');await state('actions.draft9()');assert.equal(await at('#edStart').inputValue(),'442');assert.equal(await at('#edEnd').inputValue(),'442');
  await at('#edName').fill('Period study');await click('start');for(const [x,y] of [[380,300],[550,400],[420,460]])await at('#ink').click({position:{x,y}});
  await click('commit');await click('past');assert.deepEqual(await state('[periodDrafts9(441).length,periodDrafts9(442).length]'),[0,1]);
  await shot('history-draft');await page.setViewportSize({width:390,height:844});await tour('groom');await shot('history-phone');

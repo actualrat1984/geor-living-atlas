@@ -12,7 +12,7 @@ const {resolve}=require('node:path'),{pathToFileURL}=require('node:url');
   const click=id=>at('#panel [data-act="'+id+'"]').first().click();
   const upload=(id,object)=>at('#'+id).setInputFiles({name:'fixture.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(object))});
   const ready=()=>page.waitForFunction('typeof ready!=="undefined"&&ready');
-  await page.goto(pathToFileURL(resolve('Geor-Atlas-11.6.html')).href);await ready();
+  await page.goto(pathToFileURL(resolve('Geor-Atlas-14.0.html')).href);await ready();
 
   // Save a point in a comparison, change it and restore after a reload.
   await page.click('#dock [data-act=home]');await click('past');
@@ -72,7 +72,7 @@ const {resolve}=require('node:path'),{pathToFileURL}=require('node:url');
   await state('Storage.prototype.setItem=window.baseWrite');
 
   // Redraw and point shortcuts are separate from the saved journal.
-  await click('home');await click('editor');
+  await click('home');await state('openView("editor")');
   await at('#edType').selectOption('Road');await click('start');
   for(const x of [450,500,550])await at('#ink').click({position:{x,y:350}});
   await page.keyboard.press('Control+z');assert.equal(await state('sketch.length'),2);
@@ -96,7 +96,7 @@ const {resolve}=require('node:path'),{pathToFileURL}=require('node:url');
   await at('#panel [data-act=revision][data-arg="1"]').click();
   assert.equal(await at('#panel .revNote').innerText(),notes);
   assert.equal(await state('getComputedStyle(document.querySelector("#panel .revNote")).whiteSpace'),'pre-wrap');
-  await click('revise');
+  await state('invoke("revise",pageArgs[1])');
   assert.equal(await at('#edDoc').inputValue(),journal.rows[0].uid);
   assert.equal(await at('#edNote').inputValue(),notes);
 

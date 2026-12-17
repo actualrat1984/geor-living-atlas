@@ -158,7 +158,7 @@ views.finding=value=>{
  return [r.title,cap(r.group+(n?.checked?' · Reviewed':' · Open'))+note(r.detail)+
  (points.length?btn('focusCheck','Show on map',value):'')+
  (r.link!==undefined?btn('caseFile','Review this link',r.link):'')+
- (r.city!==undefined?btn('placeCity','Draft city location',value):'')+
+ 
  (r.event?btn('episode','Inspect event',r.event.id):'')+
  (r.route?btn('deadlines','Check route timing',routes.indexOf(r.route)):'')+
  r.edits.map(d=>btn('revision',d.name,drafts.indexOf(d),d.type)).join('')+

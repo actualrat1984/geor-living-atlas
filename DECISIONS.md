@@ -149,3 +149,10 @@
 - Keep the compiled reference survey and native artwork immutable during normal editing. Apply dated changes in the viewer, historical comparison and globe. Store a project as one validated history in backups, with a separate export of the active state for private builds.
 - Keep polygon clipping offline. A continuous transfer owns the area once and can be undone in one operation. Store closed world rings and split at the seam. Geographic evidence and travel reports continue to use the reference survey.
 - The author chooses whether to install a project seed. Keep compiled seeds and personal exports out of version control.
+
+## 14.0 Viewer atlas and molds · 17 December 2026
+
+- **Nation creation left the atlas.** The creator rejected in-map editing (11.6 Studio, 12.4 and 12.5–13.0). PRs #4 and #6 are reverted, so the code equals the 11.6 tree, and the buttons that open Map Studio, Map editor and other draft-editor shortcuts are removed. The code stays so older backups and projects still load.
+- **Molds belong to a separate editor.** actualrat1984/geor-mold-editor is a private fork of Azgaar’s Fantasy Map Generator (MIT), kept close to upstream so its updates can be merged. A mold is a blank region: coastline, lakes and generated relief, without politics.
+- **Generate mold sends land and water only.** app/molds.js samples the regional sheet (with its margin) inside its frame and the planet sheet elsewhere, adds the latitude band and km per pixel, and posts the result to Geor-Mold-Editor.html in the same folder. Without the editor it downloads a mold image for Import mold. Relief, rivers and biomes generated in the editor are not Ge’or canon.
+

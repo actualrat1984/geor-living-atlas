@@ -189,7 +189,7 @@ Object.assign(actions,{
 views.home=()=>['Explore Ge’or',note(docs.length.toLocaleString('en-US')+' articles  ·  275 territories  ·  12 sky nations')+
  cap('World')+btn('globe','Globe','', 'Ge’or and its moons')+btn('areas','World register','',areaKeys.length+' areas')+btn('strata','Surface & sky','',names[strata])+btn('lenses','Map modes','',modes[mode])+btn('hierarchy','Political hierarchy','',holdingGroups.size+' records')+btn('empire','Erisian Empire')+btn('pilot','Grimmel survey')+
  cap('Explore')+btn('library','Encyclopedia')+btn('openExchange','Trade & transport','','597 AGD')+btn('journeys10','Character journeys','','Life & travels')+btn('journey','Plan a journey')+btn('route','Trace a route','','Border crossings')+btn('past','Historical atlas','','Compare maps')+btn('epochs','Timeline','',dateName(year))+btn('people','People & families','',people.length+' articles')+btn('cosmos','The night sky')+
- cap('Workshop')+btn('studio','Map Studio')+btn('bookmarks','Saved views')+btn('backup','Backup & restore')+btn('editor','Map editor')+btn('inspectPoint','Ownership history')+btn('audit','Consistency report')+btn('guidebook','Controls & records')];
+ cap('Workshop')+btn('bookmarks','Saved views')+btn('backup','Backup & restore')+btn('inspectPoint','Ownership history')+btn('audit','Consistency report')+btn('guidebook','Controls & records')];
 views.strata=()=>['Surface & sky',note('Change elevation without moving the camera. Combined preserves the political projection on the original sheet.')+
  Object.entries(names).map(([id,n])=>btn('depth',n,id,strata===id?'Active':'')).join('')+
  cap('Floating nations')+btn('cluster','Ethimas','eth','6 nations')+btn('cluster','Azurian','azu','6 nations')+

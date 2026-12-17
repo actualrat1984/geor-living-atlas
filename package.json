@@ -1,6 +1,6 @@
 {
   "name": "geor-living-atlas",
-  "version": "11.6.0",
+  "version": "14.0.0",
   "private": true,
   "scripts": {
     "pack:html": "node tests/run.cjs pack",

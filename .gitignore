@@ -1,5 +1,6 @@
 # Built single-file releases (published as GitHub release assets instead)
 Geor-Atlas-*.html
+Geor-Mold-Editor.html
 *.zip
 
 # Compiled native helpers (rebuilt by rebuild.sh)

@@ -9,7 +9,7 @@ const {pathToFileURL}=require('node:url'),{resolve}=require('node:path');
  page.setDefaultTimeout(5000);
  const at=s=>page.locator(s),click=a=>at('#panel [data-act="'+a+'"]').first().click(),state=s=>page.evaluate(s);
  const home=()=>at('#dock button').first().click();
- await page.goto(pathToFileURL(resolve('Geor-Atlas-11.6.html')).href);
+ await page.goto(pathToFileURL(resolve('Geor-Atlas-14.0.html')).href);
  await page.waitForFunction('typeof ready!=="undefined"&&ready');
  await home(); await click('pilot');
  const study=async id=>at('#panel [data-act=study][data-arg="'+id+'"]').first().click();

@@ -103,7 +103,7 @@ function journalList(){
 function revisionTools(d,n){
  const prev=drafts.findIndex(v=>v.id===d.replaces),next=drafts.findIndex(v=>v.replaces===d.id);
  return (d.type==='Affiliation'?note({member:'Erisian Empire',independent:'Independent',custom:'Custom affiliation'}[d.affiliation]):'')+
- (next<0?btn('revise','Edit this feature',n):note('Earlier version · excluded from the active map.')+btn('revision','Next version',next))+
+ (next<0?'':note('Earlier version · excluded from the active map.')+btn('revision','Next version',next))+
  (prev>=0?btn('revision','Previous version',prev):'')+
  (next<0&&inCalendar(lim(year,d.start,d.end))?btn('showAtDate','Show at an active date',n,dateName(lim(year,d.start,d.end))):'')
 }
@@ -229,7 +229,7 @@ views.probe=()=>{
  (!draftVisible?btn('showDraft','Draft overlay hidden · show'):'')+
  '<div class="lifeTrack">'+entries.map(row).join('')+'</div>'+
  note('The register uses the original grid. Results include hidden drafts, overlapping claims and affiliations for possible owners. Shared vertex moves and world reference polygons are outside this index.')+
- btn('editor','Map editor')+btn('audit','Consistency report'),()=>{
+ btn('audit','Consistency report'),()=>{
   if(mode!=='political')setMode('political');if(strata!==probeLayer)setStrata(probeLayer,false);
   $('probeDate').onchange=e=>{if(e.target.value!=='')probeYear(e.target.value)}
  }]

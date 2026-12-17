@@ -173,7 +173,7 @@ views.backup=()=>['Backup & restore',note('A single JSON file holds your changes
  btn('merge','Add missing only','add')+btn('merge','Replace matching records','replace')+
  (failedPolicy?btn('sessionMerge','Load for this session',failedPolicy,failedPolicy==='replace'?'Replace matches':'Add missing only'):'')+btn('discard','Cancel'):'')+
  cap('Previous editions')+note('Use the book for earlier nation exports. Import an older edit journal in the Map editor.')+
- bar(btn('guidebook','Book'),btn('editor','Editor')),()=>{
+ bar(btn('guidebook','Book')),()=>{
  $('bundleFile').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
   const read=++backupRead;

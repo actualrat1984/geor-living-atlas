@@ -625,7 +625,7 @@ function select(k,auto=false,where=null){
  panel.innerHTML='<div class="paneltop"><span>'+heading+'</span><button id="close" aria-label="Close record">'+icon('close-icon')+'</button></div><div class="entry">'+
  '<h2>'+esc(p.name)+'</h2>'+(p.id!==p.nation?'<div class="under">'+esc(parent.name)+'</div>':p.parent&&!p.empire?'<div class="under">'+esc(p.parent)+'</div>':'')+
  (p.empire?'<button class="allegiance" id="realm" title="Toggle the imperial layer">'+icon('crown')+'Erisian Empire'+(p.empire==='inferred'?' · inferred':p.empire==='draft'?' · draft':'')+'</button>':'')+
- svg+button('focus','Locate on map')+placeCard(k)+
+ svg+button('focus','Locate on map')+button('moldGen','Generate mold')+placeCard(k)+
  (pieces.length?'<div class="block"><h3>Separate areas</h3><div class="row">'+pieces.map((r,i)=>'<button data-piece="'+i+'">'+(i===0?'Largest':'Area '+(i+1))+'</button>').join('')+'</div></div>':'')+
  (members.length>1?'<div class="block"><h3>Linked holdings</h3>'+members.filter(i=>i!==k).map(i=>button('part'+i,parts[i].name)).join('')+'</div>':'')+
  overseasBlock(p.nation)+
@@ -645,6 +645,7 @@ function select(k,auto=false,where=null){
  if(p.empire)$('realm').onclick=()=>changeEmpire(!imperial);
  if(p.review||!p.vault)$('reviewBack').onclick=()=>openFinder(true);
  $('focus').onclick=()=>focusPlace(k);
+ $('moldGen').onclick=()=>actions.mold(String(k));
 
  for(const j of members)if(j!==k)$('part'+j).onclick=()=>jump(j);
  panel.querySelectorAll('[data-piece]').forEach(el=>el.onclick=()=>focusPlace(k,pieces[Number(el.dataset.piece)].box));
