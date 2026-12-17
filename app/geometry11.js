@@ -39,6 +39,39 @@ function mesh(id,t=year,plane=opts.plane){
  }
  cache.set(key,m);return m
 }
+// 12.6 Administrative subdivisions clipped strictly inside their parent nation or parent subdivision.
+function subdivisionsOf(ownerId='',t=year,plane=opts.plane){
+ return activeRows(t,plane).filter(a=>a.type==='subdivision'&&(!ownerId||a.owner===ownerId))
+}
+function subMesh(id,t=year,plane=opts.plane){
+ const key='sub:'+id+'@'+t+plane;if(cache.has(key))return cache.get(key);
+ const sub=get(id);
+ if(!sub||sub.type!=='subdivision'||!enabled(sub,t,plane)){cache.set(key,[]);return []}
+ const hostPlane=plane==='combined'?sub.plane:plane;
+ const host=sub.parentSub?subMesh(sub.parentSub,t,hostPlane):mesh(sub.owner,t,hostPlane);
+ if(!host.length||!overlaps(bounds(host),bounds(sub.poly))){cache.set(key,[]);return []}
+ let m=pc.intersection(host,sub.poly);
+ if(m.length){
+  const siblings=subdivisionsOf(sub.owner,t,hostPlane).filter(s=>s.tier===sub.tier&&(s.parentSub||'')===(sub.parentSub||''));
+  const idx=siblings.findIndex(s=>s.id===id);
+  for(let i=idx+1;i<siblings.length&&m.length;i++){
+   const later=siblings[i];
+   if(overlaps(bounds(m),bounds(later.poly)))m=pc.difference(m,later.poly)
+  }
+ }
+ cache.set(key,m);return m
+}
+function subAt(p,t=year,plane=opts.plane,tiers=null){
+ const rows=subdivisionsOf('',t,plane).filter(s=>!tiers||tiers.includes(s.tier));
+ if(!rows.length)return null;
+ const order={District:4,County:3,Duchy:2,Province:1};
+ const sorted=rows.slice().sort((a,b)=>(order[b.tier]||0)-(order[a.tier]||0));
+ for(const s of sorted){
+  const m=subMesh(s.id,t,plane);
+  if(m.length&&has(m,p))return s
+ }
+ return null
+}
 function nativeId(p,plane,t){
  const [u,v]=p,i=(u-ox)/ux,j=(v-oy)/uy;
  if(plane==='below')return '';

@@ -2,7 +2,7 @@
 if(typeof document!=='undefined'&&document.head&&typeof document.head.appendChild==='function'&&!document.getElementById('style125')){
  try{
   const st=document.createElement('style');st.id='style125';
-  st.textContent='.pol12 .meta12{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:8px 0 12px;font-size:13px}.pol12 .meta12 dt{color:#cfbd96}.pol12 .meta12 dd{margin:0;overflow-wrap:anywhere}.pol12 .tags12{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}.pol12 .tag12{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border:1px solid #bca06c7a;border-radius:14px;background:#17292e;color:#f3e6c8;font-size:12px}.pol12 .tag12 button{padding:0 4px;min-height:20px;border:0;background:transparent;color:#f0b79a;cursor:pointer}.pol12 .badge12{display:inline-block;padding:2px 8px;border-radius:12px;border:1px solid #bca06c88;background:#d9ba7824;color:#f6d698;font-size:12px;margin:0 5px 6px 0}.pol12 .addRow12{display:flex;gap:5px;align-items:flex-end;margin:6px 0}.pol12 .addRow12 label{flex:1;margin:0}.pol12 .status12{color:#f0c48a;font-size:12px;margin:6px 0}';
+  st.textContent='.pol12 .meta12{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:8px 0 12px;font-size:13px}.pol12 .meta12 dt{color:#cfbd96}.pol12 .meta12 dd{margin:0;overflow-wrap:anywhere}.pol12 .tags12{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}.pol12 .tag12{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border:1px solid #bca06c7a;border-radius:14px;background:#17292e;color:#f3e6c8;font-size:12px}.pol12 .tag12 button{padding:0 4px;min-height:20px;border:0;background:transparent;color:#f0b79a;cursor:pointer}.pol12 .badge12{display:inline-block;padding:2px 8px;border-radius:12px;border:1px solid #bca06c88;background:#d9ba7824;color:#f6d698;font-size:12px;margin:0 5px 6px 0}.pol12 .addRow12{display:flex;gap:5px;align-items:flex-end;margin:6px 0}.pol12 .addRow12 label{flex:1;margin:0}.pol12 .status12{color:#f0c48a;font-size:12px;margin:6px 0}#pop12 .tiers12{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}#pop12 .tiers12 button{flex:1 1 auto;padding:4px 7px;min-height:26px;font-size:12px;justify-content:center}#pop12 .sec12{border-top:1px solid #bca06c44;margin-top:6px;padding-top:6px}';
   document.head.appendChild(st)
  }catch{}
 }
@@ -13,6 +13,12 @@ function entries12(q,scope='all'){
    ?[a.name,a.aliases,a.demonym].filter(Boolean).join(' ')
    :[a.name,a.id,a.aliases,a.demonym,a.rank,a.sovereignty,a.capital,a.government,a.ruler,a.dynasty,a.cultures,a.languages,a.religions,a.currency,a.resources,a.industries,a.notes,a.historyNotes,a.tradeNotes].filter(Boolean).join(' ');
   return normal(hay).includes(q)
+ }).sort((a,b)=>a.name.localeCompare(b.name))
+}
+function subEntries12(q){
+ return [...items.values()].filter(a=>{
+  if(a.type!=='subdivision')return false;
+  return normal([a.name,a.tier,a.capital,a.ruler,a.notes,label12(a.owner)].filter(Boolean).join(' ')).includes(q)
  }).sort((a,b)=>a.name.localeCompare(b.name))
 }
 function liveNeighbors12(a,poly){
@@ -34,11 +40,12 @@ const at12=p=>pick(p,year,opts.plane);
 const btn12=(act,text,arg='',kind='')=>'<button type="button" data-act="n12'+act+'" data-arg="'+esc(arg)+'" class="'+kind+'">'+esc(text)+'</button>';
 const sw12=n=>'<i class="pigment12" style="background:'+n.fill+'"></i>';
 const label12=id=>nation(id)?.name||'Unclaimed land';
-const starting12=()=>({id:'',hot:'',mode:'select',seed:null,anchor:null,drag:null,pts:[],proposal:null,choice:0,who:null,radius:32,wild:true,liegeKind:'Vassal',notice:'',side:null,mouse:null});
+const starting12=()=>({id:'',hot:'',mode:'select',seed:null,anchor:null,drag:null,pts:[],proposal:null,choice:0,who:null,radius:32,wild:true,liegeKind:'Vassal',subId:'',subTier:'Duchy',subParent:'',subScope:false,notice:'',side:null,mouse:null});
 let N=starting12();
 const menu12={
  select:'Click land to select  ·  Drag a frontier to reshape  ·  Right-click for more',
  create:'Choose a name, then choose how to draw the new nation.',
+ subcreate:'Choose a tier and name, then draw inside the parent territory.',
  outline:'Click corners or drag an outline. Enter closes it.',
  split:'Draw one line across the country. Enter divides it.',
  paint:'Drag over the land you want. Release to preview.',
@@ -70,7 +77,7 @@ function exit12(){
  N=starting12();document.body.classList.remove('editing12');ui12().innerHTML='';ink.style.cursor='';hitTitles12=[]
 }
 function reset12(id=N.id,msg=''){
- const {radius,wild,liegeKind}=N;N={...starting12(),radius,wild,liegeKind,id:nation(id)?id:'',notice:msg};
+ const {radius,wild,liegeKind,subTier}=N;N={...starting12(),radius,wild,liegeKind,subTier,id:nation(id)?id:'',notice:msg};
  show12()
 }
 function fail12(e){
@@ -79,12 +86,14 @@ function fail12(e){
 }
 function context12(p){
  const id=at12(p);if(!id){reset12('','Choose land first. Use More tools → Terrain to raise an island.');return}
- N={...starting12(),radius:N.radius,wild:N.wild,liegeKind:N.liegeKind,mode:'menu',seed:p,anchor:p,id};show12()
+ const sub=subAt(p,year,opts.plane,visibleSubTiers12(z));
+ N={...starting12(),radius:N.radius,wild:N.wild,liegeKind:N.liegeKind,subTier:N.subTier,mode:'menu',seed:p,anchor:p,id,subId:sub?.owner===id?sub.id:''};
+ show12()
 }
 function chooseColor12(id){
  const base=nation(id)?.fill||'#c8b48f';
  const rgb=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16));
- const avoid=[base,...[...items.values()].filter(a=>a.type==='nation').slice(-5).map(a=>a.fill)];
+ const avoid=[base,...[...items.values()].filter(a=>a.type==='nation'||a.type==='subdivision').slice(-5).map(a=>a.fill)];
  const distance=s=>Math.min(...avoid.map(t=>Math.hypot(...rgb(t).map((v,i)=>v-rgb(s)[i]))));
  return fillColors.slice().sort((a,b)=>distance(b)-distance(a))[0]
 }
@@ -115,23 +124,38 @@ function swatches12(){
 }
 function pop12(){
  const n=selected12(),mode=N.mode;
- if(!['menu','create','rename','title'].includes(mode))return '';
+ if(!['menu','create','subcreate','rename','title'].includes(mode))return '';
  let body='';
  if(mode==='menu'){
   const m=geom12(n.id),pieces=m.length,ids=neighbors12(n.id);
   const tie=n.parent&&nation(n.parent)?' · '+(n.sovereignty||'Vassal')+' of '+label12(n.parent):n.sovereignty?' · '+n.sovereignty:'';
+  const sub=N.subId?get(N.subId):null;
+  const subBlock=sub&&sub.type==='subdivision'
+   ?'<div class="sec12"><strong>'+sw12(sub)+esc(sub.name)+'</strong><small>'+esc(sub.tier)+' of '+esc(n.name)+' · '+areaText(subMesh(sub.id,year,opts.plane))+'</small>'+
+    btn12('SubInspect','Inspect / edit '+sub.tier,sub.id)+
+    btn12('SubNew','Subdivide '+sub.name,sub.id)+
+    btn12('Promote','Promote to independent nation',sub.id,'gold12')+
+    btn12('PromoteVassal','Promote as vassal',sub.id)+
+    btn12('SubDel','Remove '+sub.tier,sub.id)+'</div>'
+   :'';
   body='<strong>'+sw12(n)+esc(n.name)+'</strong><small>'+areaText(m)+' · '+ids.length+' neighbors'+esc(tie)+'</small>'+
-   btn12('New','Create nation here','','gold12')+btn12('Record','Political record')+btn12('Focus','Zoom to territory')+
-   btn12('Rename','Rename & recolor')+btn12('Mode','Place capital','capital')+
+   btn12('New','Create nation here','','gold12')+btn12('SubNew','Subdivide territory')+btn12('Record','Political record')+
+   btn12('Focus','Zoom to territory')+btn12('Rename','Rename & recolor')+btn12('Mode','Place capital','capital')+
    btn12('Title','Adjust lettering')+btn12('Mode','Reshape frontier','push')+
    btn12('Mode',n.parent?'Change liege':'Set liege on map','liege')+
    (n.parent?btn12('Free','Make independent'):'')+
    (pieces>1?btn12('Give','Transfer this island','island'):'')+btn12('Give','Unite with another nation','whole')+
-   btn12('Lock',n.locked?'Unlock territory':'Protect territory')
+   btn12('Lock',n.locked?'Unlock territory':'Protect territory')+subBlock
  }else if(mode==='title'){
   body='<strong>'+esc(n.name)+'</strong>'+slider('TitleScale','Size · %',Math.round((n.titleScale||1)*100),40,220)+
    slider('TitleAngle','Angle',Math.round(n.titleAngle??N.layout?.rotation??0),-90,90)+slider('TitleCurve','Curve',Math.round(n.titleCurve??N.layout?.curve??0),-90,90)+
    btn12('Style','Apply lettering','','gold12')+btn12('Auto','Restore automatic placement')
+ }else if(mode==='subcreate'){
+  const parentSub=N.subParent?get(N.subParent):null;
+  const tierBar='<div class="tiers12">'+subTiers.map(t=>btn12('SubTier',t,t,N.who.tier===t?'toggle12':'')).join('')+'</div>';
+  body='<small>New '+esc(N.who.tier)+' inside '+esc(parentSub?parentSub.name+' ('+n.name+')':n.name)+'</small>'+
+   tierBar+'<input id="newName12" aria-label="Subdivision name" placeholder="'+esc(N.who.tier)+' name" maxlength="140" autocomplete="off" value="'+esc(N.who.name)+'">'+swatches12()+
+   btn12('Start','Paint '+N.who.tier,'paint','gold12')+btn12('Start','Trace outline','outline')+btn12('Start','Divide with one line','split')
  }else{
   body='<small>'+esc(mode==='create'?'New nation within '+n.name:'Edit nation')+'</small><input id="newName12" aria-label="Nation name" placeholder="Nation name" maxlength="140" autocomplete="off" value="'+esc(N.who.name)+'">'+swatches12()+
    (mode==='rename'?btn12('Save','Apply changes','','gold12'):
@@ -150,17 +174,18 @@ function show12(){
  let actions='';
  if(mode==='select'){
   if(n){
-   actions='<strong>'+sw12(n)+esc(n.name)+'</strong>'+btn12('New','Create within','','gold12')+btn12('Record','Political record')+
+   actions='<strong>'+sw12(n)+esc(n.name)+'</strong>'+btn12('New','Create within','','gold12')+btn12('SubNew','Subdivide')+btn12('Record','Political record')+
      btn12('Mode','Expand','take')+btn12('Mode','Push border','push')+btn12('Menu','More …')+btn12('Clear','×');
   }else actions=btn12('Pick','+ Create nation','','gold12')+'<span>or right-click land</span>'
  }else if(mode==='review'){
-  actions='<strong>'+sw12(N.who)+esc(N.who.name)+'</strong><span>from '+esc(label12(N.source))+' · '+areaText(proposed)+'</span>'+
-  (N.proposal.length>1?btn12('Flip','Other side'):'')+btn12('Apply',N.fresh?'Create nation':'Apply transfer','','gold12')+btn12('Cancel','Cancel')
+  const kindLabel=N.subScope?'Create '+N.who.tier:N.fresh?'Create nation':'Apply transfer';
+  actions='<strong>'+sw12(N.who)+esc(N.who.name)+'</strong><span>'+(N.subScope?'inside ':'from ')+esc(label12(N.source))+' · '+areaText(proposed)+'</span>'+
+  (N.proposal.length>1?btn12('Flip','Other side'):'')+btn12('Apply',kindLabel,'','gold12')+btn12('Cancel','Cancel')
  }else if(mode==='liege'){
   actions='<strong>'+esc(n?.name||'Nation')+' →</strong>'+
    sovereignties.filter(s=>s!=='Independent').map(s=>btn12('LiegeKind',s,s,N.liegeKind===s?'toggle12':'')).join('')+
    btn12('Cancel','Cancel')
- }else if(!['menu','rename','create','title'].includes(mode)){
+ }else if(!['menu','rename','create','subcreate','title'].includes(mode)){
   actions='<strong>'+esc(N.who?.name||n?.name||'Choose land')+'</strong>';
   if(['push','paint'].includes(mode))actions+='<label>Radius <input type="range" id="radius12" min="7" max="110" value="'+N.radius+'"></label>';
   if(['split','outline','paint'].includes(mode))actions+=btn12('Wild',N.wild?'Natural':'Exact','','toggle12');
@@ -169,7 +194,7 @@ function show12(){
  }
  const unlocked=!busy||mode==='menu';
  ui12().innerHTML='<div class="top12"><b>✧ &nbsp; Edit map</b><span>'+esc(names[opts.plane])+' · '+dateName(year)+'</span>'+
- (unlocked?btn12('Undo','↶ Undo')+btn12('Redo','↷ Redo')+btn12('Hierarchy',opts.hierarchy?'Hierarchy: On':'Hierarchy','',opts.hierarchy?'toggle12':'')+btn12('Project','Save')+btn12('Tools','More tools')+btn12('Exit','Done','','gold12'):btn12('Cancel','Cancel edit'))+'</div>'+
+ (unlocked?btn12('Undo','↶ Undo')+btn12('Redo','↷ Redo')+btn12('Subs',opts.showSubs?'Divisions: On':'Divisions','',opts.showSubs?'toggle12':'')+btn12('Hierarchy',opts.hierarchy?'Hierarchy: On':'Hierarchy','',opts.hierarchy?'toggle12':'')+btn12('Project','Save')+btn12('Tools','More tools')+btn12('Exit','Done','','gold12'):btn12('Cancel','Cancel edit'))+'</div>'+
  (actions?'<div class="bar12">'+actions+'</div>':'')+pop12()+
  '<div class="foot12"><span id="hint12" role="status">'+esc(N.notice||menu12[mode]||'Click the land you want to divide.')+'</span><small id="sSaved">'+esc(saveText)+'</small></div>';
  position12();
@@ -187,12 +212,31 @@ function seed12(){
  return N.seed&&has(m,N.seed)?N.seed:insidePoint(m)
 }
 function form12(fresh){
- const a=unlocked12(N.id);N.seed=seed12();N.anchor=N.seed;N.fresh=fresh;
+ const a=unlocked12(N.id);N.seed=seed12();N.anchor=N.seed;N.fresh=fresh;N.subScope=false;N.subParent='';
  N.who=fresh?{id:uid(),type:'nation',name:'',fill:chooseColor12(a.id),...time(),native12:true}:{...a,native12:true};
  N.mode=fresh?'create':'rename';N.notice='';show12()
 }
+function nextTier12(parentTier){
+ const i=subTiers.indexOf(parentTier);
+ return i>=0&&i+1<subTiers.length?subTiers[i+1]:'County'
+}
+function formSub12(parentSubId=''){
+ const a=unlocked12(N.id);
+ const pSub=parentSubId?get(parentSubId):null;
+ const host=pSub&&pSub.type==='subdivision'?subMesh(pSub.id,year,opts.plane):geom12(a.id);
+ if(!host.length)throw Error('No land available to subdivide.');
+ N.seed=N.seed&&has(host,N.seed)?N.seed:insidePoint(host);N.anchor=N.seed;
+ N.fresh=true;N.subScope=true;N.subParent=pSub?.id||'';
+ const tier=pSub?nextTier12(pSub.tier):N.subTier||'Province';
+ N.who={id:uid(),type:'subdivision',tier,owner:a.id,...(pSub?{parentSub:pSub.id}:{}),layer:'layer-1',name:'',fill:chooseColor12(a.id),...time()};
+ N.mode='subcreate';N.notice='';show12()
+}
+function hostMesh12(){
+ if(N.subScope&&N.subParent)return subMesh(N.subParent,year,opts.plane);
+ return geom12(N.source)
+}
 function readName12(){
- const name=$('newName12').value.trim();if(!name)throw Error('Enter a nation name.');
+ const name=$('newName12').value.trim();if(!name)throw Error('Enter a name.');
  N.who.name=name
 }
 function change12(mode){
@@ -200,7 +244,7 @@ function change12(mode){
 }
 function propose12(polys){
  if(!polys.length||polys.some(p=>!p.length||area11(p)<1e-10))throw Error('No land was selected. Draw inside the source border.');
- if(N.fresh&&area11(polys[0])>=area11(geom12(N.source))-1e-9)throw Error('Leave some land for the original nation, or rename it.');
+ if(!N.subScope&&N.fresh&&area11(polys[0])>=area11(geom12(N.source))-1e-9)throw Error('Leave some land for the original nation, or rename it.');
  N.proposal=polys;N.choice=0;change12('review')
 }
 function transfer12(poly,from,to,name){
@@ -211,9 +255,57 @@ function done12(name,put,id){
  commit(name,put);reset12(id,name+' · Ctrl+Z to undo')
 }
 function apply12(){
- const a=N.who,m=N.proposal[N.choice],title=N.fresh?'Created '+a.name:'Transferred land to '+a.name;
+ const a=N.who,m=N.proposal[N.choice];
+ if(N.subScope){
+  const rec={...a,poly:m,pin:insidePoint(m)};
+  const title='Created '+a.tier+' '+a.name;
+  opts.showSubs=true;
+  done12(title,[rec],a.owner);return
+ }
+ const title=N.fresh?'Created '+a.name:'Transferred land to '+a.name;
  const row=transfer12(m,N.source,a.id,title.slice(0,175));
  done12(title,N.fresh?[{...a,pin:insidePoint(m)},row]:[row],a.id)
+}
+function promoteSub12(subId,asVassal=false){
+ const sub=get(subId);
+ if(!sub||sub.type!=='subdivision')throw Error('Subdivision unavailable.');
+ const host=unlocked12(sub.owner);
+ const poly=subMesh(sub.id,year,opts.plane);
+ if(!poly.length||area11(poly)<1e-10)throw Error('This subdivision has no land to promote.');
+ if(area11(poly)>=area11(geom12(host.id))-1e-9)throw Error('Leave some land in '+host.name+', or rename the nation instead.');
+ const newId=uid();
+ const rankMap={Province:'Republic',Duchy:'Duchy',County:'County',District:'Territory'};
+ const newNation={
+  id:newId,type:'nation',name:sub.name,fill:sub.fill,...time(),native12:true,
+  pin:sub.capitalPin||insidePoint(poly),...(sub.capitalPin?{capitalPin:sub.capitalPin}:{}),
+  rank:rankMap[sub.tier]||'Territory',
+  sovereignty:asVassal?'Vassal':'Independent',
+  ...(asVassal?{parent:host.id}:{}),
+  ...(host.imperial?{imperial:true}:{}),
+  ...(sub.capital?{capital:sub.capital}:{}),
+  ...(sub.ruler?{ruler:sub.ruler}:{}),
+  ...(sub.notes?{notes:sub.notes}:{}),
+  founded:year,predecessors:[host.id]
+ };
+ const claimRow={id:uid(),...time(),name:('Promoted '+sub.name).slice(0,175),type:'claim',owner:newId,from12:host.id,native12:true,layer:'layer-1',fill:sub.fill,poly};
+ // Re-parent any nested child subdivisions inside this promoted division to the new nation.
+ const descendants=new Set();
+ let added=true;
+ while(added){
+  added=false;
+  for(const s of items.values())if(s.type==='subdivision'&&!descendants.has(s.id)&&(s.parentSub===sub.id||descendants.has(s.parentSub))){descendants.add(s.id);added=true}
+ }
+ const put=[newNation,claimRow];
+ for(const cid of descendants){
+  const ch=get(cid),next={...ch,owner:newId};
+  if(ch.parentSub===sub.id)delete next.parentSub;
+  put.push(next)
+ }
+ put.push({id:sub.id,remove:true});
+ const title=(asVassal?'Elevated ':'Promoted ')+sub.name+(asVassal?' as vassal of '+host.name:' to independent nation');
+ commit(title,put);
+ if(live12())reset12(newId,title+' · Ctrl+Z to undo');
+ else openView('studioRecord',newId)
 }
 function frontierPath12(){
  const pts=unroll(N.pts);if(N.mode==='outline'&&pts.length>2)pts.push(pts[0]);
@@ -222,7 +314,7 @@ function frontierPath12(){
 function finish12(){
  const split=N.mode==='split';if(!split&&N.mode!=='outline')return;
  if(N.pts.length<(split?2:3))throw Error('Add more points on the map.');
- const m=geom12(N.source),line=frontierPath12();
+ const m=hostMesh12(),line=frontierPath12();
  if(split){propose12(cleave12(m,line,N.seed));return}
  if(selfCross(line.slice(0,-1)))throw Error('The outline crosses itself. Undo a point or retrace it.');
  propose12([pc.intersection(m,clipWorld(pc.union([line])))])
@@ -369,6 +461,38 @@ views.political12=id=>{
   bar('<button type="button" class="mini11 on" data-act="p12Save">Save record</button>','<button type="button" class="mini11" data-act="p12Cancel">Cancel</button>')+
   '</div>']
 };
+// 12.6 Subdivision Record & Editor View
+let S12=null;
+views.subRecord12=id=>{
+ const s=get(id);if(!s||s.type!=='subdivision')return ['Subdivision',note('Subdivision unavailable')];
+ if(!S12||S12.id!==id)S12={id,status:''};
+ const host=nation(s.owner),poly=subMesh(s.id,year,s.plane);
+ const parentSub=s.parentSub?get(s.parentSub):null;
+ const children=subdivisionsOf(s.owner,year,s.plane).filter(c=>c.parentSub===s.id);
+ return [s.name,'<div class="studio11 pol12">'+
+  '<div><span class="badge12">'+esc(s.tier)+'</span><span class="badge12">'+esc(host?.name||s.owner)+'</span></div>'+
+  (poly.length?note(areaText(poly)+' · printed scale · '+poly.length+' parcels'):note('Currently outside host territory at '+dateName(year)))+
+  (S12.status?'<p class="status12" role="status">'+esc(S12.status)+'</p>':'')+
+  (host?btn('sRecord',host.name,host.id,'Host nation'):'')+
+  (parentSub?btn('n12SubInspect',parentSub.name,parentSub.id,'Parent '+parentSub.tier):'')+
+  (children.length?cap('Nested divisions · '+children.length)+children.map(c=>btn('n12SubInspect',c.name,c.id,c.tier)).join(''):'')+
+  '<details class="period11" open><summary>Edit '+esc(s.tier)+'</summary>'+
+   pInp('SubName','Name',s.name,'text','maxlength="150"')+
+   pSel('SubTier','Administrative tier',subTiers,s.tier)+
+   pInp('SubFill','Shade',s.fill,'color')+
+   pInp('SubCapital','Seat / capital',s.capital||'','text','maxlength="240"')+
+   pInp('SubRuler','Governor / ruler',s.ruler||'','text','maxlength="160"')+
+   pArea('SubNotes','Notes',s.notes||'')+
+   bar('<button type="button" class="mini11 on" data-act="n12SubSave" data-arg="'+esc(s.id)+'">Save changes</button>')+
+  '</details>'+
+  cap('Political & map actions')+
+  btn('n12SubFocus','Zoom to '+s.tier,s.id)+
+  btn('n12SubFromCard','Subdivide '+s.name,s.id)+
+  btn('n12Promote','Promote to independent nation',s.id)+
+  btn('n12PromoteVassal','Promote as vassal of '+(host?.name||'host'),s.id)+
+  btn('n12SubDel','Remove '+s.tier,s.id)+
+  '</div>']
+};
 Object.assign(actions,{
  p12Save:()=>{if(!P12)return;try{savePol12()}catch(e){P12.status=e.message;refresh()}},
  p12Cancel:()=>{if(!P12)return;const {id,fromMap}=P12;P12=null;if(fromMap)returnToMap12(id);else openView('studioRecord',id)},
@@ -410,6 +534,41 @@ const commands12={
  Record:id=>openPolitical12(id||N.id,live12()),
  Details:id=>openPolitical12(id||N.id,live12()),
  Hierarchy:()=>{opts.hierarchy=!opts.hierarchy;invalidate();if(live12())show12();else refresh()},
+ Subs:()=>{opts.showSubs=!opts.showSubs;invalidate();if(live12())show12();else refresh()},
+ SubNew:parentSubId=>formSub12(parentSubId||''),
+ SubTier:t=>{if(!N.who)return;N.subTier=t;N.who.tier=t;if($('newName12'))N.who.name=$('newName12').value;show12()},
+ SubInspect:id=>{const s=get(id);if(!s)return;opts.showSubs=true;openView('subRecord12',id)},
+ SubFocus:id=>{
+  const s=get(id);if(!s)return;
+  const m=subMesh(id,year,s.plane),p=s.capitalPin||(m.length?insidePoint(m):s.pin);
+  if(p){const b=m.length?bounds(m):[0,0,1,1];glide(...p,Math.min(.7*W/(b[2]-b[0]),.7*H/(b[3]-b[1]),fit*7200))}
+ },
+ SubFromCard:id=>{
+  const s=get(id);if(!s)return;
+  returnToMap12(s.owner);opts.showSubs=true;formSub12(s.id)
+ },
+ SubFromNation:id=>{returnToMap12(id);opts.showSubs=true;formSub12('')},
+ SubSave:id=>{
+  const s=get(id);if(!s||s.type!=='subdivision')throw Error('Subdivision unavailable.');
+  const name=pVal('SubName').trim();if(!name)throw Error('Enter a name.');
+  const next={...s,name,tier:pVal('SubTier')||s.tier,fill:color(pVal('SubFill'))?pVal('SubFill'):s.fill};
+  for(const [k,fid] of [['capital','SubCapital'],['ruler','SubRuler'],['notes','SubNotes']]){
+   const v=pVal(fid).trim();if(v)next[k]=v;else delete next[k]
+  }
+  commit('Updated '+next.tier+' '+next.name,[next]);S12={id,status:'Saved.'};refresh()
+ },
+ SubDel:id=>{
+  const s=get(id);if(!s||s.type!=='subdivision')throw Error('Subdivision unavailable.');
+  const put=[];
+  for(const c of items.values())if(c.type==='subdivision'&&c.parentSub===s.id){
+   const next={...c};if(s.parentSub)next.parentSub=s.parentSub;else delete next.parentSub;put.push(next)
+  }
+  put.push({id:s.id,remove:true});
+  commit('Removed '+s.tier+' '+s.name,put);
+  if(live12())reset12(s.owner,'Removed '+s.name);else openView('studioRecord',s.owner)
+ },
+ Promote:id=>promoteSub12(id,false),
+ PromoteVassal:id=>promoteSub12(id,true),
  LiegeKind:k=>{N.liegeKind=k;show12()},
  Free:()=>{const a=unlocked12(N.id);done12(a.name+' declared independent',[{...a,parent:'',sovereignty:'Independent',native12:true}],a.id)},
  Menu:()=>{N.anchor=N.seed=seed12();change12('menu')},
@@ -426,7 +585,11 @@ const commands12={
  Wild:()=>{N.wild=!N.wild;show12()},Finish:finish12,Apply:apply12,
  Back:()=>{N.pts.pop();requestPaint(false)},Flip:()=>{N.choice=1-N.choice;show12()}
 };
-for(const [key,fn]of Object.entries(commands12))actions['n12'+key]=arg=>{try{fn(arg)}catch(e){fail12(e)}};
+for(const [key,fn]of Object.entries(commands12))actions['n12'+key]=arg=>{
+ try{fn(arg)}catch(e){
+  if(live12())fail12(e);else if(page==='subRecord12'&&S12){S12.status=e.message;refresh()}else status(e.message)
+ }
+};
 // Find the two owners across a shared segment, away from its endpoints.
 function edge12(id,p){
  if(!id)return;
@@ -489,7 +652,7 @@ function push12(d,p){
 function guidePath12(p){
  let best,dist=15/z;
  for(const a of activeRows(year,opts.plane)){
-  if(a.type!=='path'||!['River','Ridge'].includes(a.name))continue;
+  if(a.type!=='path'||!['River','Ridge','MountainChain'].includes(a.name))continue;
   const pts=unroll(a.points),line=[pts[0]];
   for(let i=1;i<pts.length;i++){
    const b=pts[i-1],c=pts[i],a0=pts[i-2]||b,d=pts[i+1]||c;
@@ -501,7 +664,7 @@ function guidePath12(p){
   const node=closest(p,[[line]],true,dist);if(node){best=line;dist=node.d}
  }
  if(!best)throw Error('Choose a drawn River or Ridge. Add paths under More tools → Artwork.');
- propose12(cleave12(geom12(N.source),best,N.seed))
+ propose12(cleave12(hostMesh12(),best,N.seed))
 }
 function click12(p){
  const id=at12(p);
@@ -541,7 +704,7 @@ function pointer12(e){
  p[1]=lim(p[1],0,PH);N.mouse=p;
  const d=N.drag;
  if(start){
-  if(['rename','create','title','menu'].includes(N.mode)){reset12();return}
+  if(['rename','create','subcreate','title','menu'].includes(N.mode)){reset12();return}
   halt();ink.setPointerCapture(e.pointerId);
   const id=at12(p);
   const a=N.mode==='select'&&hitTitles12.find(a=>onChart(a.box,u,v));
@@ -558,8 +721,11 @@ function pointer12(e){
   N.edge=['select','push'].includes(N.mode)&&edge12(N.mode==='push'?N.id:id,p);
   ink.style.cursor=N.edge?'move':N.mode==='select'?(id?'pointer':'grab'):'crosshair';
   const el=$('hint12');if(el&&!N.notice){
+   const sub=N.mode==='select'?subAt(p,year,opts.plane,visibleSubTiers12(z)):null;
    if(N.mode==='liege'&&N.hot)el.textContent=label12(id)+(canBeLiege12(N.id,id)?' · Click to set as '+(N.liegeKind||'Vassal')+' overlord':' · Cannot set as overlord');
-   else el.textContent=N.edge?label12(N.edge.id)+' ↔ '+label12(N.edge.peer)+' · Drag to reshape':N.hot?label12(id)+' · '+menu12[N.mode]:menu12[N.mode]||'Choose land'
+   else if(N.edge)el.textContent=label12(N.edge.id)+' ↔ '+label12(N.edge.peer)+' · Drag to reshape';
+   else if(sub)el.textContent=sub.name+' ('+sub.tier+' of '+label12(sub.owner)+') · Right-click for actions';
+   else el.textContent=N.hot?label12(id)+' · '+menu12[N.mode]:menu12[N.mode]||'Choose land'
   }
  }else{
   d.moved||=Math.hypot(u-d.u,v-d.v)>4;
@@ -574,7 +740,7 @@ function pointer12(e){
     const state=N;N.busy=true;
     brush(unroll(N.pts),N.radius/z,N.wild?.17:0).then(poly=>{
      if(state!==N)return;N.busy=false;N.pts=[];
-     propose12([pc.intersection(geom12(N.source),clipWorld(poly))])
+     propose12([pc.intersection(hostMesh12(),clipWorld(poly))])
     }).catch(e=>{if(state===N){N.busy=false;N.pts=[];fail12(e)}})
    }else if(d.index!==undefined){
     if(d.moved&&N.pts.length>2){if(N.mode==='outline'&&dist12(N.pts.at(-1),N.pts[0])*z<4)N.pts.pop();finish12()}
@@ -627,6 +793,7 @@ function preview12(){
  }
  if(N.id&&N.mode!=='review'){
   outline(geom12(N.id),'#ffdf93',1.8,.07);
+  if(N.subScope&&N.subParent)outline(subMesh(N.subParent,year,opts.plane),'#aed8c0',1.6,.08);
   const sel=selected12();
   if(sel&&!opts.hierarchy&&N.mode==='select'){
    if(sel.parent&&nation(sel.parent))outline(geom12(sel.parent),'#d9ba78',1.2,.04);
@@ -639,7 +806,7 @@ function preview12(){
   if(a&&b)diplomaticArc12(c,screen(a),screen([near(b[0],a[0]),b[1]]),canBeLiege12(N.id,N.hot)?'#f6d698':'#e88c7d',N.liegeKind,true)
  }
  if(N.mode==='review'){
-  const poly=N.proposal[N.choice];outline(poly,N.who.fill,2,.9);
+  const poly=N.proposal[N.choice];outline(poly,N.who.fill,2,N.subScope?.45:.9);
   const a=autoTitle12(c,N.who,poly);if(a)art(c,{...a,pin:screen(a.pin),size:lim(a.size*z,10,54)},1)
  }
  if(N.pts.length){

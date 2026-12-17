@@ -127,6 +127,55 @@ function titles12(c,t,plane,L,Y,Z,w,h,globeView=null){
   art(c,{...a,pin:[u,v],size,alpha:layer.opacity,atlas12:true},1)
  }
 }
+// 12.6 Zoom-progressive administrative subdivisions (Countrywide / Duchywide / Countywide).
+const scalePreset12=i=>globalThis.presets?.[i]||[1,4,14,45,140,420,1400,4500][i];
+function visibleSubTiers12(Z){
+ if(opts.showSubs||live12()&&N.subScope)return subTiers;
+ const rel=Z/(fit||1),out=[];
+ if(rel>=scalePreset12(2)*.55)out.push('Province');
+ if(rel>=scalePreset12(3)*.55)out.push('Duchy');
+ if(rel>=scalePreset12(4)*.55)out.push('County','District');
+ return out
+}
+function subDash12(tier,Z){
+ if(tier==='Province')return [9/Z,4.5/Z];
+ if(tier==='Duchy')return [5/Z,4/Z];
+ return [2/Z,3.5/Z]
+}
+function drawSubdivisions12(c,t,plane,L,Y,Z,w,h,box,texture=false){
+ const tiers=visibleSubTiers12(Z);if(!tiers.length)return;
+ const subs=subdivisionsOf('',t,plane).filter(s=>tiers.includes(s.tier));
+ if(!subs.length)return;
+ const order={Province:1,Duchy:2,County:3,District:4};
+ subs.sort((a,b)=>(order[a.tier]||0)-(order[b.tier]||0));
+ const layer=get('layer-1');if(!layer?.visible)return;
+ const paintedSubs=[];
+ c.save();c.translate(L,Y);c.scale(Z,Z);
+ for(const s of subs){
+  const poly=subMesh(s.id,t,plane);
+  if(!poly.length||!overlaps(bounds(poly),box))continue;
+  paintedSubs.push({s,poly});
+  c.save();trace(c,poly);c.lineJoin='round';
+  c.fillStyle=s.fill;c.globalAlpha=.22*layer.opacity;c.fill('evenodd');
+  c.clip('evenodd');
+  c.setLineDash(subDash12(s.tier,Z));
+  c.strokeStyle='#231c15b8';c.globalAlpha=.8*layer.opacity;c.lineWidth=(s.tier==='Province'?2.2:s.tier==='Duchy'?1.7:1.3)/Z;c.stroke();
+  c.strokeStyle='#f7ebc988';c.globalAlpha=.65*layer.opacity;c.lineWidth=.8/Z;c.stroke();
+  c.setLineDash([]);c.restore()
+ }
+ c.restore();
+ if(texture||!get('layer-4')?.visible)return;
+ const used=[],alpha=get('layer-4').opacity*.86;
+ for(const {s,poly} of paintedSubs){
+  const a=autoTitle12(c,{...s,name:s.name,titleScale:.62},poly);if(!a)continue;
+  const u=L+Z*a.pin[0],v=Y+Z*a.pin[1],size=Math.min(a.size*Z,Math.min(w,h)*.06);
+  if(size<6.5||size>32)continue;
+  const bw=size*a.width*.55,bh=size*a.lines*.65,lbox=[u-bw,v-bh,u+bw,v+bh];
+  if(!overlaps(lbox,[0,0,w,h])||used.some(b=>overlaps(b,lbox)))continue;
+  used.push(lbox);
+  art(c,{...a,pin:[u,v],size,fill:'#33271de0',alpha,atlas12:true},1)
+ }
+}
 // Sovereignty & hierarchy helpers (12.5): subject borders and diplomatic arcs.
 function subjects12(id,t=year,plane=opts.plane){
  return nations().filter(n=>n.parent===id&&enabled(n,t,plane))

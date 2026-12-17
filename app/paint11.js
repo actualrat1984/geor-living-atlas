@@ -88,6 +88,7 @@ function draw(c,t,plane,X=x,Y=y,Z=z,w=W,h=H,texture=false){
     for(const {n,poly} of revised)if(overlaps(bounds(poly),box))tint12(c,poly,n.fill,Z)
    }
    for(const a of rows){
+    if(a.type==='subdivision')continue;
     if(a.type==='claim'&&ids.has(a.owner))continue;
     if(a.layer!==l.id)continue;
     c.globalAlpha=l.opacity;
@@ -100,6 +101,7 @@ function draw(c,t,plane,X=x,Y=y,Z=z,w=W,h=H,texture=false){
    }
   }
   c.restore();
+  drawSubdivisions12(c,t,plane,L,Y,Z,w,h,box,texture);
   if(!texture&&opts.hierarchy)hierarchy12(c,t,plane,L,Y,Z,w,h,box);
   if(!texture&&revised.length){
    c.save();c.translate(L,Y);c.scale(Z,Z);

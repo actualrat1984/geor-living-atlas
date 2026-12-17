@@ -7,9 +7,10 @@ const layers0=defaults.map((name,i)=>({id:'layer-'+i,type:'layer',name,visible:t
 const fillColors=['#ab7256','#a59a54','#738c59','#608d84','#6986a4','#907599','#c38780','#c8b48f'];
 const sovereignties=['Independent','Vassal','Tributary','Protectorate','Colony','Constituent'];
 const ranks=['Empire','Kingdom','Republic','Grand Duchy','Duchy','Principality','County','City-State','Free City','Territory'];
+const subTiers=['Province','Duchy','County','District'];
 let project=initial(),items=new Map(),db=null,dirty=false,saveText='Ready',edition=0,saveVersion=0;
 let current='',chosen='',tab='Nations',toolName='Select',sketch=[],pointer=null,cursor=null,hint='',working=false,fold=false;
-const opts={start:597,end:610,plane:'surface',radius:24,hard:80,strength:90,rough:12,landOnly:true,source:'',snap:true,pin:true,custom:'',color:'#789361',stamp:'Town',biome:'Grass',size:20,style:'River',asset:'',showOriginal:true,hierarchy:false};
+const opts={start:597,end:610,plane:'surface',radius:24,hard:80,strength:90,rough:12,landOnly:true,source:'',snap:true,pin:true,custom:'',color:'#789361',stamp:'Town',biome:'Grass',size:20,style:'River',asset:'',showOriginal:true,hierarchy:false,showSubs:false};
 const time=()=>({start:opts.start,end:opts.end,plane:opts.plane});
 const anyDate={start:-15000,end:610,plane:'surface'};
 const get=id=>items.get(id)||library.get(id)||layers0.find(a=>a.id===id);
@@ -24,11 +25,12 @@ const shortText=(v,max=240)=>v===undefined||typeof v==='string'&&v.length<=max;
 const longText=(v,max=4000)=>v===undefined||typeof v==='string'&&v.length<=max;
 const idList=v=>v===undefined||Array.isArray(v)&&v.length<=40&&v.every(okid);
 const optYear=v=>v===undefined||v===''||v===null||inCalendar(v);
+const validPoly=poly=>Array.isArray(poly)&&poly.length&&poly.every(p=>Array.isArray(p)&&p.length&&p.every(r=>Array.isArray(r)&&r.length>=4&&r.every(xy)&&r[0][0]===r.at(-1)[0]&&r[0][1]===r.at(-1)[1]));
 function valid(a){
  if(!a||!okid(a.id)||typeof a.name!=='string'||a.name.length>180||a.remove!==undefined||a.type!=='asset'&&a.src!==undefined)return false;
  if(a.type==='layer')return !a.layer&&range(a.opacity,0,1)&&range(a.order,-1e6,1e6)&&typeof a.visible==='boolean'&&typeof a.locked==='boolean';
- if(a.type!=='nation'&&a.capitalPin!==undefined)return false;
- if(!['land','claim'].includes(a.type)&&a.poly!==undefined||a.type!=='path'&&a.points!==undefined)return false;
+ if(!['nation','subdivision'].includes(a.type)&&a.capitalPin!==undefined)return false;
+ if(!['land','claim','subdivision'].includes(a.type)&&a.poly!==undefined||a.type!=='path'&&a.points!==undefined)return false;
  if(a.type==='asset')return !a.layer&&typeof a.src==='string'&&/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(a.src);
  if(!inCalendar(a.start)||!inCalendar(a.end)||a.start>a.end||!['sky','surface','below'].includes(a.plane))return false;
  if(a.from12!==undefined&&!okid(a.from12))return false;
@@ -43,8 +45,11 @@ function valid(a){
  }
  if(a.type==='path'&&a.pin!==undefined)return false;
  if(!okid(a.layer)||a.alpha!==undefined&&!range(a.alpha,0,1))return false;
+ if(a.type==='subdivision'){
+  return a.name.trim()&&okid(a.owner)&&subTiers.includes(a.tier)&&color(a.fill)&&validPoly(a.poly)&&(!a.parentSub||okid(a.parentSub))&&(!a.pin||xy(a.pin))&&(!a.capitalPin||xy(a.capitalPin))&&shortText(a.capital,240)&&shortText(a.ruler,160)&&longText(a.notes,4000)
+ }
  if(a.type!=='claim'&&a.owner!==undefined)return false;
- if(a.type==='claim'||a.type==='land')return (!a.owner||okid(a.owner))&&color(a.fill)&&Array.isArray(a.poly)&&a.poly.length&&a.poly.every(p=>Array.isArray(p)&&p.length&&p.every(r=>Array.isArray(r)&&r.length>=4&&r.every(xy)&&r[0][0]===r.at(-1)[0]&&r[0][1]===r.at(-1)[1]));
+ if(a.type==='claim'||a.type==='land')return (!a.owner||okid(a.owner))&&color(a.fill)&&validPoly(a.poly);
  if(a.type==='path')return Array.isArray(a.points)&&a.points.length>=2&&a.points.every(xy)&&range(a.size,.000001,1000)&&color(a.fill);
  return ['label','stamp'].includes(a.type)&&xy(a.pin)&&range(a.size,.000001,3000)&&color(a.fill)&&range(a.rotation,-360,360)&&range(a.curve,-180,180)&&range(a.spacing,-20,100)&&range(a.alpha,0,1)&&range(a.min,0,2e6)&&range(a.max,a.min,2e6)&&(!a.asset||okid(a.asset))
 }
@@ -61,6 +66,7 @@ function check(p){
    known.set(a.id,a)
   }
   for(const a of row.put){
+   if(a.remove===true)continue;
    if(a.from12&&known.get(a.from12)?.type!=='nation'||a.layer&&known.get(a.layer)?.type!=='layer'||a.owner&&known.get(a.owner)?.type!=='nation')throw Error('Missing layer or nation');
    for(const id of [a.flag,a.arms,a.asset])if(id&&known.get(id)?.type!=='asset')throw Error('Unknown image');
    if(a.type==='nation'){
@@ -68,6 +74,14 @@ function check(p){
     while(link){if(seen.has(link)||known.get(link)?.type!=='nation')throw Error('Invalid parent chain');seen.add(link);link=known.get(link).parent}
     for(const rel of [a.predecessors,a.successors])if(rel){
      for(const id of rel)if(id===a.id||known.get(id)?.type!=='nation')throw Error('Invalid lineage reference')
+    }
+   }
+   if(a.type==='subdivision'){
+    let link=a.parentSub;const seen=new Set([a.id]);
+    while(link){
+     const pSub=known.get(link);
+     if(seen.has(link)||pSub?.type!=='subdivision'||pSub.owner!==a.owner)throw Error('Invalid subdivision parent');
+     seen.add(link);link=pSub.parentSub
     }
    }
   }
@@ -137,7 +151,7 @@ function download(name,data){
  const a=document.createElement('a');a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([JSON.stringify(data)],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
 function layerFor(type){
- const id=opts.custom||'layer-'+({land:0,claim:1,path:2,stamp:3,label:4}[type]);
+ const id=opts.custom||'layer-'+({land:0,claim:1,subdivision:1,path:2,stamp:3,label:4}[type]);
  const layer=get(id)||layers0.find(l=>l.id===id);
  if(layer?.locked||!layer?.visible)throw Error('Unlock and show this layer first.');
  return id
