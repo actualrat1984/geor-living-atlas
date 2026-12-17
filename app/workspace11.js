@@ -128,7 +128,7 @@ views.studioRecord=id=>{
  (a.imperial?cap('Erisian Empire'):'')+(a.capital?note('Capital · '+a.capital):'')+(a.government?note(a.government):'')+note(a.notes)+
  (a.parent?btn('sRecord',nation(a.parent).name,a.parent,'Parent'):'')+children.map(n=>btn('sRecord',n.name,n.id,'Holding')).join('')+
  (a.link&&/^https?:\/\//i.test(a.link)?'<a rel="noopener noreferrer" target="_blank" href="'+esc(a.link)+'">Reference ↗</a>':note(a.link))+
- btn('sEdit','Edit in Studio',id)+(region(id)?btn('place','Original record',region(id)):outerId(id)?btn('area','Original area',outerId(id)):'')]
+ (region(id)?btn('place','Original record',region(id)):outerId(id)?btn('area','Original area',outerId(id)):'')]
 };
 function useTool(t){
  if(t==='Select'&&tab!=='Nations'&&!creating)tab='Nations';
@@ -352,5 +352,14 @@ function hoverAt(a,b){
  clearHover();const el=$('tooltip');el.textContent=nation(id)?.name||'Unclaimed';el.hidden=false;el.style.left=lim(a+12,0,W-el.offsetWidth)+'px';el.style.top=Math.max(0,b-35)+'px';ink.style.cursor='pointer';return true
 }
 function importBackup(p,overwrite,session){if(p?.ops.length&&(overwrite||!project.ops.length))replace(p,session)}
-return {init,draw,globeArt,preview,exit,flush,search,click,hoverAt,check,importBackup,key,pick,mesh,nation,backup:()=>project,original:()=>opts.showOriginal,invalidate}
+// A mold patch from the Mold Editor: one journal operation. Removals of claims already gone are dropped. Throws when invalid.
+function applyPatch(title,put){
+ put=put.filter(a=>a?.remove!==true||items.has(a.id));
+ if(!put.length)return 0;
+ commit(title,put);
+ return put.filter(a=>a.type==='claim').length
+}
+// Undo the latest operation when it came from a mold; false otherwise
+function undoMold(){const op=project.ops[project.cursor-1];if(!op?.title.startsWith('Mold · '))return false;seek(project.cursor-1);return op.title}
+return {init,draw,globeArt,preview,exit,flush,search,click,hoverAt,check,importBackup,applyPatch,undoMold,key,pick,mesh,nation,backup:()=>project,original:()=>opts.showOriginal,invalidate}
 })();

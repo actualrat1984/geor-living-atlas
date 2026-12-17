@@ -12,6 +12,14 @@ the same land share within 0.1 percent, and its scale in kilometres. The
 studio, recovery, workshop, browser and history tests open the hidden editors
 directly to keep older data paths covered. All checks used Chromium, not Brave.
 
+The round trip in tests/molds.cjs: Grimmel Republic opens in the editor with its
+59 atlas nations as states (one tagged geor.r-grimmel-republic). A 150-cell nation
+carved from Grimmel is applied back as one claim and one new Studio nation, which
+Studio.pick reports at that position. A rectangle dragged with the region tool
+around the same place opens with the new nation among its states. Undo restores
+the original map. Claims follow the editor's cells, so their edges are angular
+up close.
+
 ---
 Ge’or Living Atlas 11.6 | 2026-12-16
 

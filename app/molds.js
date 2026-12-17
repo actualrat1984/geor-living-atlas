@@ -1,6 +1,9 @@
-// Generate mold: hand a nation's region to the Ge'or Mold Editor (Geor-Mold-Editor.html, a private fork of
-// Azgaar's Fantasy Map Generator kept in the same folder as this atlas). Only land and water leave the atlas:
-// the editor adds relief, rivers and biomes and leaves the politics blank. Nothing here edits the atlas.
+// Molds: hand a region of Ge'or to the Ge'or Mold Editor (Geor-Mold-Editor.html, a private fork of Azgaar's
+// Fantasy Map Generator kept in the same folder as this atlas), and take its finished borders back.
+// A mold carries its frame on the planet sheet (8000 × 4000 units), land and water, and the owner of every pixel
+// (the original rasters, overlaid by changes applied earlier). The editor adds relief and returns only the cells
+// whose owner changed, as Studio claims in planet units. Those apply through the Studio journal, so they render,
+// save, back up and undo like any local change and can be baked with src/apply_studio.py.
 const MOLD_EDITOR='Geor-Mold-Editor.html',MOLD_SIDE=1200,MOLD_KM=6.172; // km per planet unit, as in survey.js
 let moldWindow=null,moldPending=null,moldTimer=0;
 function moldNote(text){
@@ -11,34 +14,57 @@ function moldNote(text){
  el.textContent=text;el.hidden=false;clearTimeout(moldTimer);moldTimer=setTimeout(()=>{el.hidden=true},6000)
 }
 function moldPrepare(){prepare(earth);prepare(outer);prepare(margin)}
-// Land at a planet position: the regional sheet inside its frame (with the world areas of its margin), the planet elsewhere.
-function moldLand(u,v){
- u=((u%PW)+PW)%PW;
- if(v<0||v>=PH)return false;
+const moldPlane=()=>strata==='combined'?'surface':strata;
+// The Studio id of the original owner at a planet position: the regional sheet inside its frame (with the world
+// areas of its margin), the planet elsewhere. '' is water or unowned land, null is outside the sheets.
+function moldBase(u,v){
  const i=(u-ox)/ux,j=(v-oy)/uy;
- if(i>=0&&j>=0&&i<earth.w&&j<earth.h)return owner(earth,i,j)>0||owner(margin,i,j)>0;
- return owner(outer,u,v)>0
+ if(i>=0&&j>=0&&i<earth.w&&j<earth.h){
+  const k=owner(earth,i,j);if(k)return parts[k]?'r-'+parts[k].id:'';
+  const m=owner(margin,i,j);return m&&areas[m]?'w-'+areas[m].id:''
+ }
+ const n=owner(outer,u,v);return n&&areas[n]?'w-'+areas[n].id:''
 }
-// A nation's box in planet units, widened so the mold shows its coasts and neighbours.
-function moldFrame([l,t,r,b]){
- const pad=Math.max((r-l)*.45,(b-t)*.45,18);
- l-=pad;r+=pad;t=Math.max(0,t-pad);b=Math.min(PH,b+pad);
- return [l,t,r,b]
+// Land is any owned position of the original sheets. Changes applied earlier can move owners, not coasts.
+function moldOwner(u,v,edited){
+ const base=moldBase(u,v);
+ if(!base||!edited)return base;
+ const id=Studio.pick([u,v],year,moldPlane(),true);
+ return id===null?base:id||'unowned'
 }
-function moldOf(name,box){
+// A nation's box in planet units, widened so the mold shows its coasts and neighbours. Frames stay on the sheet.
+function moldFrame([l,t,r,b],pad=Math.max((r-l)*.45,(b-t)*.45,18)){
+ return [Math.max(0,l-pad),Math.max(0,t-pad),Math.min(PW,r+pad),Math.min(PH,b+pad)]
+}
+function moldOf(name,frame){
  moldPrepare();
- const [l,t,r,b]=moldFrame(box),scale=MOLD_SIDE/Math.max(r-l,b-t);
+ const [l,t,r,b]=frame,scale=MOLD_SIDE/Math.max(r-l,b-t);
  const width=Math.max(2,Math.round((r-l)*scale)),height=Math.max(2,Math.round((b-t)*scale));
- const land=new Uint8Array(width*height);
- for(let py=0;py<height;py++)for(let px=0;px<width;px++)
-  land[py*width+px]=moldLand(l+(px+.5)/scale,t+(py+.5)/scale)?1:0;
+ const land=new Uint8Array(width*height),owners=new Uint16Array(width*height),index=new Map(),nations=[];
+ const edited=Studio.backup().ops.length>0;
+ for(let py=0;py<height;py++)for(let px=0;px<width;px++){
+  const id=moldOwner(l+(px+.5)/scale,t+(py+.5)/scale,edited),cell=py*width+px;
+  if(!id)continue;
+  land[cell]=1;
+  if(id==='unowned')continue;
+  if(!index.has(id)){
+   const n=Studio.nation(id);
+   index.set(id,nations.length+1);
+   nations.push({key:id,name:n?.name||id,fill:/^#[0-9a-f]{6}$/i.test(n?.fill)?n.fill:'#9a9a7a'})
+  }
+  owners[cell]=index.get(id)
+ }
+ const id=name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)+'-'+Date.now().toString(36);
  // the planet sheet is equirectangular, pole to pole over PH units: the editor's climate follows the real latitude
- return {id:Date.now()+Math.random(),name,source:'atlas',width,height,land,kmPerPixel:MOLD_KM/scale,latitude:{north:90-t/PH*180,span:(b-t)/PH*180}}
+ return {id:Date.now()+Math.random(),name,source:'atlas',width,height,land,owners,nations,kmPerPixel:MOLD_KM/scale,
+  latitude:{north:90-t/PH*180,span:(b-t)/PH*180},world:{id,frame:[l,t,r,b],year,plane:moldPlane()}}
 }
 function regionalBox(k){const s=earth.shapes[k].box;return [ox+s[0]*ux,oy+s[1]*uy,ox+s[2]*ux,oy+s[3]*uy]}
+const areaMold=n=>moldOf(areaName(n),moldFrame(areas[n].box));
+const regionMold=k=>moldOf(parts[k].name,moldFrame(regionalBox(k)));
 function selectedMold(){
- if(page==='area'&&areaOpen)return moldOf(areaName(areaOpen),areas[areaOpen].box);
- if(selected&&earth.shapes[selected])return moldOf(parts[selected].name,regionalBox(selected));
+ if(page==='area'&&areaOpen)return areaMold(areaOpen);
+ if(selected&&earth.shapes[selected])return regionMold(selected);
  return null
 }
 // Open the editor (or reuse it) and send the mold once it says it is ready.
@@ -61,12 +87,73 @@ function downloadMold(mold){
  g.putImageData(img,0,0);
  const a=document.createElement('a');a.download=mold.name.replace(/[\\/:*?"<>|]+/g,' ').trim()+' mold.png';
  a.href=c.toDataURL('image/png');a.click();
- moldNote('Saved '+a.download+'. Open it with Import mold in the Mold Editor.')
+ moldNote('Saved '+a.download+'. Open it with Import mold in the Mold Editor. An image mold has no world coordinates.')
+}
+// Apply a mold's patch through the Studio journal: one undoable operation, replacing that mold's earlier claims.
+function applyMoldPatch(p){
+ if(p?.type!=='geor-apply'||!Array.isArray(p.put)||typeof p.title!=='string')throw Error('This is not a mold patch');
+ const claims=Studio.applyPatch(p.title.slice(0,180),p.put);
+ requestPaint();
+ moldNote('Applied '+claims+' region'+(claims===1?'':'s')+' from '+p.name+' to the world map. Undo or export it in Backup & restore.');
+ return claims
 }
 window.addEventListener('message',e=>{
  const type=e.data?.type;
  if(!moldWindow||e.source!==moldWindow)return;
  if(type==='geor-mold-ready'&&moldPending){moldWindow.postMessage({type:'geor-mold',mold:moldPending},'*');moldPending=null}
  else if(type==='geor-mold-request'){const m=selectedMold();if(m)moldWindow.postMessage({type:'geor-mold',mold:m},'*');else moldNote('Select a nation in the atlas first')}
+ else if(type==='geor-apply'){
+  try{moldWindow.postMessage({type:'geor-applied',claims:applyMoldPatch(e.data)},'*')}
+  catch(err){moldNote('The mold could not be applied: '+err.message);moldWindow.postMessage({type:'geor-apply-failed',error:err.message},'*')}
+ }
 });
-actions.mold=v=>generateMold(v[0]==='w'?moldOf(areaName(+v.slice(1)),areas[+v.slice(1)].box):moldOf(parts[+v].name,regionalBox(+v)));
+// The patch file the editor saves when this atlas was closed.
+function applyMoldFile(file){
+ file.text().then(text=>applyMoldPatch(JSON.parse(text))).catch(err=>moldNote('The mold file could not be applied: '+err.message))
+}
+
+// Region tool: the square button beside the zoom controls. Drag a rectangle on the map to mold that region.
+let moldSelecting=false,moldStart=null;
+function moldBox(){
+ let el=document.getElementById('moldBox');
+ if(!el){el=document.createElement('div');el.id='moldBox';
+  el.style.cssText='position:absolute;z-index:7;border:2px dashed #f4d58d;background:rgba(244,213,141,.12);pointer-events:none;display:none';
+  stage.append(el)}
+ return el
+}
+function setMoldSelecting(on){
+ moldSelecting=on;moldStart=null;moldBox().style.display='none';
+ $('moldRegion')?.setAttribute('aria-pressed',String(on));
+ ink.style.cursor=on?'crosshair':'';
+ if(on)moldNote('Drag a rectangle over the region to mold. Esc cancels.')
+}
+function moldPoint(e){const r=stage.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+stage.addEventListener('pointerdown',e=>{
+ if(!moldSelecting||e.button!==0)return;
+ e.preventDefault();e.stopImmediatePropagation();moldStart=moldPoint(e);stage.setPointerCapture?.(e.pointerId)
+},true);
+stage.addEventListener('pointermove',e=>{
+ if(!moldSelecting||!moldStart)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ const [a,b]=moldPoint(e),el=moldBox();
+ Object.assign(el.style,{display:'block',left:Math.min(a,moldStart[0])+'px',top:Math.min(b,moldStart[1])+'px',width:Math.abs(a-moldStart[0])+'px',height:Math.abs(b-moldStart[1])+'px'})
+},true);
+stage.addEventListener('pointerup',e=>{
+ if(!moldSelecting||!moldStart)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ const [a,b]=moldPoint(e),start=moldStart;setMoldSelecting(false);
+ if(Math.abs(a-start[0])<8||Math.abs(b-start[1])<8){moldNote('Drag a larger rectangle to mold a region');return}
+ const p=coordinates(Math.min(a,start[0]),Math.min(b,start[1])),q=coordinates(Math.max(a,start[0]),Math.max(b,start[1]));
+ if(q[0]<p[0])q[0]+=PW; // the rectangle crossed the date line
+ if(q[0]>PW){p[0]-=Math.max(0,q[0]-PW);q[0]=PW} // frames stay on the sheet
+ const frame=moldFrame([Math.max(0,p[0]),p[1],q[0],q[1]],0);
+ const lat=v=>Math.abs(90-v/PH*180).toFixed(0)+'°'+(v<PH/2?'N':'S'),lon=u=>Math.abs(u/PW*360-180).toFixed(0)+'°'+(u<PW/2?'W':'E');
+ generateMold(moldOf('Region '+lat((frame[1]+frame[3])/2)+' '+lon((frame[0]+frame[2])/2),frame))
+},true);
+['click','dblclick'].forEach(t=>stage.addEventListener(t,e=>{if(moldSelecting){e.stopImmediatePropagation();e.preventDefault()}},true));
+window.addEventListener('keydown',e=>{if(moldSelecting&&e.key==='Escape')setMoldSelecting(false)});
+$('moldRegion')?.addEventListener('click',()=>setMoldSelecting(!moldSelecting));
+actions.mold=v=>generateMold(v[0]==='w'?areaMold(+v.slice(1)):regionMold(+v));
+actions.moldFile=()=>$('moldFile').click();
+actions.moldUndo=()=>{const title=Studio.undoMold();moldNote(title?'Undid '+title.replace('Mold · ','')+'.':'The latest change is not an applied mold.');requestPaint()};
+$('moldFile').onchange=e=>{const f=e.target.files[0];if(f)applyMoldFile(f);e.target.value=''};

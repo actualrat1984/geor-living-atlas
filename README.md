@@ -8,11 +8,18 @@ Open **Geor-Atlas-14.0.html** in a desktop browser with JavaScript enabled. The 
 
 The atlas is a viewer. Nations are created in the **Ge’or Mold Editor**, a private fork of Azgaar’s Fantasy Map Generator kept in the repository actualrat1984/geor-mold-editor. Put **Geor-Mold-Editor.html** in the same folder as this atlas.
 
-A mold is a blank, zoomed copy of a region: its coastline, lakes and generated relief, rivers and biomes, without nations, cultures or towns. Select a nation on the map or in the World register and choose **Generate mold**. The editor opens in a new tab with that nation’s region, its real latitude and its scale in kilometres. Build nations there with Azgaar’s own States, Provinces and Paint tools, and save the result as a .map file.
+A mold is a zoomed copy of a region with its place on the world map: its coastline, lakes and generated relief, rivers and biomes, and the nations that own it, each with its atlas name, colour and borders. There are two ways to make one:
 
-If the editor is not beside the atlas, or the browser blocks the new tab, the atlas downloads the region as a mold image instead. Open it with **Import mold** in the editor. **Import mold** also turns any map image whose land is surrounded by water into a mold.
+- Select a nation on the map or in the World register and choose **Generate mold**. The mold covers that nation and its neighbours.
+- Choose the dashed square below the zoom buttons and drag a rectangle on the map. The mold covers exactly that rectangle. Esc cancels.
 
-12.0–13.0 and the 11.6 Map Studio are no longer reachable from the interface. Their code remains, so older backups, projects and draft journals still load and still render.
+The editor opens in a new tab with the region at its real latitude and its scale in kilometres. Draw or reshape nations there with Azgaar’s States, Provinces and Paint tools, then choose **Apply to worldmap** beside New Map. Only the cells whose owner changed are sent back, as territory claims in world coordinates, together with any new nations. They appear on the map at once and are saved with your other local changes. Applying the same mold again replaces its earlier claims.
+
+If the atlas was closed, the editor saves the changes as a *worldmap patch* file instead. Open **Explore → Backup & restore → Apply mold file** to add it. **Undo last applied mold** removes the latest one. The full backup carries applied molds like every other local change.
+
+A mold also includes borders applied earlier, so a region can be refined in several passes. Coastlines come from the original map and cannot be moved from a mold. If the editor is not beside the atlas or the browser blocks the new tab, the atlas downloads the region as a mold image instead. Open it with **Import mold** in the editor. An image mold has no world coordinates and cannot be applied back.
+
+12.0–13.0 and the 11.6 Map Studio are no longer reachable from the interface. Their code remains, so older backups, projects and draft journals still load and still render. Applied molds use the Studio journal, so `src/apply_studio.py` can bake them into an edition.
 
 ## Character journeys in 10.0
 
