@@ -58,6 +58,7 @@ const {pathToFileURL}=require('node:url'),{resolve}=require('node:path');
   assert.equal(await state('page'),'projects13');
   await at('#p12P13Name').fill('Geor Main Canon');
   await click('p13SaveShelf');
+  await page.waitForFunction(()=>document.querySelector('.status12')?.textContent.includes('Saved'));
   await at('#p12P13Mark').fill('Before Alternate Split');
   await click('p13AddMark');
   assert.equal(await state('Studio.backup().marks.length'),1);
@@ -71,6 +72,7 @@ const {pathToFileURL}=require('node:url'),{resolve}=require('node:path');
   // Branch an alternate timeline and verify standalone HTML export contains embedded studioSeed!
   await act('Shelf');
   await click('p13Branch');
+  await page.waitForFunction(()=>document.querySelector('.status12')?.textContent.includes('Branched'));
   assert.match(await state('Studio.backup().name'),/Branch/);
   const exportedHtml=await state('Studio.exportHtml13()');
   assert(exportedHtml.includes('<!doctype html>'));

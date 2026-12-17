@@ -62,7 +62,7 @@ const menu12={
  take:'Click the neighboring territory you want to draw from.',
  give:'Click the nation that should receive this land.',
  liege:'Click the overlord nation on the map.',
- dissolveTo:'Click the successor nation that should inherit this territory from '+dateName(year)+'.',
+ dissolveTo:'Click the successor nation that should inherit this territory from the active year.',
  capital:'Click inside the nation to place its capital.',
  guide:'Click a river or ridge drawn in the artwork or terrain tools.',
  push:'Drag an existing border. The brush controls how much moves.',
@@ -462,9 +462,13 @@ function dissolveNation12(id,successorId=''){
  const updated={...a,end:endYear,dissolved:year,native12:true};
  if(successorId&&successorId!==a.id)updated.successors=[...new Set([...(a.successors||[]),successorId])];
  const put=[updated];
- if(successorId&&m.length){
-  unlocked12(successorId);
-  put.push({id:uid(),type:'claim',owner:successorId,from12:a.id,native12:true,layer:'layer-1',fill:nation(successorId).fill,name:'Succession of '+a.name,poly:m,start:year,end:Math.max(year,610),plane:a.plane})
+ if(m.length){
+  if(successorId){
+   unlocked12(successorId);
+   put.push({id:uid(),type:'claim',owner:successorId,from12:a.id,native12:true,layer:'layer-1',fill:nation(successorId).fill,name:'Succession of '+a.name,poly:m,start:year,end:Math.max(year,610),plane:a.plane})
+  }else{
+   put.push({id:uid(),type:'claim',owner:'',from12:a.id,native12:true,layer:'layer-1',fill:'#bcb793',name:'Dissolved '+a.name,poly:m,start:year,end:Math.max(year,610),plane:a.plane})
+  }
  }
  put.push({id:uid(),type:'history',name:successorId?a.name+' dissolved into '+label12(successorId):a.name+' dissolved',kind:'Dissolution',year,subject:a.id,...(successorId?{other:successorId}:{}),notes:'',start:year,end:Math.max(year,610),plane:a.plane});
  done12('Dissolved '+a.name+' at '+dateName(year),put,successorId||'')
@@ -514,8 +518,8 @@ function applyTerrainPath12(){
  if(N.pts.length<2)throw Error('Click at least two points on the map.');
  const isMtn=N.terrainTool==='mountain';
  const row=isMtn
-  ?{id:uid(),type:'path',name:'Ridge',style:'Mountain',density:N.terrainDensity,layer:layerFor('path'),...time(),points:N.pts.slice(),size:Math.max(2,4/z),fill:'#7e6d57'}
-  :{id:uid(),type:'path',name:'River',style:'River',taper:true,layer:layerFor('path'),...time(),points:N.pts.slice(),size:Math.max(1.5,3.5/z),fill:'#417f9c'};
+  ?{id:uid(),type:'path',name:'Ridge',style:'Mountain',density:N.terrainDensity,layer:layerFor('path'),...time(),points:N.pts.slice(),size:4/z,fill:'#7e6d57'}
+  :{id:uid(),type:'path',name:'River',style:'River',taper:true,layer:layerFor('path'),...time(),points:N.pts.slice(),size:3.5/z,fill:'#417f9c'};
  done12(isMtn?'Drew mountain range':'Drew river',[row],N.id)
 }
 function eraseTerrainAt12(p){
@@ -679,12 +683,13 @@ async function switchProject13(id){
  shelfStatus13='Opened "'+entry.name+'".'
 }
 async function branchProject13(branchName=''){
- if(project.ops.length)await saveCurrentToShelf13();
  const name=(branchName||project.name+' · Alt '+dateName(year)).trim();
+ const prev=structuredClone(project),prevId=shelfActive13||'proj-'+uid().slice(2);
  const cloned=structuredClone(project);cloned.name=name;
  const newId='proj-'+uid().slice(2);
  shelfActive13=newId;
  replace(check(cloned));
+ if(prev.ops.length)await saveShelfEntry13({id:prevId,name:prev.name||'My Ge’or',data:prev});
  await saveShelfEntry13({id:newId,name,data:structuredClone(project)});
  shelfStatus13='Branched timeline "'+name+'".'
 }
@@ -1272,6 +1277,7 @@ ink.addEventListener('pointerleave',()=>{if(live12()&&!N.drag){N.hot='';N.mouse=
 document.addEventListener('keydown',e=>{
  if(!live12()||finder.open||guide.open||e.isComposing)return;
  if(e.key==='Escape')N.mode==='select'&&!N.id&&!N.pts.length?closePanel():reset12();
+ else if(e.key==='Enter'&&e.target.id==='year12'){stepYear12(e.target.value);e.target.blur()}
  else if(e.key==='Enter'&&e.target.id==='newName12'){
   if(N.mode==='placePrompt')actions.n12PlaceSave();
   else actions[N.mode==='rename'?'n12Save':'n12Start']('paint')
