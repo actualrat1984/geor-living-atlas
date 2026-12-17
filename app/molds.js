@@ -68,7 +68,7 @@ function closeRivers(land,width,height,r){
 function moldFrame([l,t,r,b],pad=Math.max((r-l)*.45,(b-t)*.45,18)){
  return [Math.max(0,l-pad),Math.max(0,t-pad),Math.min(PW,r+pad),Math.min(PH,b+pad)]
 }
-function moldOf(name,frame,side=MOLD_SIDE,density){
+function moldOf(name,frame,side=MOLD_SIDE,points){
  moldPrepare();
  const [l,t,r,b]=frame,scale=side/Math.max(r-l,b-t);
  const width=Math.max(2,Math.round((r-l)*scale)),height=Math.max(2,Math.round((b-t)*scale));
@@ -91,13 +91,13 @@ function moldOf(name,frame,side=MOLD_SIDE,density){
  const id=name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)+'-'+Date.now().toString(36);
  // the planet sheet is equirectangular, pole to pole over PH units: the editor's climate follows the real latitude
  return {id:Date.now()+Math.random(),name,source:'atlas',width,height,land,owners,nations,kmPerPixel:MOLD_KM/scale,
-  latitude:{north:90-t/PH*180,span:(b-t)/PH*180},world:{id,frame:[l,t,r,b],year,plane:moldPlane()},...(density?{density}:{})}
+  latitude:{north:90-t/PH*180,span:(b-t)/PH*180},world:{id,frame:[l,t,r,b],year,plane:moldPlane()},...(points?{points}:{})}
 }
 function regionalBox(k){const s=earth.shapes[k].box;return [ox+s[0]*ux,oy+s[1]*uy,ox+s[2]*ux,oy+s[3]*uy]}
 const areaMold=n=>moldOf(areaName(n),moldFrame(areas[n].box));
 const regionMold=k=>moldOf(parts[k].name,moldFrame(regionalBox(k)));
-// The whole planet: sampled at twice the usual size, and a denser editor grid (60,000 cells) to keep small nations
-const worldMold=()=>moldOf('Ge’or',[0,0,PW,PH],2*MOLD_SIDE,9);
+// The whole planet: sampled at twice the usual size, with 300,000 editor cells (region molds have 200,000)
+const worldMold=()=>moldOf('Ge’or',[0,0,PW,PH],2*MOLD_SIDE,300000);
 function selectedMold(){
  if(page==='area'&&areaOpen)return areaMold(areaOpen);
  if(selected&&earth.shapes[selected])return regionMold(selected);

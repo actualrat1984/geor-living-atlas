@@ -12,7 +12,7 @@ A mold is a zoomed copy of a region with its place on the world map: its coastli
 
 - Select a nation on the map or in the World register and choose **Generate mold**. The mold covers that nation and its neighbours.
 - Choose the dashed square below the zoom buttons and drag a rectangle on the map. The mold covers exactly that rectangle. Esc cancels.
-- Choose the button below it to mold the whole world map: every nation of Ge’or, at a coarser scale (one pixel is about 20 km).
+- Choose the button below it to mold the whole world map: every nation of Ge’or, at a coarser scale (one pixel is about 20 km, 300,000 editor cells). It takes about 40 seconds to open.
 
 The editor opens in a new tab with the region at its real latitude and its scale in kilometres. Draw or reshape nations there with Azgaar’s States, Provinces and Paint tools, then choose **Apply to worldmap** beside New Map. Only the cells whose owner changed are sent back, as territory claims in world coordinates, together with any new nations. They appear on the map at once and are saved with your other local changes. Applying the same mold again replaces its earlier claims.
 
