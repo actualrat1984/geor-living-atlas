@@ -21,16 +21,20 @@ the original map. Claims follow the editor's cells, so their edges are angular
 up close. A mold of Western Erisdar keeps its unclaimed land (17 percent of the
 frame) and has no river channels across it.
 
-18 December 2026 | Offline Chromium 149 (Real GPU + SVG fallback)
-The planet mold carried 566 owners at 8000 x 4000. All 566 became states with
-3x3 land subdivision (854,667 cells, smallest 18, 0 icebergs, every state pole
-inside its own state). Max zoom is 400x across 2,048 (64 x 32) GPU camera
-zones; at 300x zoom on Auris only 1/2,048 zone is drawn (59 ms zoom, 37.2 ms
-pan avg, 275 ms 40-step pan). Refine current view at 300x (~2 km / 32x32) added
-+5,141 fine cells (859,808 total) with remapped mold origin, followed by a
-385 ms carve round trip and 676 ms post-edit worldMold().
-node tests/run.cjs all, tests/molds.cjs, tests/molds-gestures.cjs (webGL: true,
-Pinc Republic reload verified), and tests/molds-world-perf.cjs all passed.
+18 December 2026 | Offline Chromium 149 (Real GTX 1050 Ti GPU + SVG fallback)
+The planet mold carried 417 canonical nations (multi-piece nations merged by key)
+at 8000 x 4000 with 2x2 land subdivision (491,147 cells, smallest 41, 0 icebergs,
+every state pole inside its own state, ~13.1-13.9 s generation). Max zoom is 400x
+across 2,048 (64 x 32) GPU camera zones (lakes, coastlines, rivers, borders and
+fused terrain/biomes/states on WebGL2). Real-input CDP TaskDuration: 6-step wheel
+zoom 349-379 ms (51-55 ms at 300x), 40-step drag pan 168-181 ms (19.9 ms/frame avg),
+vs 509-511 ms zoom / 272-321 ms pan on 996a2d47. Refine current view at 300x (~2 km
+/ 32x32) added +5,139 fine cells (496,286 total) with remapped mold origin and
+verified Undo last detail, followed by a 272-279 ms Crab Union carve round trip and
+737-902 ms post-edit worldMold(). Editor checks: tsc --noEmit (0 errors), biome lint
+(0 errors), vitest run (236/236 files, 2,707 tests passed). Atlas checks:
+node tests/run.cjs all, tests/molds.cjs, tests/molds-gestures.cjs (Pinc Republic
+reload verified), and tests/molds-world-perf.cjs all passed.
 
 Historical measurements from the previous build follow.
 Scale Engine & whole-world mold verification: node tests/run.cjs all,

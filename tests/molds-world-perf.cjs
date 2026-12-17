@@ -51,6 +51,7 @@ const gpuArgs = process.env.ATLAS_GPU === '1'
  }));
  console.log('Whole-world mold generated in', genMs, 'ms:', JSON.stringify(worldStats));
  assert.equal(worldStats.stateHalos, false, 'stateHalos should be disabled on large molds');
+ assert.equal(worldStats.landSubdivision, 2, 'whole-world default landSubdivision should be 2x2');
  assert(worldStats.cells > 180000, `expected denser land pack cells > 180000, got ${worldStats.cells}`);
  assert.equal(worldStats.states,tBuild0.nations,'no atlas entries dropped');
  assert.equal(worldStats.icebergs,0);
@@ -58,6 +59,49 @@ const gpuArgs = process.env.ATLAS_GPU === '1'
  assert(worldStats.smallest>=9,'each country has room for edits');
  assert(worldStats.zoomMax >= 400, `expected zoomMax >= 400, got ${worldStats.zoomMax}`);
  if (worldStats.glActive) assert.equal(worldStats.glZones, 2048, 'expected 2048 WebGL2 camera zones');
+
+ const mergedCounts = await popup.evaluate(() => {
+  const names = [
+   'Crab Union',
+   'United Kingdom of the Seamen, Humans, Catmen and Demons',
+   'Aocubri',
+   'South Sun Empire',
+   'Vennerian Trade Republic',
+   'Silver Republic',
+   'Yaoma Tribe',
+   'Glub Kingdom'
+  ];
+  const live = pack.states.filter(s => s.i && !s.removed);
+  return Object.fromEntries(names.map(name => [name, live.filter(s => s.name === name).length]));
+ });
+ console.log('Merged multi-piece nation counts:', JSON.stringify(mergedCounts));
+ for (const [name, count] of Object.entries(mergedCounts)) {
+  assert.equal(count, 1, `expected ${name} to merge into 1 state, got ${count}`);
+ }
+
+ // 2b. Claude's exact real-input CDP TaskDuration gesture benchmark (6 wheel steps 40ms apart + 40-step drag)
+ await popup.waitForTimeout(600);
+ const gestureClient = await context.newCDPSession(popup);
+ await gestureClient.send('Performance.enable');
+ const gestureTaskDur = async () => (await gestureClient.send('Performance.getMetrics')).metrics.find(m => m.name === 'TaskDuration').value;
+ await popup.mouse.move(714, 442);
+ let gt = await gestureTaskDur();
+ for (let i = 0; i < 6; i++) {
+  await popup.mouse.wheel(0, -220);
+  if (i < 5) await popup.waitForTimeout(40);
+ }
+ await popup.waitForTimeout(650);
+ const zoomMs = Math.round(1000 * ((await gestureTaskDur()) - gt));
+ gt = await gestureTaskDur();
+ await popup.mouse.down();
+ await popup.mouse.move(1020, 544, { steps: 40 });
+ await popup.mouse.up();
+ await popup.waitForTimeout(450);
+ const panMs = Math.round(1000 * ((await gestureTaskDur()) - gt));
+ assert.equal(await popup.locator('#map.moldMoving').count(), 0, 'moldMoving should clear after gesture');
+ console.log('Real-input gesture benchmark:', JSON.stringify({ genMs, cells: worldStats.cells, states: worldStats.states, zoomMs, panMs, glActive: worldStats.glActive, glZones: worldStats.glZones }));
+ await popup.evaluate(() => FMG.resetZoom(0));
+ await popup.waitForTimeout(250);
  for(const scale of [12,60]){
   const title=await popup.evaluate(scale=>{
    const s=pack.states.find(s=>s.name==='Pinc Republic');
@@ -148,10 +192,19 @@ const gpuArgs = process.env.ATLAS_GPU === '1'
  assert(refined.after > refined.before, 'expected refine at 300x to add cells');
  assert.equal(refined.originLen, refined.after, 'expected origin remapped to match refined cells');
 
- // 4. Carve a nation on the 300k-cell whole planet, time edit + redraw, & Apply to worldmap
+ // Verify Undo last detail restores previous cell count & origin length
+ await popup.evaluate(() => document.getElementById('addDetailButton').click());
+ await popup.locator('#georDetailView').click();
+ await popup.locator('.dialog-window .dialog-buttonset > button', { hasText: 'Undo last detail' }).click();
+ await popup.waitForFunction(prev => pack.cells.i.length === prev, beforeRefine, { timeout: 60000 });
+ const undoneOriginLen = await popup.evaluate(() => options.map.geor?.origin?.length);
+ assert.equal(undoneOriginLen, beforeRefine, 'expected Undo last detail to restore origin length');
+
+ // 4. Carve a nation from a merged multi-piece nation on the 300k-cell whole planet & Apply to worldmap
  const carved = await popup.evaluate(() => {
   const { cells, states } = pack;
-  const targetState = states.find(s => s.i && !s.removed && (s.cells || 0) > 80);
+  const targetState = states.find(s => s.i && !s.removed && s.name === 'Crab Union' && (s.cells || 0) > 80)
+   || states.find(s => s.i && !s.removed && (s.cells || 0) > 80);
   const own = cells.i.filter(c => cells.state[c] === targetState.i && c !== targetState.center);
   const seed = own[Math.floor(own.length / 2)];
   const chunk = [seed], seen = new Set(chunk);

@@ -138,7 +138,26 @@ function moldOf(name,frame,side=MOLD_SIDE,points){
  // Keep the native ownership grid. Only the unclaimed terrain needs image filtering.
  const aw=Math.min(width,2400),ah=Math.max(1,Math.round(height*aw/width));
  const art=closeRivers(moldArt(frame,aw,ah),aw,ah,Math.max(1,Math.min(6,Math.round(1.5*aw/(r-l)))));
- const outerIds=Object.fromEntries(Object.entries(areas).map(([k,n])=>[k,n?'w-'+n.id:'']));
+ // Merge multi-piece atlas nations by canonical Studio key (by key, not name) so one nation becomes one state.
+ const docKey=k=>{const o=ownerOf(k);return o?.article||o?.proposal||o?.holding||''};
+ const groupMap=new Map();
+ for(const n of areaKeys){const gk=docKey(n);if(gk){if(!groupMap.has(gk))groupMap.set(gk,[]);groupMap.get(gk).push(n)}}
+ const primaryArea=gk=>{
+  const list=groupMap.get(gk);
+  if(!list||!list.length)return 0;
+  let best=list[0];
+  for(const m of list)if(areas[m].cells[0]>areas[best].cells[0]||areas[m].cells[0]===areas[best].cells[0]&&areas[m].id<areas[best].id)best=m;
+  return best;
+ };
+ const moldAreaKey=k=>{
+  if(card(k)?.name)return 'w-'+areas[k].id;
+  const nk=ownerNation(k);
+  if(nk)return 'r-'+nk;
+  const gk=docKey(k);
+  if(gk){const p=primaryArea(gk);if(p)return 'w-'+areas[p].id}
+  return 'w-'+areas[k].id
+ };
+ const outerIds=Object.fromEntries(Object.entries(areas).map(([k,n])=>[k,n?moldAreaKey(Number(k)):'']));
  const regionIds=Object.fromEntries(Object.entries(parts).map(([k,n])=>[k,n?'r-'+n.id:'']));
  const claims=rasterizeClaims(frame,width,height,scale);
  const scanEarth=rowScanner(earth),scanMargin=rowScanner(margin),scanOuter=rowScanner(outer);
@@ -167,9 +186,14 @@ function moldOf(name,frame,side=MOLD_SIDE,points){
    let idx=index.get(id);
    if(!idx){
     const n=Studio.nation(id);
+    let display=n?.name||id;
+    if(id.startsWith('w-')){
+     const a=areaById.get(id.slice(2)),o=a!=null?ownerOf(a):null,gk=a!=null?docKey(a):'';
+     if(o?.owner&&!card(a)?.name&&(groupMap.get(gk)?.length||0)>1)display=o.owner;
+    }
     idx=nations.length+1;
     index.set(id,idx);
-    nations.push({key:id,name:n?.name||id,fill:/^#[0-9a-f]{6}$/i.test(n?.fill)?n.fill:'#9a9a7a'})
+    nations.push({key:id,name:display,fill:/^#[0-9a-f]{6}$/i.test(n?.fill)?n.fill:'#9a9a7a'})
    }
    owners[cell]=idx
   }

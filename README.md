@@ -12,7 +12,7 @@ A mold is a zoomed copy of a region with its place on the world map: its coastli
 
 - Select a nation on the map or in the World register and choose **Generate mold**. The mold covers that nation and its neighbours.
 - Choose the dashed square below the zoom buttons and drag a rectangle on the map. The mold covers exactly that rectangle. Esc cancels.
-- Choose the button below it for a whole-world mold. The 8,000 × 4,000 ownership grid preserves all 566 territories (`3×3` land subdivision + organic jittered small-country cells). Zoom up to `400×` (with 2,048 GPU camera zones) and use **Add detail** (`Refine current view` or drag a box) for `~1–2 km` county cells anywhere on the planet. For dedicated regional relief, use the rectangle tool.
+- Choose the button below it for a whole-world mold. The 8,000 × 4,000 ownership grid merges multi-piece territories by canonical key into 417 nations (`2×2` land subdivision, ~491k cells, ~13 s open). Zoom up to `400×` (with 2,048 GPU camera zones) and use **Add detail** (`Refine current view`, drag a box, or `Undo last detail`) for `~1–2 km` county cells anywhere on the planet. For dedicated regional relief, use the rectangle tool.
 
 The editor opens in a new tab with the region at its real latitude and its scale in kilometres. Draw or reshape nations there with Azgaar’s States, Provinces and Paint tools, then choose **Apply to worldmap** beside New Map. Only the cells whose owner changed are sent back, as territory claims in world coordinates, together with any new nations. They appear on the map at once and are saved with your other local changes. Applying the same mold again replaces its earlier claims.
 
