@@ -14,7 +14,7 @@ const {pathToFileURL}=require('node:url'),{resolve}=require('node:path');
   const move=(u,v,o)=>page.mouse.move(box.x+cx+u,box.y+cy+v,o);
   const tap=(u=0,v=0,button='left')=>page.mouse.click(box.x+cx+u,box.y+cy+v,{button});
   const drag=async(a,b,x,y)=>{await move(a,b);await page.mouse.down();await move(x,y,{steps:10});await page.mouse.up()};
-  const count=async n=>assert.equal(await state('Studio.backup().cursor'),n);
+  const waitCount=async n=>page.waitForFunction(k=>Studio.backup().cursor===k,n);
 
   await state('glide(...mark(keys.orion),fit*120,0)');
   await page.waitForFunction(()=>z/fit>115);
@@ -23,24 +23,24 @@ const {pathToFileURL}=require('node:url'),{resolve}=require('node:path');
   // 12.8 Native Terrain Mode: paint woodland, draw mountain range, draw tapered river.
   await act('Tab','terrain');
   await act('TerrainTool','forest');
-  await drag(-90,-20,-30,10);await count(1);
+  await drag(-90,-20,-30,10);await waitCount(1);
   await act('TerrainTool','mountain');
-  await tap(-120,-80);await tap(-40,-60);await tap(40,-75);await act('Finish');await count(2);
+  await tap(-120,-80);await tap(-40,-60);await tap(40,-75);await act('Finish');await waitCount(2);
   await act('TerrainTool','river');
-  await tap(-100,40);await tap(-10,55);await tap(90,70);await act('Finish');await count(3);
+  await tap(-100,40);await tap(-10,55);await tap(90,70);await act('Finish');await waitCount(3);
   const riverOp=await state('Studio.backup().ops[2].put[0]');
   assert.equal(riverOp.style,'River');assert.equal(riverOp.taper,true);
 
   // 12.9 Native Places & Infrastructure Mode: place two settlements and connect with a Highway.
   await act('Tab','places');
   await act('PlaceTool','settlement');await act('SettleKind','Fortress');
-  await tap(-60,0);await at('#newName12').fill('Ironwatch Keep');await at('#s12Pop').fill('3,200');await act('PlaceSave');await count(4);
+  await tap(-60,0);await at('#newName12').fill('Ironwatch Keep');await at('#s12Pop').fill('3,200');await act('PlaceSave');await waitCount(4);
   await act('SettleKind','Port');
-  await tap(70,20);await at('#newName12').fill('Saltmere Harbor');await act('PlaceSave');await count(5);
+  await tap(70,20);await at('#newName12').fill('Saltmere Harbor');await act('PlaceSave');await waitCount(5);
   const places=await state('Studio.settlements()');
   assert.equal(places.length,2);
   await act('PlaceTool','path');await act('PathKind','Highway');
-  await tap(-60,0);await tap(0,10);await tap(70,20);await act('Finish');await count(6);
+  await tap(-60,0);await tap(0,10);await tap(70,20);await act('Finish');await waitCount(6);
   const hw=await state('Studio.backup().ops[5].put[0]');
   assert.equal(hw.style,'Highway');
 
@@ -55,6 +55,7 @@ const {pathToFileURL}=require('node:url'),{resolve}=require('node:path');
   // 13.0 Projects, Alternate Timelines, Before/After Comparison & Standalone HTML Export.
   await at('#studioButton').click();
   await act('Shelf');
+  await at('#p12P13Name').waitFor({state:'visible'});
   assert.equal(await state('page'),'projects13');
   await at('#p12P13Name').fill('Geor Main Canon');
   await click('p13SaveShelf');
@@ -71,6 +72,7 @@ const {pathToFileURL}=require('node:url'),{resolve}=require('node:path');
 
   // Branch an alternate timeline and verify standalone HTML export contains embedded studioSeed!
   await act('Shelf');
+  await at('#p12P13Name').waitFor({state:'visible'});
   await click('p13Branch');
   await page.waitForFunction(()=>document.querySelector('.status12')?.textContent.includes('Branched'));
   assert.match(await state('Studio.backup().name'),/Branch/);

@@ -387,8 +387,9 @@ function promoteDivision12(divId,asVassal=false){
  const n={id:newId,type:'nation',name:d.name,fill:d.fill,rank:ranks.includes(d.tier)?d.tier:'Territory',sovereignty:asVassal?'Vassal':'Independent',parent:asVassal?owner.id:'',capital:d.capital||'',ruler:d.ruler||'',population:d.population||'',notes:d.notes||'',founded:year,predecessors:[owner.id],pin:insidePoint(m),...(d.capitalPin?{capitalPin:d.capitalPin}:{}),...time(),native12:true};
  const claimRow={id:uid(),type:'claim',owner:newId,from12:owner.id,native12:true,layer:'layer-1',fill:n.fill,name:'Promoted '+d.name,poly:m,...time()};
  const hist={id:uid(),type:'history',name:d.name+' separated from '+owner.name,kind:'Independence',year,subject:newId,other:owner.id,notes:'Promoted from '+d.tier,...time()};
- const put=[n,claimRow,hist,{id:d.id,remove:true}];
- for(const child of divisions(owner.id,year,opts.plane))if(child.parentDiv===d.id)put.push({id:child.id,remove:true});
+ const retire=div=>year>div.start?{...div,end:year-1}:{id:div.id,remove:true};
+ const put=[n,claimRow,hist,retire(d)];
+ for(const child of divisions(owner.id,year,opts.plane))if(child.parentDiv===d.id)put.push(retire(child));
  commit('Promoted '+d.name+' to nation',put);
  if(live12())reset12(newId,'Promoted '+d.name+' · Ctrl+Z to undo');
  else openView('studioRecord',newId)
@@ -999,7 +1000,7 @@ const commands12={
  YearStep:d=>stepYear12(year+Number(d)),
  Cancel:()=>reset12(),Undo:()=>undo12(-1),Redo:()=>undo12(1),
  Project:()=>download('Geor.geor',project),
- Shelf:()=>{loadShelf13().then(()=>{shelfStatus13='';openView('projects13')})},
+ Shelf:()=>{shelfStatus13='';openView('projects13');loadShelf13().then(()=>{if(page==='projects13')refresh()})},
  History:()=>openView('history12'),
  CompareOff:()=>{opts.compareAt=null;invalidate();if(live12())show12();else refresh()},
  Tools:()=>{current=N.id;tab='Nations';toolName='Select';openView('studio')},

@@ -17,8 +17,11 @@ const {pathToFileURL}=require('node:url'),{resolve}=require('node:path');
 
   await state('glide(...mark(keys.orion),fit*150,0)');
   await page.waitForFunction(()=>z/fit>145);
+  await at('#studioButton').click();
 
-  // 12.6: Subdivide Orion into a Duchy, verify it stays clipped inside Orion and is searchable.
+  // Set editing year to 410 AGD, then subdivide Orion into a Duchy.
+  await at('#year12').fill('410');await at('#year12').press('Enter');
+  assert.equal(await state('year'),410);
   await tap(0,0,'right');await act('Subdivide');
   await act('DivTier','Duchy');
   await at('#newName12').fill('Duchy of Velmere');
@@ -38,7 +41,7 @@ const {pathToFileURL}=require('node:url'),{resolve}=require('node:path');
   await click('d12Save');await count(2);
   assert.equal((await state('Studio.divisions("r-orion")'))[0].ruler,'Duchess Lyra');
 
-  // 12.7: Move editing year to 420 AGD and promote Duchy of Velmere into an independent nation!
+  // 12.7: Move editing year to 420 AGD and promote Duchy of Velmere into an independent nation.
   await at('#year12').fill('420');await at('#year12').press('Enter');
   assert.equal(await state('year'),420);
   await tap(0,0,'right');await act('DivPromote',divs[0].id);await count(3);
@@ -47,13 +50,15 @@ const {pathToFileURL}=require('node:url'),{resolve}=require('node:path');
   assert.equal(await state('Studio.nation("'+velId+'").name'),'Duchy of Velmere');
   assert.equal(await state('Studio.nation("'+velId+'").founded'),420);
 
-  // Check time-travel: in 419 AGD Orion still holds the land; in 420 AGD Velmere holds it!
+  // Check time-travel: in 419 AGD Orion owns the land with Duchy of Velmere intact; in 420 AGD Velmere is independent.
   await act('YearStep','-1');
   assert.equal(await state('year'),419);
   assert.equal(await pick(),'r-orion');
+  assert.equal((await state('Studio.divisions("r-orion")')).length,1);
   await act('YearStep','1');
   assert.equal(await state('year'),420);
   assert.equal(await pick(),velId);
+  assert.equal((await state('Studio.divisions("r-orion")')).length,0);
 
   // Move to 480 AGD and dissolve Velmere back into Orion.
   await at('#year12').fill('480');await at('#year12').press('Enter');
