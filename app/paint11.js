@@ -7,6 +7,31 @@ function asset(id){
  }
  const im=assets.get(a);return im.naturalWidth?im:null
 }
+const pathCache=new WeakMap();
+function path2d(poly){
+ let p=pathCache.get(poly);if(p)return p;
+ p=new Path2D();
+ for(const group of poly)for(const r of group){
+  p.moveTo(...r[0]);for(let i=1;i<r.length;i++)p.lineTo(...r[i]);p.closePath()
+ }
+ pathCache.set(poly,p);return p
+}
+let grainPat=null;
+function ensureGrain11(c){
+ if(grainPat!==null||typeof document==='undefined')return grainPat;
+ try{
+  const tile=document.createElement('canvas');tile.width=tile.height=128;
+  const g=tile.getContext('2d'),im=g.createImageData(128,128),d=im.data;
+  for(let j=0;j<128;j++)for(let i=0;i<128;i++){
+   let a=(Math.imul(i,73856093)^Math.imul(j,19349663))>>>0;
+   a=Math.imul(a^(a>>>16),0x7feb352d)>>>0;a=Math.imul(a^(a>>>15),0x846ca68b)>>>0;
+   const v=116+(((a^(a>>>16))>>>0)&31),p=(j*128+i)*4;
+   d[p]=v;d[p+1]=v;d[p+2]=v-3;d[p+3]=40
+  }
+  g.putImageData(im,0,0);grainPat=c.createPattern(tile,'repeat')||false
+ }catch{grainPat=false}
+ return grainPat
+}
 function trace(c,poly){
  c.beginPath();
  for(const group of poly)for(const r of group){
@@ -70,9 +95,14 @@ function draw(c,t,plane,X=x,Y=y,Z=z,w=W,h=H,texture=false){
   if(!opts.showOriginal){c.fillStyle='#7fa3ac';c.fillRect(0,0,PW,PH)}
   function fill(poly,col,kind){
    if(!poly.length||!overlaps(bounds(poly),box))return;
-   trace(c,poly);c.fillStyle=col;c.fill('evenodd');c.lineJoin='round';
-   if(kind==='coast'){c.lineWidth=4/Z;c.strokeStyle='#ecdfb794';c.stroke()}
-   if(kind!=='biome'){c.lineWidth=.95/Z;c.strokeStyle='#493c30a3';c.stroke()}
+   const p=path2d(poly);
+   c.fillStyle=col;c.fill(p,'evenodd');c.lineJoin='round';
+   if(kind==='claim'&&!texture){
+    const pat=ensureGrain11(c);
+    if(pat){c.save();c.globalAlpha*=.24;c.fillStyle=pat;c.fill(p,'evenodd');c.restore()}
+   }
+   if(kind==='coast'){c.lineWidth=4/Z;c.strokeStyle='#ecdfb794';c.stroke(p)}
+   if(kind!=='biome'){c.lineWidth=(kind==='claim'?1.1:.95)/Z;c.strokeStyle='#392f24d9';c.stroke(p)}
   }
   for(const n of list)if(enabled(n,t,plane))fill(baseShape(n.id),n.fill);
   for(const l of stack){

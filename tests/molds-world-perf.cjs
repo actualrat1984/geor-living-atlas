@@ -1,0 +1,101 @@
+// Whole-world 300,000-cell performance & round-trip benchmark for Ge'or 14.0.
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const { pathToFileURL } = require('node:url');
+const { chromium } = require('playwright');
+
+(async () => {
+ const browser = await chromium.launch({ executablePath: process.env.ATLAS_BROWSER });
+ const context = await browser.newContext({ viewport: { width: 1430, height: 885 }, reducedMotion: 'reduce', offline: true });
+ const page = await context.newPage();
+ const errors = [];
+ page.on('pageerror', e => errors.push(e.message));
+
+ await page.goto(pathToFileURL(path.resolve('Geor-Atlas-14.0.html')).href);
+ await page.waitForFunction('typeof ready!=="undefined"&&ready');
+
+ // 1. Benchmark worldMold() build time on atlas (2400x1200)
+ const tBuild0 = await page.evaluate(() => {
+  const t0 = performance.now();
+  const m = worldMold();
+  return { ms: Math.round(performance.now() - t0), w: m.width, h: m.height, nations: m.nations.length };
+ });
+ console.log('Atlas worldMold() clean:', JSON.stringify(tBuild0));
+ assert(tBuild0.ms < 1500, `worldMold() took too long: ${tBuild0.ms}ms`);
+
+ // 2. Benchmark whole-world 300k-cell + 563-nation generation in Geor-Mold-Editor.html
+ const tStart = Date.now();
+ const [popup] = await Promise.all([context.waitForEvent('page'), page.locator('#moldWorld').click()]);
+ const popupErrors = [];
+ popup.on('pageerror', e => { console.error('POPUP PAGEERROR:', e.message); popupErrors.push(e.message); });
+
+ await popup.waitForFunction(() => globalThis.options?.map?.lore?.name === 'Ge’or' && globalThis.grid?.cells?.i?.length > 200000 && globalThis.pack?.cells?.i?.length > 80000, null, { timeout: 120000 });
+ const genMs = Date.now() - tStart;
+ const worldStats = await popup.evaluate(() => ({
+  gridCells: grid.cells.i.length,
+  cells: pack.cells.i.length,
+  states: pack.states.filter(s => s.i && !s.removed).length,
+  rivers: pack.rivers.length,
+  stateHalos: options.app.performance.stateHalos
+ }));
+ console.log('Whole-world mold generated in', genMs, 'ms:', JSON.stringify(worldStats));
+ assert.equal(worldStats.stateHalos, false, 'stateHalos should be disabled on large molds');
+
+ // 3. Benchmark pan/zoom & drawBorders on 300k cells
+ const panPerf = await popup.evaluate(async () => {
+  const times = [];
+  for (let i = 0; i < 6; i++) {
+   const t0 = performance.now();
+   FMG.zoomTo(options.map.graph.width * (0.45 + (i % 2) * 0.1), options.map.graph.height * 0.5, 2.5, 0);
+   await new Promise(r => requestAnimationFrame(r));
+   times.push(performance.now() - t0);
+  }
+  return { avgMs: Math.round(times.reduce((a, b) => a + b, 0) / times.length * 10) / 10, maxMs: Math.round(Math.max(...times) * 10) / 10 };
+ });
+ console.log('300k-cell pan frame times:', JSON.stringify(panPerf));
+ await popup.screenshot({ path: path.join(process.env.ATLAS_SHOTS || 'build', 'world-mold-editor.png') });
+
+ // 4. Carve a nation on the 300k-cell whole planet & Apply to worldmap
+ const carved = await popup.evaluate(() => {
+  const { cells, states } = pack;
+  const targetState = states.find(s => s.i && !s.removed && (s.cells || 0) > 80);
+  const own = cells.i.filter(c => cells.state[c] === targetState.i && c !== targetState.center);
+  const seed = own[Math.floor(own.length / 2)];
+  const chunk = [seed], seen = new Set(chunk);
+  for (let k = 0; k < chunk.length && chunk.length < 120; k++) {
+   for (const n of cells.c[chunk[k]]) {
+    if (!seen.has(n) && cells.state[n] === targetState.i && n !== targetState.center) {
+     seen.add(n); chunk.push(n);
+    }
+   }
+  }
+  const id = FMG.States.add(...cells.p[seed]);
+  FMG.States.setCells(id, chunk);
+  FMG.States.rename(id, 'World Perf Mark');
+  document.getElementById('applyMoldButton').click();
+  return { cells: chunk.length, stateId: id };
+ });
+ await page.waitForFunction('Studio.backup().ops.length===1');
+ console.log('Applied 300k-cell carve to atlas:', JSON.stringify(carved));
+
+ // 5. Benchmark worldMold() AFTER edits & atlas pan/zoom FPS after apply
+ const tAfter = await page.evaluate(async () => {
+  const t0 = performance.now();
+  const m = worldMold();
+  const moldMs = Math.round(performance.now() - t0);
+  const frames = [];
+  for (let i = 0; i < 6; i++) {
+   const f0 = performance.now();
+   x += i % 2 ? 30 : -30; constrain(); requestPaint();
+   await new Promise(r => requestAnimationFrame(r));
+   frames.push(performance.now() - f0);
+  }
+  return { moldMs, width: m.width, height: m.height, panAvgMs: Math.round(frames.reduce((a, b) => a + b, 0) / frames.length * 10) / 10 };
+ });
+ console.log('Atlas worldMold() & pan AFTER edits:', JSON.stringify(tAfter));
+ assert(tAfter.moldMs < 1500, `worldMold() after edits took too long: ${tAfter.moldMs}ms`);
+
+ assert.deepEqual(errors, []);
+ assert.deepEqual(popupErrors, []);
+ await browser.close();
+})().catch(e => { console.error(e); process.exit(1); });

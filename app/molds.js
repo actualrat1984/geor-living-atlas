@@ -48,21 +48,83 @@ function moldArt(frame,width,height){
  for(let i=0;i<land.length;i++)land[i]=d[i*4]-d[i*4+2]>12?1:0;
  return land
 }
-// Rivers are painted in water colours: water narrower than 2r pixels becomes land (a morphological opening of water).
+// Rivers are painted in water colours: water narrower than 2r pixels becomes land (O(W*H) sliding-window opening).
 function closeRivers(land,width,height,r){
- const water=land.map(v=>v?0:1),pass=(src,keep)=>{ // keep=0: erode water, keep=1: dilate it
-  const tmp=new Uint8Array(src.length),out=new Uint8Array(src.length);
-  for(let y=0;y<height;y++)for(let x=0;x<width;x++){
-   let v=keep?0:1;for(let d=-r;d<=r&&(keep?!v:v);d++){const q=x+d;const w=q<0||q>=width?1-keep:src[y*width+q];v=keep?v|w:v&w}
-   tmp[y*width+x]=v}
-  for(let y=0;y<height;y++)for(let x=0;x<width;x++){
-   let v=keep?0:1;for(let d=-r;d<=r&&(keep?!v:v);d++){const q=y+d;const w=q<0||q>=height?1-keep:tmp[q*width+x];v=keep?v|w:v&w}
-   out[y*width+x]=v}
+ const n=land.length,water=new Uint8Array(n);
+ for(let i=0;i<n;i++)water[i]=land[i]?0:1;
+ const pass=(src,keep)=>{
+  const tmp=new Uint8Array(n),out=new Uint8Array(n),win=2*r+1;
+  for(let y=0;y<height;y++){
+   const row=y*width;let sum=0;
+   for(let d=-r;d<=r;d++)sum+=d<0||d>=width?1-keep:src[row+d];
+   for(let x=0;x<width;x++){
+    tmp[row+x]=keep?(sum>0?1:0):(sum===win?1:0);
+    const outX=x-r,inX=x+r+1;
+    sum-=(outX<0||outX>=width)?1-keep:src[row+outX];
+    sum+=(inX<0||inX>=width)?1-keep:src[row+inX];
+   }
+  }
+  for(let x=0;x<width;x++){
+   let sum=0;
+   for(let d=-r;d<=r;d++)sum+=d<0||d>=height?1-keep:tmp[d*width+x];
+   for(let y=0;y<height;y++){
+    out[y*width+x]=keep?(sum>0?1:0):(sum===win?1:0);
+    const outY=y-r,inY=y+r+1;
+    sum-=(outY<0||outY>=height)?1-keep:tmp[outY*width+x];
+    sum+=(inY<0||inY>=height)?1-keep:tmp[inY*width+x];
+   }
+  }
   return out
  };
  const opened=pass(pass(water,0),1);
- for(let i=0;i<land.length;i++)if(!land[i]&&!opened[i])land[i]=1;
+ for(let i=0;i<n;i++)if(!land[i]&&!opened[i])land[i]=1;
  return land
+}
+// Fast monotonic row scanner for RLE ownership tables (avoids binary search per pixel).
+function rowScanner(m){
+ let curRow=-1,lastA=-1,ptr=0,hi=0;
+ return (a,b)=>{
+  if(a<0||b<0)return 0;
+  a=a|0;b=b|0;
+  if(a>=m.w||b>=m.h)return 0;
+  if(b!==curRow||a<lastA){curRow=b;ptr=m.rows[b]>>>1;hi=m.rows[b+1]>>>1}
+  lastA=a;
+  while(ptr<hi&&m.spans[ptr<<1]<=a)ptr++;
+  return m.spans[(ptr<<1)+1]
+ }
+}
+// Rasterize applied Studio claims once onto the mold grid using exact scanline even-odd fill.
+function rasterizeClaims(frame,width,height,scale){
+ if(!Studio.claimsFor)return null;
+ const [l,t]=frame,list=Studio.claimsFor(year,moldPlane()).filter(cl=>cl.poly?.length);
+ if(!list.length)return null;
+ const grid=new Uint16Array(width*height),xs=[];
+ for(let i=0;i<list.length;i++){
+  const code=i+1;let minY=Infinity,maxY=-Infinity;
+  for(const poly of list[i].poly)for(const ring of poly)for(let j=0;j<ring.length;j++){
+   const ry=ring[j][1];if(ry<minY)minY=ry;if(ry>maxY)maxY=ry
+  }
+  const py0=Math.max(0,Math.floor((minY-t)*scale)),py1=Math.min(height-1,Math.ceil((maxY-t)*scale));
+  for(let py=py0;py<=py1;py++){
+   const y=t+(py+.5)/scale;xs.length=0;
+   for(const poly of list[i].poly)for(const ring of poly){
+    const len=ring.length;
+    for(let a=0,c=len-1;a<len;c=a++){
+     const y0=ring[a][1],y1=ring[c][1];
+     if((y0>y)!==(y1>y))xs.push(ring[a][0]+(y-y0)*(ring[c][0]-ring[a][0])/(y1-y0))
+    }
+   }
+   if(xs.length<2)continue;
+   xs.sort((a,b)=>a-b);
+   const rowOff=py*width;
+   for(let k=0;k+1<xs.length;k+=2){
+    const px0=Math.max(0,Math.ceil((xs[k]-l)*scale-.5));
+    const px1=Math.min(width-1,Math.floor((xs[k+1]-l)*scale-.5));
+    for(let px=px0;px<=px1;px++)grid[rowOff+px]=code
+   }
+  }
+ }
+ return {list,grid}
 }
 // A nation's box in planet units, widened so the mold shows its coasts and neighbours. Frames stay on the sheet.
 function moldFrame([l,t,r,b],pad=Math.max((r-l)*.45,(b-t)*.45,18)){
@@ -73,20 +135,40 @@ function moldOf(name,frame,side=MOLD_SIDE,points){
  const [l,t,r,b]=frame,scale=side/Math.max(r-l,b-t);
  const width=Math.max(2,Math.round((r-l)*scale)),height=Math.max(2,Math.round((b-t)*scale));
  const land=new Uint8Array(width*height),owners=new Uint16Array(width*height),index=new Map(),nations=[];
- const box=Studio.editedBounds(),art=closeRivers(moldArt(frame,width,height),width,height,Math.max(1,Math.min(6,Math.round(1.5*scale))));
- for(let py=0;py<height;py++)for(let px=0;px<width;px++){
-  const u=l+(px+.5)/scale,v=t+(py+.5)/scale,cell=py*width+px;
-  const id=moldOwner(u,v,!!box&&u>=box[0]&&u<=box[2]&&v>=box[1]&&v<=box[3]);
-  if(art[cell])land[cell]=1;
-  if(!id)continue;
-  land[cell]=1;
-  if(id==='unowned')continue;
-  if(!index.has(id)){
-   const n=Studio.nation(id);
-   index.set(id,nations.length+1);
-   nations.push({key:id,name:n?.name||id,fill:/^#[0-9a-f]{6}$/i.test(n?.fill)?n.fill:'#9a9a7a'})
+ const art=closeRivers(moldArt(frame,width,height),width,height,Math.max(1,Math.min(6,Math.round(1.5*scale))));
+ const claims=rasterizeClaims(frame,width,height,scale);
+ const scanEarth=rowScanner(earth),scanMargin=rowScanner(margin),scanOuter=rowScanner(outer);
+ const ew=earth.w,eh=earth.h;
+ for(let py=0;py<height;py++){
+  const v=t+(py+.5)/scale,ey=(v-oy)/uy,inEy=ey>=0&&ey<eh,rowOff=py*width;
+  for(let px=0;px<width;px++){
+   const u=l+(px+.5)/scale,cell=rowOff+px;
+   const ex=(u-ox)/ux;
+   let id='';
+   if(inEy&&ex>=0&&ex<ew){
+    const k=scanEarth(ex,ey);
+    if(k)id=parts[k]?'r-'+parts[k].id:'';
+    else{const m=scanMargin(ex,ey);id=m&&areas[m]?'w-'+areas[m].id:''}
+   }else{
+    const n=scanOuter(u,v);id=n&&areas[n]?'w-'+areas[n].id:''
+   }
+   if(id&&claims){
+    const code=claims.grid[cell];
+    if(code>0)id=claims.list[code-1].owner||'unowned'
+   }
+   if(art[cell])land[cell]=1;
+   if(!id)continue;
+   land[cell]=1;
+   if(id==='unowned')continue;
+   let idx=index.get(id);
+   if(!idx){
+    const n=Studio.nation(id);
+    idx=nations.length+1;
+    index.set(id,idx);
+    nations.push({key:id,name:n?.name||id,fill:/^#[0-9a-f]{6}$/i.test(n?.fill)?n.fill:'#9a9a7a'})
+   }
+   owners[cell]=idx
   }
-  owners[cell]=index.get(id)
  }
  const id=name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)+'-'+Date.now().toString(36);
  // the planet sheet is equirectangular, pole to pole over PH units: the editor's climate follows the real latitude
@@ -105,6 +187,11 @@ function selectedMold(){
 }
 // Open the editor tab first, while the click still counts as one (browsers block tabs opened later), then build
 // the mold and send it: at once to an editor that is ready, or when a new one says it is.
+function postMold(target,mold){
+ const xfer=[mold.land.buffer];
+ if(mold.owners)xfer.push(mold.owners.buffer);
+ target.postMessage({type:'geor-mold',mold},'*',xfer)
+}
 function generateMold(make){
  const reuse=moldWindow&&!moldWindow.closed;
  const w=reuse?moldWindow:window.open(MOLD_EDITOR+'#atlas','geor-mold-editor');
@@ -118,7 +205,7 @@ function generateMold(make){
   let mold;
   try{mold=make()}catch(err){moldNote('The mold could not be made: '+err.message);return}
   if(!mold?.land.includes(1)){moldNote('This region has no land to mold');if(!reuse)w.close();return}
-  if(reuse||moldReady)w.postMessage({type:'geor-mold',mold},'*');else moldPending=mold;
+  if(reuse||moldReady)postMold(w,mold);else moldPending=mold;
   moldNote('Opening '+mold.name+' in the Mold Editor…')
  },30)
 }
@@ -143,8 +230,8 @@ function applyMoldPatch(p){
 window.addEventListener('message',e=>{
  const type=e.data?.type;
  if(!moldWindow||e.source!==moldWindow)return;
- if(type==='geor-mold-ready'){moldReady=true;if(moldPending){moldWindow.postMessage({type:'geor-mold',mold:moldPending},'*');moldPending=null}}
- else if(type==='geor-mold-request'){const m=selectedMold();if(m)moldWindow.postMessage({type:'geor-mold',mold:m},'*');else moldNote('Select a nation in the atlas first')}
+ if(type==='geor-mold-ready'){moldReady=true;if(moldPending){postMold(moldWindow,moldPending);moldPending=null}}
+ else if(type==='geor-mold-request'){const m=selectedMold();if(m)postMold(moldWindow,m);else moldNote('Select a nation in the atlas first')}
  else if(type==='geor-apply'){
   try{moldWindow.postMessage({type:'geor-applied',claims:applyMoldPatch(e.data)},'*')}
   catch(err){moldNote('The mold could not be applied: '+err.message);moldWindow.postMessage({type:'geor-apply-failed',error:err.message},'*')}
