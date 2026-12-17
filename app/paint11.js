@@ -100,6 +100,7 @@ function draw(c,t,plane,X=x,Y=y,Z=z,w=W,h=H,texture=false){
    }
   }
   c.restore();
+  if(!texture&&opts.hierarchy)hierarchy12(c,t,plane,L,Y,Z,w,h,box);
   if(!texture&&revised.length){
    c.save();c.translate(L,Y);c.scale(Z,Z);
    for(const {n,poly} of revised)if(n.capitalPin&&get('layer-3').visible&&has(poly,n.capitalPin))art(c,{name:'Capital',pin:n.capitalPin,rotation:0,fill:'#693c2e',size:18/Z,alpha:1},Z);

@@ -121,18 +121,38 @@ views.studio=()=>{
  group(input('start','From',opts.start,'number'),input('end','Through',opts.end,'number'))+'</details>')+
  (a?cap(a.name)+bar(['stamp','label','path'].includes(a.type)?mini('Update','Apply style'):'',mini('Remove','Remove object'),mini('Deselect','Deselect')):'')+body+'</div>',rail]
 };
+function metaList12(rows){
+ const clean=rows.filter(([,v])=>v!==undefined&&v!==null&&String(v).trim()!=='');
+ if(!clean.length)return '';
+ return '<dl class="meta12">'+clean.map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl>'
+}
 views.studioRecord=id=>{
  const a=nation(id);if(!a)return ['Map Studio',note('Nation unavailable')];
  const poly=mesh(id,year,a.plane);
  const stats=enabled(a,year,a.plane)&&poly.length?note(areaText(poly)+' · printed scale · '+poly.length+' land parcels'):'';
  const nearby=liveNeighbors12(a,poly);
  const children=nations().filter(n=>n.parent===id);
- return [a.name,stats+emblem(a,'flag')+emblem(a,'arms')+note(names[a.plane]+' · '+dateName(a.start)+' – '+dateName(a.end))+
- (a.imperial?cap('Erisian Empire'):'')+(a.capital?note('Capital · '+a.capital):'')+(a.government?note(a.government):'')+note(a.notes)+
- (a.parent?btn('sRecord',nation(a.parent).name,a.parent,'Parent'):'')+children.map(n=>btn('sRecord',n.name,n.id,'Holding')).join('')+
- (a.link&&/^https?:\/\//i.test(a.link)?'<a rel="noopener noreferrer" target="_blank" href="'+esc(a.link)+'">Reference ↗</a>':note(a.link))+
- (nearby.length?'<details class="period11"><summary>Neighbors · '+nearby.length+'</summary>'+nearby.map(k=>btn('sRecord',label12(k),k)).join('')+'</details>':'')+
- btn('n12Locate','Edit on map',id)+btn('sEdit','Advanced tools',id)+(region(id)?btn('place','Original record',region(id)):outerId(id)?btn('area','Original area',outerId(id)):'')]
+ const badges=[a.rank,a.sovereignty||(a.parent?'Subject':''),a.imperial?'Erisian Empire'+(a.imperialRank?' · '+a.imperialRank:''):''].filter(Boolean);
+ const badgeRow=badges.length?'<div>'+badges.map(b=>'<span class="badge12">'+esc(b)+'</span>').join('')+'</div>':'';
+ const identity=metaList12([['Also known as',a.aliases],['Demonym',a.demonym]]);
+ const gov=metaList12([['Capital',a.capital],['Government',a.government],['Ruler',a.ruler],['Dynasty',a.dynasty],['Succession',a.succession]]);
+ const society=metaList12([['Population',a.population],['Cultures',a.cultures],['Languages',a.languages],['Religions',a.religions],['Currency',a.currency],['Resources',a.resources],['Industries',a.industries]])+(a.tradeNotes?note(a.tradeNotes):'');
+ const preds=(a.predecessors||[]).filter(k=>nation(k)),succs=(a.successors||[]).filter(k=>nation(k));
+ const hist=metaList12([['Founded',Number.isInteger(a.founded)?dateName(a.founded):''],['Dissolved',Number.isInteger(a.dissolved)?dateName(a.dissolved):'']])+(a.historyNotes?note(a.historyNotes):'')+
+  preds.map(k=>btn('sRecord',nation(k).name,k,'Predecessor')).join('')+
+  succs.map(k=>btn('sRecord',nation(k).name,k,'Successor')).join('');
+ const liegeBtn=a.parent&&nation(a.parent)?btn('sRecord',nation(a.parent).name,a.parent,a.sovereignty?'Liege · '+a.sovereignty:'Liege'):'';
+ const childBtns=children.length?cap('Subjects & holdings · '+children.length)+children.map(n=>btn('sRecord',n.name,n.id,n.sovereignty||'Holding')).join(''):'';
+ return [a.name,'<div class="pol12">'+badgeRow+stats+emblem(a,'flag')+emblem(a,'arms')+note(names[a.plane]+' · '+dateName(a.start)+' – '+dateName(a.end))+
+  identity+gov+liegeBtn+childBtns+
+  (society?cap('Society & economy')+society:'')+
+  (hist?cap('History')+hist:'')+
+  (a.notes?note(a.notes):'')+
+  (a.link&&/^https?:\/\//i.test(a.link)?'<a rel="noopener noreferrer" target="_blank" href="'+esc(a.link)+'">Reference ↗</a>':a.link?note(a.link):'')+
+  (nearby.length?'<details class="period11"><summary>Neighbors · '+nearby.length+'</summary>'+nearby.map(k=>btn('sRecord',label12(k),k)).join('')+'</details>':'')+
+  btn('n12Record','Edit political record',id)+btn('n12Locate','Edit on map',id)+
+  btn('n12Hierarchy',opts.hierarchy?'Hide sovereignty overlay':'Show sovereignty overlay')+
+  btn('sEdit','Advanced tools',id)+(region(id)?btn('place','Original record',region(id)):outerId(id)?btn('area','Original area',outerId(id)):'')+'</div>']
 };
 function useTool(t){
  if(t==='Select'&&tab!=='Nations'&&!creating)tab='Nations';
@@ -345,7 +365,14 @@ function key(e){
 }
 function search(q){
  const list=entries12(q);
- if(list.length){if(!choices.querySelector('button'))choices.innerHTML='';choices.insertAdjacentHTML('afterbegin',list.map(a=>btn('sRecord',a.name,a.id,'Studio · '+names[a.plane])).join(''));$('hits').textContent+=' · '+list.length+' Studio'}
+ if(list.length){
+  if(!choices.querySelector('button'))choices.innerHTML='';
+  choices.insertAdjacentHTML('afterbegin',list.map(a=>{
+   const tag=a.parent&&nation(a.parent)?(a.sovereignty||'Vassal')+' · '+nation(a.parent).name:[a.rank,names[a.plane]].filter(Boolean).join(' · ');
+   return btn('sRecord',a.name,a.id,tag||'Studio')
+  }).join(''));
+  $('hits').textContent+=' · '+list.length+' Studio'
+ }
 }
 function click(p){
  const id=pick(p,year,strata,true);if(id===null)return false;
@@ -356,5 +383,5 @@ function hoverAt(a,b){
  clearHover();const el=$('tooltip');el.textContent=nation(id)?.name||'Unclaimed';el.hidden=false;el.style.left=lim(a+12,0,W-el.offsetWidth)+'px';el.style.top=Math.max(0,b-35)+'px';ink.style.cursor='pointer';return true
 }
 function importBackup(p,overwrite,session){if(p?.ops.length&&(overwrite||!project.ops.length))replace(p,session)}
-return {init,draw,entries12,exit12,preview12,globeArt,preview,exit,flush,search,click,hoverAt,check,importBackup,key,pick,mesh,nation,backup:()=>project,original:()=>opts.showOriginal,invalidate}
+return {init,draw,entries12,exit12,preview12,globeArt,preview,exit,flush,search,click,hoverAt,check,importBackup,key,pick,mesh,nation,backup:()=>project,original:()=>opts.showOriginal,invalidate,hierarchy:()=>opts.hierarchy}
 })();

@@ -127,6 +127,69 @@ function titles12(c,t,plane,L,Y,Z,w,h,globeView=null){
   art(c,{...a,pin:[u,v],size,alpha:layer.opacity,atlas12:true},1)
  }
 }
+// Sovereignty & hierarchy helpers (12.5): subject borders and diplomatic arcs.
+function subjects12(id,t=year,plane=opts.plane){
+ return nations().filter(n=>n.parent===id&&enabled(n,t,plane))
+}
+function anchor12(id,t,plane){
+ const key='anc:'+id+t+plane;if(cache.has(key))return cache.get(key);
+ const n=nation(id);if(!n)return null;
+ let p=n.capitalPin||null;
+ if(!p){const m=mesh(id,t,planeOf(n,plane));p=m.length?insidePoint(m):n.pin||null}
+ cache.set(key,p);return p
+}
+function sovereigntyDash12(kind,scale=1){
+ if(kind==='Constituent')return [];
+ if(kind==='Tributary')return [3*scale,5*scale];
+ if(kind==='Protectorate')return [10*scale,4*scale,2*scale,4*scale];
+ if(kind==='Colony')return [6*scale,6*scale];
+ return [8*scale,5*scale]
+}
+function sovereigntyLine12(c,poly,n,Z){
+ const liege=nation(n.parent);if(!liege||!poly.length)return;
+ c.save();trace(c,poly);c.clip('evenodd');c.lineJoin='round';
+ c.setLineDash(sovereigntyDash12(n.sovereignty,1/Z));
+ c.strokeStyle=liege.fill;c.globalAlpha=.76;c.lineWidth=6/Z;c.stroke();
+ c.strokeStyle='#f7e6b8cc';c.globalAlpha=.85;c.lineWidth=1.4/Z;c.stroke();
+ c.setLineDash([]);c.restore()
+}
+function diplomaticArc12(c,p0,p1,col,kind,dashed=false){
+ const dx=p1[0]-p0[0],dy=p1[1]-p0[1],len=Math.hypot(dx,dy);if(len<8)return;
+ const bend=Math.min(54,len*.22),cx=(p0[0]+p1[0])/2-(dy/len)*bend,cy=(p0[1]+p1[1])/2+(dx/len)*bend;
+ c.save();c.lineCap='round';
+ c.beginPath();c.moveTo(...p0);c.quadraticCurveTo(cx,cy,...p1);
+ c.strokeStyle='#13222799';c.lineWidth=3.6;c.stroke();
+ if(dashed||kind&&kind!=='Vassal'&&kind!=='Constituent')c.setLineDash(sovereigntyDash12(kind||'Vassal',1));
+ c.strokeStyle=col;c.lineWidth=1.7;c.stroke();c.setLineDash([]);
+ c.fillStyle='#132227';c.beginPath();c.arc(...p0,4.2,0,Math.PI*2);c.fill();
+ c.fillStyle=col;c.beginPath();c.arc(...p0,2.6,0,Math.PI*2);c.fill();
+ const ang=Math.atan2(p1[1]-cy,p1[0]-cx),sz=6.5;
+ c.beginPath();c.moveTo(...p1);c.lineTo(p1[0]-sz*Math.cos(ang-.48),p1[1]-sz*Math.sin(ang-.48));
+ c.lineTo(p1[0]-sz*Math.cos(ang+.48),p1[1]-sz*Math.sin(ang+.48));c.closePath();
+ c.fillStyle=col;c.fill();c.restore()
+}
+function hierarchy12(c,t,plane,L,Y,Z,w,h,box){
+ const links=[];
+ for(const n of items.values()){
+  if(n.type!=='nation'||!n.parent||!enabled(n,t,plane))continue;
+  const liege=nation(n.parent);if(!liege||!enabled(liege,t,plane))continue;
+  links.push({n,liege})
+ }
+ if(!links.length)return;
+ c.save();c.translate(L,Y);c.scale(Z,Z);
+ for(const {n} of links){
+  const poly=mesh(n.id,t,planeOf(n,plane));
+  if(poly.length&&overlaps(bounds(poly),box))sovereigntyLine12(c,poly,n,Z)
+ }
+ c.restore();
+ const pad=[-80,-80,w+80,h+80];
+ for(const {n,liege} of links){
+  const a=anchor12(liege.id,t,plane),b=anchor12(n.id,t,plane);if(!a||!b)continue;
+  const p0=[L+Z*a[0],Y+Z*a[1]],p1=[L+Z*near(b[0],a[0]),Y+Z*b[1]];
+  if(!overlaps([Math.min(p0[0],p1[0]),Math.min(p0[1],p1[1]),Math.max(p0[0],p1[0]),Math.max(p0[1],p1[1])],pad))continue;
+  diplomaticArc12(c,p0,p1,'#f2cf84',n.sovereignty)
+ }
+}
 // Cut one connected piece with a line. Finish the cut beyond its bounds,
 // leaving all unrelated islands where they were.
 function cleave12(m,pts,seed){
