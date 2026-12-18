@@ -169,9 +169,9 @@
 - Real-GPU (`GTX 1050 Ti`) gesture work on the `802,739`-cell whole-world mold measured **`340–375 ms` zoom (`46–47 ms` at `300×`)** and **`155–162 ms` pan (`150–154 ms` at `300×`)** by fusing WebGL2 ground+biomes+states passes, moving lakes/coastlines/rivers onto GPU, pre-decluttering labels before DOM materialization, and caching viewport dimensions and title transforms.
 - A detailed region is still preferable for subpixel changes. A planet mold can only sample a claim that covers a source pixel centre.
 
-## 18 December 2026 · Mold coastlines and shared frontiers
+## 18 December 2026 · Mold coastlines
 
-- Use the native ownership raster as the source for a working copy. A bounded flood removes thin strips of unowned colour where the lower-resolution art bleeds across a coast. It can reach only pixels close to both water and an owner. Protected claims never participate.
-- Reshape inland borders before sending the mold. A three-scale displacement field proposes moves. A move requires contiguous arcs of both owners in the eight neighbouring pixels and edge contact with both. Coast pixels, third-party junctions, separate islands, one-pixel links and existing Studio claims stay fixed. The net area change per owner is capped at 12 percent of its interior-row pixel count.
+- Molds keep the atlas coasts as drawn. A trim of unowned coastal strips was tried and dropped: it peeled river mouths and cut the planet's long rivers from 70 to 47.
+- Molds keep the atlas borders exactly as drawn. A noise-based reshaping of shared inland borders was tried (it moved 380 of 417 nations by up to ~80 km) and dropped on the owner's decision: the editor must show the real borders.
 - The original viewer and its registers remain authoritative. Draft boundaries depend on the selected frame and resolution. Apply sends only subsequent edits. The editor saves its own geometry in detail plan v3.
 - Measure zoom and pan separately with CDP TaskDuration. Take each end reading before waiting for a settled view. Run tests/molds-gestures.cjs once for the world and once with --grimmel. The two offline files must be together.
