@@ -1,3 +1,33 @@
+Ge’or Living Atlas 14.0 | 2026-12-18 | New mold generation
+
+node tests/run.cjs all passed, including the simulated rendering checks and
+the new frontier, claim, island and coastal-strip fixtures. The 276 living
+register rows matched the compiled register. Source geography, lore and book
+data are unchanged. Companion editor PR #5 passed tsc and Biome (two info
+messages). Vitest passed 2,903 tests with one conditional skip.
+
+Offline Chromium 158 on Linux passed tests/molds.cjs, tests/molds-world-perf.cjs
+and tests/molds-gestures.cjs for the world and Grimmel. This host used SVG.
+The following CDP TaskDuration readings cover six wheel events spaced 40 ms
+apart and a 40-step drag, excluding settle waits. Do not compare them directly
+with results from the GTX 1050 Ti.
+  World     1,060,310 cells   417 states   1,026 rivers   35.276 s   1015/628 ms
+  Grimmel     365,449 cells    59 states     236 rivers   15.040 s    541/500 ms
+
+The clean 8000 x 4000 scan took 866 ms, with 1,453 ms after the carve.
+The optimized scan produced the same land and ownership hashes. The working
+world raster moved 76,227 pixels across shared borders involving 380 states.
+All 417 states survived. The smallest held 41 cells. No misplaced state or
+iceberg was detected. At 1500x, detail raised the cell count to 1,133,114.
+Undo restored the original count and origin length. Applying edits succeeded.
+
+Both molds clamped zoom at 5000x. Coverage checks found zero misses among
+157,641 world samples and 157,648 Grimmel samples. No land corner exceeded
+six units from its site. Live save and reload retained the v3 mask length,
+fixed detail count, a selected centre, and the position and owner hash across
+all cells. World JS heap after gestures measured 1,350,887,407 bytes.
+Run large browser tests sequentially on memory-constrained machines.
+
 Ge’or Living Atlas 14.0 | 2026-12-17
 
 The atlas tree equals 11.6 apart from app/molds.js, the Generate mold buttons,

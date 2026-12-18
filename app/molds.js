@@ -161,25 +161,39 @@ function moldOf(name,frame,side=MOLD_SIDE,points){
  const regionIds=Object.fromEntries(Object.entries(parts).map(([k,n])=>[k,n?'r-'+n.id:'']));
  const claims=rasterizeClaims(frame,width,height,scale);
  const scanEarth=rowScanner(earth),scanMargin=rowScanner(margin),scanOuter=rowScanner(outer);
+ // On the planet most samples are sea. Expand each native RLE row once and
+ // reserve coordinate conversion for the regional overlap and custom crops.
+ const native=scale===1&&l===0&&t===0&&width===outer.w&&height===outer.h;
+ const row=native?new Uint16Array(width):null;
+ const artX=Uint32Array.from({length:width},(_,x)=>Math.floor((x+.5)*aw/width));
+ const regionX=Float64Array.from({length:width},(_,x)=>(l+(x+.5)/scale-ox)/ux);
  const ew=earth.w,eh=earth.h;
  for(let py=0;py<height;py++){
   const v=t+(py+.5)/scale,ey=(v-oy)/uy,inEy=ey>=0&&ey<eh,rowOff=py*width;
+  const artRow=Math.floor((py+.5)*ah/height)*aw;
+  if(row){
+   let x=0;
+   for(let j=outer.rows[py];j<outer.rows[py+1];j+=2){
+    const end=outer.spans[j];row.fill(outer.spans[j+1],x,end);x=end
+   }
+  }
   for(let px=0;px<width;px++){
-   const u=l+(px+.5)/scale,cell=rowOff+px;
-   const ex=(u-ox)/ux;
+   const cell=rowOff+px,ex=regionX[px];
+   land[cell]=art[artRow+artX[px]];
    let id='';
    if(inEy&&ex>=0&&ex<ew){
     const k=scanEarth(ex,ey);
     if(k)id=regionIds[k];
     else{const m=scanMargin(ex,ey);id=m&&outerIds[m]}
    }else{
-    const n=scanOuter(u,v);id=n&&outerIds[n]
+    const n=row?row[px]:scanOuter(l+(px+.5)/scale,v);
+    if(!n)continue;
+    id=outerIds[n]
    }
    if(id&&claims){
     const code=claims.grid[cell];
     if(code>0)id=claims.list[code-1].owner||'unowned'
    }
-   if(art[Math.floor((py+.5)*ah/height)*aw+Math.floor((px+.5)*aw/width)])land[cell]=1;
    if(!id)continue;
    land[cell]=1;
    if(id==='unowned')continue;
