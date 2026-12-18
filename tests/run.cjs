@@ -25,5 +25,5 @@ mkdirSync(shots,{recursive:true});process.env.ATLAS_SHOTS=shots;
 console.log('Preview directory',shots);
 const scripts=suite==='browser'
  ?['molds','studio','studio-geometry','character','character-motion','usability','recovery','globe','horizon','owners','browser','workshop','history','transport','grimmel','walk-motion']
- :['render','living'];
+ :['mold-frontiers','render','living'];
 for(const name of scripts)run(process.execPath,'tests/'+name+'.cjs')

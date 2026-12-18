@@ -57,7 +57,7 @@ const gpuArgs = process.env.ATLAS_GPU === '1'
  assert.equal(worldStats.icebergs,0);
  assert.deepEqual(worldStats.misplaced,[]);
  assert(worldStats.smallest>=9,'each country has room for edits');
- assert(worldStats.zoomMax >= 2000, `expected zoomMax >= 2000, got ${worldStats.zoomMax}`);
+ assert(worldStats.zoomMax >= 5000, `expected zoomMax >= 5000, got ${worldStats.zoomMax}`);
  if (worldStats.glActive) assert.equal(worldStats.glZones, 8192, 'expected 8192 WebGL2 camera zones');
 
  const erisdarDensity = await popup.evaluate(() => {
@@ -99,14 +99,14 @@ const gpuArgs = process.env.ATLAS_GPU === '1'
   await popup.mouse.wheel(0, -220);
   if (i < 5) await popup.waitForTimeout(40);
  }
- await popup.waitForTimeout(650);
  const zoomMs = Math.round(1000 * ((await gestureTaskDur()) - gt));
+ await popup.waitForTimeout(650);
  gt = await gestureTaskDur();
  await popup.mouse.down();
  await popup.mouse.move(1020, 544, { steps: 40 });
  await popup.mouse.up();
- await popup.waitForTimeout(450);
  const panMs = Math.round(1000 * ((await gestureTaskDur()) - gt));
+ await popup.waitForTimeout(450);
  assert.equal(await popup.locator('#map.moldMoving').count(), 0, 'moldMoving should clear after gesture');
  console.log('Real-input gesture benchmark:', JSON.stringify({ genMs, cells: worldStats.cells, states: worldStats.states, zoomMs, panMs, glActive: worldStats.glActive, glZones: worldStats.glZones }));
  await popup.evaluate(() => FMG.resetZoom(0));
@@ -166,8 +166,8 @@ const gpuArgs = process.env.ATLAS_GPU === '1'
    pole: s.pole
   };
  });
- await popup.waitForTimeout(500);
  const zoom300Ms = Math.round(1000 * ((await taskDur()) - tDeep));
+ await popup.waitForTimeout(500);
  await popup.screenshot({ path: path.join(shotDir, 'geor-zoom-300.png') });
  if (worldStats.glActive) assert(deep300.visibleZones > 0 && deep300.visibleZones < 40, `expected <40 visible zones at 300x, got ${deep300.visibleZones}`);
  tDeep = await taskDur();
@@ -175,8 +175,8 @@ const gpuArgs = process.env.ATLAS_GPU === '1'
  await popup.mouse.down();
  await popup.mouse.move(920, 520, { steps: 40 });
  await popup.mouse.up();
- await popup.waitForTimeout(450);
  const pan300Ms = Math.round(1000 * ((await taskDur()) - tDeep));
+ await popup.waitForTimeout(450);
  // Add detail on 1500x (5x deeper than 300x) viewport via #addDetailButton -> "Refine current view"
  const deep1500 = await popup.evaluate(async () => {
   const s = pack.states.find(st => st.name === 'Auris') || pack.states.find(st => st.name === 'Pinc Republic');

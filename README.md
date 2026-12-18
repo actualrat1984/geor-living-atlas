@@ -8,11 +8,13 @@ Open **Geor-Atlas-14.0.html** in a desktop browser with JavaScript enabled. The 
 
 The atlas is a viewer. Nations are created in the **Ge’or Mold Editor**, a private fork of Azgaar’s Fantasy Map Generator kept in the repository actualrat1984/geor-mold-editor. Put **Geor-Mold-Editor.html** in the same folder as this atlas.
 
-A mold is a zoomed copy of a region with its place on the world map: its coastline, lakes and generated relief, rivers and biomes, and the nations that own it, each with its atlas name, colour and borders. There are two ways to make one:
+A mold is a zoomed copy of a region with its place on the world map: its coastline, lakes and generated relief, rivers and biomes, and the nations that own it, each with its atlas name and colour. The editor receives a working version of the borders. You can generate a mold in three ways.
 
 - Select a nation on the map or in the World register and choose **Generate mold**. The mold covers that nation and its neighbours.
 - Choose the dashed square below the zoom buttons and drag a rectangle on the map. The mold covers exactly that rectangle. Esc cancels.
-- Choose the button below it for a whole-world mold. The 8,000 × 4,000 ownership grid merges multi-piece territories by canonical key into 417 nations (`2×2` land subdivision plus pre-refined `12×12` Central Erisdar & Grimmel Peninsula, ~803k cells, ~20.6 s open). Zoom up to `2000×` (across 8,192 GPU camera zones) and use **Add detail** (`Refine current view`, drag a box, or `Undo last detail`) down to `~250 m–500 m` (`160×160`) anywhere on the planet. For dedicated regional relief, use the rectangle tool.
+- Choose the button below it for a whole-world mold. The 8,000 × 4,000 ownership grid merges multi-piece territories by canonical key into 417 nations (`2×2` land subdivision plus pre-refined `12×12` Central Erisdar & Grimmel Peninsula). Zoom up to `5000×` (across 8,192 GPU camera zones) and use **Add detail** (`Refine current view`, drag a box, or `Undo last detail`) down to `~250 m–500 m` (`160×160`) anywhere on the planet. For dedicated regional relief, use the rectangle tool.
+
+New molds reshape shared inland borders at several scales. Existing claims, coastal owners, narrow connections and enclaves are protected. The procedure is deterministic for a given frame and resolution. A regional crop may differ from the whole-world draft. The original geography, book, and existing saves stay unchanged. Generate a fresh mold to see the new borders and matched shores.
 
 The editor opens in a new tab with the region at its real latitude and its scale in kilometres. Draw or reshape nations there with Azgaar’s States, Provinces and Paint tools, then choose **Apply to worldmap** beside New Map. Only the cells whose owner changed are sent back, as territory claims in world coordinates, together with any new nations. They appear on the map at once and are saved with your other local changes. Applying the same mold again replaces its earlier claims.
 

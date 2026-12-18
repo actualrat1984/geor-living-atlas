@@ -126,6 +126,88 @@ function rasterizeClaims(frame,width,height,scale){
  }
  return {list,grid}
 }
+// Artwork is sampled more coarsely than ownership. Where its colour bleeds beyond a
+// mapped coast, peel only the narrow strip reachable from both an owner and open water.
+function trimCoastalBleed(land,owners,w,h,radius,claims){
+ const distance=new Uint8Array(land.length),band=[],sea=[];
+ const dirs=[-1,1,-w,w];
+ for(let i=0;i<land.length;i++){
+  if(!land[i]||owners[i]||claims?.grid[i])continue;
+  if(i%w&&owners[i-1]||(i+1)%w&&owners[i+1]||owners[i-w]||owners[i+w]){
+   distance[i]=1;band.push(i)
+  }
+ }
+ for(let head=0;head<band.length;head++){
+  const i=band[head],d=distance[i];
+  for(const step of dirs){
+   const j=i+step;
+   if(j<0||j>=land.length||step===-1&&i%w===0||step===1&&j%w===0)continue;
+   if(!land[j]){if(distance[i]<128){distance[i]=129;sea.push(i)}continue}
+   if(d===radius||distance[j]||owners[j]||claims?.grid[j])continue;
+   distance[j]=d+1;band.push(j)
+  }
+ }
+ for(let head=0;head<sea.length;head++){
+  const i=sea[head];land[i]=0;
+  if(distance[i]>=128+radius)continue;
+  for(const step of dirs){
+   const j=i+step;
+   if(!distance[j]||distance[j]>=128||step===-1&&i%w===0||step===1&&j%w===0)continue;
+   distance[j]=distance[i]+1;sea.push(j)
+  }
+ }
+}
+// Bend shared frontiers in the working mold only. A continuous displacement field gives
+// long spurs and shorter bends. Move the boundary one pixel at a time to preserve topology.
+function shapeFrontiers(owners,w,h,frame,scale,count,claims){
+ const source=owners.slice(),areas=new Uint32Array(count+1),moves=new Int32Array(count+1);
+ const offsets=[-w,-w+1,1,w+1,w,w-1,-1,-w-1],queue=[],queued=new Uint8Array(owners.length);
+ const hash=(x,y,seed)=>{
+  let k=Math.imul(x,374761393)^Math.imul(y,668265263)^seed;
+  k=Math.imul(k^(k>>>13),1274126177);
+  return (k^(k>>>16))/2147483648
+ };
+ const noise=(x,y,seed)=>{
+  const a=Math.floor(x),b=Math.floor(y),u=x-a,v=y-b;
+  const s=u*u*(3-2*u),t=v*v*(3-2*v);
+  return (1-t)*((1-s)*hash(a,b,seed)+s*hash(a+1,b,seed))+t*((1-s)*hash(a,b+1,seed)+s*hash(a+1,b+1,seed))
+ };
+ const enqueue=i=>{
+  if(queued[i]||!source[i]||claims?.grid[i]||i<w||i>=source.length-w||i%w===0||i%w===w-1)return;
+  queued[i]=1;queue.push(i)
+ };
+ for(let i=w;i<owners.length-w;i++){
+  const a=source[i];if(!a)continue;
+  areas[a]++;
+  if(source[i-1]&&source[i-1]!==a||source[i+1]&&source[i+1]!==a||
+     source[i-w]&&source[i-w]!==a||source[i+w]&&source[i+w]!==a)enqueue(i)
+ }
+ const unit=Math.min(1,Math.max(w,h)/1200);
+ for(let head=0;head<queue.length;head++){
+  const i=queue[head],a=source[i];
+  queued[i]=0;
+  if(owners[i]!==a||moves[a]<=-Math.floor(areas[a]*.12))continue;
+  // Exactly two contiguous arcs, both touching an edge. Keep coasts, junctions,
+  // thin corridors and the last pixel of every island and enclave fixed.
+  let b=0,prev=owners[i-1-w],turns=0,touchA=false,touchB=false;
+  for(let j=0;j<8;j++){
+   const n=owners[i+offsets[j]];
+   if(!n||n!==a&&b&&n!==b){turns=9;break}
+   if(n!==a)b=n;
+   if(n!==prev)turns++;
+   prev=n;
+   if(!(j&1)){if(n===a)touchA=true;else touchB=true}
+  }
+  if(turns!==2||!touchA||!touchB||moves[b]>=Math.floor(areas[b]*.12))continue;
+  const x=i%w,y=(i-x)/w,u=frame[0]*scale+x,v=frame[1]*scale+y;
+  const span=Math.min(14*unit,Math.sqrt(Math.min(areas[a],areas[b]))*.22);
+  const shift=seed=>Math.round(span*(.74*noise(u/37,v/37,seed)+.45*noise(u/13,v/13,seed+1)+.18*noise(u/4,v/4,seed+2)));
+  const sx=x+shift(12917),sy=y+shift(72341);
+  if(sx<0||sy<0||sx>=w||sy>=h||source[sy*w+sx]!==b)continue;
+  owners[i]=b;moves[a]--;moves[b]++;
+  for(const d of offsets)if(owners[i+d]===a)enqueue(i+d)
+ }
+}
 // A nation's box in planet units, widened so the mold shows its coasts and neighbours. Frames stay on the sheet.
 function moldFrame([l,t,r,b],pad=Math.max((r-l)*.45,(b-t)*.45,18)){
  return [Math.max(0,l-pad),Math.max(0,t-pad),Math.min(PW,r+pad),Math.min(PH,b+pad)]
@@ -161,25 +243,39 @@ function moldOf(name,frame,side=MOLD_SIDE,points){
  const regionIds=Object.fromEntries(Object.entries(parts).map(([k,n])=>[k,n?'r-'+n.id:'']));
  const claims=rasterizeClaims(frame,width,height,scale);
  const scanEarth=rowScanner(earth),scanMargin=rowScanner(margin),scanOuter=rowScanner(outer);
+ // On the planet most samples are sea. Expand each native RLE row once and
+ // reserve coordinate conversion for the regional overlap and custom crops.
+ const native=scale===1&&l===0&&t===0&&width===outer.w&&height===outer.h;
+ const row=native?new Uint16Array(width):null;
+ const artX=Uint32Array.from({length:width},(_,x)=>Math.floor((x+.5)*aw/width));
+ const regionX=Float64Array.from({length:width},(_,x)=>(l+(x+.5)/scale-ox)/ux);
  const ew=earth.w,eh=earth.h;
  for(let py=0;py<height;py++){
   const v=t+(py+.5)/scale,ey=(v-oy)/uy,inEy=ey>=0&&ey<eh,rowOff=py*width;
+  const artRow=Math.floor((py+.5)*ah/height)*aw;
+  if(row){
+   let x=0;
+   for(let j=outer.rows[py];j<outer.rows[py+1];j+=2){
+    const end=outer.spans[j];row.fill(outer.spans[j+1],x,end);x=end
+   }
+  }
   for(let px=0;px<width;px++){
-   const u=l+(px+.5)/scale,cell=rowOff+px;
-   const ex=(u-ox)/ux;
+   const cell=rowOff+px,ex=regionX[px];
+   land[cell]=art[artRow+artX[px]];
    let id='';
    if(inEy&&ex>=0&&ex<ew){
     const k=scanEarth(ex,ey);
     if(k)id=regionIds[k];
     else{const m=scanMargin(ex,ey);id=m&&outerIds[m]}
    }else{
-    const n=scanOuter(u,v);id=n&&outerIds[n]
+    const n=row?row[px]:scanOuter(l+(px+.5)/scale,v);
+    if(!n)continue;
+    id=outerIds[n]
    }
    if(id&&claims){
     const code=claims.grid[cell];
     if(code>0)id=claims.list[code-1].owner||'unowned'
    }
-   if(art[Math.floor((py+.5)*ah/height)*aw+Math.floor((px+.5)*aw/width)])land[cell]=1;
    if(!id)continue;
    land[cell]=1;
    if(id==='unowned')continue;
@@ -198,6 +294,8 @@ function moldOf(name,frame,side=MOLD_SIDE,points){
    owners[cell]=idx
   }
  }
+ if(nations.length)trimCoastalBleed(land,owners,width,height,Math.ceil(2*width/aw),claims);
+ if(nations.length>1)shapeFrontiers(owners,width,height,frame,scale,nations.length,claims);
  const id=name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)+'-'+Date.now().toString(36);
  // the planet sheet is equirectangular, pole to pole over PH units: the editor's climate follows the real latitude
  return {id:Date.now()+Math.random(),name,source:'atlas',width,height,land,owners,nations,kmPerPixel:MOLD_KM/scale,
