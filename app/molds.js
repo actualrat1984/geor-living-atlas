@@ -126,6 +126,26 @@ function rasterizeClaims(frame,width,height,scale){
  }
  return {list,grid}
 }
+// A planet mold is finer than its artwork. Rather than blow the artwork's pixels up into blocks, round its steps
+// with a 1-2-1 blur and read that bilinearly. Features one artwork pixel wide (islets, straits, small lakes),
+// which the blur would erase, keep their pixels.
+function upscaleLand(art,aw,ah,width,height){
+ const n=aw*ah,tmp=new Float32Array(n),soft=new Float32Array(n),keep=new Int8Array(n),out=new Uint8Array(width*height);
+ for(let y=0;y<ah;y++)for(let x=0,i=y*aw;x<aw;x++,i++)tmp[i]=(2*art[i]+art[x?i-1:i]+art[x<aw-1?i+1:i])/4;
+ for(let y=0;y<ah;y++)for(let x=0,i=y*aw;x<aw;x++,i++)soft[i]=(2*tmp[i]+tmp[y?i-aw:i]+tmp[y<ah-1?i+aw:i])/4;
+ for(let i=0;i<n;i++)keep[i]=art[i]?(soft[i]<=.5?1:0):(soft[i]>=.5?-1:0);
+ const x0=new Uint32Array(width),x1=new Uint32Array(width),fx=new Float32Array(width),near=new Uint32Array(width);
+ for(let x=0;x<width;x++){const s=Math.min(aw-1,Math.max(0,(x+.5)*aw/width-.5)),i=Math.floor(s);x0[x]=i;x1[x]=Math.min(aw-1,i+1);fx[x]=s-i;near[x]=Math.floor((x+.5)*aw/width)}
+ for(let y=0;y<height;y++){
+  const sy=Math.min(ah-1,Math.max(0,(y+.5)*ah/height-.5)),j=Math.floor(sy),r0=j*aw,r1=Math.min(ah-1,j+1)*aw,fy=sy-j;
+  const nr=Math.floor((y+.5)*ah/height)*aw,row=y*width;
+  for(let x=0;x<width;x++){
+   const k=keep[nr+near[x]],a=x0[x],b=x1[x],f=fx[x];
+   out[row+x]=k?(k>0?1:0):(soft[r0+a]*(1-f)+soft[r0+b]*f)*(1-fy)+(soft[r1+a]*(1-f)+soft[r1+b]*f)*fy>=.5?1:0
+  }
+ }
+ return out
+}
 // Ge'or: atlas borders are mostly smooth, round arcs. On the owner's request each shared
 // land border bends the way terrain would: a pixel near a border takes the owner found at
 // a point displaced by a swirling, area-keeping field of three octaves (long curves,
@@ -293,6 +313,7 @@ function moldOf(name,frame,side=MOLD_SIDE,points){
  const native=scale===1&&l===0&&t===0&&width===outer.w&&height===outer.h;
  const row=native?new Uint16Array(width):null;
  const artX=Uint32Array.from({length:width},(_,x)=>Math.floor((x+.5)*aw/width));
+ const fine=aw<width?upscaleLand(art,aw,ah,width,height):null;
  const regionX=Float64Array.from({length:width},(_,x)=>(l+(x+.5)/scale-ox)/ux);
  const ew=earth.w,eh=earth.h;
  for(let py=0;py<height;py++){
@@ -306,7 +327,7 @@ function moldOf(name,frame,side=MOLD_SIDE,points){
   }
   for(let px=0;px<width;px++){
    const cell=rowOff+px,ex=regionX[px];
-   land[cell]=art[artRow+artX[px]];
+   land[cell]=fine?fine[cell]:art[artRow+artX[px]];
    let id='';
    if(inEy&&ex>=0&&ex<ew){
     const k=scanEarth(ex,ey);
