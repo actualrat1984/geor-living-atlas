@@ -15,8 +15,49 @@ for(let y=5;y<h-5;y++)for(let x=5;x<w-5;x++){
 }
 src[at(60,90)]=3;
 src[at(1,1)]=4;
-// Molds carry the atlas borders as drawn: no generated frontier changes
-assert.equal(typeof env.shapeFrontiers,'undefined');
 // Coasts are not trimmed either: peeling unowned coastal land drowned river mouths (long rivers 70 -> 47)
 assert.equal(typeof env.trimCoastalBleed,'undefined');
-console.log('Molds keep the atlas borders and coasts as drawn.');
+{
+ // a nation on the left, sea on the right; columns 50-51 are an unowned strip along its shore
+ const W=100,H=60,o=new Uint16Array(W*H),l=new Uint8Array(W*H),c={grid:new Uint16Array(W*H)},p=(x,y)=>y*W+x;
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  if(x<50){l[p(x,y)]=1;o[p(x,y)]=1}
+  if(x>=50&&x<52&&y<30){l[p(x,y)]=1}                  // thin coastal strip -> nation 1
+  if(x>=50&&x<80&&y>=30&&y<45){l[p(x,y)]=1}           // wide unowned land on the coast -> stays unowned
+ }
+ for(let y=46;y<50;y++){l[p(30,y)]=1;o[p(30,y)]=0}     // inland gap, not on the sea -> stays unowned
+ c.grid[p(51,5)]=1;                                    // an explicit release -> stays unowned
+ const land0=l.slice();
+ env.fillCoastalStrips(l,o,W,H,4,c);
+ assert.deepEqual(l,land0);                            // no land becomes water
+ assert.equal(o[p(50,10)],1);assert.equal(o[p(51,20)],1);
+ assert.equal(o[p(60,35)],0);assert.equal(o[p(50,35)],0);
+ assert.equal(o[p(30,47)],0);
+ assert.equal(o[p(51,5)],0);
+}
+{
+ // two nations meet on a straight line; a third small one sits on it; sea on the right, a claim strip
+ const W=240,H=160,p=(x,y)=>y*W+x,o=new Uint16Array(W*H),l=new Uint8Array(W*H),c={grid:new Uint16Array(W*H)};
+ for(let y=0;y<H;y++)for(let x=0;x<200;x++){l[p(x,y)]=1;o[p(x,y)]=x<100?1:2}
+ for(let y=70;y<90;y++)for(let x=95;x<105;x++)o[p(x,y)]=3;
+ for(let y=10;y<20;y++)for(let x=90;x<110;x++)c.grid[p(x,y)]=1;
+ for(let y=140;y<150;y++)for(let x=60;x<70;x++)o[p(x,y)]=0;   // unowned patch inside nation 1
+ const run=()=>{const out=o.slice();env.warpFrontiers(out,l,W,H,[0,0,W,H],1,3,c);return out};
+ const a=run();
+ assert.deepEqual(a,run());                                    // deterministic
+ assert.notDeepEqual(a,o);                                     // the straight border bends
+ for(let i=0;i<a.length;i++){
+  if(!l[i]||!o[i]||c.grid[i])assert.equal(a[i],o[i]);          // sea, unowned land and claims never move
+  if(a[i]!==o[i])assert(a[i]>0);                               // land never becomes unowned
+ }
+ for(let k=1;k<=3;k++){
+  const was=o.filter(v=>v===k).length,now=a.filter(v=>v===k).length;
+  assert(Math.abs(now-was)<=was*.05,`nation ${k} area ${was} -> ${now}`);
+  const start=a.indexOf(k),seen=new Set([start]);                  // still one piece
+  for(const i of seen)for(const d of [1,-1,W,-W])if(a[i+d]===k)seen.add(i+d);
+  assert.equal(seen.size,now,`nation ${k} split`);
+ }
+ const moved=a.reduce((m,v,i)=>m+(v!==o[i]),0);
+ assert(moved>200,`only ${moved} pixels moved`);
+}
+console.log('Mold borders bend naturally within area, piece and claim limits; thin coastal strips join their nation.');

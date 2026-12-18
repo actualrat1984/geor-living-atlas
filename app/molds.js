@@ -126,6 +126,133 @@ function rasterizeClaims(frame,width,height,scale){
  }
  return {list,grid}
 }
+// Ge'or: atlas borders are mostly smooth, round arcs. On the owner's request each shared
+// land border bends the way terrain would: a pixel near a border takes the owner found at
+// a point displaced by a swirling, area-keeping field of three octaves (long curves,
+// shorter bends, small wiggles). Each octave stays gentle for its wavelength, so the warp
+// rarely folds over itself and nations keep their size. The field is in planet units: a region mold
+// bends the same as the world mold. This shapes the working mold only; the atlas keeps
+// its borders and Apply sends only later edits. Coasts, unowned land and explicit claims
+// never move. A detached piece a nation gains is given back, a nation cut apart gets back
+// the land around the cut, and one still split or past AREA_SLACK of its area bends less,
+// down to its original border.
+function warpFrontiers(owners,land,w,h,frame,scale,count,claims){
+ // wavelength and largest displacement per octave, in planet units
+ const OCTAVES=[[100,14],[33,4],[11,1.3]],AMP=19.3,AREA_SLACK=.05;
+ const n=owners.length,src=owners.slice(),areas=new Uint32Array(count+1);
+ for(let i=0;i<n;i++)areas[src[i]]++;
+ const hash=(x,y,seed)=>{let k=Math.imul(x,374761393)^Math.imul(y,668265263)^seed;k=Math.imul(k^(k>>>13),1274126177);return ((k^(k>>>16))>>>0)/4294967296};
+ const noise=(x,y,seed)=>{
+  const a=Math.floor(x),b=Math.floor(y),u=x-a,v=y-b,s=u*u*(3-2*u),t=v*v*(3-2*v);
+  return (1-t)*((1-s)*hash(a,b,seed)+s*hash(a+1,b,seed))+t*((1-s)*hash(a,b+1,seed)+s*hash(a+1,b+1,seed))
+ };
+ // the curl of a noise potential: it swirls land around without adding or removing area
+ const potential=(u,v)=>{let p=0;for(let k=0;k<3;k++){const [len,amp]=OCTAVES[k];p+=amp*len/.75*noise(u/len,v/len,9173+k*7)}return p};
+ const curl=(u,v)=>{const e=.5;return [(potential(u,v+e)-potential(u,v-e))/(2*e),-(potential(u+e,v)-potential(u-e,v))/(2*e)]};
+ const near=(i,f)=>{const x=i%w;if(x)f(i-1);if(x<w-1)f(i+1);if(i>=w)f(i-w);if(i+w<n)f(i+w)};
+ // only pixels within reach of a shared land border can change
+ const reach=Math.ceil(AMP*scale)+1,dist=new Uint16Array(n);let front=[];
+ for(let i=0;i<n;i++){const a=src[i];if(!a)continue;let edge=false;near(i,j=>{if(src[j]&&src[j]!==a)edge=true});if(edge){dist[i]=1;front.push(i)}}
+ const band=front.slice();
+ for(let d=2;d<=reach&&front.length;d++){const next=[];for(const i of front)near(i,j=>{if(src[j]&&!dist[j]){dist[j]=d;next.push(j);band.push(j)}});front=next}
+ // the displacement of every band pixel, computed once (in mold pixels)
+ const [l,t]=frame,m=band.length,shiftX=new Float32Array(m),shiftY=new Float32Array(m);
+ for(let k=0;k<m;k++){const i=band[k],x=i%w,y=(i-x)/w,[dx,dy]=curl(l+(x+.5)/scale,t+(y+.5)/scale);shiftX[k]=dx*scale;shiftY[k]=dy*scale}
+ const soft=new Float32Array(count+1).fill(1);
+ const bend=()=>{
+  for(let k=0;k<m;k++){
+   const i=band[k];owners[i]=src[i];
+   if(claims?.grid[i])continue;
+   const a=src[i],x=i%w,y=(i-x)/w;
+   const pick=f=>{const sx=Math.round(x+shiftX[k]*f),sy=Math.round(y+shiftY[k]*f);return sx<0||sy<0||sx>=w||sy>=h?-1:sy*w+sx};
+   let j=pick(1);if(j<0)continue;const b=src[j];
+   if(!b||b===a||!land[j]||claims?.grid[j])continue;
+   // a small nation bends less, and so does one that bent too much in an earlier round
+   const f=Math.min(1,.12*Math.sqrt(Math.min(areas[a],areas[b]))/(AMP*scale),soft[a],soft[b]);
+   if(f<1){j=pick(f);if(j<0||src[j]!==b)continue}
+   owners[i]=b
+  }
+ };
+ // flood one piece of nation `id` in `o` from `s`, marking `mark` with `tag`; returns its pixels
+ const part=[];
+ const flood=(o,mark,tag,s,id)=>{
+  part.length=0;part.push(s);mark[s]=tag;
+  for(let k=0;k<part.length;k++){
+   const i=part[k],x=i%w;let j;
+   if(x>0&&mark[j=i-1]!==tag&&o[j]===id){mark[j]=tag;part.push(j)}
+   if(x<w-1&&mark[j=i+1]!==tag&&o[j]===id){mark[j]=tag;part.push(j)}
+   if(i>=w&&mark[j=i-w]!==tag&&o[j]===id){mark[j]=tag;part.push(j)}
+   if(i+w<n&&mark[j=i+w]!==tag&&o[j]===id){mark[j]=tag;part.push(j)}
+  }
+  return part
+ };
+ // pieces of each nation; with `back` set, give back pieces holding none of the nation's original land
+ const pieces=(o,back)=>{
+  const seen=new Uint8Array(n),cnt=new Uint32Array(count+1);
+  for(let s=0;s<n;s++){
+   if(!o[s]||seen[s])continue;
+   const id=o[s],p=flood(o,seen,1,s,id);
+   if(back){let home=false;for(let k=0;k<p.length&&!home;k++)home=src[p[k]]===id;if(!home){for(const i of p)o[i]=src[i];continue}}
+   cnt[id]++
+  }
+  return cnt
+ };
+ // a nation cut apart: keep its largest pieces, and for each smaller one give back the land
+ // the nation lost around it, which joins the piece to the rest again
+ const rejoin=(after,before)=>{
+  const seen=new Uint8Array(n),found={};
+  for(let s=0;s<n;s++){
+   const id=owners[s];if(!id||seen[s]||after[id]<=before[id])continue;
+   const p=flood(owners,seen,1,s,id);(found[id]=found[id]||[]).push({size:p.length,start:s})
+  }
+  const queue=[],mark=new Uint8Array(n);
+  for(const id in found){
+   for(const piece of found[id].sort((a,b)=>b.size-a.size).slice(before[id])){
+    for(const i of flood(owners,mark,1,piece.start,+id))near(i,j=>{if(src[j]===+id&&owners[j]!==+id){owners[j]=+id;queue.push(j)}})
+   }
+  }
+  for(let q=0;q<queue.length;q++){const i=queue[q],id=owners[i];near(i,j=>{if(src[j]===id&&owners[j]!==id){owners[j]=id;queue.push(j)}})}
+ };
+ const before=pieces(src,false);
+ for(let round=0;round<4;round++){
+  bend();
+  let after=pieces(owners,true);
+  if(after.some((c,k)=>c>before[k])){rejoin(after,before);after=pieces(owners,true)}
+  const now=new Int32Array(count+1);let any=false;
+  for(let i=0;i<n;i++)now[owners[i]]++;
+  for(let k=1;k<=count;k++){
+   const dev=Math.abs(now[k]-areas[k]),split=after[k]>before[k];
+   if(!split&&dev<=areas[k]*AREA_SLACK)continue;
+   any=true;
+   // the area moved about in proportion to the bend: soften as far as needed, at least by half
+   soft[k]=round<3?soft[k]*Math.min(.5,split?.5:.8*AREA_SLACK*areas[k]/dev):0
+  }
+  if(!any)return
+ }
+ bend();pieces(owners,true)
+}
+// The artwork is coarser than ownership, so its coast often runs a few pixels outside
+// a nation and leaves a thin strip of unowned land along the shore (drawn as white).
+// A pixel of such a strip, at most `radius` from a nation and from water together,
+// goes to the nearest nation. Wider unowned land and explicit claims stay as they are,
+// and no land becomes water, so rivers keep their mouths.
+function fillCoastalStrips(land,owners,w,h,radius,claims){
+ const n=land.length,toOwner=new Uint8Array(n),toSea=new Uint8Array(n),label=new Uint16Array(n);
+ const free=j=>land[j]&&!owners[j]&&!claims?.grid[j];
+ const near=(i,f)=>{const x=i%w;if(x)f(i-1);if(x<w-1)f(i+1);if(i>=w)f(i-w);if(i+w<n)f(i+w)};
+ const spread=(dist,seed)=>{
+  let front=[];
+  for(let i=0;i<n;i++)if(seed(i))near(i,j=>{if(free(j)&&!dist[j]){dist[j]=1;if(dist===toOwner)label[j]=owners[i];front.push(j)}});
+  for(let d=2;d<radius&&front.length;d++){
+   const next=[];
+   for(const i of front)near(i,j=>{if(free(j)&&!dist[j]){dist[j]=d;if(dist===toOwner)label[j]=label[i];next.push(j)}});
+   front=next
+  }
+ };
+ spread(toOwner,i=>owners[i]>0);
+ spread(toSea,i=>!land[i]);
+ for(let i=0;i<n;i++)if(toOwner[i]&&toSea[i]&&toOwner[i]+toSea[i]<=radius+1)owners[i]=label[i]
+}
 // A nation's box in planet units, widened so the mold shows its coasts and neighbours. Frames stay on the sheet.
 function moldFrame([l,t,r,b],pad=Math.max((r-l)*.45,(b-t)*.45,18)){
  return [Math.max(0,l-pad),Math.max(0,t-pad),Math.min(PW,r+pad),Math.min(PH,b+pad)]
@@ -212,6 +339,8 @@ function moldOf(name,frame,side=MOLD_SIDE,points){
    owners[cell]=idx
   }
  }
+ if(nations.length>1)warpFrontiers(owners,land,width,height,frame,scale,nations.length,claims);
+ if(nations.length)fillCoastalStrips(land,owners,width,height,Math.ceil(2*width/aw),claims);
  const id=name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)+'-'+Date.now().toString(36);
  // the planet sheet is equirectangular, pole to pole over PH units: the editor's climate follows the real latitude
  return {id:Date.now()+Math.random(),name,source:'atlas',width,height,land,owners,nations,kmPerPixel:MOLD_KM/scale,
