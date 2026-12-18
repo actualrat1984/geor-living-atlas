@@ -36,16 +36,25 @@ function moldOwner(u,v,edited){
  const id=Studio.pick([u,v],year,moldPlane(),true);
  return id===null?base:id||'unowned'
 }
-// Land the rasters leave unowned is still land in the artwork: olive, ochre and brown, where sea and its coastal glow
-// are blue, grey or white. The planet plate covers the frame and the finer regional plate its own part of it.
+// Land the rasters leave unowned is still land in the artwork: olive, ochre, brown and pale parchment, where sea, its
+// coastal glow and the polar haze are blue, grey or white. Parchment is only a little warmer than the polar sea (red
+// above blue by 5 to 15, against -3 and below), so the warmth is averaged over 3x3 pixels against the paper's grain
+// before LAND_WARMTH. The planet plate covers the frame and the finer regional plate its own part of it.
+const LAND_WARMTH=3;
 function moldArt(frame,width,height){
  const [l,t,r,b]=frame,c=document.createElement('canvas');c.width=width;c.height=height;
  const g=c.getContext('2d',{willReadFrequently:true});
  g.drawImage(imgs.planet,l,t,r-l,b-t,0,0,width,height);
  const A=imgs.atlas,k=A.width/earth.w,il=Math.max(l,ox),it=Math.max(t,oy),ir=Math.min(r,ox+earth.w*ux),ib=Math.min(b,oy+earth.h*uy);
  if(ir>il&&ib>it)g.drawImage(A,(il-ox)/ux*k,(it-oy)/uy*k,(ir-il)/ux*k,(ib-it)/uy*k,(il-l)/(r-l)*width,(it-t)/(b-t)*height,(ir-il)/(r-l)*width,(ib-it)/(b-t)*height);
- const d=g.getImageData(0,0,width,height).data,land=new Uint8Array(width*height);
- for(let i=0;i<land.length;i++)land[i]=d[i*4]-d[i*4+2]>12?1:0;
+ return warmLand(g.getImageData(0,0,width,height).data,width,height)
+}
+// RGBA pixels -> land where red stays above blue by LAND_WARMTH on average over 3x3 pixels
+function warmLand(d,width,height){
+ const n=width*height,warm=new Float32Array(n),row=new Float32Array(n),land=new Uint8Array(n);
+ for(let i=0;i<n;i++)warm[i]=d[i*4]-d[i*4+2];
+ for(let y=0;y<height;y++)for(let x=0,i=y*width;x<width;x++,i++)row[i]=warm[x?i-1:i]+warm[i]+warm[x<width-1?i+1:i];
+ for(let y=0;y<height;y++)for(let x=0,i=y*width;x<width;x++,i++)land[i]=row[y?i-width:i]+row[i]+row[y<height-1?i+width:i]>9*LAND_WARMTH?1:0;
  return land
 }
 // Rivers are painted in water colours: water narrower than 2r pixels becomes land (O(W*H) sliding-window opening).
