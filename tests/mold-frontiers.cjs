@@ -80,4 +80,19 @@ assert.equal(typeof env.trimCoastalBleed,'undefined');
  const a=fine.reduce((s,v)=>s+v,0),b=near.reduce((s,v)=>s+v,0);
  assert(Math.abs(a-b)<=b*.03,`land ${b} -> ${a}`);
 }
-console.log('Mold borders bend naturally within area, piece and claim limits; thin coastal strips join their nation; coarse coasts upscale smoothly.');
+{
+ // artwork colours sampled from the planet plate: pale parchment is land, the polar and open sea are not
+ const W=60,H=10,d=new Uint8ClampedArray(W*H*4),put=(x0,x1,[r,g,b],grain=0)=>{
+  for(let y=0;y<H;y++)for(let x=x0;x<x1;x++){const i=(y*W+x)*4,e=grain*((x*7+y*13)%5-2);d.set([r+e,g+e,b-e,255],i)}};
+ put(0,10,[219,215,212],3);   // pale parchment with its grain (red above blue by about 7)
+ put(10,20,[208,202,197],3);  // polar parchment
+ put(20,30,[238,243,241]);    // polar sea
+ put(30,40,[192,209,217]);    // icy sea
+ put(40,50,[104,124,140]);    // open ocean
+ put(50,60,[88,156,18]);      // painted green land
+ const land=env.warmLand(d,W,H),at=x=>land[5*W+x];
+ for(const x of [4,14,54])assert.equal(at(x),1,`land at ${x}`);
+ for(const x of [24,34,44])assert.equal(at(x),0,`sea at ${x}`);
+ assert.equal(land.slice(W,2*W).subarray(1,9).every(v=>v===1),true,'the grain leaves no holes in parchment');
+}
+console.log('Mold borders bend naturally within area, piece and claim limits; thin coastal strips join their nation; coarse coasts upscale smoothly; pale parchment reads as land.');
