@@ -60,4 +60,24 @@ assert.equal(typeof env.trimCoastalBleed,'undefined');
  const moved=a.reduce((m,v,i)=>m+(v!==o[i]),0);
  assert(moved>200,`only ${moved} pixels moved`);
 }
-console.log('Mold borders bend naturally within area, piece and claim limits; thin coastal strips join their nation.');
+{
+ // a coarse artwork blown up 10/3x: a diagonal coast, a one-pixel islet, strait and lake
+ const aw=40,ah=30,art=new Uint8Array(aw*ah),q=(x,y)=>y*aw+x,W=133,H=100;
+ for(let y=0;y<ah;y++)for(let x=0;x<aw;x++)if(x+y<30)art[q(x,y)]=1;   // land to the upper left, sea beyond the diagonal
+ art[q(34,20)]=1;                                                       // islet
+ for(let y=0;y<12;y++)art[q(6,y)]=0;                                    // strait
+ art[q(14,4)]=0;                                                        // lake
+ const fine=env.upscaleLand(art,aw,ah,W,H),near=new Uint8Array(W*H);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++)near[y*W+x]=art[q(Math.floor((x+.5)*aw/W),Math.floor((y+.5)*ah/H))];
+ const block=(cx,cy,v)=>{let n=0;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(Math.floor((x+.5)*aw/W)===cx&&Math.floor((y+.5)*ah/H)===cy&&fine[y*W+x]===v)n++;return n};
+ assert(block(34,20,1)>0,'the islet survives');
+ assert(block(14,4,0)>0,'the lake survives');
+ for(let y=0;y<Math.floor(12*H/ah)-1;y++)assert(fine.subarray(y*W+18,y*W+23).includes(0),`the strait is open at row ${y}`);
+ // the longest straight run of shore along the diagonal, away from the strait, lake and islet
+ const longest=m=>{let best=0;for(let y=40;y<H-12;y++){let run=0;for(let x=36;x<W-20;x++){if(m[y*W+x]!==m[(y+1)*W+x]){run++;best=Math.max(best,run)}else run=0}}return best};
+ assert(longest(near)>=3,'the blocky shore steps');
+ assert(longest(fine)<=2,`the smooth shore runs ${longest(fine)} pixels straight`);
+ const a=fine.reduce((s,v)=>s+v,0),b=near.reduce((s,v)=>s+v,0);
+ assert(Math.abs(a-b)<=b*.03,`land ${b} -> ${a}`);
+}
+console.log('Mold borders bend naturally within area, piece and claim limits; thin coastal strips join their nation; coarse coasts upscale smoothly.');
