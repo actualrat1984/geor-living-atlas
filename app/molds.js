@@ -126,6 +126,28 @@ function rasterizeClaims(frame,width,height,scale){
  }
  return {list,grid}
 }
+// The artwork is coarser than ownership, so its coast often runs a few pixels outside
+// a nation and leaves a thin strip of unowned land along the shore (drawn as white).
+// A pixel of such a strip, at most `radius` from a nation and from water together,
+// goes to the nearest nation. Wider unowned land and explicit claims stay as they are,
+// and no land becomes water, so rivers keep their mouths.
+function fillCoastalStrips(land,owners,w,h,radius,claims){
+ const n=land.length,toOwner=new Uint8Array(n),toSea=new Uint8Array(n),label=new Uint16Array(n);
+ const free=j=>land[j]&&!owners[j]&&!claims?.grid[j];
+ const near=(i,f)=>{const x=i%w;if(x)f(i-1);if(x<w-1)f(i+1);if(i>=w)f(i-w);if(i+w<n)f(i+w)};
+ const spread=(dist,seed)=>{
+  let front=[];
+  for(let i=0;i<n;i++)if(seed(i))near(i,j=>{if(free(j)&&!dist[j]){dist[j]=1;if(dist===toOwner)label[j]=owners[i];front.push(j)}});
+  for(let d=2;d<radius&&front.length;d++){
+   const next=[];
+   for(const i of front)near(i,j=>{if(free(j)&&!dist[j]){dist[j]=d;if(dist===toOwner)label[j]=label[i];next.push(j)}});
+   front=next
+  }
+ };
+ spread(toOwner,i=>owners[i]>0);
+ spread(toSea,i=>!land[i]);
+ for(let i=0;i<n;i++)if(toOwner[i]&&toSea[i]&&toOwner[i]+toSea[i]<=radius+1)owners[i]=label[i]
+}
 // A nation's box in planet units, widened so the mold shows its coasts and neighbours. Frames stay on the sheet.
 function moldFrame([l,t,r,b],pad=Math.max((r-l)*.45,(b-t)*.45,18)){
  return [Math.max(0,l-pad),Math.max(0,t-pad),Math.min(PW,r+pad),Math.min(PH,b+pad)]
@@ -212,6 +234,7 @@ function moldOf(name,frame,side=MOLD_SIDE,points){
    owners[cell]=idx
   }
  }
+ if(nations.length)fillCoastalStrips(land,owners,width,height,Math.ceil(2*width/aw),claims);
  const id=name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)+'-'+Date.now().toString(36);
  // the planet sheet is equirectangular, pole to pole over PH units: the editor's climate follows the real latitude
  return {id:Date.now()+Math.random(),name,source:'atlas',width,height,land,owners,nations,kmPerPixel:MOLD_KM/scale,

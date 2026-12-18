@@ -172,6 +172,7 @@
 ## 18 December 2026 · Mold coastlines
 
 - Molds keep the atlas coasts as drawn. A trim of unowned coastal strips was tried and dropped: it peeled river mouths and cut the planet's long rivers from 70 to 47.
+- A thin strip of unowned land between a nation and the sea (the artwork's coast runs a few pixels outside the ownership raster) joins the nearest nation in the mold: a pixel qualifies when its distances to the nation and to water add up to at most the art-to-ownership resolution ratio (about 7 px on the planet). Wider unclaimed land and explicit releases stay unowned, and no land turns to water.
 - Molds keep the atlas borders exactly as drawn. A noise-based reshaping of shared inland borders was tried (it moved 380 of 417 nations by up to ~80 km) and dropped on the owner's decision: the editor must show the real borders.
 - The original viewer and its registers remain authoritative. Draft boundaries depend on the selected frame and resolution. Apply sends only subsequent edits. The editor saves its own geometry in detail plan v3.
 - Measure zoom and pan separately with CDP TaskDuration. Take each end reading before waiting for a settled view. Run tests/molds-gestures.cjs once for the world and once with --grimmel. The two offline files must be together.
